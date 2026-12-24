@@ -154,7 +154,7 @@
 
 /* ---- 基础 ---- */
 html { background: var(--bg-0); color: var(--text-1); font-family: var(--font-body); font-size: 100%; -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); }
+body { margin: 0; background-color: var(--bg-0); font-size: var(--fs-body); line-height: var(--lh-body); }
 *, *::before, *::after { box-sizing: border-box; border-radius: var(--radius); }
 :focus-visible { outline: var(--border-focus) solid var(--signal); outline-offset: 2px; }
 [data-theme="light"] :focus-visible { outline-color: var(--text-1); box-shadow: 0 0 0 4px var(--signal); }

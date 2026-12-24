@@ -1,5 +1,5 @@
 import { categories, code, descriptions, rarities, rarityColor, tiers } from '../config.js';
-import { highlights, normalize } from '../search.js';
+import { hasFilters, highlights, normalize } from '../search.js';
 import { el, span, symbol, button, closeButton } from './common.js';
 
 export const nameOf = (item,state) => state.names[item.id] || item.zh || item.en;
@@ -103,19 +103,21 @@ export function groupTitle(cat,stats) {
 }
 
 let frame;
-export function renderResults(root,result,state,query,stats,actions,emptyOwned) {
+export function renderResults(root,result,state,query,stats,actions,filters) {
   cancelAnimationFrame(frame);
   const { items, hidden } = result;
   root.replaceChildren();
   if (items.length === 1) root.append(quick(items[0],state,query,actions));
   if (!items.length) {
     const empty = el('div','empty');
-    if (emptyOwned && !hidden) {
+    if (filters.status === 'owned' && !stats.all.owned && !query && !hidden) {
       empty.append(el('strong','t-display','0/' + stats.all.total),el('p','','捡到方案并成功撤离后，在这里点亮它'),
         button('开始标记','primary',actions.reset));
     } else {
       empty.append(el('strong','mono','NO MATCH // 0'),el('p','',query ? '没有找到「' + query + '」' : '没有符合筛选条件的方案'),
-        el('p','muted','试试拼音首字母或英文名'),button('清除筛选','secondary',actions.reset));
+        el('p','muted','试试拼音首字母或英文名'));
+      if (hasFilters(filters)) empty.append(button('清除筛选','secondary',actions.resetFilters));
+      else if (query) empty.append(button('清空搜索','secondary',actions.clearSearch));
     }
     root.append(empty);
   }

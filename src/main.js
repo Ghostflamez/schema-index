@@ -161,6 +161,7 @@ function start(data) {
     return true;
   }
   const actions = {
+    resetFilters, clearSearch,
     open, toggle, state: () => state, stats: () => stats, selected: () => wide.matches ? selected : null,
     reset() { query.value = ''; resetFilters(); query.focus(); },
     reveal() { reveal = true; render(); },
@@ -186,8 +187,7 @@ function start(data) {
     if (!reduced.matches) $('#found').animate([{opacity:.55},{opacity:1}],{duration:150,easing:'steps(4)'});
     refreshFilters(filters,stats);
     showPreview();
-    renderResults(results,result,state,query.value,stats,actions,
-      filters.status === 'owned' && !stats.all.owned && !query.value);
+    renderResults(results,result,state,query.value,stats,actions,filters);
   }
   $('#version').textContent = 'SYMBIOSIS // ' + data.version;
   $('.barcode').textContent = data.version;

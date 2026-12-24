@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { indexItems, search, statistics, highlights, defaultFilters, readFilters } from '../src/search.js';
+import { indexItems, search, statistics, highlights, defaultFilters, hasFilters, readFilters } from '../src/search.js';
 import { defaults } from '../src/store.js';
 import { categories, rarities } from '../src/config.js';
 
@@ -23,15 +23,27 @@ test('899 条数据、分级、唯一编号、排序与图标文件', () => {
       pos(rarities,a.rar)-pos(rarities,b.rar) || a.en.localeCompare(b.en,'en')) <= 0);
   });
 });
-test('M77 中英文、拼音、乱序多词、编号及短写兼容', () => {
-  for (const q of ['m77','突击步枪','tjbq','tujibuqiang','rifle M77','SCH-1','Sch-0004','4',"m-7'7· 突击"]) {
+test('M77 中英文、拼音、乱序多词与高亮', () => {
+  for (const q of ['m77','突击步枪','tjbq','tujibuqiang','rifle M77','4',"m-7'7· 突击"]) {
     assert.ok(find(q).items.some(i => i.id === id),q);
   }
   assert.equal(find('m77').items.length,1);
-  assert.equal(find('SCH-1').items[0].no,1);
+  assert.deepEqual(highlights('M77 Assault Rifle','rifle m77',true),[[0,3],[12,17]]);
+});
+test('编号长短写匹配同一物品，sch-1 仅返回马格南巨级', () => {
+  for (const q of ['sch-4','SCH-0004']) {
+    assert.deepEqual(find(q).items.map(i => [i.no,i.id]),[[4,id]],q);
+  }
+  assert.deepEqual(find('sch-1').items.map(i => [i.no,i.zh]),[[1,'马格南巨级']]);
   assert.deepEqual(find('SCH-0012').items.map(i => i.no),[12]);
   assert.equal(find('12').items[0].no,12);
-  assert.deepEqual(highlights('M77 Assault Rifle','rifle m77',true),[[0,3],[12,17]]);
+});
+test('默认状态无筛选，任一有效条件均可清除，包括未知稀有度', () => {
+  assert.equal(hasFilters(defaultFilters()),false);
+  assert.equal(hasFilters(readFilters({cat:['bad']})),false);
+  for (const active of [{status:'owned'},{status:'missing'},{cat:['weapon']},{rar:['']},{tier:['current']}]) {
+    assert.equal(hasFilters(readFilters(active)),true);
+  }
 });
 test('完全相等、前缀、词首、子串、同级编号', () => {
   const fake = ['xcat','a cat','catfish','cat','bcat'].map((en,no) => ({ en,no,id:en,zh:'',py:'',pyi:'' }));

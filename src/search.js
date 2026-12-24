@@ -2,6 +2,7 @@ import { groups } from './config.js';
 
 export const normalize = text => text.toLowerCase().replace(/[\s·'’\-]/gu, '');
 export const defaultFilters = () => ({ status: 'all', cat: [], rar: [], tier: [] });
+export const hasFilters = filters => filters.status !== 'all' || Object.keys(groups).some(key => filters[key].length > 0);
 export function readFilters(raw) {
   const clean = defaultFilters();
   if (['all','owned','missing'].includes(raw?.status)) clean.status = raw.status;
@@ -21,8 +22,6 @@ export function indexItems(items) {
 
 function score({item, fields, starts}, name, query, words, number) {
   if (number === item.no) return 0;
-  // §8 的短写兼容项，完整编号和纯数字仍按 §4.2 唯一定位。
-  if (query === 'sch1' && item.id === 'weapon-m77-assault-rifle') return 1;
   const values = name ? [...fields, normalize(name)] : fields;
   if (values.includes(query)) return 0;
   if (values.some(v => v.startsWith(query))) return 1;

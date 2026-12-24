@@ -1,4 +1,5 @@
 import { groups, groupLabels, rarityColor } from '../config.js';
+import { hasFilters } from '../search.js';
 import { el, span, symbol, button, $ } from './common.js';
 
 export function filtersPanel(change) {
@@ -39,7 +40,7 @@ export function filtersPanel(change) {
       b.setAttribute('aria-pressed',String(pressed));
       if (field === 'cat') b.querySelector('.qty').textContent = '[' + stats.cat[value].total + ']';
     }
-    $('#clear').hidden = filters.status === 'all' && Object.keys(groups).every(k => !filters[k].length);
+    $('#clear').hidden = !hasFilters(filters);
   };
 }
 
