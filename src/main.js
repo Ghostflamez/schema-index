@@ -1,6 +1,7 @@
 import { loadData } from './data.js';
+import { isDefault } from './config.js';
 import { defaultFilters, indexItems, readFilters, search, statistics } from './search.js';
-import { change, load, save } from './store.js';
+import { change, defaults, enterTarget, load, save, setOwned } from './store.js';
 import { $, el, span, button, toast, modal, topDialog } from './ui/common.js';
 import { detail, groupTitle, nameOf, renderResults, updateOwned } from './ui/catalog.js';
 import { filtersPanel, meter, statsPanel, summary } from './ui/filters.js';
@@ -10,8 +11,7 @@ const systemLight = matchMedia('(prefers-color-scheme: light)');
 const wide = matchMedia('(min-width: 1200px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const query = $('#query'), results = $('#results'), preview = $('#preview');
-const storage = load();
-let state = storage.state;
+let state = defaults();
 const filterKey = 'schema-index:filters';
 let filters;
 try { filters = readFilters(JSON.parse(sessionStorage.getItem(filterKey))); }
@@ -30,13 +30,18 @@ function applySettings() {
 }
 applySettings();
 systemLight.addEventListener('change',applySettings);
-if (storage.warning) warn(storage.warning);
 if (navigator.onLine) $('#fonts').media = 'all';
 
 function start(data) {
   const index = indexItems(data.items);
   const lookup = new Map(data.items.map(i => [i.id,i]));
   const ids = new Set(lookup.keys());
+  const defaultItems = data.items.filter(isDefault);
+  const defaultIds = new Set(defaultItems.map(item => item.id));
+  const storage = load(undefined, defaultIds);
+  state = storage.state;
+  applySettings();
+  if (storage.warning) warn(storage.warning);
   let reveal = false, selected, opener, mobileDetail, result, stats;
   let initial = true;
   const refreshFilters = filtersPanel((key,value)=>{
@@ -44,7 +49,7 @@ function start(data) {
     else if (filters[key].includes(value)) filters[key] = filters[key].filter(v => v !== value);
     else filters[key].push(value);
     filterChanged();
-  });
+  }, defaultItems);
 
   function filterChanged() {
     try { sessionStorage.setItem(filterKey,JSON.stringify(filters)); }
@@ -128,13 +133,14 @@ function start(data) {
       showPreview();
       preview.querySelector('button').focus({preventScroll:true});
     } else {
-      const sheet = modal('方案详情','SYS-01',false,trigger);
+      const sheet = modal(isDefault(item) ? '武器详情' : '方案详情','SYS-01',false,trigger);
       mobileDetail = {content:sheet.content,item};
       detail(sheet.content,item,state,actions);
     }
   }
   function updateFlag(item,field,value) {
-    if (!persist(change(state,field,item.id,value))) return false;
+    const next = field === 'owned' ? setOwned(state,item,value) : change(state,field,item.id,value);
+    if (next === state || !persist(next)) return false;
     refreshStats();
     if (field === 'owned' && filters.status === 'all' && result.items.length !== 1) {
       const row = results.querySelector('[data-id="' + CSS.escape(item.id) + '"]');
@@ -183,9 +189,9 @@ function start(data) {
     result = search(index,query.value,state,filters,reveal);
     $('#erase').hidden = !query.value;
     $('kbd').hidden = !!query.value;
-    $('#found').textContent = '找到 ' + result.items.length + ' 个方案';
+    $('#found').textContent = '找到 ' + result.items.length + (result.items.some(isDefault) ? ' 个物品' : ' 个方案');
     if (!reduced.matches) $('#found').animate([{opacity:.55},{opacity:1}],{duration:150,easing:'steps(4)'});
-    refreshFilters(filters,stats);
+    refreshFilters(filters,stats,state);
     showPreview();
     renderResults(results,result,state,query.value,stats,actions,filters);
   }
@@ -194,7 +200,7 @@ function start(data) {
   $('#erase').onclick = clearSearch;
   $('#clear').onclick = resetFilters;
   $('#stats').onclick = $('#summary').onclick = () => statsPanel(modal('拥有统计','SYS-00').content,stats);
-  $('#settings').onclick = () => settingsPanel(data,ids,()=>state,changeSetting,(next,backup,reset)=>{
+  $('#settings').onclick = () => settingsPanel(data,ids,defaultIds,()=>state,changeSetting,(next,backup,reset)=>{
     if (!persist(next,backup)) return false;
     applySettings();
     refreshStats();
@@ -205,7 +211,7 @@ function start(data) {
   for (const b of $('#views').children) b.onclick = () => changeSetting('view',b.dataset.view);
   results.addEventListener('click',e=>{
     const row = e.target.closest('li');
-    if (!row) return;
+    if (!row || e.target.closest('.default-label')) return;
     const item = lookup.get(row.dataset.id);
     if (e.target.closest('.owned-toggle')) toggle(item);
     else open(item,row.querySelector('.open'));
@@ -214,8 +220,8 @@ function start(data) {
   query.onkeydown = e => {
     if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.repeat) return;
     e.preventDefault();
-    const item = result.items[0];
-    if (result.items.length === 1 && !Object.hasOwn(state.owned,item.id) && toggle(item)) clearSearch();
+    const item = enterTarget(result.items,state);
+    if (item && toggle(item)) clearSearch();
   };
   document.addEventListener('keydown',e=>{
     if (topDialog() || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;

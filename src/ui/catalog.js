@@ -1,4 +1,4 @@
-import { categories, code, descriptions, rarities, rarityColor, tiers } from '../config.js';
+import { categories, code, descriptions, isDefault, rarities, rarityColor, tiers } from '../config.js';
 import { hasFilters, highlights, normalize } from '../search.js';
 import { el, span, symbol, button, closeButton } from './common.js';
 
@@ -48,18 +48,20 @@ function identity(item,state,query) {
   const name = nameOf(item,state);
   const copy = span('identity');
   const title = span('title');
-  const number = code(item.no);
-  const numberQuery = normalize(query).match(/^(?:sch)?0*(\d+)$/);
+  const number = code(item.no,item.tier);
+  const numberQuery = normalize(query).match(isDefault(item) ? /^def0*(\d+)$/ : /^(?:sch)?0*(\d+)$/);
   const numberText = numberQuery && Number(numberQuery[1]) === item.no ? String(item.no) : query;
   const no = mark(span('number mono'),number,normalize(query) === normalize(number) ? query : numberText);
   title.append(mark(span('name truncate'),name,query,name === item.en),...labels(item,state),no);
   const meta = span('meta');
   meta.append(mark(span('english truncate'),item.en,query,true),
-    span('rarity',rarities[item.rar]),span('category',categories[item.cat]),tier(item));
+    span('rarity',rarities[item.rar]),span('category',categories[item.cat]));
+  if (!isDefault(item)) meta.append(tier(item));
   copy.append(title,meta);
   return copy;
 }
 export function updateOwned(row,item,state) {
+  if (isDefault(item)) return;
   const owned = Object.hasOwn(state.owned,item.id);
   const toggle = row.querySelector('.owned-toggle');
   const name = nameOf(item,state);
@@ -75,6 +77,11 @@ function rowOf(item,state,query) {
   const open = button('','open');
   open.append(art(item),identity(item,state,query));
   open.title = nameOf(item,state) + ' · ' + item.en;
+  if (isDefault(item)) {
+    row.classList.add('default-item');
+    row.append(open,span('default-label',tiers.default));
+    return row;
+  }
   const toggle = button('','owned-toggle');
   const box = span('box');
   box.append(symbol('check'));
@@ -84,15 +91,17 @@ function rowOf(item,state,query) {
   return row;
 }
 function quick(item,state,query,actions) {
-  const owned = Object.hasOwn(state.owned,item.id);
-  const panel = el('div','quick' + (owned ? ' owned' : ''));
+  const unlocked = isDefault(item);
+  const owned = !unlocked && Object.hasOwn(state.owned,item.id);
+  const panel = el('div','quick' + (unlocked ? ' default-item' : owned ? ' owned' : ''));
   decorate(panel,item,state);
   const title = el('div','quick-status');
-  title.append(span('t-display',owned ? 'OWNED' : 'MISSING'),span('',owned ? '已拥有' : '未拥有'));
+  if (unlocked) title.append(span('t-display','DEFAULT'),span('','默认解锁 · 无需方案'));
+  else title.append(span('t-display',owned ? 'OWNED' : 'MISSING'),span('',owned ? '已拥有' : '未拥有'));
   const open = button('','open',e => actions.open(item,e.currentTarget));
   open.append(art(item),identity(item,state,query));
   panel.append(title,open);
-  if (!owned) panel.append(button('标记为已拥有','primary',()=>actions.toggle(item),'plus'));
+  if (!unlocked && !owned) panel.append(button('标记为已拥有','primary',()=>actions.toggle(item),'plus'));
   return panel;
 }
 
@@ -150,7 +159,7 @@ export function detail(root,item,state,actions,close) {
   const panel = el('article','detail');
   decorate(panel,item,state);
   const head = el('div','detail-head');
-  head.append(span('mono',code(item.no)),tier(item));
+  head.append(span('mono',code(item.no,item.tier)),tier(item));
   if (close) head.append(closeButton(close));
   const visual = el('div','visual');
   visual.append(art(item));
@@ -161,12 +170,18 @@ export function detail(root,item,state,actions,close) {
   const en = span('english',item.en);
   en.lang = 'en';
   const type = el('div','type');
-  type.append(span('rarity',rarities[item.rar]),span('',categories[item.cat] + (item.sub ? ' · ' + item.sub : '')));
+  const sub = item.type_zh || item.sub;
+  type.append(span('rarity',rarities[item.rar]),span('',categories[item.cat] + (sub ? ' · ' + sub : '')));
   info.append(title,en,type);
-  const owned = Object.hasOwn(state.owned,item.id);
-  const changeOwned = button(owned ? '取消已拥有' : '标记为已拥有',owned ? 'secondary' : 'primary',
-    () => actions.toggle(item),owned ? 'check' : 'plus');
-  changeOwned.dataset.action = 'own';
+  if (isDefault(item)) {
+    info.append(el('p','default-note',descriptions.default));
+  } else {
+    const owned = Object.hasOwn(state.owned,item.id);
+    const changeOwned = button(owned ? '取消已拥有' : '标记为已拥有',owned ? 'secondary' : 'primary',
+      () => actions.toggle(item),owned ? 'check' : 'plus');
+    changeOwned.dataset.action = 'own';
+    info.append(changeOwned);
+  }
   const tools = el('div','pair');
   const old = state.legacy[item.id];
   const legacy = button(old ? '取消旧物品标记' : '标记为旧物品','secondary',()=>actions.legacy(item),'archive');
@@ -174,7 +189,7 @@ export function detail(root,item,state,actions,close) {
   const edit = button('编辑中文名','secondary',()=>actions.edit(item),'edit');
   edit.dataset.action = 'edit';
   tools.append(legacy,edit);
-  info.append(changeOwned,tools);
+  info.append(tools);
   if (item.eff_zh || item.eff_en) {
     info.append(el('h3','subhead','物品效果'));
     if (item.eff_zh) info.append(el('p','effect',item.eff_zh));
@@ -184,8 +199,8 @@ export function detail(root,item,state,actions,close) {
       info.append(english);
     }
   }
-  info.append(el('h3','subhead','数据分级'),el('p','muted',descriptions[item.tier]));
-  if (item.conf !== 'high') info.append(el('p','caution','中英对齐存疑'));
+  if (!isDefault(item)) info.append(el('h3','subhead','数据分级'),el('p','muted',descriptions[item.tier]));
+  if (item.conf === 'medium' || item.conf === 'low') info.append(el('p','caution','中英对齐存疑'));
   const sources = el('details');
   sources.append(el('summary','','数据来源（' + item.src.length + '）'));
   for (const url of item.src) {

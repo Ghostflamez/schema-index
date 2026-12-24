@@ -2,3 +2,4 @@
 import './search.test.mjs';
 import './store.test.mjs';
 import './offline.test.mjs';
+import './default-unlocked.test.mjs';

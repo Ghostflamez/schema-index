@@ -1,3 +1,5 @@
+import { isDefault } from './config.js';
+
 export const key = 'schema-index:v1';
 export const defaults = () => ({
   schemaVersion: 1, owned: {}, legacy: {}, names: {},
@@ -11,19 +13,22 @@ export function migrate(data) {
   return data;
 }
 
-export function validate(input) {
+export function validate(input, defaultIds) {
   const data = migrate(input);
   const result = defaults();
   for (const field of maps) {
-    const map = data[field];
-    if (!record(map)) throw Error(field + ' 应为对象');
+    if (!record(data[field])) throw Error(field + ' 应为对象');
+    const map = { ...data[field] };
+    if (field === 'owned' && defaultIds) {
+      for (const id of defaultIds) delete map[id];
+    }
     for (const [id, value] of Object.entries(map)) {
       if (!id.trim() || Object.hasOwn(Object.prototype, id)) throw Error(field + ' 含无效 id');
       if (field === 'owned' && !(Number.isSafeInteger(value) && value >= 0)) throw Error('owned 应为毫秒时间戳');
       if (field === 'legacy' && value !== true) throw Error('legacy 标记应为 true');
       if (field === 'names' && (typeof value !== 'string' || !value.trim())) throw Error('names 应为非空文本');
     }
-    result[field] = { ...map };
+    result[field] = map;
   }
   if (!record(data.settings)) throw Error('缺少 settings 对象');
   for (const field of Object.keys(result.settings)) {
@@ -39,10 +44,10 @@ export function validate(input) {
   return result;
 }
 
-export function parseState(raw) {
+export function parseState(raw, defaultIds) {
   let data;
   try { data = JSON.parse(raw); } catch { throw Error('JSON 格式错误'); }
-  return validate(data);
+  return validate(data, defaultIds);
 }
 
 export function change(state, field, id, value) {
@@ -51,6 +56,16 @@ export function change(state, field, id, value) {
   else next[field][id] = value;
   return next;
 }
+export function setOwned(state, item, timestamp) {
+  return isDefault(item) ? state : change(state, 'owned', item.id, timestamp);
+}
+
+export function enterTarget(items, state) {
+  if (items.length !== 1) return null;
+  const [item] = items;
+  return isDefault(item) || Object.hasOwn(state.owned, item.id) ? null : item;
+}
+
 export function unknownCount(state, ids) {
   const keys = new Set(maps.flatMap(field => Object.keys(state[field])));
   return [...keys].filter(id => !ids.has(id)).length;
@@ -79,18 +94,18 @@ export function makeExport(state, dataVersion, now = new Date()) {
   };
 }
 
-export function recover(raw, now = Date.now()) {
+export function recover(raw, now = Date.now(), defaultIds) {
   if (raw === null) return { state: defaults() };
-  try { return { state: parseState(raw) }; }
+  try { return { state: parseState(raw, defaultIds) }; }
   catch { return { state: defaults(), backup: key + ':corrupt-' + now }; }
 }
 
-export function load(getStorage = () => localStorage) {
+export function load(getStorage = () => localStorage, defaultIds) {
   let state = defaults();
   try {
     const storage = getStorage();
     const raw = storage.getItem(key);
-    const result = recover(raw);
+    const result = recover(raw, Date.now(), defaultIds);
     state = result.state;
     if (result.backup) {
       storage.setItem(result.backup, raw);

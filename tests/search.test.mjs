@@ -1,24 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { indexItems, search, statistics, highlights, defaultFilters, hasFilters, readFilters } from '../src/search.js';
 import { defaults } from '../src/store.js';
-import { categories, rarities } from '../src/config.js';
+import { categories, code, isDefault, rarities } from '../src/config.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/app-data.json', import.meta.url)));
 const index = indexItems(data.items);
 const id = 'weapon-m77-assault-rifle';
 const find = (q, state = defaults(), filters, reveal) => search(index,q,state,filters,reveal);
 
-test('899 条数据、分级、唯一编号、排序与图标文件', () => {
-  assert.equal(data.count,899);
-  assert.equal(new Set(data.items.map(i => i.id)).size,899);
+test('906 条数据、分级、唯一编号、排序与图标文件', () => {
+  assert.equal(data.count,906);
+  assert.equal(data.items.length,906);
+  assert.equal(new Set(data.items.map(i => i.id)).size,906);
+  assert.equal(new Set(data.items.map(i => code(i.no,i.tier))).size,906);
   assert.equal(data.items.filter(i => i.tier === 'confirmed').length,47);
+  for (const item of data.items) assert.ok(existsSync(new URL('../'+item.icon,import.meta.url)));
+});
+test('全部 899 个 SCH 编号与 v1.0 的 ID 序列完全一致', () => {
+  const schemas = data.items.filter(i => !isDefault(i));
+  assert.equal(schemas.length,899);
+  // 生成 v1.1 前从 v1.0 app-data.json 按 no 取出的 ID 数组摘要。
+  const digest = createHash('sha256').update(JSON.stringify(schemas.map(i=>i.id))).digest('hex');
+  assert.equal(digest,'425da7898594d0fec98147e83a106e4b98df57bba3dcb552909eedade52a35ed');
   const pos = (list, key) => Object.keys(list).indexOf(key);
-  data.items.forEach((b,i) => {
+  schemas.forEach((b,i) => {
     assert.equal(b.no,i+1);
-    assert.ok(existsSync(new URL('../'+b.icon,import.meta.url)));
-    const a = data.items[i-1];
+    const a = schemas[i-1];
     if (a) assert.ok((pos(categories,a.cat)-pos(categories,b.cat) ||
       pos(rarities,a.rar)-pos(rarities,b.rar) || a.en.localeCompare(b.en,'en')) <= 0);
   });
@@ -60,7 +70,7 @@ test('旧物品临时显示、多维筛选、自定义名和统计', () => {
   s.legacy[id] = true;
   assert.deepEqual(find('m77',s,f),{items:[],hidden:1});
   assert.equal(find('m77',s,defaultFilters(),true).items.length,1);
-  assert.equal(find('',s).items.length,898);
+  assert.equal(find('',s).items.length,905);
   s.settings.showLegacy = true;
   assert.equal(find('m77',s).items.length,1);
   assert.deepEqual(statistics(data.items,s).all,{owned:0,total:898});

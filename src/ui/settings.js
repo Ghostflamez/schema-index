@@ -56,7 +56,7 @@ function confirmClear(reset,exportFile,commit) {
   input.focus();
 }
 
-export function settingsPanel(data,ids,getState,update,commit) {
+export function settingsPanel(data,ids,defaultIds,getState,update,commit) {
   const sheet = modal('设置','SYS-02');
   const root = sheet.content;
   const exportFile = () => download(getState(),data.version);
@@ -101,7 +101,7 @@ export function settingsPanel(data,ids,getState,update,commit) {
     if (!selected) return;
     file.value = '';
     try {
-      const incoming = parseState(await selected.text());
+      const incoming = parseState(await selected.text(),defaultIds);
       if (!root.isConnected) return;
       const {content,close} = modal('导入记录','SYS-04');
       function apply(mode) {

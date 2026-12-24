@@ -1,4 +1,4 @@
-import { groups } from './config.js';
+import { categories, groups, isDefault } from './config.js';
 
 export const normalize = text => text.toLowerCase().replace(/[\s·'’\-]/gu, '');
 export const defaultFilters = () => ({ status: 'all', cat: [], rar: [], tier: [] });
@@ -13,15 +13,20 @@ export function readFilters(raw) {
 }
 
 export function indexItems(items) {
+  const order = Object.keys(categories);
   return items.map(item => ({
-    item,
+    item, categoryOrder: order.indexOf(item.cat),
     fields: [item.zh, item.en, item.py, item.pyi].map(normalize),
     starts: item.en.split(/[\s·'’\-]+/u).map(normalize)
   }));
 }
 
-function score({item, fields, starts}, name, query, words, number) {
-  if (number === item.no) return 0;
+function score({item, fields, starts}, name, query, words, number, prefix) {
+  if (prefix) {
+    const series = isDefault(item) ? 'def' : 'sch';
+    return prefix === series && number === item.no ? 0 : -1;
+  }
+  if (!isDefault(item) && number === item.no) return 0;
   const values = name ? [...fields, normalize(name)] : fields;
   if (values.includes(query)) return 0;
   if (values.some(v => v.startsWith(query))) return 1;
@@ -35,22 +40,24 @@ function score({item, fields, starts}, name, query, words, number) {
 export function search(index, text, state, filters = defaultFilters(), reveal = false) {
   const query = normalize(text);
   const words = text.split(/\s+/u).map(normalize).filter(Boolean);
-  const number = Number(query.match(/^(?:sch)?(\d+)$/)?.[1]);
+  const [, prefix, digits] = query.match(/^(sch|def)?(\d+)$/) || [];
+  const number = Number(digits);
   const active = Object.keys(groups).filter(key => filters[key].length);
   const matches = [];
   let hidden = 0;
   for (const entry of index) {
     const { item } = entry;
     const { id } = item;
-    if (filters.status !== 'all' && Object.hasOwn(state.owned, id) !== (filters.status === 'owned')) continue;
+    if (filters.status !== 'all' && (isDefault(item) || Object.hasOwn(state.owned, id) !== (filters.status === 'owned'))) continue;
     if (active.some(key => !filters[key].includes(item[key]))) continue;
-    const rank = query ? score(entry, state.names[id], query, words, number) : 0;
+    const rank = query ? score(entry, state.names[id], query, words, number, prefix) : 0;
     if (rank < 0) continue;
     if (state.legacy[id] && !state.settings.showLegacy && !(query && reveal)) {
       if (query) hidden++;
-    } else matches.push({ item, rank });
+    } else matches.push({ item, rank, categoryOrder: entry.categoryOrder });
   }
-  matches.sort((a,b) => a.rank - b.rank || a.item.no - b.item.no);
+  matches.sort((a,b) => a.rank - b.rank || a.categoryOrder - b.categoryOrder
+    || isDefault(a.item) - isDefault(b.item) || a.item.no - b.item.no);
   return { items: matches.map(m => m.item), hidden };
 }
 
@@ -79,7 +86,7 @@ export function statistics(items, state) {
     result[key] = Object.fromEntries(Object.keys(labels).map(v => [v, pair()]));
   }
   for (const item of items) {
-    if (state.legacy[item.id]) continue;
+    if (isDefault(item) || state.legacy[item.id]) continue;
     for (const bucket of [result.all, result.cat[item.cat], result.rar[item.rar], result.tier[item.tier]]) {
       bucket.total++;
       if (Object.hasOwn(state.owned, item.id)) bucket.owned++;

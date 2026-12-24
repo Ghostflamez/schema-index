@@ -10,27 +10,41 @@ const cats = order(categories);
 const ranks = order(rarities);
 const alpha = new Intl.Collator('en');
 
-const items = read('items.json').map(row => {
+function tierFor(row) {
+  if (row.default_unlocked) return 'default';
+  if (row.schema_confirmed_symbiosis || row.schema_seen_in_game_data) return 'confirmed';
+  return row.in_current_game_data ? 'current' : 'unverified';
+}
+
+function convert(row) {
   const { id, category: cat, rarity: rar } = row;
   if (!id || ids.has(id)) throw Error('无效或重复 id：' + id);
   ids.add(id);
   if (!cats.includes(cat) || !ranks.includes(rar)) throw Error('未知分类或稀有度：' + id);
   const icon = row.icon ? 'data/' + row.icon : '';
   if (!icon || !existsSync(path(icon))) console.warn('缺少图标：', id, icon);
-  const tier = row.schema_confirmed_symbiosis || row.schema_seen_in_game_data
-    ? 'confirmed' : row.in_current_game_data ? 'current' : 'unverified';
   return {
     id, no: 0, en: row.name_en, zh: row.name_zh, cat, sub: row.subcategory, rar,
-    eff_en: row.effect_en, eff_zh: row.effect_zh, icon, tier, conf: row.match_confidence,
+    eff_en: row.effect_en, eff_zh: row.effect_zh, icon, tier: tierFor(row),
+    ...(row.default_unlocked ? { type_zh: row.type_zh } : { conf: row.match_confidence }),
     py: pinyin[id]?.full ?? '', pyi: pinyin[id]?.initials ?? '', src: row.sources
   };
-});
-items.sort((a, b) => cats.indexOf(a.cat) - cats.indexOf(b.cat)
+}
+
+// 两个编号系列独立排序和编号，合并时不改变已有方案序号。
+const schemas = read('items.json').map(convert);
+const weapons = read('default-unlocked.json').map(convert);
+schemas.sort((a, b) => cats.indexOf(a.cat) - cats.indexOf(b.cat)
   || ranks.indexOf(a.rar) - ranks.indexOf(b.rar)
   || alpha.compare(a.en, b.en) || alpha.compare(a.id, b.id));
-items.forEach((item, index) => item.no = index + 1);
+weapons.sort((a,b) => alpha.compare(a.en,b.en) || alpha.compare(a.id,b.id));
+for (const series of [schemas, weapons]) {
+  series.forEach((item, index) => item.no = index + 1);
+}
+const items = [...schemas];
+items.splice(schemas.findLastIndex(item => item.cat === 'weapon') + 1, 0, ...weapons);
 const data = {
-  version: '1.3.0.1-2026-12-24', generated_at: new Date().toISOString(),
+  version: '1.3.0.1-2026-12-25', generated_at: new Date().toISOString(),
   count: items.length, items
 };
 writeFileSync(path('data/app-data.json'), JSON.stringify(data));

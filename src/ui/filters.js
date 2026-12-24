@@ -2,7 +2,7 @@ import { groups, groupLabels, rarityColor } from '../config.js';
 import { hasFilters } from '../search.js';
 import { el, span, symbol, button, $ } from './common.js';
 
-export function filtersPanel(change) {
+export function filtersPanel(change, defaultItems) {
   const root = $('#filters');
   const choices = { status:{ all:'全部',owned:'已拥有',missing:'未拥有' }, ...groups };
   for (const [field,labels] of Object.entries(choices)) {
@@ -33,12 +33,17 @@ export function filtersPanel(change) {
   };
   root.onscroll = sync;
   new ResizeObserver(sync).observe(root);
-  return (filters,stats) => {
+  return (filters,stats,state) => {
     for (const b of root.querySelectorAll('.chip')) {
       const {field,value} = b.dataset;
       const pressed = field === 'status' ? filters.status === value : filters[field].includes(value);
       b.setAttribute('aria-pressed',String(pressed));
-      if (field === 'cat') b.querySelector('.qty').textContent = '[' + stats.cat[value].total + ']';
+      if (field === 'cat') {
+        // 类别计数包含可浏览的默认武器，进度条只统计方案。
+        const extra = filters.status !== 'all' ? 0 : defaultItems.filter(item => item.cat === value &&
+          (state.settings.showLegacy || !state.legacy[item.id])).length;
+        b.querySelector('.qty').textContent = '[' + (stats.cat[value].total + extra) + ']';
+      }
     }
     $('#clear').hidden = !hasFilters(filters);
   };
@@ -73,6 +78,7 @@ export function statsPanel(root,stats) {
   for (const [field, labels] of Object.entries(groups)) {
     root.append(el('h3','subhead',groupLabels[field]));
     for (const [value,label] of Object.entries(labels)) {
+      if (field === 'tier' && value === 'default') continue;
       const pair = stats[field][value];
       const row = el('div','stat');
       row.append(span('',label),meter(pair,label,field === 'rar' && rarityColor(value)),span('mono',pair.owned + '/' + pair.total));
