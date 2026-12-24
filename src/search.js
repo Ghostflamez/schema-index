@@ -1,4 +1,5 @@
 import { categories, groups, isDefault } from './config.js';
+import { isLegacy } from './store.js';
 
 export const normalize = text => text.toLowerCase().replace(/[\s·'’\-]/gu, '');
 export const defaultFilters = () => ({ status: 'all', cat: [], rar: [], tier: [] });
@@ -52,7 +53,7 @@ export function search(index, text, state, filters = defaultFilters(), reveal = 
     if (active.some(key => !filters[key].includes(item[key]))) continue;
     const rank = query ? score(entry, state.names[id], query, words, number, prefix) : 0;
     if (rank < 0) continue;
-    if (state.legacy[id] && !state.settings.showLegacy && !(query && reveal)) {
+    if (isLegacy(state,item) && !state.settings.showLegacy && !(query && reveal)) {
       if (query) hidden++;
     } else matches.push({ item, rank, categoryOrder: entry.categoryOrder });
   }
@@ -86,7 +87,7 @@ export function statistics(items, state) {
     result[key] = Object.fromEntries(Object.keys(labels).map(v => [v, pair()]));
   }
   for (const item of items) {
-    if (isDefault(item) || state.legacy[item.id]) continue;
+    if (isDefault(item) || isLegacy(state,item)) continue;
     for (const bucket of [result.all, result.cat[item.cat], result.rar[item.rar], result.tier[item.tier]]) {
       bucket.total++;
       if (Object.hasOwn(state.owned, item.id)) bucket.owned++;

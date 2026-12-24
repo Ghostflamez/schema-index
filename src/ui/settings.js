@@ -1,9 +1,14 @@
 import { defaults, makeExport, parseState, applyImport, unknownCount } from '../store.js';
 import { button, el, modal, span, toast } from './common.js';
 import { nameOf } from './catalog.js';
+import { rarities } from '../config.js';
 
-export function editName(item,state,commit) {
-  const {content,close} = modal('编辑中文名','SYS-03');
+export function editName(item,members,state,trigger,commit) {
+  const {content,close} = modal('编辑中文名','SYS-03',false,trigger);
+  if (members.length > 1) {
+    const levels = members.map(member => rarities[member.rar]).join(' / ');
+    content.append(el('p','muted','将同步修改 ' + members.length + ' 个同名物品（' + levels + '）'));
+  }
   const label = el('label','form-label','中文名');
   const input = el('input','field');
   input.value = nameOf(item,state);

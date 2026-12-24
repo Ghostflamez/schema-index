@@ -1,9 +1,9 @@
-import { loadData } from './data.js';
+import { buildNameGroups, loadData } from './data.js';
 import { isDefault } from './config.js';
 import { defaultFilters, indexItems, readFilters, search, statistics } from './search.js';
-import { change, defaults, enterTarget, load, save, setOwned } from './store.js';
-import { $, el, span, button, toast, modal, topDialog } from './ui/common.js';
-import { detail, groupTitle, nameOf, renderResults, updateOwned } from './ui/catalog.js';
+import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setLegacy, setOwned } from './store.js';
+import { $, el, span, button, toast, modal, rememberFocus, topDialog } from './ui/common.js';
+import { detail, nameOf, renderResults, updateRows } from './ui/catalog.js';
 import { filtersPanel, meter, statsPanel, summary } from './ui/filters.js';
 import { settingsPanel, editName } from './ui/settings.js';
 
@@ -34,6 +34,8 @@ if (navigator.onLine) $('#fonts').media = 'all';
 
 function start(data) {
   const index = indexItems(data.items);
+  const nameGroups = buildNameGroups(data.items);
+  const members = item => nameGroups.get(item.id) ?? [item];
   const lookup = new Map(data.items.map(i => [i.id,i]));
   const ids = new Set(lookup.keys());
   const defaultItems = data.items.filter(isDefault);
@@ -42,7 +44,7 @@ function start(data) {
   state = storage.state;
   applySettings();
   if (storage.warning) warn(storage.warning);
-  let reveal = false, selected, opener, mobileDetail, result, stats;
+  let reveal = false, selected, restoreRowFocus, mobileDetail, result, stats;
   let initial = true;
   const refreshFilters = filtersPanel((key,value)=>{
     if (key === 'status') filters.status = value;
@@ -63,7 +65,7 @@ function start(data) {
   function searchChanged() {
     reveal = false;
     selected = undefined;
-    opener = null;
+    restoreRowFocus = null;
     window.scrollTo(0,0);
     render();
   }
@@ -123,12 +125,14 @@ function start(data) {
   function closePreview() {
     selected = null;
     showPreview();
-    (opener?.isConnected ? opener : query).focus({preventScroll:true});
+    if (restoreRowFocus) restoreRowFocus();
+    else query.focus({preventScroll:true});
+    restoreRowFocus = null;
   }
   function open(item,trigger) {
     if (wide.matches) {
       selected = item.id;
-      opener = trigger;
+      restoreRowFocus = rememberFocus(trigger);
       preview.scrollTop = 0;
       showPreview();
       preview.querySelector('button').focus({preventScroll:true});
@@ -138,21 +142,25 @@ function start(data) {
       detail(sheet.content,item,state,actions);
     }
   }
+  function switchDetail(item) {
+    const inSheet = mobileDetail?.content.isConnected;
+    const root = inSheet ? mobileDetail.content : preview;
+    if (inSheet) mobileDetail.item = item;
+    else {
+      if (!restoreRowFocus) restoreRowFocus = rememberFocus(results.querySelector('.selected .open'));
+      selected = item.id;
+    }
+    showPreview();
+    root.scrollTop = 0;
+    const title = root.querySelector('.detail-title');
+    title.tabIndex = -1;
+    title.focus({preventScroll:true});
+  }
   function updateFlag(item,field,value) {
-    const next = field === 'owned' ? setOwned(state,item,value) : change(state,field,item.id,value);
+    const next = field === 'owned' ? setOwned(state,item,value) : setLegacy(state,item,value);
     if (next === state || !persist(next)) return false;
     refreshStats();
-    if (field === 'owned' && filters.status === 'all' && result.items.length !== 1) {
-      const row = results.querySelector('[data-id="' + CSS.escape(item.id) + '"]');
-      if (row) updateOwned(row,item,state);
-      for (const h of results.querySelectorAll('.group-title')) h.textContent = groupTitle(h.dataset.cat,stats);
-      showPreview();
-    } else {
-      if (field === 'legacy' && value && !state.settings.showLegacy) selected = undefined;
-      const focused = document.activeElement;
-      render();
-      if (!focused.isConnected && !topDialog()) query.focus({preventScroll:true});
-    }
+    render([item]);
     return true;
   }
   function toggle(item) {
@@ -167,33 +175,47 @@ function start(data) {
     return true;
   }
   const actions = {
-    resetFilters, clearSearch,
+    resetFilters, clearSearch, members, switchDetail,
     open, toggle, state: () => state, stats: () => stats, selected: () => wide.matches ? selected : null,
     reset() { query.value = ''; resetFilters(); query.focus(); },
     reveal() { reveal = true; render(); },
-    edit(item) {
-      editName(item,state,value => {
-        if (!persist(change(state,'names',item.id,value))) return false;
-        render();
+    edit(item,trigger) {
+      const group = members(item);
+      editName(item,group,state,trigger,value => {
+        if (!persist(setGroupName(state,group,value))) return false;
+        render(group);
         return true;
       });
     },
     legacy(item) {
-      const before = state.legacy[item.id];
-      if (updateFlag(item,'legacy',before ? undefined : true)) {
+      const before = isLegacy(state,item);
+      if (updateFlag(item,'legacy',!before)) {
         toast(before ? 'OK // 已取消旧物品标记' : 'OK // 已标记为旧物品',()=>updateFlag(item,'legacy',before));
       }
     }
   };
-  function render() {
+  function render(changed) {
+    const previous = result;
+    const page = document.scrollingElement;
+    const scrollTop = page.scrollTop;
     result = search(index,query.value,state,filters,reveal);
+    const sameRows = changed && result.items.length > 1 && previous.hidden === result.hidden &&
+      previous.items.length === result.items.length && result.items.every((item,i) => previous.items[i] === item);
+    const restoreFocus = changed && !sameRows && results.contains(document.activeElement)
+      ? rememberFocus(document.activeElement) : null;
     $('#erase').hidden = !query.value;
     $('kbd').hidden = !!query.value;
     $('#found').textContent = '找到 ' + result.items.length + (result.items.some(isDefault) ? ' 个物品' : ' 个方案');
     if (!reduced.matches) $('#found').animate([{opacity:.55},{opacity:1}],{duration:150,easing:'steps(4)'});
     refreshFilters(filters,stats,state);
+    if (changed && !restoreRowFocus && selected && !result.items.includes(lookup.get(selected))) selected = undefined;
     showPreview();
-    renderResults(results,result,state,query.value,stats,actions,filters);
+    if (sameRows) updateRows(results,changed,state,query.value,stats);
+    else renderResults(results,result,state,query.value,stats,actions,filters,!!changed);
+    if (changed) {
+      restoreFocus?.();
+      page.scrollTop = scrollTop;
+    }
   }
   $('#version').textContent = 'SYMBIOSIS // ' + data.version;
   $('.barcode').textContent = data.version;
@@ -227,7 +249,7 @@ function start(data) {
     if (topDialog() || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'Escape') {
       e.preventDefault();
-      if (wide.matches && document.activeElement !== query && (preview.contains(document.activeElement) || opener && selected)) closePreview();
+      if (wide.matches && document.activeElement !== query && (preview.contains(document.activeElement) || restoreRowFocus && selected)) closePreview();
       else clearSearch();
     } else if (e.key === '/' && e.target !== query) {
       e.preventDefault();

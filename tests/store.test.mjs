@@ -20,7 +20,7 @@ test('导出、仅清空拥有、替换完整还原、兼容无 view 的 v1', ()
 });
 test('拒绝损坏的 JSON、错误版本、字段类型和无效设置', () => {
   assert.throws(() => parseState('{'),/JSON/);
-  for (const patch of [{schemaVersion:2},{owned:[]},{owned:{a:-1}},{owned:{a:'1'}},{legacy:{a:false}},
+  for (const patch of [{schemaVersion:2},{owned:[]},{owned:{a:-1}},{owned:{a:'1'}},{legacy:{a:'false'}},
     {names:{a:0}},{settings:null},{settings:{...defaults().settings,vibrate:1}},{dataVersion:2}]) {
     assert.throws(() => validate({...defaults(),...patch}));
   }

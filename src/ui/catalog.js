@@ -1,5 +1,6 @@
 import { categories, code, descriptions, isDefault, rarities, rarityColor, tiers } from '../config.js';
 import { hasFilters, highlights, normalize } from '../search.js';
+import { isLegacy } from '../store.js';
 import { el, span, symbol, button, closeButton } from './common.js';
 
 export const nameOf = (item,state) => state.names[item.id] || item.zh || item.en;
@@ -34,7 +35,7 @@ function labels(item,state) {
   const tags = [];
   if (state.names[item.id]) tags.push(span('badge','自定义'));
   else if (!item.zh) tags.push(span('badge','无译名'));
-  if (state.legacy[item.id]) tags.push(span('badge','旧'));
+  if (isLegacy(state,item)) tags.push(span('badge','旧'));
   return tags;
 }
 function tier(item) {
@@ -42,7 +43,7 @@ function tier(item) {
 }
 function decorate(node,item,state) {
   node.style.setProperty('--rarity',rarityColor(item.rar));
-  node.classList.toggle('legacy',!!state.legacy[item.id]);
+  node.classList.toggle('legacy',isLegacy(state,item));
 }
 function identity(item,state,query) {
   const name = nameOf(item,state);
@@ -60,7 +61,7 @@ function identity(item,state,query) {
   copy.append(title,meta);
   return copy;
 }
-export function updateOwned(row,item,state) {
+function updateOwned(row,item,state) {
   if (isDefault(item)) return;
   const owned = Object.hasOwn(state.owned,item.id);
   const toggle = row.querySelector('.owned-toggle');
@@ -111,10 +112,26 @@ export function groupTitle(cat,stats) {
   return pos + ' — ' + categories[cat] + ' · 已拥有 ' + owned + '/' + total;
 }
 
+// 保留原有行和按钮，避免改名、切换状态时丢失焦点与滚动锚点。
+export function updateRows(root,changed,state,query,stats) {
+  for (const item of changed) {
+    const row = root.querySelector('[data-id="' + CSS.escape(item.id) + '"]');
+    if (!row) continue;
+    decorate(row,item,state);
+    const open = row.querySelector('.open');
+    open.querySelector('.identity').replaceWith(identity(item,state,query));
+    open.title = nameOf(item,state) + ' · ' + item.en;
+    updateOwned(row,item,state);
+  }
+  for (const h of root.querySelectorAll('.group-title')) h.textContent = groupTitle(h.dataset.cat,stats);
+}
+
 let frame;
-export function renderResults(root,result,state,query,stats,actions,filters) {
+export function renderResults(root,result,state,query,stats,actions,filters,keepPosition = false) {
   cancelAnimationFrame(frame);
   const { items, hidden } = result;
+  // 删除节点会使页面暂时变矮。先记录原渲染范围，确保首批覆盖之前的视口。
+  const firstBatch = keepPosition ? Math.max(24,root.querySelectorAll('li').length) : 24;
   root.replaceChildren();
   if (items.length === 1) root.append(quick(items[0],state,query,actions));
   if (!items.length) {
@@ -133,7 +150,7 @@ export function renderResults(root,result,state,query,stats,actions,filters) {
   // Build the visible portion immediately. A new keystroke cancels unfinished batches.
   let i = 0, last, list;
   function batch() {
-    const end = Math.min(items.length,i + (i ? 60 : Math.max(24,Math.ceil(window.scrollY / 60) + 24)));
+    const end = Math.min(items.length,i + (i ? 60 : firstBatch));
     for (; i < end; i++) {
       const item = items[i];
       if (last !== item.cat) {
@@ -183,13 +200,26 @@ export function detail(root,item,state,actions,close) {
     info.append(changeOwned);
   }
   const tools = el('div','pair');
-  const old = state.legacy[item.id];
+  const old = isLegacy(state,item);
   const legacy = button(old ? '取消旧物品标记' : '标记为旧物品','secondary',()=>actions.legacy(item),'archive');
   legacy.dataset.action = 'old';
-  const edit = button('编辑中文名','secondary',()=>actions.edit(item),'edit');
+  const edit = button('编辑中文名','secondary',e=>actions.edit(item,e.currentTarget),'edit');
   edit.dataset.action = 'edit';
   tools.append(legacy,edit);
   info.append(tools);
+  const siblings = actions.members(item).filter(member => member.id !== item.id);
+  if (siblings.length) {
+    const links = el('div','variants');
+    for (const member of siblings) {
+      const owned = Object.hasOwn(state.owned,member.id);
+      const link = button('','variant',()=>actions.switchDetail(member));
+      const swatch = span('swatch');
+      swatch.style.backgroundColor = rarityColor(member.rar);
+      link.append(swatch,span('',rarities[member.rar]),span(owned ? 'signal' : 'muted',owned ? '✓ 已拥有' : '未拥有'));
+      links.append(link);
+    }
+    info.append(el('h3','subhead','同名其他稀有度'),links);
+  }
   if (item.eff_zh || item.eff_en) {
     info.append(el('h3','subhead','物品效果'));
     if (item.eff_zh) info.append(el('p','effect',item.eff_zh));

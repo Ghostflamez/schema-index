@@ -3,3 +3,5 @@ import './search.test.mjs';
 import './store.test.mjs';
 import './offline.test.mjs';
 import './default-unlocked.test.mjs';
+import './revisions.test.mjs';
+import './interaction.test.mjs';

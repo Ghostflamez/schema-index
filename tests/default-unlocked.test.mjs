@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { installDOM } from './mock-dom.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { code, isDefault } from '../src/config.js';
@@ -92,41 +93,14 @@ test('所有默认武器禁用 Enter 和拥有切换，方案仍可标记', () =
 });
 
 test('模拟 DOM 验证默认武器的行、快速确认卡与详情操作', async t => {
-  // 只模拟这些组件需要的节点接口，避免引入浏览器或第三方 DOM 包。
-  function node(tag) {
-    const el = {
-      tag, children:[], dataset:{}, className:'', textContent:'', style:{setProperty(){}},
-      append(...children) { this.children.push(...children); },
-      prepend(child) { this.children.unshift(child); },
-      replaceChildren(...children) { this.children = children; },
-      setAttribute(key,value) { this[key] = value; },
-      addEventListener(event,handler) { this[event] = handler; },
-      contains() { return false; },
-      querySelector() { return null; },
-      get text() { return this.textContent + this.children.map(c=>c.text).join(''); },
-      get nodes() { return [this,...this.children.flatMap(c=>c.nodes)]; }
-    };
-    el.classList = {
-      add(cls) { el.className += ' ' + cls; },
-      toggle(cls,value) { if (value) this.add(cls); }
-    };
-    return el;
-  }
-  globalThis.document = { createElement:node, createElementNS:(_,tag)=>node(tag) };
-  globalThis.window = {scrollY:0};
-  globalThis.cancelAnimationFrame = () => {};
-  t.after(() => {
-    delete globalThis.document;
-    delete globalThis.window;
-    delete globalThis.cancelAnimationFrame;
-  });
+  installDOM(t);
   const {renderResults,detail} = await import('../src/ui/catalog.js');
   const state = defaults();
   const stats = statistics(items,state);
   for (const weapon of weapons) {
     state.owned[weapon.id] = 123; // 即使传入未清洗的旧记录，界面也不能呈现已拥有。
-    const root = node('div');
-    const actions = {stats:()=>stats,state:()=>state,selected:()=>null};
+    const root = document.createElement('div');
+    const actions = {stats:()=>stats,state:()=>state,selected:()=>null,members:item=>[item]};
     const number = code(weapon.no,weapon.tier);
     renderResults(root,{items:[weapon],hidden:0},state,number,stats,actions,readFilters());
     const [card,group] = root.children;

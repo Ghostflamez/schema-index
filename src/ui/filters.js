@@ -1,5 +1,6 @@
 import { groups, groupLabels, rarityColor } from '../config.js';
 import { hasFilters } from '../search.js';
+import { isLegacy } from '../store.js';
 import { el, span, symbol, button, $ } from './common.js';
 
 export function filtersPanel(change, defaultItems) {
@@ -41,7 +42,7 @@ export function filtersPanel(change, defaultItems) {
       if (field === 'cat') {
         // 类别计数包含可浏览的默认武器，进度条只统计方案。
         const extra = filters.status !== 'all' ? 0 : defaultItems.filter(item => item.cat === value &&
-          (state.settings.showLegacy || !state.legacy[item.id])).length;
+          (state.settings.showLegacy || !isLegacy(state,item))).length;
         b.querySelector('.qty').textContent = '[' + (stats.cat[value].total + extra) + ']';
       }
     }

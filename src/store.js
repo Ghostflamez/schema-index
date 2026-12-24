@@ -25,7 +25,7 @@ export function validate(input, defaultIds) {
     for (const [id, value] of Object.entries(map)) {
       if (!id.trim() || Object.hasOwn(Object.prototype, id)) throw Error(field + ' 含无效 id');
       if (field === 'owned' && !(Number.isSafeInteger(value) && value >= 0)) throw Error('owned 应为毫秒时间戳');
-      if (field === 'legacy' && value !== true) throw Error('legacy 标记应为 true');
+      if (field === 'legacy' && typeof value !== 'boolean') throw Error('legacy 标记应为布尔值');
       if (field === 'names' && (typeof value !== 'string' || !value.trim())) throw Error('names 应为非空文本');
     }
     result[field] = map;
@@ -58,6 +58,22 @@ export function change(state, field, id, value) {
 }
 export function setOwned(state, item, timestamp) {
   return isDefault(item) ? state : change(state, 'owned', item.id, timestamp);
+}
+
+export const isLegacy = (state,item) => state.legacy[item.id] ?? item.legacy ?? false;
+
+export function setLegacy(state,item,value) {
+  const local = value === (item.legacy ?? false) ? undefined : value;
+  return change(state,'legacy',item.id,local);
+}
+
+export function setGroupName(state,members,value) {
+  const names = { ...state.names };
+  for (const {id} of members) {
+    if (value === undefined) delete names[id];
+    else names[id] = value;
+  }
+  return { ...state, names };
 }
 
 export function enterTarget(items, state) {

@@ -71,11 +71,31 @@ export function toast(message, action, label = '撤销', error = false) {
   resume();
 }
 
+// 列表重绘后优先找回原 id。筛选移除该行时，聚焦同一位置的相邻行。
+export function rememberFocus(opener) {
+  const row = opener?.closest('li');
+  const index = row ? [...document.querySelectorAll('#results li')].indexOf(row) : -1;
+  const action = opener?.dataset.action;
+  const parent = topDialog();
+  return () => {
+    let target = opener?.isConnected && opener !== document.body ? opener : null;
+    if (!target && row) {
+      const rows = document.querySelectorAll('#results li');
+      const replacement = $('#results [data-id="' + CSS.escape(row.dataset.id) + '"]')
+        || rows[Math.min(index,rows.length - 1)];
+      target = replacement?.querySelector('.open');
+    } else if (!target && action) {
+      target = (parent || $('#preview')).querySelector('[data-action="' + action + '"]');
+    }
+    (target || parent?.querySelector('button') || $('#query')).focus({preventScroll:true});
+  };
+}
+
 let serial = 0;
 export function modal(title, number, danger = false, opener = document.activeElement) {
-  const openerId = opener?.closest('li')?.dataset.id;
-  const openerAction = opener?.dataset.action;
-  const parent = topDialog();
+  const restoreFocus = rememberFocus(opener);
+  const page = document.scrollingElement;
+  const scrollTop = page.scrollTop;
   const dialog = el('dialog');
   const sheet = el('div','sheet' + (danger ? ' hazardous' : ''));
   const header = el('div','sheet-head');
@@ -92,11 +112,8 @@ export function modal(title, number, danger = false, opener = document.activeEle
       resume();
     }
     dialog.remove();
-    const replacement = openerId ? $('[data-id="' + CSS.escape(openerId) + '"] .open')
-      : openerAction && (parent || $('#preview')).querySelector('[data-action="' + openerAction + '"]');
-    const target = opener?.isConnected && opener !== document.body ? opener
-      : replacement || parent?.querySelector('button') || $('#query');
-    target.focus({preventScroll:true});
+    restoreFocus();
+    page.scrollTop = scrollTop;
   }
   header.append(span('mono',number),heading,closeButton(close));
   sheet.append(header,content);

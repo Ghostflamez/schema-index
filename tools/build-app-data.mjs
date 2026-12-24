@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { categories, rarities, tiers } from '../src/config.js';
+import { applyOverrides } from './overrides.mjs';
 
 const path = file => new URL('../' + file, import.meta.url);
 const read = file => JSON.parse(readFileSync(path('data/' + file), 'utf8'));
@@ -41,8 +42,10 @@ weapons.sort((a,b) => alpha.compare(a.en,b.en) || alpha.compare(a.id,b.id));
 for (const series of [schemas, weapons]) {
   series.forEach((item, index) => item.no = index + 1);
 }
-const items = [...schemas];
-items.splice(schemas.findLastIndex(item => item.cat === 'weapon') + 1, 0, ...weapons);
+const combined = [...schemas];
+combined.splice(schemas.findLastIndex(item => item.cat === 'weapon') + 1, 0, ...weapons);
+const { items, nameCount, legacyCount, unknown } = applyOverrides(combined,read('overrides.json'));
+for (const id of unknown) console.warn('人工校订包含未知 id：',id);
 const data = {
   version: '1.3.0.1-2026-12-25', generated_at: new Date().toISOString(),
   count: items.length, items
@@ -52,3 +55,5 @@ console.log('总数', items.length);
 for (const [field, labels] of [['tier', tiers], ['cat', categories]]) {
   for (const key of order(labels)) console.log(key, items.filter(i => i[field] === key).length);
 }
+console.log('校订中文名',nameCount);
+console.log('默认旧物品',legacyCount);
