@@ -4,11 +4,11 @@ import { readFileSync } from 'node:fs';
 import { applyOverrides } from '../tools/overrides.mjs';
 import { installDOM, Element } from './mock-dom.mjs';
 import { buildNameGroups } from '../src/data.js';
-import { key } from '../src/store.js';
+import { defaults, key } from '../src/store.js';
+import {baseItems, liveData as data} from './catalog-fixture.mjs';
 
-const data = JSON.parse(readFileSync(new URL('../data/app-data.json',import.meta.url)));
-const group = buildNameGroups(data.items).get('implant-leg-adrenal-converter-standard');
-const corrected = data.items.find(i=>!i.zh);
+const group = buildNameGroups(baseItems).get('implant-leg-adrenal-converter-standard');
+const corrected = baseItems.find(i=>!i.zh);
 
 async function start(t,wide) {
   const flush = installDOM(t);
@@ -33,7 +33,7 @@ async function start(t,wide) {
   t.after(()=>{
     for (const k of ['matchMedia','ResizeObserver','Option','localStorage','sessionStorage']) delete globalThis[k];
   });
-  const {items} = applyOverrides(data.items,{names:{[corrected.id]:'人工名称'},legacy:[corrected.id]});
+  const {items} = applyOverrides(baseItems,{names:{[corrected.id]:'人工名称'},legacy:[corrected.id]});
   t.mock.method(globalThis,'fetch',async()=>({ok:true,json:async()=>({...data,items})}));
   t.mock.method(globalThis,'setTimeout',()=>0);
   // 重新创建入口及控件，保留两个存储区，模拟同一标签页刷新。
@@ -114,6 +114,53 @@ for (const wide of [false,true]) {
     assert.equal(document.activeElement.closest('li').dataset.id,rows[index+1].dataset.id);
   });
 }
+
+test('模拟 DOM：编辑框回车只保存一次，焦点返回编辑按钮而不重开弹窗',async t=>{
+  const {row,click,dialog,saved} = await start(t,false);
+  row(group[0]).querySelector('.open').click();
+  const detail = dialog();
+  click(detail,'编辑中文名');
+  const editor = dialog();
+  const input = editor.querySelector('input');
+  input.value = '回车测试名';
+  input.onkeydown({key:'Enter',isComposing:true});
+  assert.ok(dialog() === editor);
+  const event = {
+    key:'Enter',defaultPrevented:false,
+    preventDefault(){this.defaultPrevented=true;},
+    stopPropagation(){}
+  };
+  input.onkeydown(event);
+  // 重现浏览器在 keydown 返回后激活当前焦点按钮的默认行为。
+  if (!event.defaultPrevented && document.activeElement.tag === 'button') document.activeElement.click();
+  assert.equal(document.querySelectorAll('dialog[open]').length,1);
+  assert.ok(dialog() === detail);
+  assert.equal(document.activeElement.text,'编辑中文名');
+  assert.equal(saved().names[group[0].id],'回车测试名');
+  assert.ok(detail.querySelector('.detail-title').text.includes('回车测试名'));
+});
+
+test('模拟 DOM：合并和替换导入都写回规范化状态，刷新后不显示冗余标签',async t=>{
+  const { $,click,dialog,search,close,reload,saved } = await start(t,true);
+  const input = defaults();
+  input.names[corrected.id] = '人工名称';
+  input.legacy[corrected.id] = false;
+  input.legacy[group[0].id] = false;
+  for (const mode of ['合并','替换']) {
+    $('#settings').click();
+    const file = dialog().querySelector('input');
+    file.files = [{name:'记录.json',text:async()=>JSON.stringify(input)}];
+    await file.onchange();
+    click(dialog(),mode);
+    close();
+    assert.deepEqual(saved().names,{});
+    assert.deepEqual(saved().legacy,{[corrected.id]:false});
+    await reload();
+    search('人工名称');
+    assert.equal($('#results').querySelectorAll('li').length,1);
+    assert.doesNotMatch($('#results').text,/自定义|旧物品匹配/);
+  }
+});
 
 test('模拟 DOM：校订名无标签、默认旧物品可取消、重新标记删除本地键',async t=>{
   const { $,click,dialog,details,search,close,reload,saved } = await start(t,true);

@@ -69,8 +69,8 @@ export function setLegacy(state,item,value) {
 
 export function setGroupName(state,members,value) {
   const names = { ...state.names };
-  for (const {id} of members) {
-    if (value === undefined) delete names[id];
+  for (const {id,zh} of members) {
+    if (value === undefined || value === zh) delete names[id];
     else names[id] = value;
   }
   return { ...state, names };
@@ -87,15 +87,37 @@ export function unknownCount(state, ids) {
   return [...keys].filter(id => !ids.has(id)).length;
 }
 
-export function applyImport(current, input, mode) {
+// 只清理已知物品的冗余覆盖。没有变更时保留原引用，避免每次启动都写入存储。
+export function normalizeState(state, lookup) {
+  if (!lookup) return state;
+  let next = state;
+  for (const field of ['names','legacy']) {
+    for (const [id,value] of Object.entries(state[field])) {
+      const item = lookup.get(id);
+      if (!item) continue;
+      const base = field === 'names' ? item.zh : (item.legacy ?? false);
+      if (value !== base) continue;
+      if (next[field] === state[field]) next = { ...next, [field]: { ...state[field] } };
+      delete next[field][id];
+    }
+  }
+  return next;
+}
+
+export function applyImport(current, input, mode, lookup) {
   const incoming = validate(input);
-  const next = mode === 'replace' ? incoming : { ...current };
+  const combined = mode === 'replace' ? incoming : { ...current };
+  if (mode === 'merge') {
+    for (const field of maps) combined[field] = { ...current[field], ...incoming[field] };
+  }
+  // 导入的默认值也应覆盖本机旧值，故先合并再清理。
+  const next = normalizeState(combined,lookup);
   const added = new Set(), overwritten = new Set();
   for (const field of maps) {
-    if (mode === 'merge') next[field] = { ...current[field], ...incoming[field] };
-    for (const [id, value] of Object.entries(incoming[field])) {
+    for (const id of Object.keys(incoming[field])) {
+      if (current[field][id] === next[field][id]) continue;
       if (!Object.hasOwn(current[field], id)) added.add(id);
-      else if (current[field][id] !== value) overwritten.add(id);
+      else overwritten.add(id);
     }
   }
   return { next, added: added.size, overwritten: overwritten.size };
@@ -116,17 +138,20 @@ export function recover(raw, now = Date.now(), defaultIds) {
   catch { return { state: defaults(), backup: key + ':corrupt-' + now }; }
 }
 
-export function load(getStorage = () => localStorage, defaultIds) {
+export function load(getStorage = () => localStorage, defaultIds, lookup) {
   let state = defaults();
   try {
     const storage = getStorage();
     const raw = storage.getItem(key);
     const result = recover(raw, Date.now(), defaultIds);
-    state = result.state;
+    state = normalizeState(result.state,lookup);
     if (result.backup) {
       storage.setItem(result.backup, raw);
       storage.setItem(key, JSON.stringify(state));
       return { state, warning: '记录损坏，已备份原文并用空记录启动' };
+    }
+    if (state !== result.state && !save(state,null,getStorage)) {
+      return { state, warning: '已清理冗余记录，但无法保存到本地' };
     }
     return { state };
   } catch {

@@ -5,9 +5,9 @@ import { readFileSync } from 'node:fs';
 import { code, isDefault } from '../src/config.js';
 import { indexItems, search, statistics, readFilters } from '../src/search.js';
 import { defaults, enterTarget, setOwned, load, parseState, applyImport, change } from '../src/store.js';
+import { baseItems as items, liveData } from './catalog-fixture.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL('../data/' + name,import.meta.url)));
-const { items } = read('app-data.json');
 const index = indexItems(items);
 const weapons = items.filter(isDefault);
 const defaultIds = new Set(weapons.map(item => item.id));
@@ -25,7 +25,8 @@ test('武器分组先列 25 个方案，再列按英文名排序的 7 把默认�
   weapons.forEach((item,i) => {
     assert.equal(item.type_zh,source[i].type_zh);
     assert.equal(item.rar,'');
-    assert.ok(item.py && item.pyi);
+    const actual = liveData.items.find(entry => entry.id === item.id);
+    assert.ok(actual.py && actual.pyi);
     assert.equal(code(item.no,item.tier),'DEF-0' + (i+1));
     for (const q of ['def-' + (i+1),'DEF-0' + (i+1)]) assert.deepEqual(find(q),[item],q);
     assert.deepEqual(find('SCH-' + (i+1)),[items[i]]);

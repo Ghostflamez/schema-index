@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { defaults, parseState, makeExport, change, validate, applyImport, load, save, unknownCount, key } from '../src/store.js';
+import { defaults, parseState, makeExport, change, validate, applyImport, load, save, unknownCount, key, normalizeState } from '../src/store.js';
+import { liveData } from './catalog-fixture.mjs';
 
 function memory() {
   const map = new Map();
@@ -50,6 +51,72 @@ test('损坏状态备份原文，存储不可用时降级', () => {
   assert.ok(load(denied).blocked);
   assert.equal(save(defaults(),null,denied),false);
 });
+test('加载真实数据时清理同值名称与旧标记，仅在有冗余时写回', () => {
+  const db = memory();
+  const lookup = new Map(liveData.items.map(item=>[item.id,item]));
+  const input = defaults();
+  for (const item of liveData.items) {
+    if (item.zh) input.names[item.id] = item.zh;
+    input.legacy[item.id] = item.legacy ?? false;
+  }
+  input.names.unknown = '保留名称';
+  input.legacy.unknown = false;
+  input.owned.unknown = 123;
+  db.setItem(key,JSON.stringify(input));
+  const {state} = load(()=>db,undefined,lookup);
+  assert.deepEqual(state.names,{unknown:'保留名称'});
+  assert.deepEqual(state.legacy,{unknown:false});
+  assert.deepEqual(state.owned,input.owned);
+  assert.deepEqual(JSON.parse(db.getItem(key)),state);
+  db.setItem = () => {throw Error('不应重复写入');};
+  assert.deepEqual(load(()=>db,undefined,lookup),{state});
+});
+
+test('只删除完全相同的覆盖，不修改原对象，保留用户对默认状态的反向选择',()=>{
+  const lookup = new Map([['a',{zh:'校订名',legacy:true}],['b',{zh:'原名'}]]);
+  const input = defaults();
+  input.names = {a:'校订名 ',b:'我的名称'};
+  input.legacy = {a:false,b:true};
+  assert.equal(normalizeState(input,lookup),input);
+  input.names.a = '校订名';
+  input.legacy.b = false;
+  const normalized = normalizeState(input,lookup);
+  assert.deepEqual(normalized.names,{b:'我的名称'});
+  assert.deepEqual(normalized.legacy,{a:false});
+  assert.equal(input.names.a,'校订名');
+  assert.equal(input.legacy.b,false);
+});
+
+test('先应用导入值再清理，默认值能覆盖本机的不同名称和反向标记',()=>{
+  const lookup = new Map([['a',{zh:'校订名',legacy:true}],['b',{zh:'原名'}]]);
+  const current = defaults(), incoming = defaults();
+  current.names.a = '旧名';
+  current.legacy.a = false;
+  incoming.names = {a:'校订名',b:'原名'};
+  incoming.legacy = {a:true,b:false};
+  for (const mode of ['merge','replace']) {
+    const {next,added,overwritten} = applyImport(current,incoming,mode,lookup);
+    assert.deepEqual(next,defaults());
+    assert.deepEqual([added,overwritten],[0,1]);
+  }
+  assert.equal(current.names.a,'旧名');
+});
+
+test('规范化写回失败时保留可用记录并提示，不将原数据误判为损坏',()=>{
+  const input = defaults();
+  input.names.a = '原名';
+  input.owned.a = 123;
+  const db = memory();
+  db.setItem(key,JSON.stringify(input));
+  db.setItem = ()=>{throw Error('quota');};
+  const result = load(()=>db,undefined,new Map([['a',{zh:'原名'}]]));
+  assert.match(result.warning,/无法保存/);
+  assert.deepEqual(result.state.names,{});
+  assert.deepEqual(result.state.owned,input.owned);
+  assert.deepEqual(JSON.parse(db.getItem(key)),input);
+  assert.equal(db.length,1);
+});
+
 test('导入前备份最多保留三份', () => {
   const db = memory();
   for (let n=1; n<=5; n++) assert.ok(save(defaults(),change(defaults(),'owned','a',n),()=>db));

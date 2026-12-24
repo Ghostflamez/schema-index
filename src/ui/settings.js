@@ -19,7 +19,11 @@ export function editName(item,members,state,trigger,commit) {
   const save = button('保存','primary',()=>submit(input.value.trim()));
   input.oninput = () => save.disabled = !input.value.trim();
   input.onkeydown = e => {
-    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) save.click();
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+    // 保存会关闭弹窗并恢复焦点，阻止同一次回车再次激活编辑按钮。
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.repeat) save.click();
   };
   const pair = el('div','pair');
   pair.append(button('恢复默认','secondary',()=>submit(undefined)),save);
@@ -61,7 +65,7 @@ function confirmClear(reset,exportFile,commit) {
   input.focus();
 }
 
-export function settingsPanel(data,ids,defaultIds,getState,update,commit) {
+export function settingsPanel(data,lookup,defaultIds,getState,update,commit) {
   const sheet = modal('设置','SYS-02');
   const root = sheet.content;
   const exportFile = () => download(getState(),data.version);
@@ -87,7 +91,7 @@ export function settingsPanel(data,ids,defaultIds,getState,update,commit) {
     const state = getState();
     theme.value = state.settings.theme;
     for (const [key,b] of Object.entries(switches)) b.setAttribute('aria-checked',String(state.settings[key]));
-    const count = unknownCount(state,ids);
+    const count = unknownCount(state,lookup);
     unknown.hidden = !count;
     unknown.textContent = '有 ' + count + ' 条记录对应的物品已不在数据中';
   }
@@ -111,7 +115,7 @@ export function settingsPanel(data,ids,defaultIds,getState,update,commit) {
       const {content,close} = modal('导入记录','SYS-04');
       function apply(mode) {
         const current = getState();
-        const {next,added,overwritten} = applyImport(current,incoming,mode);
+        const {next,added,overwritten} = applyImport(current,incoming,mode,lookup);
         if (replace(next,current)) {
           close();
           toast('OK // 新增 ' + added + ' 条，覆盖 ' + overwritten + ' 条');

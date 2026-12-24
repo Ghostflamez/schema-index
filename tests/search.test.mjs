@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
+import { baseItems, liveData as data } from './catalog-fixture.mjs';
 import { createHash } from 'node:crypto';
 import { indexItems, search, statistics, highlights, defaultFilters, hasFilters, readFilters } from '../src/search.js';
 import { defaults } from '../src/store.js';
 import { categories, code, isDefault, rarities } from '../src/config.js';
 
-const data = JSON.parse(readFileSync(new URL('../data/app-data.json', import.meta.url)));
-const index = indexItems(data.items);
+const index = indexItems(baseItems);
 const id = 'weapon-m77-assault-rifle';
 const find = (q, state = defaults(), filters, reveal) => search(index,q,state,filters,reveal);
 
@@ -32,6 +32,17 @@ test('全部 899 个 SCH 编号与 v1.0 的 ID 序列完全一致', () => {
     if (a) assert.ok((pos(categories,a.cat)-pos(categories,b.cat) ||
       pos(rarities,a.rar)-pos(rarities,b.rar) || a.en.localeCompare(b.en,'en')) <= 0);
   });
+});
+test('真实校订数据的可见行、搜索和进度按当前默认旧物品计算', () => {
+  const visible = data.items.filter(item=>!item.legacy);
+  const state = defaults();
+  const liveIndex = indexItems(data.items);
+  assert.deepEqual(search(liveIndex,'',state).items.map(i=>i.id),visible.map(i=>i.id));
+  assert.deepEqual(statistics(data.items,state).all,{owned:0,total:visible.filter(i=>!isDefault(i)).length});
+  state.settings.showLegacy = true;
+  for (const item of data.items.filter(i=>i.zh_src === 'override')) {
+    assert.ok(search(liveIndex,item.zh,state).items.includes(item),item.id);
+  }
 });
 test('M77 中英文、拼音、乱序多词与高亮', () => {
   for (const q of ['m77','突击步枪','tjbq','tujibuqiang','rifle M77','4',"m-7'7· 突击"]) {
@@ -73,5 +84,5 @@ test('旧物品临时显示、多维筛选、自定义名和统计', () => {
   assert.equal(find('',s).items.length,905);
   s.settings.showLegacy = true;
   assert.equal(find('m77',s).items.length,1);
-  assert.deepEqual(statistics(data.items,s).all,{owned:0,total:898});
+  assert.deepEqual(statistics(baseItems,s).all,{owned:0,total:898});
 });

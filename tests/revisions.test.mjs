@@ -1,12 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {baseItems as items} from './catalog-fixture.mjs';
 import {applyOverrides} from '../tools/overrides.mjs';
 import {buildNameGroups} from '../src/data.js';
 import {indexItems,search,statistics} from '../src/search.js';
 import {defaults,setOwned,setGroupName,isLegacy,setLegacy,applyImport,parseState} from '../src/store.js';
 
-const {items} = JSON.parse(readFileSync(new URL('../data/app-data.json',import.meta.url)));
 const groups = buildNameGroups(items);
 const group = groups.get('implant-leg-adrenal-converter-standard');
 

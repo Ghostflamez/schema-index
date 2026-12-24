@@ -52,13 +52,13 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
     await Promise.all(work);
     return response;
   }
-  await caches.open('schema-index:/project/:shell-v1.1.0');
+  await caches.open('schema-index:/project/:shell-v1.2.0');
   await caches.open('another-app');
   await send('install');
   await send('activate');
   assert.ok(cachesByName.has('another-app'));
-  assert.ok(!cachesByName.has('schema-index:/project/:shell-v1.1.0'));
-  assert.ok(cachesByName.has('schema-index:/project/:shell-v1.2.0'));
+  assert.ok(!cachesByName.has('schema-index:/project/:shell-v1.2.0'));
+  assert.ok(cachesByName.has('schema-index:/project/:shell-v1.2.1'));
   assert.deepEqual(notices,['updated']);
   const icon = JSON.parse(read('data/app-data.json')).items[0].icon;
   await send('fetch',icon);

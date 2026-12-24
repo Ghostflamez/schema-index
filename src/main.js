@@ -37,10 +37,9 @@ function start(data) {
   const nameGroups = buildNameGroups(data.items);
   const members = item => nameGroups.get(item.id) ?? [item];
   const lookup = new Map(data.items.map(i => [i.id,i]));
-  const ids = new Set(lookup.keys());
   const defaultItems = data.items.filter(isDefault);
   const defaultIds = new Set(defaultItems.map(item => item.id));
-  const storage = load(undefined, defaultIds);
+  const storage = load(undefined, defaultIds, lookup);
   state = storage.state;
   applySettings();
   if (storage.warning) warn(storage.warning);
@@ -222,7 +221,7 @@ function start(data) {
   $('#erase').onclick = clearSearch;
   $('#clear').onclick = resetFilters;
   $('#stats').onclick = $('#summary').onclick = () => statsPanel(modal('拥有统计','SYS-00').content,stats);
-  $('#settings').onclick = () => settingsPanel(data,ids,defaultIds,()=>state,changeSetting,(next,backup,reset)=>{
+  $('#settings').onclick = () => settingsPanel(data,lookup,defaultIds,()=>state,changeSetting,(next,backup,reset)=>{
     if (!persist(next,backup)) return false;
     applySettings();
     refreshStats();
