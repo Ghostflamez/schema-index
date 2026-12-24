@@ -1,0 +1,206 @@
+import { categories, code, descriptions, rarities, rarityColor, tiers } from '../config.js';
+import { highlights, normalize } from '../search.js';
+import { el, span, symbol, button, closeButton } from './common.js';
+
+export const nameOf = (item,state) => state.names[item.id] || item.zh || item.en;
+function art(item) {
+  const box = span('art');
+  const fallback = () => box.replaceChildren(symbol(item.cat));
+  if (!item.icon) fallback();
+  else {
+    const img = el('img');
+    img.alt = '';
+    img.loading = 'lazy';
+    img.onerror = fallback;
+    img.src = item.icon;
+    box.append(img);
+  }
+  return box;
+}
+function mark(parent, text, query, english = false) {
+  if (english) parent.lang = 'en';
+  let offset = 0;
+  if (query) {
+    for (const [start,end] of highlights(text,query,english)) {
+      if (start > offset) parent.append(span('',text.slice(offset,start)));
+      if (end > offset) parent.append(el('mark','',text.slice(Math.max(offset,start),end)));
+      offset = Math.max(offset,end);
+    }
+  }
+  parent.append(span('',text.slice(offset)));
+  return parent;
+}
+function labels(item,state) {
+  const tags = [];
+  if (state.names[item.id]) tags.push(span('badge','自定义'));
+  else if (!item.zh) tags.push(span('badge','无译名'));
+  if (state.legacy[item.id]) tags.push(span('badge','旧'));
+  return tags;
+}
+function tier(item) {
+  return span('tier ' + item.tier, (item.tier === 'confirmed' ? '✓ ' : '') + tiers[item.tier]);
+}
+function decorate(node,item,state) {
+  node.style.setProperty('--rarity',rarityColor(item.rar));
+  node.classList.toggle('legacy',!!state.legacy[item.id]);
+}
+function identity(item,state,query) {
+  const name = nameOf(item,state);
+  const copy = span('identity');
+  const title = span('title');
+  const number = code(item.no);
+  const numberQuery = normalize(query).match(/^(?:sch)?0*(\d+)$/);
+  const numberText = numberQuery && Number(numberQuery[1]) === item.no ? String(item.no) : query;
+  const no = mark(span('number mono'),number,normalize(query) === normalize(number) ? query : numberText);
+  title.append(mark(span('name truncate'),name,query,name === item.en),...labels(item,state),no);
+  const meta = span('meta');
+  meta.append(mark(span('english truncate'),item.en,query,true),
+    span('rarity',rarities[item.rar]),span('category',categories[item.cat]),tier(item));
+  copy.append(title,meta);
+  return copy;
+}
+export function updateOwned(row,item,state) {
+  const owned = Object.hasOwn(state.owned,item.id);
+  const toggle = row.querySelector('.owned-toggle');
+  const name = nameOf(item,state);
+  row.classList.toggle('owned',owned);
+  toggle.setAttribute('aria-pressed',String(owned));
+  toggle.setAttribute('aria-label',owned ? '取消标记 ' + name : '标记 ' + name + ' 为已拥有');
+  toggle.lastChild.textContent = owned ? '已拥有' : '未拥有';
+}
+function rowOf(item,state,query) {
+  const row = el('li','item');
+  row.dataset.id = item.id;
+  decorate(row,item,state);
+  const open = button('','open');
+  open.append(art(item),identity(item,state,query));
+  open.title = nameOf(item,state) + ' · ' + item.en;
+  const toggle = button('','owned-toggle');
+  const box = span('box');
+  box.append(symbol('check'));
+  toggle.append(box,span('state-label'));
+  row.append(open,toggle);
+  updateOwned(row,item,state);
+  return row;
+}
+function quick(item,state,query,actions) {
+  const owned = Object.hasOwn(state.owned,item.id);
+  const panel = el('div','quick' + (owned ? ' owned' : ''));
+  decorate(panel,item,state);
+  const title = el('div','quick-status');
+  title.append(span('t-display',owned ? 'OWNED' : 'MISSING'),span('',owned ? '已拥有' : '未拥有'));
+  const open = button('','open',e => actions.open(item,e.currentTarget));
+  open.append(art(item),identity(item,state,query));
+  panel.append(title,open);
+  if (!owned) panel.append(button('标记为已拥有','primary',()=>actions.toggle(item),'plus'));
+  return panel;
+}
+
+export function groupTitle(cat,stats) {
+  const pos = String(Object.keys(categories).indexOf(cat)+1).padStart(2,'0');
+  const {owned,total} = stats.cat[cat];
+  return pos + ' — ' + categories[cat] + ' · 已拥有 ' + owned + '/' + total;
+}
+
+let frame;
+export function renderResults(root,result,state,query,stats,actions,emptyOwned) {
+  cancelAnimationFrame(frame);
+  const { items, hidden } = result;
+  root.replaceChildren();
+  if (items.length === 1) root.append(quick(items[0],state,query,actions));
+  if (!items.length) {
+    const empty = el('div','empty');
+    if (emptyOwned && !hidden) {
+      empty.append(el('strong','t-display','0/' + stats.all.total),el('p','','捡到方案并成功撤离后，在这里点亮它'),
+        button('开始标记','primary',actions.reset));
+    } else {
+      empty.append(el('strong','mono','NO MATCH // 0'),el('p','',query ? '没有找到「' + query + '」' : '没有符合筛选条件的方案'),
+        el('p','muted','试试拼音首字母或英文名'),button('清除筛选','secondary',actions.reset));
+    }
+    root.append(empty);
+  }
+  // Build the visible portion immediately. A new keystroke cancels unfinished batches.
+  let i = 0, last, list;
+  function batch() {
+    const end = Math.min(items.length,i + (i ? 60 : Math.max(24,Math.ceil(window.scrollY / 60) + 24)));
+    for (; i < end; i++) {
+      const item = items[i];
+      if (last !== item.cat) {
+        last = item.cat;
+        const group = el('section','group');
+        const h = el('h3','group-title',groupTitle(last,actions.stats()));
+        h.dataset.cat = last;
+        list = el('ul');
+        group.append(h,list);
+        root.append(group);
+      }
+      const row = rowOf(item,actions.state(),query);
+      if (item.id === actions.selected()) row.classList.add('selected');
+      list.append(row);
+    }
+    if (i < items.length) frame = requestAnimationFrame(batch);
+    else if (hidden) root.append(button('另有 ' + hidden + ' 个旧物品匹配 · 显示','secondary reveal',actions.reveal));
+  }
+  batch();
+}
+
+export function detail(root,item,state,actions,close) {
+  const panel = el('article','detail');
+  decorate(panel,item,state);
+  const head = el('div','detail-head');
+  head.append(span('mono',code(item.no)),tier(item));
+  if (close) head.append(closeButton(close));
+  const visual = el('div','visual');
+  visual.append(art(item));
+  const info = el('div','info');
+  const title = el('h2','detail-title',nameOf(item,state));
+  if (title.textContent === item.en) title.lang = 'en';
+  title.append(...labels(item,state));
+  const en = span('english',item.en);
+  en.lang = 'en';
+  const type = el('div','type');
+  type.append(span('rarity',rarities[item.rar]),span('',categories[item.cat] + (item.sub ? ' · ' + item.sub : '')));
+  info.append(title,en,type);
+  const owned = Object.hasOwn(state.owned,item.id);
+  const changeOwned = button(owned ? '取消已拥有' : '标记为已拥有',owned ? 'secondary' : 'primary',
+    () => actions.toggle(item),owned ? 'check' : 'plus');
+  changeOwned.dataset.action = 'own';
+  const tools = el('div','pair');
+  const old = state.legacy[item.id];
+  const legacy = button(old ? '取消旧物品标记' : '标记为旧物品','secondary',()=>actions.legacy(item),'archive');
+  legacy.dataset.action = 'old';
+  const edit = button('编辑中文名','secondary',()=>actions.edit(item),'edit');
+  edit.dataset.action = 'edit';
+  tools.append(legacy,edit);
+  info.append(changeOwned,tools);
+  if (item.eff_zh || item.eff_en) {
+    info.append(el('h3','subhead','物品效果'));
+    if (item.eff_zh) info.append(el('p','effect',item.eff_zh));
+    if (item.eff_en) {
+      const english = el('p','muted effect',item.eff_en);
+      english.lang = 'en';
+      info.append(english);
+    }
+  }
+  info.append(el('h3','subhead','数据分级'),el('p','muted',descriptions[item.tier]));
+  if (item.conf !== 'high') info.append(el('p','caution','中英对齐存疑'));
+  const sources = el('details');
+  sources.append(el('summary','','数据来源（' + item.src.length + '）'));
+  for (const url of item.src) {
+    if (!/^https?:\/\//i.test(url)) continue;
+    const a = el('a','',new URL(url).hostname);
+    a.href = url;
+    a.title = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.append(symbol('arrow'));
+    sources.append(a);
+  }
+  info.append(sources);
+  panel.append(head,visual,info);
+  const active = root.contains(document.activeElement) && document.activeElement.dataset.action;
+  const expanded = root.querySelector('details')?.open;
+  root.replaceChildren(panel);
+  if (active) panel.querySelector('[data-action="' + active + '"]')?.focus({preventScroll:true});
+  if (expanded) sources.open = true;
+}

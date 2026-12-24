@@ -1,0 +1,132 @@
+import { defaults, makeExport, parseState, applyImport, unknownCount } from '../store.js';
+import { button, el, modal, span, toast } from './common.js';
+import { nameOf } from './catalog.js';
+
+export function editName(item,state,commit) {
+  const {content,close} = modal('编辑中文名','SYS-03');
+  const label = el('label','form-label','中文名');
+  const input = el('input','field');
+  input.value = nameOf(item,state);
+  label.append(input);
+  function submit(value) {
+    if (commit(value)) close();
+  }
+  const save = button('保存','primary',()=>submit(input.value.trim()));
+  input.oninput = () => save.disabled = !input.value.trim();
+  input.onkeydown = e => {
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) save.click();
+  };
+  const pair = el('div','pair');
+  pair.append(button('恢复默认','secondary',()=>submit(undefined)),save);
+  content.append(label,pair);
+  input.focus();
+  input.select();
+}
+
+function download(state,version) {
+  const { filename,json } = makeExport(state,version);
+  const url = URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  const link = el('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+function confirmClear(reset,exportFile,commit) {
+  const title = reset ? '重置全部数据' : '清空拥有记录';
+  const {content,close} = modal(title,'SYS-05',true);
+  const confirm = button('确认' + title,'danger',() => {
+    if (input.value === '清空' && commit()) {
+      close();
+      toast('OK // ' + (reset ? '已重置全部数据' : '已清空拥有记录'));
+    }
+  });
+  confirm.disabled = true;
+  const input = el('input','field');
+  input.autocomplete = 'off';
+  input.oninput = () => confirm.disabled = input.value !== '清空';
+  const label = el('label','form-label','输入“清空”二字以确认');
+  label.append(input);
+  content.append(el('p','caution','此操作无法撤销，建议先导出备份。'),
+    el('p','',reset ? '拥有记录、旧物品标记、自定义名和设置都会被清空。' : '仅清空拥有记录。旧物品标记、自定义名和设置将保留。'),
+    button('先导出','secondary',exportFile),label,confirm);
+  input.focus();
+}
+
+export function settingsPanel(data,ids,getState,update,commit) {
+  const sheet = modal('设置','SYS-02');
+  const root = sheet.content;
+  const exportFile = () => download(getState(),data.version);
+  const theme = el('select');
+  for (const [value,label] of Object.entries({system:'跟随系统',dark:'深色',light:'浅色'})) {
+    theme.append(new Option(label,value));
+  }
+  theme.onchange = () => { update('theme',theme.value); sync(); };
+  const row = el('label','setting','主题');
+  row.append(theme);
+  root.append(row);
+  const switches = {};
+  for (const [key,label] of Object.entries({ autofocus:'打开时自动聚焦搜索框',vibrate:'振动反馈',
+    showLegacy:'显示旧物品',searchAtBottom:'搜索框置底' })) {
+    const control = button(label,'setting',() => { update(key,!getState().settings[key]); sync(); });
+    control.setAttribute('role','switch');
+    control.append(span('switch'));
+    switches[key] = control;
+    root.append(control);
+  }
+  const unknown = el('p','caution');
+  function sync() {
+    const state = getState();
+    theme.value = state.settings.theme;
+    for (const [key,b] of Object.entries(switches)) b.setAttribute('aria-checked',String(state.settings[key]));
+    const count = unknownCount(state,ids);
+    unknown.hidden = !count;
+    unknown.textContent = '有 ' + count + ' 条记录对应的物品已不在数据中';
+  }
+  sync();
+  function replace(next,backup,reset) {
+    if (!commit(next,backup,reset)) return false;
+    sync();
+    return true;
+  }
+  const file = el('input');
+  file.type = 'file';
+  file.hidden = true;
+  file.accept = '.json,application/json';
+  file.onchange = async () => {
+    const selected = file.files[0];
+    if (!selected) return;
+    file.value = '';
+    try {
+      const incoming = parseState(await selected.text());
+      if (!root.isConnected) return;
+      const {content,close} = modal('导入记录','SYS-04');
+      function apply(mode) {
+        const current = getState();
+        const {next,added,overwritten} = applyImport(current,incoming,mode);
+        if (replace(next,current)) {
+          close();
+          toast('OK // 新增 ' + added + ' 条，覆盖 ' + overwritten + ' 条');
+        }
+      }
+      const choices = el('div','pair');
+      choices.append(button('合并','primary',()=>apply('merge')),button('替换','secondary',()=>apply('replace')));
+      content.append(el('p','',selected.name + ' · 已拥有 ' + Object.keys(incoming.owned).length + ' 条'),
+        el('p','','合并会保留本机设置。同一物品的名称和标记时间以导入文件为准。'),
+        el('p','','替换会覆盖当前清单和设置。导入前自动备份，保留最近 3 份。'),choices);
+    } catch (error) { toast('导入失败 · ' + error.message,null,'',true); }
+  };
+  const pair = el('div','pair');
+  pair.append(button('导出 JSON','secondary',exportFile),button('导入 JSON','secondary',()=>file.click()));
+  root.append(el('h3','subhead','本地数据'),unknown,pair,file,
+    button('清空拥有记录','danger',()=>confirmClear(false,exportFile,()=>replace({...getState(),owned:{}}))),
+    button('重置全部数据','danger',()=>confirmClear(true,exportFile,()=>replace(defaults(),null,true))),
+    el('h3','subhead','关于 SCHEMA//INDEX'),
+    el('p','mono',data.version + ' · ' + data.count + ' 条'),
+    el('p','muted','数据来源包括 Fandom Marathon Wiki、marathon.uesc.top、MarathonDB、Bungie 官方公告。'),
+    el('p','muted','物品图标来自 Marathon Fandom Wiki 社区'),
+    el('p','muted','非官方粉丝工具，与 Bungie 无关联。Marathon 是 Bungie, Inc. 的商标。'));
+}

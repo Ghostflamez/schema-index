@@ -1,0 +1,4 @@
+// Node 22 resolves an explicit directory argument via its index.js.
+import './search.test.mjs';
+import './store.test.mjs';
+import './offline.test.mjs';

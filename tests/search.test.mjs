@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { indexItems, search, statistics, highlights, defaultFilters, readFilters } from '../src/search.js';
+import { defaults } from '../src/store.js';
+import { categories, rarities } from '../src/config.js';
+
+const data = JSON.parse(readFileSync(new URL('../data/app-data.json', import.meta.url)));
+const index = indexItems(data.items);
+const id = 'weapon-m77-assault-rifle';
+const find = (q, state = defaults(), filters, reveal) => search(index,q,state,filters,reveal);
+
+test('899 条数据、分级、唯一编号、排序与图标文件', () => {
+  assert.equal(data.count,899);
+  assert.equal(new Set(data.items.map(i => i.id)).size,899);
+  assert.equal(data.items.filter(i => i.tier === 'confirmed').length,47);
+  const pos = (list, key) => Object.keys(list).indexOf(key);
+  data.items.forEach((b,i) => {
+    assert.equal(b.no,i+1);
+    assert.ok(existsSync(new URL('../'+b.icon,import.meta.url)));
+    const a = data.items[i-1];
+    if (a) assert.ok((pos(categories,a.cat)-pos(categories,b.cat) ||
+      pos(rarities,a.rar)-pos(rarities,b.rar) || a.en.localeCompare(b.en,'en')) <= 0);
+  });
+});
+test('M77 中英文、拼音、乱序多词、编号及短写兼容', () => {
+  for (const q of ['m77','突击步枪','tjbq','tujibuqiang','rifle M77','SCH-1','Sch-0004','4',"m-7'7· 突击"]) {
+    assert.ok(find(q).items.some(i => i.id === id),q);
+  }
+  assert.equal(find('m77').items.length,1);
+  assert.equal(find('SCH-1').items[0].no,1);
+  assert.deepEqual(find('SCH-0012').items.map(i => i.no),[12]);
+  assert.equal(find('12').items[0].no,12);
+  assert.deepEqual(highlights('M77 Assault Rifle','rifle m77',true),[[0,3],[12,17]]);
+});
+test('完全相等、前缀、词首、子串、同级编号', () => {
+  const fake = ['xcat','a cat','catfish','cat','bcat'].map((en,no) => ({ en,no,id:en,zh:'',py:'',pyi:'' }));
+  assert.deepEqual(search(indexItems(fake.reverse()),'cat',defaults()).items.map(i=>i.no),[3,2,1,0,4]);
+});
+test('旧物品临时显示、多维筛选、自定义名和统计', () => {
+  const s = defaults();
+  s.names[id] = '新名字';
+  s.owned[id] = 0;
+  const f = readFilters({ status: 'owned', cat:['bad','weapon'], rar:['Enhanced'], tier:['confirmed'] });
+  assert.deepEqual(f.cat,['weapon']);
+  assert.equal(find('新名字',s,f).items.length,1);
+  assert.equal(find('m77',s,{...f, rar:['Deluxe']}).items.length,0);
+  s.legacy[id] = true;
+  assert.deepEqual(find('m77',s,f),{items:[],hidden:1});
+  assert.equal(find('m77',s,defaultFilters(),true).items.length,1);
+  assert.equal(find('',s).items.length,898);
+  s.settings.showLegacy = true;
+  assert.equal(find('m77',s).items.length,1);
+  assert.deepEqual(statistics(data.items,s).all,{owned:0,total:898});
+});

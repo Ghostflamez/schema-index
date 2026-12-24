@@ -1,0 +1,246 @@
+import { loadData } from './data.js';
+import { defaultFilters, indexItems, readFilters, search, statistics } from './search.js';
+import { change, load, save } from './store.js';
+import { $, el, span, button, toast, modal, topDialog } from './ui/common.js';
+import { detail, groupTitle, nameOf, renderResults, updateOwned } from './ui/catalog.js';
+import { filtersPanel, meter, statsPanel, summary } from './ui/filters.js';
+import { settingsPanel, editName } from './ui/settings.js';
+
+const systemLight = matchMedia('(prefers-color-scheme: light)');
+const wide = matchMedia('(min-width: 1200px)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const query = $('#query'), results = $('#results'), preview = $('#preview');
+const storage = load();
+let state = storage.state;
+const filterKey = 'schema-index:filters';
+let filters;
+try { filters = readFilters(JSON.parse(sessionStorage.getItem(filterKey))); }
+catch { filters = defaultFilters(); }
+
+function warn(message) {
+  $('#warning').hidden = false;
+  $('#warning').textContent = message;
+}
+function applySettings() {
+  const {theme,searchAtBottom,view} = state.settings;
+  document.documentElement.dataset.theme = theme === 'system' ? systemLight.matches ? 'light' : 'dark' : theme;
+  document.body.classList.toggle('bottom',searchAtBottom);
+  results.classList.toggle('grid',view === 'grid');
+  for (const button of $('#views').children) button.setAttribute('aria-pressed',String(button.dataset.view === view));
+}
+applySettings();
+systemLight.addEventListener('change',applySettings);
+if (storage.warning) warn(storage.warning);
+if (navigator.onLine) $('#fonts').media = 'all';
+
+function start(data) {
+  const index = indexItems(data.items);
+  const lookup = new Map(data.items.map(i => [i.id,i]));
+  const ids = new Set(lookup.keys());
+  let reveal = false, selected, opener, mobileDetail, result, stats;
+  let initial = true;
+  const refreshFilters = filtersPanel((key,value)=>{
+    if (key === 'status') filters.status = value;
+    else if (filters[key].includes(value)) filters[key] = filters[key].filter(v => v !== value);
+    else filters[key].push(value);
+    filterChanged();
+  });
+
+  function filterChanged() {
+    try { sessionStorage.setItem(filterKey,JSON.stringify(filters)); }
+    catch { warn('无法保存本次筛选条件'); }
+    searchChanged();
+  }
+  function resetFilters() {
+    filters = defaultFilters();
+    filterChanged();
+  }
+  function searchChanged() {
+    reveal = false;
+    selected = undefined;
+    opener = null;
+    window.scrollTo(0,0);
+    render();
+  }
+  function clearSearch() {
+    query.value = '';
+    searchChanged();
+    query.focus({preventScroll:true});
+  }
+
+  function refreshStats() {
+    stats = statistics(data.items,state);
+    const {owned,total} = stats.all;
+    const num = span('signal mono',owned);
+    $('#count').replaceChildren(num,span('mono','/' + total));
+    $('#stats').setAttribute('aria-label','拥有统计，已拥有 ' + owned + '，共 ' + total);
+    $('#summary').replaceChildren(summary(stats.all));
+    $('#mini').replaceChildren(meter(stats.all,'拥有进度'));
+    if (initial && owned && !reduced.matches) {
+      const big = $('#summary .t-display');
+      const start = performance.now();
+      const step = now => {
+        const value = Math.floor(owned * Math.min(4,Math.max(0,Math.floor((now-start)/80)))/4);
+        num.textContent = big.textContent = value;
+        if (value < owned && num.isConnected) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    initial = false;
+  }
+
+  function persist(next,backup) {
+    if (storage.blocked || !save(next,backup)) {
+      warn('无法保存，请检查浏览器的存储权限或剩余空间。');
+      toast('无法保存，本次修改未生效',null,'',true);
+      return false;
+    }
+    state = next;
+    return true;
+  }
+  function changeSetting(key,value) {
+    if (!persist(change(state,'settings',key,value))) return;
+    applySettings();
+    if (key === 'showLegacy') searchChanged();
+  }
+  function showPreview() {
+    if (mobileDetail?.content.isConnected) {
+      detail(mobileDetail.content,mobileDetail.item,state,actions);
+    }
+    if (!wide.matches) return;
+    if (selected === undefined) selected = result.items[0]?.id;
+    const item = lookup.get(selected);
+    if (item) detail(preview,item,state,actions,closePreview);
+    else preview.replaceChildren();
+    results.querySelector('.selected')?.classList.remove('selected');
+    if (item) results.querySelector('[data-id="' + CSS.escape(item.id) + '"]')?.classList.add('selected');
+  }
+  function closePreview() {
+    selected = null;
+    showPreview();
+    (opener?.isConnected ? opener : query).focus({preventScroll:true});
+  }
+  function open(item,trigger) {
+    if (wide.matches) {
+      selected = item.id;
+      opener = trigger;
+      preview.scrollTop = 0;
+      showPreview();
+      preview.querySelector('button').focus({preventScroll:true});
+    } else {
+      const sheet = modal('方案详情','SYS-01',false,trigger);
+      mobileDetail = {content:sheet.content,item};
+      detail(sheet.content,item,state,actions);
+    }
+  }
+  function updateFlag(item,field,value) {
+    if (!persist(change(state,field,item.id,value))) return false;
+    refreshStats();
+    if (field === 'owned' && filters.status === 'all' && result.items.length !== 1) {
+      const row = results.querySelector('[data-id="' + CSS.escape(item.id) + '"]');
+      if (row) updateOwned(row,item,state);
+      for (const h of results.querySelectorAll('.group-title')) h.textContent = groupTitle(h.dataset.cat,stats);
+      showPreview();
+    } else {
+      if (field === 'legacy' && value && !state.settings.showLegacy) selected = undefined;
+      const focused = document.activeElement;
+      render();
+      if (!focused.isConnected && !topDialog()) query.focus({preventScroll:true});
+    }
+    return true;
+  }
+  function toggle(item) {
+    const before = state.owned[item.id];
+    const add = before === undefined;
+    if (!updateFlag(item,'owned',add ? Date.now() : undefined)) return false;
+    if (state.settings.vibrate) {
+      try { navigator.vibrate?.(10); } catch { /* Vibration can be blocked by the browser. */ }
+    }
+    toast('OK // 已' + (add ? '标记' : '取消') + '「' + nameOf(item,state) + '」',
+      () => updateFlag(item,'owned',before));
+    return true;
+  }
+  const actions = {
+    open, toggle, state: () => state, stats: () => stats, selected: () => wide.matches ? selected : null,
+    reset() { query.value = ''; resetFilters(); query.focus(); },
+    reveal() { reveal = true; render(); },
+    edit(item) {
+      editName(item,state,value => {
+        if (!persist(change(state,'names',item.id,value))) return false;
+        render();
+        return true;
+      });
+    },
+    legacy(item) {
+      const before = state.legacy[item.id];
+      if (updateFlag(item,'legacy',before ? undefined : true)) {
+        toast(before ? 'OK // 已取消旧物品标记' : 'OK // 已标记为旧物品',()=>updateFlag(item,'legacy',before));
+      }
+    }
+  };
+  function render() {
+    result = search(index,query.value,state,filters,reveal);
+    $('#erase').hidden = !query.value;
+    $('kbd').hidden = !!query.value;
+    $('#found').textContent = '找到 ' + result.items.length + ' 个方案';
+    if (!reduced.matches) $('#found').animate([{opacity:.55},{opacity:1}],{duration:150,easing:'steps(4)'});
+    refreshFilters(filters,stats);
+    showPreview();
+    renderResults(results,result,state,query.value,stats,actions,
+      filters.status === 'owned' && !stats.all.owned && !query.value);
+  }
+  $('#version').textContent = 'SYMBIOSIS // ' + data.version;
+  $('.barcode').textContent = data.version;
+  $('#erase').onclick = clearSearch;
+  $('#clear').onclick = resetFilters;
+  $('#stats').onclick = $('#summary').onclick = () => statsPanel(modal('拥有统计','SYS-00').content,stats);
+  $('#settings').onclick = () => settingsPanel(data,ids,()=>state,changeSetting,(next,backup,reset)=>{
+    if (!persist(next,backup)) return false;
+    applySettings();
+    refreshStats();
+    if (reset) actions.reset();
+    else searchChanged();
+    return true;
+  });
+  for (const b of $('#views').children) b.onclick = () => changeSetting('view',b.dataset.view);
+  results.addEventListener('click',e=>{
+    const row = e.target.closest('li');
+    if (!row) return;
+    const item = lookup.get(row.dataset.id);
+    if (e.target.closest('.owned-toggle')) toggle(item);
+    else open(item,row.querySelector('.open'));
+  });
+  query.oninput = searchChanged;
+  query.onkeydown = e => {
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.repeat) return;
+    e.preventDefault();
+    const item = result.items[0];
+    if (result.items.length === 1 && !Object.hasOwn(state.owned,item.id) && toggle(item)) clearSearch();
+  };
+  document.addEventListener('keydown',e=>{
+    if (topDialog() || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (wide.matches && document.activeElement !== query && (preview.contains(document.activeElement) || opener && selected)) closePreview();
+      else clearSearch();
+    } else if (e.key === '/' && e.target !== query) {
+      e.preventDefault();
+      query.focus();
+    }
+  });
+  wide.addEventListener('change',showPreview);
+  refreshStats();
+  render();
+  if (state.settings.autofocus) query.focus({preventScroll:true});
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message',e=>{
+    if (e.data === 'updated') toast('有新版本 ·',()=>location.reload(),'刷新');
+  });
+  navigator.serviceWorker.register('./sw.js').catch(()=>warn('离线缓存不可用'));
+}
+loadData().then(start).catch(error=>{
+  console.error(error);
+  results.replaceChildren(el('div','hazardous failure','数据加载失败'),button('重试','secondary',()=>location.reload()));
+});
