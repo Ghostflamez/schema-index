@@ -25,7 +25,8 @@ model: haiku
 
    - Bash 调用的 timeout 设为 600000（10 分钟）。如果超时或任务明显很大，改用 `run_in_background: true` 运行同一条命令，等完成通知后再继续，不要轮询日志。
    - 如果主代理要求在**上一轮会话基础上继续**（例如验收后返工），改用：
-     `codex exec resume --last -m gpt-6.3-astra -o ".codex-tasks/result-$TS.md" - < ".codex-tasks/task-$TS.md"`（其余参数同上）。
+     `cd "F:/个人项目/Marathon DIM" && codex exec resume --last -m gpt-6.3-astra -c 'sandbox_mode="workspace-write"' --skip-git-repo-check -o ".codex-tasks/result-$TS.md" - < ".codex-tasks/task-$TS.md" > ".codex-tasks/log-$TS.txt" 2>&1; echo "EXIT=$?"`
+     注意：`resume` 子命令**不支持** `-s` 和 `-C`，必须用 `-c 'sandbox_mode="workspace-write"'` 并先 `cd` 到项目根。
 
 3. 读取 `.codex-tasks/result-$TS.md`，把 GPT 的最终回复**原样**交回主代理。附上：
    - 退出码；

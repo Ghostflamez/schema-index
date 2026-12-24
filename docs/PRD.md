@@ -32,6 +32,7 @@
 | D8 | 图标使用 `data/icons/` 中的社区（Fandom）图标；缺失/加载失败时回退为自绘几何类别图标 | 用户要求爬取图标 |
 | D9 | 不预置 Fandom 漏列的 7 把基础武器（它们默认可购买，没有方案） | 用户 |
 | D10 | 稀有度官方中文：标准 / 强化 / 豪华 / 卓越 / 尊享 | 游戏中英文本对 |
+| D11 | **（v1.1，覆盖 D9）** 7 把默认解锁武器加入列表，标"默认解锁"：始终视为已拥有、不可切换、不计入方案进度；局内搜到时明确提示"默认解锁 · 无需方案" | 用户（2026-12-25） |
 
 ---
 
@@ -82,7 +83,9 @@
 - `name_zh`、`effect_*`、`rarity` 可能为空字符串。
 - `icon` 为相对 `data/` 的路径，如 `icons/weapon-m77-assault-rifle.png`。
 
-`data/pinyin.json`：`{ id: { full, initials } }`，只覆盖有中文名的 700 条。
+`data/pinyin.json`：`{ id: { full, initials } }`，覆盖所有有中文名的条目（707 条，含下面 7 把默认武器）。
+
+`data/default-unlocked.json`（v1.1 新增，只读）：7 把默认解锁武器——奔袭突击步枪 Overrun AR、复仇者轻机枪 Retaliator LMG、铁律精密步枪 Hardline PR、近战战术手枪 CE Tactical Sidearm、V11重拳 V11 Punch、V22伏特放射器 V22 Volt Thrower、V17火焰放射器 V17 Flamethrower。字段与 items.json 相同（无 `match_*`、`schema_*`、`in_current_game_data`），另有 `default_unlocked: true`、`type_zh`；`rarity` 为空；图标已在 `data/icons/`。
 
 ### 4.2 应用数据 `data/app-data.json`（由 `tools/build-app-data.mjs` 生成）
 
@@ -116,7 +119,9 @@
 ```
 
 - `icon`：改为**相对站点根目录**的路径（加 `data/` 前缀）。
+- 合并 `default-unlocked.json`：总数变为 906（方案 899 + 默认 7）。
 - `tier`（数据可信度分级）：
+  - `default`：来自 `default-unlocked.json`（默认解锁，无需方案）
   - `confirmed`：`schema_confirmed_symbiosis || schema_seen_in_game_data`（当前 47 条）
   - `current`：否则若 `in_current_game_data`
   - `unverified`：其余
@@ -152,6 +157,18 @@
 | confirmed | 已确认 | 当前版本已确认存在该方案 |
 | current | 当前物品 | 物品存在于当前游戏数据，方案未经确认 |
 | unverified | 未确认 | 来自社区方案总表，可能是旧赛季已移除物品 |
+| default | 默认解锁 | 该武器默认可在军械库购买，没有方案，无需记录 |
+
+### 4.4 默认解锁物品的规则（v1.1）
+
+- **编号**：不占用 `SCH-` 序号（已有 899 条的编号必须保持不变），显示为 `DEF-01` … `DEF-07`（按 `en` 字母序）；搜索 `def-1`、`DEF-01` 可命中。
+- **列表**：放在"武器"分组内、方案武器之后；右侧不显示拥有切换按钮，改为不可点击的"默认解锁"标签（直角描边，`--text-2`），行左侧不显示荧光竖条（荧光只表示"通过方案拥有"）。
+- **快速确认卡**：状态显示 `DEFAULT` + "默认解锁 · 无需方案"，不显示"标记为已拥有"按钮；样式用中性色（非荧光、非警示）。
+- **Enter 键**：结果为默认物品时不做任何修改。
+- **详情**：不显示拥有切换按钮；显示说明"该武器默认可在军械库购买，没有方案"；"标记为旧物品"与"编辑中文名"照常可用。
+- **统计**：不计入任何拥有进度的分子和分母（顶栏 `x/899` 不变）。
+- **筛选**：数据分级多了"默认解锁"chip。状态筛选里，默认物品只在"全部"中出现，"已拥有"和"未拥有"中都不出现。
+- **状态**：`owned` 中出现默认物品的 id 时忽略（不报错、不计数），切换接口对其无效。
 
 ---
 
@@ -292,6 +309,7 @@
 11. 二次访问后断网刷新仍可使用（已访问过的图标可见）。
 12. 不含任何官方 logo/字体文件/官方美术图；页脚有免责声明与图标来源说明。
 13. `README.md` 说明运行、部署 GitHub Pages、重新生成数据、运行测试的方法。
+14. （v1.1）app-data 共 906 条，原 899 条的 `no` 与 v1.0 完全一致；搜索 `V17`、`火焰`、`hyfsq`、`DEF-07` 能命中 V17 火焰放射器，唯一结果时快速确认卡显示"默认解锁 · 无需方案"且无标记按钮；Enter 不改状态；顶栏仍为 `x/899`；7 把默认武器符合 §4.4 全部规则。
 
 ---
 
@@ -300,6 +318,6 @@
 - 视觉细节以 `docs/UI_DESIGN_LANGUAGE.md` 为准（颜色 token、字号、间距、组件状态、动效时长），本 PRD 已覆盖其 §13 的待确认项。
 - 设计文档 §0 中"默认用自绘类别图标"已被 D8 覆盖：使用爬取的图标，自绘图标仅作回退。
 - 设计文档 §7.4 中"如果没有详情页，整行都可切换"不适用：本应用有详情页（D4）。
-- 不要修改 `data/items.json`、`data/pinyin.json`、`data/icons/`、`docs/`、`tools/data-pipeline/`。
+- 不要修改 `data/items.json`、`data/pinyin.json`、`data/default-unlocked.json`、`data/icons/`、`docs/`、`tools/data-pipeline/`。
 - 遇到本文档未覆盖且影响行为的关键问题，**不要自行假设**：在最终汇报中列出问题与你采用的临时做法（选最保守、最容易修改的方案）。
 - 完成后汇报：文件清单、如何运行与验证、测试结果、未完成项与存疑点。

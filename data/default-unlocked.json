@@ -1,0 +1,128 @@
+[
+ {
+  "id": "weapon-overrun-ar",
+  "name_en": "Overrun AR",
+  "name_zh": "奔袭突击步枪",
+  "category": "weapon",
+  "subcategory": "Assault Rifles",
+  "type_zh": "突击步枪",
+  "rarity": "",
+  "effect_en": "Light assault rifle with high rate of fire.",
+  "effect_zh": "高射速的轻型突击步枪。",
+  "icon": "icons/weapon-overrun-ar.png",
+  "game_hash": "6F95AD13",
+  "default_unlocked": true,
+  "sources": [
+   "https://marathon.uesc.top/equipment/#6F95AD13",
+   "https://marathonthegame.fandom.com/wiki/Overrun_AR"
+  ]
+ },
+ {
+  "id": "weapon-retaliator-lmg",
+  "name_en": "Retaliator LMG",
+  "name_zh": "复仇者轻机枪",
+  "category": "weapon",
+  "subcategory": "Machine Guns",
+  "type_zh": "机枪",
+  "rarity": "",
+  "effect_en": "Belt-fed light machine gun with high rate of fire.",
+  "effect_zh": "高射速的弹链式轻机枪。",
+  "icon": "icons/weapon-retaliator-lmg.png",
+  "game_hash": "B29BAD61",
+  "default_unlocked": true,
+  "sources": [
+   "https://marathon.uesc.top/equipment/#B29BAD61",
+   "https://marathonthegame.fandom.com/wiki/Retaliator_LMG"
+  ]
+ },
+ {
+  "id": "weapon-hardline-pr",
+  "name_en": "Hardline PR",
+  "name_zh": "铁律精密步枪",
+  "category": "weapon",
+  "subcategory": "Precision Rifles",
+  "type_zh": "精密步枪",
+  "rarity": "",
+  "effect_en": "Single-round semiautomatic precision rifle with high rate of fire.",
+  "effect_zh": "高射速的单发半自动精密步枪。",
+  "icon": "icons/weapon-hardline-pr.png",
+  "game_hash": "6B3F177E",
+  "default_unlocked": true,
+  "sources": [
+   "https://marathon.uesc.top/equipment/#6B3F177E",
+   "https://marathonthegame.fandom.com/wiki/Hardline_PR"
+  ]
+ },
+ {
+  "id": "weapon-ce-tactical-sidearm",
+  "name_en": "CE Tactical Sidearm",
+  "name_zh": "近战战术手枪",
+  "category": "weapon",
+  "subcategory": "Pistols",
+  "type_zh": "手枪",
+  "rarity": "",
+  "effect_en": "Light ballistic pistol with standard semiautomatic fire.",
+  "effect_zh": "具有标准半自动射击功能的轻型弹道手枪。",
+  "icon": "icons/weapon-ce-tactical-sidearm.png",
+  "game_hash": "C66EFC47",
+  "default_unlocked": true,
+  "sources": [
+   "https://marathon.uesc.top/equipment/#C66EFC47",
+   "https://marathonthegame.fandom.com/wiki/CE_Tactical_Sidearm"
+  ]
+ },
+ {
+  "id": "weapon-v11-punch",
+  "name_en": "V11 Punch",
+  "name_zh": "V11重拳",
+  "category": "weapon",
+  "subcategory": "Pistols",
+  "type_zh": "手枪",
+  "rarity": "",
+  "effect_en": "Volt-actuated pistol. Tap for semiautomatic fire or hold to build and release a high-damage burst.",
+  "effect_zh": "伏特驱动手枪。点击可半自动射击，长按可形成并释放高伤害爆发射击。",
+  "icon": "icons/weapon-v11-punch.png",
+  "game_hash": "B9935412",
+  "default_unlocked": true,
+  "sources": [
+   "https://marathon.uesc.top/equipment/#B9935412",
+   "https://marathonthegame.fandom.com/wiki/V11_Punch"
+  ]
+ },
+ {
+  "id": "weapon-v22-volt-thrower",
+  "name_en": "V22 Volt Thrower",
+  "name_zh": "V22伏特放射器",
+  "category": "weapon",
+  "subcategory": "Submachine Guns",
+  "type_zh": "冲锋枪",
+  "rarity": "",
+  "effect_en": "Volt-actuated submachine gun with smart lock-on system.",
+  "effect_zh": "带有智能锁定系统的伏特驱动冲锋枪。",
+  "icon": "icons/weapon-v22-volt-thrower.png",
+  "game_hash": "09C7930E",
+  "default_unlocked": true,
+  "sources": [
+   "https://marathon.uesc.top/equipment/#09C7930E",
+   "https://marathonthegame.fandom.com/wiki/V22_Volt_Thrower"
+  ]
+ },
+ {
+  "id": "weapon-v17-flamethrower",
+  "name_en": "V17 Flamethrower",
+  "name_zh": "V17火焰放射器",
+  "category": "weapon",
+  "subcategory": "放射器",
+  "type_zh": "放射器",
+  "rarity": "",
+  "effect_en": "Portable flame sterilizer for industrial and agricultural use.",
+  "effect_zh": "用于工业和农业的便携式火焰灭菌器。",
+  "icon": "icons/weapon-v17-flamethrower.png",
+  "game_hash": "9A4D51C9",
+  "default_unlocked": true,
+  "sources": [
+   "https://marathon.uesc.top/equipment/#9A4D51C9",
+   "https://marathonthegame.fandom.com/wiki/V17_Flamethrower"
+  ]
+ }
+]
