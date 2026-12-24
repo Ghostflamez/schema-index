@@ -1,0 +1,2878 @@
+{
+"backpack-24xs-ammo-pack-plus-prestige": {
+"full": "24xsdanyaobao+",
+"initials": "24xsdyb+"
+},
+"backpack-24xs-med-pack-plus-prestige": {
+"full": "24xsyiliaobao+",
+"initials": "24xsylb+"
+},
+"backpack-24xs-sneak-pack-plus-prestige": {
+"full": "24xsqianxingbao+",
+"initials": "24xsqxb+"
+},
+"backpack-24xs-ammo-pack-superior": {
+"full": "24xsdanyaobao",
+"initials": "24xsdyb"
+},
+"backpack-24xs-base-pack-superior": {
+"full": "24xsjichubao",
+"initials": "24xsjcb"
+},
+"backpack-24xs-med-pack-superior": {
+"full": "24xsyiliaobao",
+"initials": "24xsylb"
+},
+"backpack-24xs-sneak-pack-superior": {
+"full": "24xsqianxingbao",
+"initials": "24xsqxb"
+},
+"backpack-16xs-ammo-pack-deluxe": {
+"full": "16xsdanyaobao",
+"initials": "16xsdyb"
+},
+"backpack-16xs-base-pack-deluxe": {
+"full": "16xsjichubao",
+"initials": "16xsjcb"
+},
+"backpack-16xs-med-pack-deluxe": {
+"full": "16xsyiliaobao",
+"initials": "16xsylb"
+},
+"backpack-16xs-sneak-pack-deluxe": {
+"full": "16xsqianxingbao",
+"initials": "16xsqxb"
+},
+"backpack-8xs-ammo-pack-enhanced": {
+"full": "8xsdanyaobao",
+"initials": "8xsdyb"
+},
+"backpack-8xs-med-pack-enhanced": {
+"full": "8xsyiliaobao",
+"initials": "8xsylb"
+},
+"backpack-8xs-sneak-pack-enhanced": {
+"full": "8xsqianxingbao",
+"initials": "8xsqxb"
+},
+"consumable-cardio-kick-deluxe": {
+"full": "xinfeifusu",
+"initials": "xffs"
+},
+"consumable-energy-amp-deluxe": {
+"full": "nengliangzengfu",
+"initials": "nlzf"
+},
+"consumable-advanced-mechanic-s-kit-enhanced": {
+"full": "gaojijixiebao",
+"initials": "gjjxb"
+},
+"consumable-advanced-os-debug-enhanced": {
+"full": "gaojicaozuoxitongtiaoshi",
+"initials": "gjczxtts"
+},
+"consumable-anti-virus-pack-enhanced": {
+"full": "shadubao",
+"initials": "sdb"
+},
+"core-assassin-minus-sights-prestige": {
+"full": "shixianxiaochushu",
+"initials": "sxxcs"
+},
+"core-assassin-shadow-strike-prestige": {
+"full": "yingxi",
+"initials": "yx"
+},
+"core-assassin-ambush-superior": {
+"full": "fuji",
+"initials": "fj"
+},
+"core-assassin-guerrilla-superior": {
+"full": "youjizhanshu",
+"initials": "yjzs"
+},
+"core-assassin-flexweave-casing-deluxe": {
+"full": "xianjia",
+"initials": "xj"
+},
+"core-assassin-patience-deluxe": {
+"full": "anbingbudong",
+"initials": "abbd"
+},
+"core-assassin-safe-landings-deluxe": {
+"full": "anquanzhuolu",
+"initials": "aqzl"
+},
+"core-assassin-ghost-protocol-enhanced": {
+"full": "youlingxieyi",
+"initials": "ylxy"
+},
+"core-assassin-prowl-kit-enhanced": {
+"full": "liexingzujian",
+"initials": "lxzj"
+},
+"core-destroyer-counter-attack-prestige": {
+"full": "qianglifanji",
+"initials": "qlfj"
+},
+"core-destroyer-impact-siphons-prestige": {
+"full": "chongjihongxi",
+"initials": "cjhx"
+},
+"core-destroyer-bullrush-superior": {
+"full": "yemanchongzhuang",
+"initials": "ymcz"
+},
+"core-destroyer-intake-vents-superior": {
+"full": "renengtongfeng",
+"initials": "rntf"
+},
+"core-destroyer-ankle-breaker-deluxe": {
+"full": "suihuaishashou",
+"initials": "shss"
+},
+"core-destroyer-lock-n-load-deluxe": {
+"full": "xunjiezhuangtian",
+"initials": "xjzt"
+},
+"core-destroyer-myrmidon-deluxe": {
+"full": "miermidong",
+"initials": "memd"
+},
+"core-destroyer-bombardier-enhanced": {
+"full": "huolishou",
+"initials": "hls"
+},
+"core-destroyer-bombing-run-enhanced": {
+"full": "hongzhahanglu",
+"initials": "hzhl"
+},
+"core-vandal-calling-card-prestige": {
+"full": "baifangliuyan",
+"initials": "bfly"
+},
+"core-vandal-microjet-efficiency-package-prestige": {
+"full": "weixingpensheqijienengmokuai",
+"initials": "wxpsqjnmk"
+},
+"core-vandal-adrenal-core-superior": {
+"full": "shenshangxianhexin",
+"initials": "ssxhx"
+},
+"core-vandal-high-octane-propellant-superior": {
+"full": "gaoxinwantuijinji",
+"initials": "gxwtjj"
+},
+"core-vandal-blast-off-deluxe": {
+"full": "baozhashengkong",
+"initials": "bzsk"
+},
+"core-vandal-cut-to-the-chase-deluxe": {
+"full": "baochong",
+"initials": "bc"
+},
+"core-vandal-mechanized-holsters-deluxe": {
+"full": "jixieqiangtao",
+"initials": "jxqt"
+},
+"core-vandal-low-profile-enhanced": {
+"full": "didiaoxingshi",
+"initials": "ddxs"
+},
+"core-vandal-tag-enhanced": {
+"full": "biaoji！",
+"initials": "bj！"
+},
+"core-triage-double-dose-prestige": {
+"full": "shuangbeijiliang",
+"initials": "sbjl"
+},
+"core-triage-samaritan-prestige": {
+"full": "leshanhaoshi",
+"initials": "lshs"
+},
+"core-triage-med-drone-overcharge-superior": {
+"full": "guochongyiliaowurenji",
+"initials": "gcylwrj"
+},
+"core-triage-no-good-deed-superior": {
+"full": "shanyoushanbao",
+"initials": "sysb"
+},
+"core-triage-electron-recapture-sinks-deluxe": {
+"full": "diannenghuishoudanyuan",
+"initials": "dnhsdy"
+},
+"core-triage-friendly-face-deluxe": {
+"full": "shifangshanyi",
+"initials": "sfsy"
+},
+"core-triage-hypocritic-oath-deluxe": {
+"full": "xuweishiyan",
+"initials": "xwsy"
+},
+"core-triage-fresh-install-enhanced": {
+"full": "quanxinanzhuang",
+"initials": "qxaz"
+},
+"core-triage-ounce-of-prevention-enhanced": {
+"full": "yingheyufang",
+"initials": "yhyf"
+},
+"core-recon-early-warning-system-prestige": {
+"full": "yujingxitong",
+"initials": "yjxt"
+},
+"core-recon-intuition-prestige": {
+"full": "zhijue",
+"initials": "zj"
+},
+"core-recon-cluster-payload-superior": {
+"full": "sanshedantou",
+"initials": "ssdt"
+},
+"core-recon-echo-chamber-superior": {
+"full": "huishengcangshi",
+"initials": "hscs"
+},
+"core-recon-hunter-killer-deluxe": {
+"full": "lieshazhe",
+"initials": "lsz"
+},
+"core-recon-on-the-trail-deluxe": {
+"full": "zhuixi",
+"initials": "zx"
+},
+"core-recon-predator-deluxe": {
+"full": "lveshizhe",
+"initials": "lsz"
+},
+"core-recon-bad-cop-enhanced": {
+"full": "ejing",
+"initials": "ej"
+},
+"core-recon-eye-in-the-sky-enhanced": {
+"full": "tianyan",
+"initials": "ty"
+},
+"core-thief-break-and-enter-prestige": {
+"full": "qiangshitupo",
+"initials": "qstp"
+},
+"core-thief-partner-in-crime-prestige": {
+"full": "tonghuo",
+"initials": "th"
+},
+"core-thief-case-the-joint-superior": {
+"full": "tanlu",
+"initials": "tl"
+},
+"core-thief-hideout-superior": {
+"full": "wanmeiyinshen",
+"initials": "wmys"
+},
+"core-thief-hit-and-run-deluxe": {
+"full": "dajiduoqu",
+"initials": "djdq"
+},
+"core-thief-keen-eye-deluxe": {
+"full": "dongchazhiyan",
+"initials": "dczy"
+},
+"core-thief-premium-package-deluxe": {
+"full": "haohuapeizhi",
+"initials": "hhpz"
+},
+"core-thief-boutique-enhanced": {
+"full": "jingzhongxuanjing",
+"initials": "jzxj"
+},
+"core-thief-crime-spree-enhanced": {
+"full": "hengxingbadao",
+"initials": "hxbd"
+},
+"core-sentinel-eminent-domain-prestige": {
+"full": "zhengyongquan",
+"initials": "zyq"
+},
+"core-sentinel-threat-assessment-prestige": {
+"full": "weixiepinggu",
+"initials": "wxpg"
+},
+"core-sentinel-bandolier-superior": {
+"full": "danyaodai",
+"initials": "dyd"
+},
+"core-sentinel-explosives-expert-superior": {
+"full": "baopozhuanjia",
+"initials": "bpzj"
+},
+"core-sentinel-active-recon-deluxe": {
+"full": "zhudongzhencha",
+"initials": "zdzc"
+},
+"core-sentinel-safe-space-deluxe": {
+"full": "anquankongjian",
+"initials": "aqkj"
+},
+"core-sentinel-wellness-beacon-deluxe": {
+"full": "jiankangxinbiao",
+"initials": "jkxb"
+},
+"core-sentinel-reversal-enhanced": {
+"full": "nizhuanhuichun",
+"initials": "nzhc"
+},
+"core-sentinel-safeguard-enhanced": {
+"full": "weihu",
+"initials": "wh"
+},
+"core-bishop-double-edged-sword-prestige": {
+"full": "shuangrenjian",
+"initials": "srj"
+},
+"core-bishop-fan-of-blades-prestige": {
+"full": "sanchongbiao",
+"initials": "scb"
+},
+"core-bishop-complex-geometry-superior": {
+"full": "fuzajihe",
+"initials": "fzjh"
+},
+"core-bishop-downforce-superior": {
+"full": "xiayali",
+"initials": "xyl"
+},
+"core-bishop-airborne-assault-deluxe": {
+"full": "kongzhongtuji",
+"initials": "kztj"
+},
+"core-bishop-data-miner-deluxe": {
+"full": "shujuwajuezhe",
+"initials": "sjwjz"
+},
+"core-bishop-vanishing-act-deluxe": {
+"full": "yindunzhidao",
+"initials": "ydzd"
+},
+"core-bishop-exhaust-control-enhanced": {
+"full": "pairekongzhi",
+"initials": "prkz"
+},
+"equipment-chem-grenade-deluxe": {
+"full": "huaxueshoulei",
+"initials": "hxsl"
+},
+"equipment-emp-grenade-deluxe": {
+"full": "diancimaichongshoulei",
+"initials": "dcmcsl"
+},
+"equipment-trap-pack-enhanced": {
+"full": "xianjingbao",
+"initials": "xjb"
+},
+"equipment-flechette-grenade-enhanced": {
+"full": "feibiaoshoulei",
+"initials": "fbsl"
+},
+"equipment-frag-grenade-enhanced": {
+"full": "popianshoulei",
+"initials": "ppsl"
+},
+"equipment-frost-mine-enhanced": {
+"full": "bingshuangdilei",
+"initials": "bsdl"
+},
+"equipment-hack-grenade-enhanced": {
+"full": "hairushoulei",
+"initials": "hrsl"
+},
+"equipment-heat-grenade-enhanced": {
+"full": "reliangshoulei",
+"initials": "rlsl"
+},
+"equipment-throwing-knife-enhanced": {
+"full": "feidao",
+"initials": "fd"
+},
+"equipment-vector-grenade-enhanced": {
+"full": "shiliangshoulei",
+"initials": "slsl"
+},
+"equipment-green-signal-flare-standard": {
+"full": "lvsexinhaodan",
+"initials": "lsxhd"
+},
+"implant-head-backdraft-prestige": {
+"full": "fanchong",
+"initials": "fc"
+},
+"implant-head-blindside-prestige": {
+"full": "zhizaomangdian",
+"initials": "zzmd"
+},
+"implant-head-checkmate-prestige": {
+"full": "jiangsha",
+"initials": "js"
+},
+"implant-head-counter-intel-prestige": {
+"full": "fanzhencha",
+"initials": "fzc"
+},
+"implant-head-covert-recovery-prestige": {
+"full": "yinmihuifu",
+"initials": "ymhf"
+},
+"implant-head-dynamo-prestige": {
+"full": "donglihe",
+"initials": "dlh"
+},
+"implant-head-efficient-curatives-prestige": {
+"full": "gaoxiaozhiliao",
+"initials": "gxzl"
+},
+"implant-head-energy-harvester-prestige": {
+"full": "nengliangcaiji",
+"initials": "nlcj"
+},
+"implant-head-energy-reservoir-prestige": {
+"full": "nengliangku",
+"initials": "nlk"
+},
+"implant-head-hack-n-slash-prestige": {
+"full": "jinshenhairu",
+"initials": "jshr"
+},
+"implant-head-immune-response-prestige": {
+"full": "mianyifanying",
+"initials": "myfy"
+},
+"implant-head-logic-bomb-prestige": {
+"full": "luojizhadan",
+"initials": "ljzd"
+},
+"implant-head-neural-stabilizer-prestige": {
+"full": "shenjingwendingji",
+"initials": "sjwdj"
+},
+"implant-head-ordnance-report-prestige": {
+"full": "junxiebaogao",
+"initials": "jxbg"
+},
+"implant-head-overclocked-cooling-prestige": {
+"full": "chaopinlengque",
+"initials": "cplq"
+},
+"implant-head-pinata-prestige": {
+"full": "pinata",
+"initials": "pnt"
+},
+"implant-head-tox-injectors-prestige": {
+"full": "dusuzhushe",
+"initials": "dszs"
+},
+"implant-head-volt-resistance-prestige": {
+"full": "futekangxing",
+"initials": "ftkx"
+},
+"implant-head-backdraft-superior": {
+"full": "fanchong",
+"initials": "fc"
+},
+"implant-head-blindside-superior": {
+"full": "zhizaomangdian",
+"initials": "zzmd"
+},
+"implant-head-checkmate-superior": {
+"full": "jiangsha",
+"initials": "js"
+},
+"implant-head-counter-intel-superior": {
+"full": "fanzhencha",
+"initials": "fzc"
+},
+"implant-head-covert-recovery-superior": {
+"full": "yinmihuifu",
+"initials": "ymhf"
+},
+"implant-head-dynamo-superior": {
+"full": "donglihe",
+"initials": "dlh"
+},
+"implant-head-efficient-curatives-superior": {
+"full": "gaoxiaozhiliao",
+"initials": "gxzl"
+},
+"implant-head-energy-reservoir-superior": {
+"full": "nengliangku",
+"initials": "nlk"
+},
+"implant-head-hack-n-slash-superior": {
+"full": "jinshenhairu",
+"initials": "jshr"
+},
+"implant-head-immune-response-superior": {
+"full": "mianyifanying",
+"initials": "myfy"
+},
+"implant-head-logic-bomb-superior": {
+"full": "luojizhadan",
+"initials": "ljzd"
+},
+"implant-head-neural-stabilizer-superior": {
+"full": "shenjingwendingji",
+"initials": "sjwdj"
+},
+"implant-head-ordnance-report-superior": {
+"full": "junxiebaogao",
+"initials": "jxbg"
+},
+"implant-head-overclocked-cooling-superior": {
+"full": "chaopinlengque",
+"initials": "cplq"
+},
+"implant-head-pinata-superior": {
+"full": "pinata",
+"initials": "pnt"
+},
+"implant-head-tox-injectors-superior": {
+"full": "dusuzhushe",
+"initials": "dszs"
+},
+"implant-head-volt-resistance-superior": {
+"full": "futekangxing",
+"initials": "ftkx"
+},
+"implant-head-blindside-deluxe": {
+"full": "zhizaomangdian",
+"initials": "zzmd"
+},
+"implant-head-checkmate-deluxe": {
+"full": "jiangsha",
+"initials": "js"
+},
+"implant-head-counter-intel-deluxe": {
+"full": "fanzhencha",
+"initials": "fzc"
+},
+"implant-head-covert-recovery-deluxe": {
+"full": "yinmihuifu",
+"initials": "ymhf"
+},
+"implant-head-efficient-curatives-deluxe": {
+"full": "gaoxiaozhiliao",
+"initials": "gxzl"
+},
+"implant-head-energy-reservoir-deluxe": {
+"full": "nengliangku",
+"initials": "nlk"
+},
+"implant-head-hack-n-slash-deluxe": {
+"full": "jinshenhairu",
+"initials": "jshr"
+},
+"implant-head-immune-response-deluxe": {
+"full": "mianyifanying",
+"initials": "myfy"
+},
+"implant-head-neural-stabilizer-deluxe": {
+"full": "shenjingwendingji",
+"initials": "sjwdj"
+},
+"implant-head-ordnance-report-deluxe": {
+"full": "junxiebaogao",
+"initials": "jxbg"
+},
+"implant-head-overclocked-cooling-deluxe": {
+"full": "chaopinlengque",
+"initials": "cplq"
+},
+"implant-head-pinata-deluxe": {
+"full": "pinata",
+"initials": "pnt"
+},
+"implant-head-tox-injectors-deluxe": {
+"full": "dusuzhushe",
+"initials": "dszs"
+},
+"implant-head-volt-resistance-deluxe": {
+"full": "futekangxing",
+"initials": "ftkx"
+},
+"implant-head-blindside-enhanced": {
+"full": "zhizaomangdian",
+"initials": "zzmd"
+},
+"implant-head-checkmate-enhanced": {
+"full": "jiangsha",
+"initials": "js"
+},
+"implant-head-covert-recovery-enhanced": {
+"full": "yinmihuifu",
+"initials": "ymhf"
+},
+"implant-head-energy-reservoir-enhanced": {
+"full": "nengliangku",
+"initials": "nlk"
+},
+"implant-head-immune-response-enhanced": {
+"full": "mianyifanying",
+"initials": "myfy"
+},
+"implant-head-neural-stabilizer-enhanced": {
+"full": "shenjingwendingji",
+"initials": "sjwdj"
+},
+"implant-head-ordnance-report-enhanced": {
+"full": "junxiebaogao",
+"initials": "jxbg"
+},
+"implant-head-overclocked-cooling-enhanced": {
+"full": "chaopinlengque",
+"initials": "cplq"
+},
+"implant-head-pinata-enhanced": {
+"full": "pinata",
+"initials": "pnt"
+},
+"implant-head-tox-injectors-enhanced": {
+"full": "dusuzhushe",
+"initials": "dszs"
+},
+"implant-head-volt-resistance-enhanced": {
+"full": "futekangxing",
+"initials": "ftkx"
+},
+"implant-head-blindside-standard": {
+"full": "zhizaomangdian",
+"initials": "zzmd"
+},
+"implant-head-energy-reservoir-standard": {
+"full": "nengliangku",
+"initials": "nlk"
+},
+"implant-head-neural-stabilizer-standard": {
+"full": "shenjingwendingji",
+"initials": "sjwdj"
+},
+"implant-head-ordnance-report-standard": {
+"full": "junxiebaogao",
+"initials": "jxbg"
+},
+"implant-head-overclocked-cooling-standard": {
+"full": "chaopinlengque",
+"initials": "cplq"
+},
+"implant-head-tox-injectors-standard": {
+"full": "dusuzhushe",
+"initials": "dszs"
+},
+"implant-head-volt-resistance-standard": {
+"full": "futekangxing",
+"initials": "ftkx"
+},
+"implant-torso-autonomous-emergency-kit-prestige": {
+"full": "zizhuyingjibao",
+"initials": "zzyjb"
+},
+"implant-torso-back-in-action-prestige": {
+"full": "zairushazhen",
+"initials": "zrsz"
+},
+"implant-torso-ballistic-resistance-prestige": {
+"full": "dandaokangxing",
+"initials": "ddkx"
+},
+"implant-torso-chain-reaction-prestige": {
+"full": "liansuofanying",
+"initials": "lsfy"
+},
+"implant-torso-edge-runner-prestige": {
+"full": "fengli//jixingzhe",
+"initials": "fl//jxz"
+},
+"implant-torso-enzyme-suppressants-prestige": {
+"full": "meiyizhiji",
+"initials": "myzj"
+},
+"implant-torso-escape-artist-prestige": {
+"full": "taopaoyishujia",
+"initials": "tpysj"
+},
+"implant-torso-fight-club-prestige": {
+"full": "bojijulebu",
+"initials": "bjjlb"
+},
+"implant-torso-freeloader-prestige": {
+"full": "nengliangzhuanyi",
+"initials": "nlzy"
+},
+"implant-torso-going-dark-prestige": {
+"full": "baiyiyexing",
+"initials": "byyx"
+},
+"implant-torso-herd-immunity-prestige": {
+"full": "quntimianyi",
+"initials": "qtmy"
+},
+"implant-torso-impact-ping-prestige": {
+"full": "chongjibiaoji",
+"initials": "cjbj"
+},
+"implant-torso-inoculation-kit-prestige": {
+"full": "jiezhongtaozu",
+"initials": "jztz"
+},
+"implant-torso-petty-theft-prestige": {
+"full": "shunshouqianyang",
+"initials": "ssqy"
+},
+"implant-torso-sleight-of-hand-prestige": {
+"full": "chushourudian",
+"initials": "csrd"
+},
+"implant-torso-splash-guard-prestige": {
+"full": "jianshefanghu",
+"initials": "jsfh"
+},
+"implant-torso-stolen-intel-prestige": {
+"full": "shiqieqingbao",
+"initials": "sqqb"
+},
+"implant-torso-triage-cloak-prestige": {
+"full": "jiuyuandoupeng",
+"initials": "jydp"
+},
+"implant-torso-autonomous-emergency-kit-superior": {
+"full": "zizhuyingjibao",
+"initials": "zzyjb"
+},
+"implant-torso-back-in-action-superior": {
+"full": "zairushazhen",
+"initials": "zrsz"
+},
+"implant-torso-ballistic-resistance-superior": {
+"full": "dandaokangxing",
+"initials": "ddkx"
+},
+"implant-torso-chain-reaction-superior": {
+"full": "liansuofanying",
+"initials": "lsfy"
+},
+"implant-torso-edge-runner-superior": {
+"full": "fengli//jixingzhe",
+"initials": "fl//jxz"
+},
+"implant-torso-enzyme-suppressants-superior": {
+"full": "meiyizhiji",
+"initials": "myzj"
+},
+"implant-torso-escape-artist-superior": {
+"full": "taopaoyishujia",
+"initials": "tpysj"
+},
+"implant-torso-fight-club-superior": {
+"full": "bojijulebu",
+"initials": "bjjlb"
+},
+"implant-torso-freeloader-superior": {
+"full": "nengliangzhuanyi",
+"initials": "nlzy"
+},
+"implant-torso-going-dark-superior": {
+"full": "baiyiyexing",
+"initials": "byyx"
+},
+"implant-torso-herd-immunity-superior": {
+"full": "quntimianyi",
+"initials": "qtmy"
+},
+"implant-torso-impact-ping-superior": {
+"full": "chongjibiaoji",
+"initials": "cjbj"
+},
+"implant-torso-inoculation-kit-superior": {
+"full": "jiezhongtaozu",
+"initials": "jztz"
+},
+"implant-torso-petty-theft-superior": {
+"full": "shunshouqianyang",
+"initials": "ssqy"
+},
+"implant-torso-sleight-of-hand-superior": {
+"full": "chushourudian",
+"initials": "csrd"
+},
+"implant-torso-splash-guard-superior": {
+"full": "jianshefanghu",
+"initials": "jsfh"
+},
+"implant-torso-stolen-intel-superior": {
+"full": "shiqieqingbao",
+"initials": "sqqb"
+},
+"implant-torso-triage-cloak-superior": {
+"full": "jiuyuandoupeng",
+"initials": "jydp"
+},
+"implant-torso-back-in-action-deluxe": {
+"full": "zairushazhen",
+"initials": "zrsz"
+},
+"implant-torso-ballistic-resistance-deluxe": {
+"full": "dandaokangxing",
+"initials": "ddkx"
+},
+"implant-torso-edge-runner-deluxe": {
+"full": "fengli//jixingzhe",
+"initials": "fl//jxz"
+},
+"implant-torso-enzyme-suppressants-deluxe": {
+"full": "meiyizhiji",
+"initials": "myzj"
+},
+"implant-torso-escape-artist-deluxe": {
+"full": "taopaoyishujia",
+"initials": "tpysj"
+},
+"implant-torso-fight-club-deluxe": {
+"full": "bojijulebu",
+"initials": "bjjlb"
+},
+"implant-torso-freeloader-deluxe": {
+"full": "nengliangzhuanyi",
+"initials": "nlzy"
+},
+"implant-torso-herd-immunity-deluxe": {
+"full": "quntimianyi",
+"initials": "qtmy"
+},
+"implant-torso-impact-ping-deluxe": {
+"full": "chongjibiaoji",
+"initials": "cjbj"
+},
+"implant-torso-petty-theft-deluxe": {
+"full": "shunshouqianyang",
+"initials": "ssqy"
+},
+"implant-torso-sleight-of-hand-deluxe": {
+"full": "chushourudian",
+"initials": "csrd"
+},
+"implant-torso-splash-guard-deluxe": {
+"full": "jianshefanghu",
+"initials": "jsfh"
+},
+"implant-torso-stolen-intel-deluxe": {
+"full": "shiqieqingbao",
+"initials": "sqqb"
+},
+"implant-torso-back-in-action-enhanced": {
+"full": "zairushazhen",
+"initials": "zrsz"
+},
+"implant-torso-ballistic-resistance-enhanced": {
+"full": "dandaokangxing",
+"initials": "ddkx"
+},
+"implant-torso-edge-runner-enhanced": {
+"full": "fengli//jixingzhe",
+"initials": "fl//jxz"
+},
+"implant-torso-enzyme-suppressants-enhanced": {
+"full": "meiyizhiji",
+"initials": "myzj"
+},
+"implant-torso-escape-artist-enhanced": {
+"full": "taopaoyishujia",
+"initials": "tpysj"
+},
+"implant-torso-fight-club-enhanced": {
+"full": "bojijulebu",
+"initials": "bjjlb"
+},
+"implant-torso-freeloader-enhanced": {
+"full": "nengliangzhuanyi",
+"initials": "nlzy"
+},
+"implant-torso-herd-immunity-enhanced": {
+"full": "quntimianyi",
+"initials": "qtmy"
+},
+"implant-torso-petty-theft-enhanced": {
+"full": "shunshouqianyang",
+"initials": "ssqy"
+},
+"implant-torso-sleight-of-hand-enhanced": {
+"full": "chushourudian",
+"initials": "csrd"
+},
+"implant-torso-splash-guard-enhanced": {
+"full": "jianshefanghu",
+"initials": "jsfh"
+},
+"implant-torso-stolen-intel-enhanced": {
+"full": "shiqieqingbao",
+"initials": "sqqb"
+},
+"implant-torso-back-in-action-standard": {
+"full": "zairushazhen",
+"initials": "zrsz"
+},
+"implant-torso-herd-immunity-standard": {
+"full": "quntimianyi",
+"initials": "qtmy"
+},
+"implant-torso-petty-theft-standard": {
+"full": "shunshouqianyang",
+"initials": "ssqy"
+},
+"implant-torso-sleight-of-hand-standard": {
+"full": "chushourudian",
+"initials": "csrd"
+},
+"implant-torso-splash-guard-standard": {
+"full": "jianshefanghu",
+"initials": "jsfh"
+},
+"implant-torso-stolen-intel-standard": {
+"full": "shiqieqingbao",
+"initials": "sqqb"
+},
+"implant-leg-adrenal-converter-prestige": {
+"full": "shenshangxianzhuanhuanqi",
+"initials": "ssxzhq"
+},
+"implant-leg-balancing-act-prestige": {
+"full": "quanhengzhidao",
+"initials": "qhzd"
+},
+"implant-leg-divebomb-prestige": {
+"full": "fuchonghongzha",
+"initials": "fchz"
+},
+"implant-leg-duck-and-cover-prestige": {
+"full": "wodaoyanhu",
+"initials": "wdyh"
+},
+"implant-leg-evasive-maneuvers-prestige": {
+"full": "jidongguibi",
+"initials": "jdgb"
+},
+"implant-leg-explosive-and-melee-resistance-prestige": {
+"full": "baozhahejinzhankangxing",
+"initials": "bzhjzkx"
+},
+"implant-leg-fast-twitch-fiber-prestige": {
+"full": "kuaijixianwei",
+"initials": "kjxw"
+},
+"implant-leg-frenzy-matrix-prestige": {
+"full": "kuangrejuzhen",
+"initials": "krjz"
+},
+"implant-leg-lucky-looter-prestige": {
+"full": "xingyunlveduozhe",
+"initials": "xyldz"
+},
+"implant-leg-overdrive-prestige": {
+"full": "chaosu",
+"initials": "cs"
+},
+"implant-leg-panic-response-prestige": {
+"full": "konghuangfanying",
+"initials": "khfy"
+},
+"implant-leg-parting-gift-prestige": {
+"full": "libiezengli",
+"initials": "lbzl"
+},
+"implant-leg-reactive-holster-prestige": {
+"full": "fanyingqiangtao",
+"initials": "fyqt"
+},
+"implant-leg-risk-reward-prestige": {
+"full": "fengxianyuhuibao",
+"initials": "fxyhb"
+},
+"implant-leg-second-wind-prestige": {
+"full": "zhongzhenfengfan",
+"initials": "zzff"
+},
+"implant-leg-the-first-law-prestige": {
+"full": "diyidinglv",
+"initials": "dydl"
+},
+"implant-leg-thermal-sinks-prestige": {
+"full": "renengxishou",
+"initials": "rnxs"
+},
+"implant-leg-trailblazer-kit-prestige": {
+"full": "kaituozhetaozu",
+"initials": "ktztz"
+},
+"implant-leg-adrenal-converter-superior": {
+"full": "shenshangxianzhuanhuanqi",
+"initials": "ssxzhq"
+},
+"implant-leg-balancing-act-superior": {
+"full": "quanhengzhidao",
+"initials": "qhzd"
+},
+"implant-leg-divebomb-superior": {
+"full": "fuchonghongzha",
+"initials": "fchz"
+},
+"implant-leg-duck-and-cover-superior": {
+"full": "wodaoyanhu",
+"initials": "wdyh"
+},
+"implant-leg-evasive-maneuvers-superior": {
+"full": "jidongguibi",
+"initials": "jdgb"
+},
+"implant-leg-explosive-and-melee-resistance-superior": {
+"full": "baozhahejinzhankangxing",
+"initials": "bzhjzkx"
+},
+"implant-leg-fast-twitch-fiber-superior": {
+"full": "kuaijixianwei",
+"initials": "kjxw"
+},
+"implant-leg-frenzy-matrix-superior": {
+"full": "kuangrejuzhen",
+"initials": "krjz"
+},
+"implant-leg-lucky-looter-superior": {
+"full": "xingyunlveduozhe",
+"initials": "xyldz"
+},
+"implant-leg-overdrive-superior": {
+"full": "chaosu",
+"initials": "cs"
+},
+"implant-leg-panic-response-superior": {
+"full": "konghuangfanying",
+"initials": "khfy"
+},
+"implant-leg-parting-gift-superior": {
+"full": "libiezengli",
+"initials": "lbzl"
+},
+"implant-leg-reactive-holster-superior": {
+"full": "fanyingqiangtao",
+"initials": "fyqt"
+},
+"implant-leg-risk-reward-superior": {
+"full": "fengxianyuhuibao",
+"initials": "fxyhb"
+},
+"implant-leg-second-wind-superior": {
+"full": "zhongzhenfengfan",
+"initials": "zzff"
+},
+"implant-leg-the-first-law-superior": {
+"full": "diyidinglv",
+"initials": "dydl"
+},
+"implant-leg-thermal-sinks-superior": {
+"full": "renengxishou",
+"initials": "rnxs"
+},
+"implant-leg-trailblazer-kit-superior": {
+"full": "kaituozhetaozu",
+"initials": "ktztz"
+},
+"implant-leg-adrenal-converter-deluxe": {
+"full": "shenshangxianzhuanhuanqi",
+"initials": "ssxzhq"
+},
+"implant-leg-balancing-act-deluxe": {
+"full": "quanhengzhidao",
+"initials": "qhzd"
+},
+"implant-leg-divebomb-deluxe": {
+"full": "fuchonghongzha",
+"initials": "fchz"
+},
+"implant-leg-duck-and-cover-deluxe": {
+"full": "wodaoyanhu",
+"initials": "wdyh"
+},
+"implant-leg-evasive-maneuvers-deluxe": {
+"full": "jidongguibi",
+"initials": "jdgb"
+},
+"implant-leg-explosive-and-melee-resistance-deluxe": {
+"full": "baozhahejinzhankangxing",
+"initials": "bzhjzkx"
+},
+"implant-leg-fast-twitch-fiber-deluxe": {
+"full": "kuaijixianwei",
+"initials": "kjxw"
+},
+"implant-leg-frenzy-matrix-deluxe": {
+"full": "kuangrejuzhen",
+"initials": "krjz"
+},
+"implant-leg-lucky-looter-deluxe": {
+"full": "xingyunlveduozhe",
+"initials": "xyldz"
+},
+"implant-leg-overdrive-deluxe": {
+"full": "chaosu",
+"initials": "cs"
+},
+"implant-leg-panic-response-deluxe": {
+"full": "konghuangfanying",
+"initials": "khfy"
+},
+"implant-leg-parting-gift-deluxe": {
+"full": "libiezengli",
+"initials": "lbzl"
+},
+"implant-leg-risk-reward-deluxe": {
+"full": "fengxianyuhuibao",
+"initials": "fxyhb"
+},
+"implant-leg-second-wind-deluxe": {
+"full": "zhongzhenfengfan",
+"initials": "zzff"
+},
+"implant-leg-the-first-law-deluxe": {
+"full": "diyidinglv",
+"initials": "dydl"
+},
+"implant-leg-thermal-sinks-deluxe": {
+"full": "renengxishou",
+"initials": "rnxs"
+},
+"implant-leg-adrenal-converter-enhanced": {
+"full": "shenshangxianzhuanhuanqi",
+"initials": "ssxzhq"
+},
+"implant-leg-balancing-act-enhanced": {
+"full": "quanhengzhidao",
+"initials": "qhzd"
+},
+"implant-leg-divebomb-enhanced": {
+"full": "fuchonghongzha",
+"initials": "fchz"
+},
+"implant-leg-duck-and-cover-enhanced": {
+"full": "wodaoyanhu",
+"initials": "wdyh"
+},
+"implant-leg-evasive-maneuvers-enhanced": {
+"full": "jidongguibi",
+"initials": "jdgb"
+},
+"implant-leg-explosive-and-melee-resistance-enhanced": {
+"full": "baozhahejinzhankangxing",
+"initials": "bzhjzkx"
+},
+"implant-leg-fast-twitch-fiber-enhanced": {
+"full": "kuaijixianwei",
+"initials": "kjxw"
+},
+"implant-leg-panic-response-enhanced": {
+"full": "konghuangfanying",
+"initials": "khfy"
+},
+"implant-leg-parting-gift-enhanced": {
+"full": "libiezengli",
+"initials": "lbzl"
+},
+"implant-leg-risk-reward-enhanced": {
+"full": "fengxianyuhuibao",
+"initials": "fxyhb"
+},
+"implant-leg-second-wind-enhanced": {
+"full": "zhongzhenfengfan",
+"initials": "zzff"
+},
+"implant-leg-adrenal-converter-standard": {
+"full": "shenshangxianzhuanhuanqi",
+"initials": "ssxzhq"
+},
+"implant-leg-balancing-act-standard": {
+"full": "quanhengzhidao",
+"initials": "qhzd"
+},
+"implant-leg-explosive-and-melee-resistance-standard": {
+"full": "baozhahejinzhankangxing",
+"initials": "bzhjzkx"
+},
+"implant-leg-fast-twitch-fiber-standard": {
+"full": "kuaijixianwei",
+"initials": "kjxw"
+},
+"implant-leg-panic-response-standard": {
+"full": "konghuangfanying",
+"initials": "khfy"
+},
+"shield-reinforced-shields-v2-prestige": {
+"full": "jiaguhudunv2",
+"initials": "jghdv2"
+},
+"shield-spectre-armor-prestige": {
+"full": "youlinghujia",
+"initials": "ylhj"
+},
+"shield-protector-v3-superior": {
+"full": "baohuzhev3",
+"initials": "bhzv3"
+},
+"shield-protector-v2-deluxe": {
+"full": "baohuzhev2",
+"initials": "bhzv2"
+},
+"shield-reinforced-shields-v1-enhanced": {
+"full": "jiaguhudunv1",
+"initials": "jghdv1"
+},
+"weapon_mod-flechette-split-action-prestige": {
+"full": "biaodanliebian",
+"initials": "bdlb"
+},
+"weapon_mod-ghost-muzzle-prestige": {
+"full": "youlingqiangkou",
+"initials": "ylqk"
+},
+"weapon_mod-lockout-muzzle-brake-prestige": {
+"full": "suodingshiqiangkouzhituiqi",
+"initials": "sdsqkztq"
+},
+"weapon_mod-mips-slug-converter-prestige": {
+"full": "mipszidanzhuanhuanqi",
+"initials": "mipszdzhq"
+},
+"weapon_mod-outland-suppressor-prestige": {
+"full": "bianjieyizhiqi",
+"initials": "bjyzq"
+},
+"weapon_mod-overcharge-lens-prestige": {
+"full": "guochongjingpian",
+"initials": "gcjp"
+},
+"weapon_mod-sonar-shot-prestige": {
+"full": "shengnasheji",
+"initials": "snsj"
+},
+"weapon_mod-triple-barrel-prestige": {
+"full": "sanlianqiangguan",
+"initials": "slqg"
+},
+"weapon_mod-accu-point-barrel-superior": {
+"full": "jingmiaoqiangguan",
+"initials": "jmqg"
+},
+"weapon_mod-accu-point-dampener-superior": {
+"full": "jingmiaozuniqi",
+"initials": "jmznq"
+},
+"weapon_mod-farshot-barrel-superior": {
+"full": "yuansheqiangguan",
+"initials": "ysqg"
+},
+"weapon_mod-hi-focus-dampener-superior": {
+"full": "gaojingjujiaozuniqi",
+"initials": "gjjjznq"
+},
+"weapon_mod-hipshot-dampener-superior": {
+"full": "yaoshezuniqi",
+"initials": "ysznq"
+},
+"weapon_mod-impulse-break-superior": {
+"full": "maichongzhituiqi",
+"initials": "mcztq"
+},
+"weapon_mod-ironhold-barrel-superior": {
+"full": "tieguqiangguan",
+"initials": "tgqg"
+},
+"weapon_mod-ironhold-choke-superior": {
+"full": "tiegushoushuqi",
+"initials": "tgssq"
+},
+"weapon_mod-long-range-barrel-superior": {
+"full": "yuanchengqiangguan",
+"initials": "ycqg"
+},
+"weapon_mod-nano-suppressor-superior": {
+"full": "namiyizhiqi",
+"initials": "nmyzq"
+},
+"weapon_mod-pinpoint-barrel-superior": {
+"full": "jingqueqiangguan",
+"initials": "jqqg"
+},
+"weapon_mod-precision-barrel-superior": {
+"full": "jingmiqiangguan",
+"initials": "jmqg"
+},
+"weapon_mod-precision-choke-superior": {
+"full": "jingmishoushuqi",
+"initials": "jmssq"
+},
+"weapon_mod-quickfire-barrel-superior": {
+"full": "susheqiangguan",
+"initials": "ssqg"
+},
+"weapon_mod-rocksteady-barrel-superior": {
+"full": "qiangguqiangguan",
+"initials": "qgqg"
+},
+"weapon_mod-stabilizing-barrel-superior": {
+"full": "wendingqiangguan",
+"initials": "wdqg"
+},
+"weapon_mod-steady-barrel-superior": {
+"full": "wenguqiangguan",
+"initials": "wgqg"
+},
+"weapon_mod-suppression-dampener-superior": {
+"full": "yizhizuniqi",
+"initials": "yzznq"
+},
+"weapon_mod-tru-shot-barrel-superior": {
+"full": "zhenshiqiangguan",
+"initials": "zsqg"
+},
+"weapon_mod-weighted-barrel-superior": {
+"full": "peizhongqiangguan",
+"initials": "pzqg"
+},
+"weapon_mod-accu-point-barrel-deluxe": {
+"full": "jingmiaoqiangguan",
+"initials": "jmqg"
+},
+"weapon_mod-accu-point-dampener-deluxe": {
+"full": "jingmiaozuniqi",
+"initials": "jmznq"
+},
+"weapon_mod-farshot-barrel-deluxe": {
+"full": "yuansheqiangguan",
+"initials": "ysqg"
+},
+"weapon_mod-hi-focus-dampener-deluxe": {
+"full": "gaojingjujiaozuniqi",
+"initials": "gjjjznq"
+},
+"weapon_mod-hipshot-dampener-deluxe": {
+"full": "yaoshezuniqi",
+"initials": "ysznq"
+},
+"weapon_mod-impulse-break-deluxe": {
+"full": "maichongzhituiqi",
+"initials": "mcztq"
+},
+"weapon_mod-ironhold-barrel-deluxe": {
+"full": "tieguqiangguan",
+"initials": "tgqg"
+},
+"weapon_mod-ironhold-choke-deluxe": {
+"full": "tiegushoushuqi",
+"initials": "tgssq"
+},
+"weapon_mod-long-range-barrel-deluxe": {
+"full": "yuanchengqiangguan",
+"initials": "ycqg"
+},
+"weapon_mod-nano-suppressor-deluxe": {
+"full": "namiyizhiqi",
+"initials": "nmyzq"
+},
+"weapon_mod-pinpoint-barrel-deluxe": {
+"full": "jingqueqiangguan",
+"initials": "jqqg"
+},
+"weapon_mod-precision-barrel-deluxe": {
+"full": "jingmiqiangguan",
+"initials": "jmqg"
+},
+"weapon_mod-precision-choke-deluxe": {
+"full": "jingmishoushuqi",
+"initials": "jmssq"
+},
+"weapon_mod-quickfire-barrel-deluxe": {
+"full": "susheqiangguan",
+"initials": "ssqg"
+},
+"weapon_mod-rocksteady-barrel-deluxe": {
+"full": "qiangguqiangguan",
+"initials": "qgqg"
+},
+"weapon_mod-stabilizing-barrel-deluxe": {
+"full": "wendingqiangguan",
+"initials": "wdqg"
+},
+"weapon_mod-steady-barrel-deluxe": {
+"full": "wenguqiangguan",
+"initials": "wgqg"
+},
+"weapon_mod-suppression-dampener-deluxe": {
+"full": "yizhizuniqi",
+"initials": "yzznq"
+},
+"weapon_mod-tru-shot-barrel-deluxe": {
+"full": "zhenshiqiangguan",
+"initials": "zsqg"
+},
+"weapon_mod-weighted-barrel-deluxe": {
+"full": "peizhongqiangguan",
+"initials": "pzqg"
+},
+"weapon_mod-accu-point-barrel-enhanced": {
+"full": "jingmiaoqiangguan",
+"initials": "jmqg"
+},
+"weapon_mod-accu-point-dampener-enhanced": {
+"full": "jingmiaozuniqi",
+"initials": "jmznq"
+},
+"weapon_mod-farshot-barrel-enhanced": {
+"full": "yuansheqiangguan",
+"initials": "ysqg"
+},
+"weapon_mod-hi-focus-dampener-enhanced": {
+"full": "gaojingjujiaozuniqi",
+"initials": "gjjjznq"
+},
+"weapon_mod-hipshot-dampener-enhanced": {
+"full": "yaoshezuniqi",
+"initials": "ysznq"
+},
+"weapon_mod-impulse-break-enhanced": {
+"full": "maichongzhituiqi",
+"initials": "mcztq"
+},
+"weapon_mod-ironhold-barrel-enhanced": {
+"full": "tieguqiangguan",
+"initials": "tgqg"
+},
+"weapon_mod-ironhold-choke-enhanced": {
+"full": "tiegushoushuqi",
+"initials": "tgssq"
+},
+"weapon_mod-long-range-barrel-enhanced": {
+"full": "yuanchengqiangguan",
+"initials": "ycqg"
+},
+"weapon_mod-nano-suppressor-enhanced": {
+"full": "namiyizhiqi",
+"initials": "nmyzq"
+},
+"weapon_mod-pinpoint-barrel-enhanced": {
+"full": "jingqueqiangguan",
+"initials": "jqqg"
+},
+"weapon_mod-precision-barrel-enhanced": {
+"full": "jingmiqiangguan",
+"initials": "jmqg"
+},
+"weapon_mod-precision-choke-enhanced": {
+"full": "jingmishoushuqi",
+"initials": "jmssq"
+},
+"weapon_mod-quickfire-barrel-enhanced": {
+"full": "susheqiangguan",
+"initials": "ssqg"
+},
+"weapon_mod-rocksteady-barrel-enhanced": {
+"full": "qiangguqiangguan",
+"initials": "qgqg"
+},
+"weapon_mod-stabilizing-barrel-enhanced": {
+"full": "wendingqiangguan",
+"initials": "wdqg"
+},
+"weapon_mod-steady-barrel-enhanced": {
+"full": "wenguqiangguan",
+"initials": "wgqg"
+},
+"weapon_mod-suppression-dampener-enhanced": {
+"full": "yizhizuniqi",
+"initials": "yzznq"
+},
+"weapon_mod-tru-shot-barrel-enhanced": {
+"full": "zhenshiqiangguan",
+"initials": "zsqg"
+},
+"weapon_mod-weighted-barrel-enhanced": {
+"full": "peizhongqiangguan",
+"initials": "pzqg"
+},
+"weapon_mod-alternating-current-superior": {
+"full": "jiaoliudian",
+"initials": "jld"
+},
+"weapon_mod-blue-blood-superior": {
+"full": "lanxue",
+"initials": "lx"
+},
+"weapon_mod-brain-freeze-superior": {
+"full": "siweidongjie",
+"initials": "swdj"
+},
+"weapon_mod-circuit-tracers-superior": {
+"full": "dianluzhuizongqi",
+"initials": "dlzzq"
+},
+"weapon_mod-ego-challenge-superior": {
+"full": "ziwotiaozhan",
+"initials": "zwtz"
+},
+"weapon_mod-hurricane-superior": {
+"full": "jufeng",
+"initials": "jf"
+},
+"weapon_mod-mini-jammer-superior": {
+"full": "miniganraoqi",
+"initials": "mngrq"
+},
+"weapon_mod-nervous-energy-superior": {
+"full": "shenjingnengliang",
+"initials": "sjnl"
+},
+"weapon_mod-pocket-change-superior": {
+"full": "candanhuishou",
+"initials": "cdhs"
+},
+"weapon_mod-punishment-superior": {
+"full": "chengjie",
+"initials": "cj"
+},
+"weapon_mod-reckless-behavior-superior": {
+"full": "lumangxingdong",
+"initials": "lmxd"
+},
+"weapon_mod-reverse-card-superior": {
+"full": "fanzhuanka",
+"initials": "fzk"
+},
+"weapon_mod-see-ya-superior": {
+"full": "gaobie",
+"initials": "gb"
+},
+"weapon_mod-stack-overflow-superior": {
+"full": "duidieyichu",
+"initials": "ddyc"
+},
+"weapon_mod-tactical-scrape-superior": {
+"full": "zhanshuguaca",
+"initials": "zsgc"
+},
+"weapon_mod-testament-superior": {
+"full": "shengyue",
+"initials": "sy"
+},
+"weapon_mod-the-hourglass-superior": {
+"full": "shalou",
+"initials": "sl"
+},
+"weapon_mod-toxic-replicator-superior": {
+"full": "dusufuzhiqi",
+"initials": "dsfzq"
+},
+"weapon_mod-afterburner-deluxe": {
+"full": "houranqi",
+"initials": "hrq"
+},
+"weapon_mod-bits-per-second-deluxe": {
+"full": "qukuaijiezou",
+"initials": "qkjz"
+},
+"weapon_mod-bushwhack-deluxe": {
+"full": "maoyaofuji",
+"initials": "myfj"
+},
+"weapon_mod-clarity-deluxe": {
+"full": "qingxi",
+"initials": "qx"
+},
+"weapon_mod-common-enemy-deluxe": {
+"full": "gongtongdiren",
+"initials": "gtdr"
+},
+"weapon_mod-exit-buddy-deluxe": {
+"full": "chelihuoban",
+"initials": "clhb"
+},
+"weapon_mod-hacker-surge-deluxe": {
+"full": "heikenengyong",
+"initials": "hkny"
+},
+"weapon_mod-last-resort-deluxe": {
+"full": "zhongjishouduan",
+"initials": "zjsd"
+},
+"weapon_mod-opportunist-deluxe": {
+"full": "jihuizhuyi",
+"initials": "jhzy"
+},
+"weapon_mod-refocuser-deluxe": {
+"full": "chongxinjujiao",
+"initials": "cxjj"
+},
+"weapon_mod-rocket-start-deluxe": {
+"full": "chaosuqidong",
+"initials": "csqd"
+},
+"weapon_mod-scrapyard-deluxe": {
+"full": "feiliaochang",
+"initials": "flc"
+},
+"weapon_mod-self-sharpening-deluxe": {
+"full": "zirui",
+"initials": "zr"
+},
+"weapon_mod-slip-protocol-deluxe": {
+"full": "xingdongxieyi",
+"initials": "xdxy"
+},
+"weapon_mod-sucker-punch-deluxe": {
+"full": "shuaikequan",
+"initials": "skq"
+},
+"weapon_mod-torch-bug-deluxe": {
+"full": "zhaomingchong",
+"initials": "zmc"
+},
+"weapon_mod-trigger-discipline-deluxe": {
+"full": "banjijilv",
+"initials": "bjjl"
+},
+"weapon_mod-alarmist-enhanced": {
+"full": "jingbaozhuyizhe",
+"initials": "jbzyz"
+},
+"weapon_mod-battle-runner-enhanced": {
+"full": "zhandoujixingzhe",
+"initials": "zdjxz"
+},
+"weapon_mod-buffer-overflow-enhanced": {
+"full": "huancunyichu",
+"initials": "hcyc"
+},
+"weapon_mod-chaos-theory-enhanced": {
+"full": "hundunlilun",
+"initials": "hdll"
+},
+"weapon_mod-cloudborn-enhanced": {
+"full": "yunyi",
+"initials": "yy"
+},
+"weapon_mod-cycling-strike-enhanced": {
+"full": "xunhuandaji",
+"initials": "xhdj"
+},
+"weapon_mod-entomologist-enhanced": {
+"full": "kunchongxuejia",
+"initials": "kcxj"
+},
+"weapon_mod-exterminator-enhanced": {
+"full": "miejuezhe",
+"initials": "mjz"
+},
+"weapon_mod-eyes-on-fire-enhanced": {
+"full": "huoyanjinjing",
+"initials": "hyjj"
+},
+"weapon_mod-ghillie-suit-enhanced": {
+"full": "jilifu",
+"initials": "jlf"
+},
+"weapon_mod-insurrection-enhanced": {
+"full": "panluan",
+"initials": "pl"
+},
+"weapon_mod-keyboard-warrior-enhanced": {
+"full": "jianpanzhanshi",
+"initials": "jpzs"
+},
+"weapon_mod-ornithologist-enhanced": {
+"full": "niaoleixuejia",
+"initials": "nlxj"
+},
+"weapon_mod-secret-compartment-enhanced": {
+"full": "mimigejian",
+"initials": "mmgj"
+},
+"weapon_mod-swarm-directive-enhanced": {
+"full": "quntizhiling",
+"initials": "qtzl"
+},
+"weapon_mod-trick-reload-enhanced": {
+"full": "jiqiaotianzhuang",
+"initials": "jqtz"
+},
+"weapon_mod-urgent-care-enhanced": {
+"full": "jinjihuli",
+"initials": "jjhl"
+},
+"weapon_mod-background-process-standard": {
+"full": "houtaijincheng",
+"initials": "htjc"
+},
+"weapon_mod-endless-runner-standard": {
+"full": "wujinjixingzhe",
+"initials": "wjjxz"
+},
+"weapon_mod-five-finger-discount-standard": {
+"full": "shunshouqianyang",
+"initials": "ssqy"
+},
+"weapon_mod-heat-sink-standard": {
+"full": "sanreqi",
+"initials": "srq"
+},
+"weapon_mod-insurance-plan-standard": {
+"full": "baoxianjihua",
+"initials": "bxjh"
+},
+"weapon_mod-optimal-prime-standard": {
+"full": "zuiyouzhudao",
+"initials": "zyzd"
+},
+"weapon_mod-overclocked-generator-prestige": {
+"full": "chaopinfadianji",
+"initials": "cpfdj"
+},
+"weapon_mod-null-grav-generator-superior": {
+"full": "lingzhonglifadianji",
+"initials": "lzlfdj"
+},
+"weapon_mod-stabilizing-generator-superior": {
+"full": "wendingfadianji",
+"initials": "wdfdj"
+},
+"weapon_mod-tuned-generator-superior": {
+"full": "tiaoxiefadianji",
+"initials": "txfdj"
+},
+"weapon_mod-turbo-generator-superior": {
+"full": "wolunfadianji",
+"initials": "wlfdj"
+},
+"weapon_mod-null-grav-generator-deluxe": {
+"full": "lingzhonglifadianji",
+"initials": "lzlfdj"
+},
+"weapon_mod-stabilizing-generator-deluxe": {
+"full": "wendingfadianji",
+"initials": "wdfdj"
+},
+"weapon_mod-tuned-generator-deluxe": {
+"full": "tiaoxiefadianji",
+"initials": "txfdj"
+},
+"weapon_mod-turbo-generator-deluxe": {
+"full": "wolunfadianji",
+"initials": "wlfdj"
+},
+"weapon_mod-null-grav-generator-enhanced": {
+"full": "lingzhonglifadianji",
+"initials": "lzlfdj"
+},
+"weapon_mod-stabilizing-generator-enhanced": {
+"full": "wendingfadianji",
+"initials": "wdfdj"
+},
+"weapon_mod-tuned-generator-enhanced": {
+"full": "tiaoxiefadianji",
+"initials": "txfdj"
+},
+"weapon_mod-turbo-generator-enhanced": {
+"full": "wolunfadianji",
+"initials": "wlfdj"
+},
+"weapon_mod-full-auto-selector-prestige": {
+"full": "quanzidongqiehuanqi",
+"initials": "qzdqhq"
+},
+"weapon_mod-combat-grip-superior": {
+"full": "zhandouwoba",
+"initials": "zdwb"
+},
+"weapon_mod-guarded-grip-superior": {
+"full": "fanghuwoba",
+"initials": "fhwb"
+},
+"weapon_mod-hipshot-grip-superior": {
+"full": "yaoshewoba",
+"initials": "yswb"
+},
+"weapon_mod-quickdraw-grip-superior": {
+"full": "kuaibawoba",
+"initials": "kbwb"
+},
+"weapon_mod-snapshot-grip-superior": {
+"full": "sushewoba",
+"initials": "sswb"
+},
+"weapon_mod-speed-scout-grip-superior": {
+"full": "xunjiezhenchawoba",
+"initials": "xjzcwb"
+},
+"weapon_mod-sturdy-brace-grip-superior": {
+"full": "jianguzhijiawoba",
+"initials": "jgzjwb"
+},
+"weapon_mod-vigilant-grip-superior": {
+"full": "jingjiewoba",
+"initials": "jjwb"
+},
+"weapon_mod-combat-grip-deluxe": {
+"full": "zhandouwoba",
+"initials": "zdwb"
+},
+"weapon_mod-guarded-grip-deluxe": {
+"full": "fanghuwoba",
+"initials": "fhwb"
+},
+"weapon_mod-hipshot-grip-deluxe": {
+"full": "yaoshewoba",
+"initials": "yswb"
+},
+"weapon_mod-quickdraw-grip-deluxe": {
+"full": "kuaibawoba",
+"initials": "kbwb"
+},
+"weapon_mod-snapshot-grip-deluxe": {
+"full": "sushewoba",
+"initials": "sswb"
+},
+"weapon_mod-speed-scout-grip-deluxe": {
+"full": "xunjiezhenchawoba",
+"initials": "xjzcwb"
+},
+"weapon_mod-sturdy-brace-grip-deluxe": {
+"full": "jianguzhijiawoba",
+"initials": "jgzjwb"
+},
+"weapon_mod-vigilant-grip-deluxe": {
+"full": "jingjiewoba",
+"initials": "jjwb"
+},
+"weapon_mod-combat-grip-enhanced": {
+"full": "zhandouwoba",
+"initials": "zdwb"
+},
+"weapon_mod-guarded-grip-enhanced": {
+"full": "fanghuwoba",
+"initials": "fhwb"
+},
+"weapon_mod-hipshot-grip-enhanced": {
+"full": "yaoshewoba",
+"initials": "yswb"
+},
+"weapon_mod-quickdraw-grip-enhanced": {
+"full": "kuaibawoba",
+"initials": "kbwb"
+},
+"weapon_mod-snapshot-grip-enhanced": {
+"full": "sushewoba",
+"initials": "sswb"
+},
+"weapon_mod-speed-scout-grip-enhanced": {
+"full": "xunjiezhenchawoba",
+"initials": "xjzcwb"
+},
+"weapon_mod-sturdy-brace-grip-enhanced": {
+"full": "jianguzhijiawoba",
+"initials": "jgzjwb"
+},
+"weapon_mod-vigilant-grip-enhanced": {
+"full": "jingjiewoba",
+"initials": "jjwb"
+},
+"weapon_mod-adaptive-mag-prestige": {
+"full": "zishiyingdanxia",
+"initials": "zsydx"
+},
+"weapon_mod-adrenal-feedback-rounds-prestige": {
+"full": "shenshangxianfankuizidan",
+"initials": "ssxfkzd"
+},
+"weapon_mod-flechette-drum-prestige": {
+"full": "biaodanguxia",
+"initials": "bdgx"
+},
+"weapon_mod-impact-shockwave-prestige": {
+"full": "chongjibaopo",
+"initials": "cjbp"
+},
+"weapon_mod-infinity-belt-prestige": {
+"full": "wuxiandanlian",
+"initials": "wxdl"
+},
+"weapon_mod-interval-mag-prestige": {
+"full": "jiangedanxia",
+"initials": "jgdx"
+},
+"weapon_mod-kingmaker-mag-prestige": {
+"full": "yongwangzhedanxia",
+"initials": "ywzdx"
+},
+"weapon_mod-outlaw-legacy-prestige": {
+"full": "bufachuancheng",
+"initials": "bfcc"
+},
+"weapon_mod-overclocked-delimiter-prestige": {
+"full": "chaopinxiandingqi",
+"initials": "cpxdq"
+},
+"weapon_mod-ram-page-mag-prestige": {
+"full": "baozhuandanxia",
+"initials": "bzdx"
+},
+"weapon_mod-rodeo-mag-prestige": {
+"full": "baozoudanxia",
+"initials": "bzdx"
+},
+"weapon_mod-stopping-mag-prestige": {
+"full": "yazhidanxia",
+"initials": "yzdx"
+},
+"weapon_mod-thermal-surge-battery-prestige": {
+"full": "renengjiyongdianchi",
+"initials": "rnjydc"
+},
+"weapon_mod-air-cooled-chamber-superior": {
+"full": "fenglengdantang",
+"initials": "fldt"
+},
+"weapon_mod-balanced-belt-superior": {
+"full": "pinghengdanlian",
+"initials": "phdl"
+},
+"weapon_mod-balanced-mag-superior": {
+"full": "pinghengdanxia",
+"initials": "phdx"
+},
+"weapon_mod-balanced-payload-superior": {
+"full": "pinghengdantou",
+"initials": "phdt"
+},
+"weapon_mod-bfm-superior": {
+"full": "dandaoqiangxiedanxia",
+"initials": "ddqxdx"
+},
+"weapon_mod-cloudfeather-belt-superior": {
+"full": "yunyudanlian",
+"initials": "yydl"
+},
+"weapon_mod-cloudfeather-chamber-superior": {
+"full": "yunyudantang",
+"initials": "yydt"
+},
+"weapon_mod-combat-mag-superior": {
+"full": "zhandoudanxia",
+"initials": "zddx"
+},
+"weapon_mod-compartmental-mag-iii-superior": {
+"full": "fencangdanxiaiii",
+"initials": "fcdxiii"
+},
+"weapon_mod-compression-chamber-superior": {
+"full": "yasuodantang",
+"initials": "ysdt"
+},
+"weapon_mod-drum-mag-superior": {
+"full": "gushidanxia",
+"initials": "gsdx"
+},
+"weapon_mod-extra-mag-iii-superior": {
+"full": "zengrongdanxiaiii",
+"initials": "zrdxiii"
+},
+"weapon_mod-fastload-mag-iii-superior": {
+"full": "sutiandanxiaiii",
+"initials": "stdxiii"
+},
+"weapon_mod-feather-mag-superior": {
+"full": "yumaodanxia",
+"initials": "ymdx"
+},
+"weapon_mod-hi-cap-chamber-superior": {
+"full": "gaorongdantang",
+"initials": "grdt"
+},
+"weapon_mod-hi-cap-cylinder-superior": {
+"full": "gaorongdanchao",
+"initials": "grdc"
+},
+"weapon_mod-hi-cap-heatsink-superior": {
+"full": "gaorongsanreqi",
+"initials": "grsrq"
+},
+"weapon_mod-hi-cap-mag-superior": {
+"full": "gaorongdanxia",
+"initials": "grdx"
+},
+"weapon_mod-hi-speed-mag-superior": {
+"full": "gaosudanxia",
+"initials": "gsdx"
+},
+"weapon_mod-hi-velocity-payload-superior": {
+"full": "gaosudantou",
+"initials": "gsdt"
+},
+"weapon_mod-hollow-case-rounds-superior": {
+"full": "kongxinzidan",
+"initials": "kxzd"
+},
+"weapon_mod-mega-belt-superior": {
+"full": "juxingdanlian",
+"initials": "jxdl"
+},
+"weapon_mod-mega-drive-superior": {
+"full": "juxingqudong",
+"initials": "jxqd"
+},
+"weapon_mod-null-grav-chamber-superior": {
+"full": "lingzhonglidantang",
+"initials": "lzldt"
+},
+"weapon_mod-range-cylinder-superior": {
+"full": "shechengdanchao",
+"initials": "scdc"
+},
+"weapon_mod-reloader-mag-superior": {
+"full": "tianzhuangzhedanxia",
+"initials": "tzzdx"
+},
+"weapon_mod-slick-mag-iii-superior": {
+"full": "shunhuadanxiaiii",
+"initials": "shdxiii"
+},
+"weapon_mod-speed-cylinder-superior": {
+"full": "sududanchao",
+"initials": "sddc"
+},
+"weapon_mod-stability-cylinder-superior": {
+"full": "wendingdanchao",
+"initials": "wddc"
+},
+"weapon_mod-stabilizing-mag-superior": {
+"full": "wendingdanxia",
+"initials": "wddx"
+},
+"weapon_mod-steady-mag-superior": {
+"full": "wengudanxia",
+"initials": "wgdx"
+},
+"weapon_mod-steady-rounds-superior": {
+"full": "wenguzidan",
+"initials": "wgzd"
+},
+"weapon_mod-tapered-heat-sink-superior": {
+"full": "zhuixingsanreqi",
+"initials": "zxsrq"
+},
+"weapon_mod-turbo-belt-superior": {
+"full": "wolundanlian",
+"initials": "wldl"
+},
+"weapon_mod-turbo-chamber-superior": {
+"full": "wolundantang",
+"initials": "wldt"
+},
+"weapon_mod-turbo-drive-superior": {
+"full": "wolunqudong",
+"initials": "wlqd"
+},
+"weapon_mod-air-cooled-chamber-deluxe": {
+"full": "fenglengdantang",
+"initials": "fldt"
+},
+"weapon_mod-balanced-belt-deluxe": {
+"full": "pinghengdanlian",
+"initials": "phdl"
+},
+"weapon_mod-balanced-mag-deluxe": {
+"full": "pinghengdanxia",
+"initials": "phdx"
+},
+"weapon_mod-balanced-payload-deluxe": {
+"full": "pinghengdantou",
+"initials": "phdt"
+},
+"weapon_mod-bfm-deluxe": {
+"full": "dandaoqiangxiedanxia",
+"initials": "ddqxdx"
+},
+"weapon_mod-cloudfeather-belt-deluxe": {
+"full": "yunyudanlian",
+"initials": "yydl"
+},
+"weapon_mod-cloudfeather-chamber-deluxe": {
+"full": "yunyudantang",
+"initials": "yydt"
+},
+"weapon_mod-combat-mag-deluxe": {
+"full": "zhandoudanxia",
+"initials": "zddx"
+},
+"weapon_mod-compartmental-mag-ii-deluxe": {
+"full": "fencangdanxiaii",
+"initials": "fcdxii"
+},
+"weapon_mod-compression-chamber-deluxe": {
+"full": "yasuodantang",
+"initials": "ysdt"
+},
+"weapon_mod-drum-mag-deluxe": {
+"full": "gushidanxia",
+"initials": "gsdx"
+},
+"weapon_mod-extra-mag-ii-deluxe": {
+"full": "zengrongdanxiaii",
+"initials": "zrdxii"
+},
+"weapon_mod-fastload-mag-ii-deluxe": {
+"full": "sutiandanxiaii",
+"initials": "stdxii"
+},
+"weapon_mod-feather-mag-deluxe": {
+"full": "yumaodanxia",
+"initials": "ymdx"
+},
+"weapon_mod-hi-cap-chamber-deluxe": {
+"full": "gaorongdantang",
+"initials": "grdt"
+},
+"weapon_mod-hi-cap-cylinder-deluxe": {
+"full": "gaorongdanchao",
+"initials": "grdc"
+},
+"weapon_mod-hi-cap-heatsink-deluxe": {
+"full": "gaorongsanreqi",
+"initials": "grsrq"
+},
+"weapon_mod-hi-cap-mag-deluxe": {
+"full": "gaorongdanxia",
+"initials": "grdx"
+},
+"weapon_mod-hi-speed-mag-deluxe": {
+"full": "gaosudanxia",
+"initials": "gsdx"
+},
+"weapon_mod-hi-velocity-payload-deluxe": {
+"full": "gaosudantou",
+"initials": "gsdt"
+},
+"weapon_mod-hollow-case-rounds-deluxe": {
+"full": "kongxinzidan",
+"initials": "kxzd"
+},
+"weapon_mod-mega-belt-deluxe": {
+"full": "juxingdanlian",
+"initials": "jxdl"
+},
+"weapon_mod-mega-drive-deluxe": {
+"full": "juxingqudong",
+"initials": "jxqd"
+},
+"weapon_mod-null-grav-chamber-deluxe": {
+"full": "lingzhonglidantang",
+"initials": "lzldt"
+},
+"weapon_mod-range-cylinder-deluxe": {
+"full": "shechengdanchao",
+"initials": "scdc"
+},
+"weapon_mod-reloader-mag-deluxe": {
+"full": "tianzhuangzhedanxia",
+"initials": "tzzdx"
+},
+"weapon_mod-slick-mag-ii-deluxe": {
+"full": "shunhuadanxiaii",
+"initials": "shdxii"
+},
+"weapon_mod-speed-cylinder-deluxe": {
+"full": "sududanchao",
+"initials": "sddc"
+},
+"weapon_mod-stability-cylinder-deluxe": {
+"full": "wendingdanchao",
+"initials": "wddc"
+},
+"weapon_mod-stabilizing-mag-deluxe": {
+"full": "wendingdanxia",
+"initials": "wddx"
+},
+"weapon_mod-steady-mag-deluxe": {
+"full": "wengudanxia",
+"initials": "wgdx"
+},
+"weapon_mod-steady-rounds-deluxe": {
+"full": "wenguzidan",
+"initials": "wgzd"
+},
+"weapon_mod-tapered-heat-sink-deluxe": {
+"full": "zhuixingsanreqi",
+"initials": "zxsrq"
+},
+"weapon_mod-turbo-belt-deluxe": {
+"full": "wolundanlian",
+"initials": "wldl"
+},
+"weapon_mod-turbo-chamber-deluxe": {
+"full": "wolundantang",
+"initials": "wldt"
+},
+"weapon_mod-turbo-drive-deluxe": {
+"full": "wolunqudong",
+"initials": "wlqd"
+},
+"weapon_mod-air-cooled-chamber-enhanced": {
+"full": "fenglengdantang",
+"initials": "fldt"
+},
+"weapon_mod-balanced-belt-enhanced": {
+"full": "pinghengdanlian",
+"initials": "phdl"
+},
+"weapon_mod-balanced-mag-enhanced": {
+"full": "pinghengdanxia",
+"initials": "phdx"
+},
+"weapon_mod-balanced-payload-enhanced": {
+"full": "pinghengdantou",
+"initials": "phdt"
+},
+"weapon_mod-bfm-enhanced": {
+"full": "dandaoqiangxiedanxia",
+"initials": "ddqxdx"
+},
+"weapon_mod-cloudfeather-belt-enhanced": {
+"full": "yunyudanlian",
+"initials": "yydl"
+},
+"weapon_mod-cloudfeather-chamber-enhanced": {
+"full": "yunyudantang",
+"initials": "yydt"
+},
+"weapon_mod-combat-mag-enhanced": {
+"full": "zhandoudanxia",
+"initials": "zddx"
+},
+"weapon_mod-compartmental-mag-i-enhanced": {
+"full": "fencangdanxiai",
+"initials": "fcdxi"
+},
+"weapon_mod-compression-chamber-enhanced": {
+"full": "yasuodantang",
+"initials": "ysdt"
+},
+"weapon_mod-drum-mag-enhanced": {
+"full": "gushidanxia",
+"initials": "gsdx"
+},
+"weapon_mod-extra-mag-i-enhanced": {
+"full": "zengrongdanxiai",
+"initials": "zrdxi"
+},
+"weapon_mod-fastload-mag-i-enhanced": {
+"full": "sutiandanxiai",
+"initials": "stdxi"
+},
+"weapon_mod-feather-mag-enhanced": {
+"full": "yumaodanxia",
+"initials": "ymdx"
+},
+"weapon_mod-hi-cap-chamber-enhanced": {
+"full": "gaorongdantang",
+"initials": "grdt"
+},
+"weapon_mod-hi-cap-cylinder-enhanced": {
+"full": "gaorongdanchao",
+"initials": "grdc"
+},
+"weapon_mod-hi-cap-heatsink-enhanced": {
+"full": "gaorongsanreqi",
+"initials": "grsrq"
+},
+"weapon_mod-hi-cap-mag-enhanced": {
+"full": "gaorongdanxia",
+"initials": "grdx"
+},
+"weapon_mod-hi-speed-mag-enhanced": {
+"full": "gaosudanxia",
+"initials": "gsdx"
+},
+"weapon_mod-hi-velocity-payload-enhanced": {
+"full": "gaosudantou",
+"initials": "gsdt"
+},
+"weapon_mod-hollow-case-rounds-enhanced": {
+"full": "kongxinzidan",
+"initials": "kxzd"
+},
+"weapon_mod-mega-belt-enhanced": {
+"full": "juxingdanlian",
+"initials": "jxdl"
+},
+"weapon_mod-mega-drive-enhanced": {
+"full": "juxingqudong",
+"initials": "jxqd"
+},
+"weapon_mod-null-grav-chamber-enhanced": {
+"full": "lingzhonglidantang",
+"initials": "lzldt"
+},
+"weapon_mod-range-cylinder-enhanced": {
+"full": "shechengdanchao",
+"initials": "scdc"
+},
+"weapon_mod-reloader-mag-enhanced": {
+"full": "tianzhuangzhedanxia",
+"initials": "tzzdx"
+},
+"weapon_mod-slick-mag-i-enhanced": {
+"full": "shunhuadanxiai",
+"initials": "shdxi"
+},
+"weapon_mod-speed-cylinder-enhanced": {
+"full": "sududanchao",
+"initials": "sddc"
+},
+"weapon_mod-stability-cylinder-enhanced": {
+"full": "wendingdanchao",
+"initials": "wddc"
+},
+"weapon_mod-stabilizing-mag-enhanced": {
+"full": "wendingdanxia",
+"initials": "wddx"
+},
+"weapon_mod-steady-mag-enhanced": {
+"full": "wengudanxia",
+"initials": "wgdx"
+},
+"weapon_mod-steady-rounds-enhanced": {
+"full": "wenguzidan",
+"initials": "wgzd"
+},
+"weapon_mod-tapered-heat-sink-enhanced": {
+"full": "zhuixingsanreqi",
+"initials": "zxsrq"
+},
+"weapon_mod-turbo-belt-enhanced": {
+"full": "wolundanlian",
+"initials": "wldl"
+},
+"weapon_mod-turbo-chamber-enhanced": {
+"full": "wolundantang",
+"initials": "wldt"
+},
+"weapon_mod-turbo-drive-enhanced": {
+"full": "wolunqudong",
+"initials": "wlqd"
+},
+"weapon_mod-charge-coupled-optic-prestige": {
+"full": "dianheouhejingpian",
+"initials": "dhohjp"
+},
+"weapon_mod-lever-overhaul-interface-prestige": {
+"full": "banjizhonggoujiemian",
+"initials": "bjzgjm"
+},
+"weapon_mod-pistol-scope-prestige": {
+"full": "shouqiangmiaozhunjing",
+"initials": "sqmzj"
+},
+"weapon_mod-q-tap-regen-optic-prestige": {
+"full": "sijihuifumiaoju",
+"initials": "sjhfmj"
+},
+"weapon_mod-vital-intel-prestige": {
+"full": "biyaoqingbao",
+"initials": "byqb"
+},
+"weapon_mod-accu-sight-lens-superior": {
+"full": "jingmiaojingpian",
+"initials": "jmjp"
+},
+"weapon_mod-accu-sight-optic-superior": {
+"full": "jingmiaomiaoju",
+"initials": "jmmj"
+},
+"weapon_mod-clear-eyed-lens-superior": {
+"full": "qingshijingpian",
+"initials": "qsjp"
+},
+"weapon_mod-cold-vigilance-scope-superior": {
+"full": "lengjunjingjiemiaozhunjing",
+"initials": "ljjjmzj"
+},
+"weapon_mod-darksight-holo-superior": {
+"full": "anshiquanxijing",
+"initials": "asqxj"
+},
+"weapon_mod-darksight-lens-superior": {
+"full": "anshijingpian",
+"initials": "asjp"
+},
+"weapon_mod-darksight-optic-superior": {
+"full": "anshimiaoju",
+"initials": "asmj"
+},
+"weapon_mod-darksight-scope-superior": {
+"full": "anshimiaozhunjing",
+"initials": "asmzj"
+},
+"weapon_mod-darksight-surveyor-superior": {
+"full": "anshikancezhe",
+"initials": "askcz"
+},
+"weapon_mod-duelist-lens-superior": {
+"full": "juedouzhejingpian",
+"initials": "jdzjp"
+},
+"weapon_mod-far-reach-optic-superior": {
+"full": "yuanchengmiaoju",
+"initials": "ycmj"
+},
+"weapon_mod-hi-zoom-optic-superior": {
+"full": "gaosuofangmiaoju",
+"initials": "gsfmj"
+},
+"weapon_mod-long-scope-iii-superior": {
+"full": "yuanchengmiaozhunjingiii",
+"initials": "ycmzjiii"
+},
+"weapon_mod-mid-sight-optic-superior": {
+"full": "zhongjumiaoju",
+"initials": "zjmj"
+},
+"weapon_mod-neuro-optic-lens-superior": {
+"full": "shishenjingjingpian",
+"initials": "ssjjp"
+},
+"weapon_mod-optic-1-4x-iii-superior": {
+"full": "miaoju1.4xiii",
+"initials": "mj1.4xiii"
+},
+"weapon_mod-oracle-lens-superior": {
+"full": "shenyujingpian",
+"initials": "syjp"
+},
+"weapon_mod-rangefinder-lens-superior": {
+"full": "cejuyitoujing",
+"initials": "cjytj"
+},
+"weapon_mod-rangefinder-optic-superior": {
+"full": "cejuyimiaoju",
+"initials": "cjymj"
+},
+"weapon_mod-rangefinder-optic-1-3x-iii-superior": {
+"full": "cejuyimiaoju1.3xiii",
+"initials": "cjymj1.3xiii"
+},
+"weapon_mod-shortwave-scout-optic-superior": {
+"full": "duanbozhenchamiaoju",
+"initials": "dbzcmj"
+},
+"weapon_mod-thermal-optic-superior": {
+"full": "renengmiaoju",
+"initials": "rnmj"
+},
+"weapon_mod-twinscope-optic-superior": {
+"full": "shuangjingmiaoju",
+"initials": "sjmj"
+},
+"weapon_mod-vigilant-lens-superior": {
+"full": "jingjiejingpian",
+"initials": "jjjp"
+},
+"weapon_mod-accu-sight-optic-deluxe": {
+"full": "jingmiaomiaoju",
+"initials": "jmmj"
+},
+"weapon_mod-clear-eyed-lens-deluxe": {
+"full": "qingshijingpian",
+"initials": "qsjp"
+},
+"weapon_mod-cold-vigilance-scope-deluxe": {
+"full": "lengjunjingjiemiaozhunjing",
+"initials": "ljjjmzj"
+},
+"weapon_mod-darksight-holo-deluxe": {
+"full": "anshiquanxijing",
+"initials": "asqxj"
+},
+"weapon_mod-darksight-lens-deluxe": {
+"full": "anshijingpian",
+"initials": "asjp"
+},
+"weapon_mod-darksight-optic-deluxe": {
+"full": "anshimiaoju",
+"initials": "asmj"
+},
+"weapon_mod-darksight-scope-deluxe": {
+"full": "anshimiaozhunjing",
+"initials": "asmzj"
+},
+"weapon_mod-darksight-surveyor-deluxe": {
+"full": "anshikancezhe",
+"initials": "askcz"
+},
+"weapon_mod-far-reach-optic-deluxe": {
+"full": "yuanchengmiaoju",
+"initials": "ycmj"
+},
+"weapon_mod-hi-zoom-optic-deluxe": {
+"full": "gaosuofangmiaoju",
+"initials": "gsfmj"
+},
+"weapon_mod-long-scope-ii-deluxe": {
+"full": "yuanchengmiaozhunjingii",
+"initials": "ycmzjii"
+},
+"weapon_mod-mid-sight-optic-deluxe": {
+"full": "zhongjumiaoju",
+"initials": "zjmj"
+},
+"weapon_mod-neuro-optic-lens-deluxe": {
+"full": "shishenjingjingpian",
+"initials": "ssjjp"
+},
+"weapon_mod-optic-1-4x-ii-deluxe": {
+"full": "miaoju1.4xii",
+"initials": "mj1.4xii"
+},
+"weapon_mod-oracle-lens-deluxe": {
+"full": "shenyujingpian",
+"initials": "syjp"
+},
+"weapon_mod-rangefinder-lens-deluxe": {
+"full": "cejuyitoujing",
+"initials": "cjytj"
+},
+"weapon_mod-rangefinder-optic-deluxe": {
+"full": "cejuyimiaoju",
+"initials": "cjymj"
+},
+"weapon_mod-rangefinder-optic-1-3x-ii-deluxe": {
+"full": "cejuyimiaoju1.3xii",
+"initials": "cjymj1.3xii"
+},
+"weapon_mod-twinscope-optic-deluxe": {
+"full": "shuangjingmiaoju",
+"initials": "sjmj"
+},
+"weapon_mod-vigilant-lens-deluxe": {
+"full": "jingjiejingpian",
+"initials": "jjjp"
+},
+"weapon_mod-accu-sight-optic-enhanced": {
+"full": "jingmiaomiaoju",
+"initials": "jmmj"
+},
+"weapon_mod-clear-eyed-lens-enhanced": {
+"full": "qingshijingpian",
+"initials": "qsjp"
+},
+"weapon_mod-cold-vigilance-scope-enhanced": {
+"full": "lengjunjingjiemiaozhunjing",
+"initials": "ljjjmzj"
+},
+"weapon_mod-far-reach-optic-enhanced": {
+"full": "yuanchengmiaoju",
+"initials": "ycmj"
+},
+"weapon_mod-hi-zoom-optic-enhanced": {
+"full": "gaosuofangmiaoju",
+"initials": "gsfmj"
+},
+"weapon_mod-long-scope-i-enhanced": {
+"full": "yuanchengmiaozhunjingi",
+"initials": "ycmzji"
+},
+"weapon_mod-mid-sight-optic-enhanced": {
+"full": "zhongjumiaoju",
+"initials": "zjmj"
+},
+"weapon_mod-neuro-optic-lens-enhanced": {
+"full": "shishenjingjingpian",
+"initials": "ssjjp"
+},
+"weapon_mod-optic-1-4x-i-enhanced": {
+"full": "miaoju1.4xi",
+"initials": "mj1.4xi"
+},
+"weapon_mod-oracle-lens-enhanced": {
+"full": "shenyujingpian",
+"initials": "syjp"
+},
+"weapon_mod-rangefinder-lens-enhanced": {
+"full": "cejuyitoujing",
+"initials": "cjytj"
+},
+"weapon_mod-rangefinder-optic-enhanced": {
+"full": "cejuyimiaoju",
+"initials": "cjymj"
+},
+"weapon_mod-rangefinder-optic-1-3x-i-enhanced": {
+"full": "cejuyimiaoju1.3xi",
+"initials": "cjymj1.3xi"
+},
+"weapon_mod-twinscope-optic-enhanced": {
+"full": "shuangjingmiaoju",
+"initials": "sjmj"
+},
+"weapon_mod-vigilant-lens-enhanced": {
+"full": "jingjiejingpian",
+"initials": "jjjp"
+},
+"weapon_mod-circuit-shield-prestige": {
+"full": "huiluhudun",
+"initials": "hlhd"
+},
+"weapon_mod-overclocked-shield-prestige": {
+"full": "chaopinhudun",
+"initials": "cphd"
+},
+"weapon_mod-balanced-shield-superior": {
+"full": "pinghenghudun",
+"initials": "phhd"
+},
+"weapon_mod-control-shield-superior": {
+"full": "kongchanghudun",
+"initials": "kchd"
+},
+"weapon_mod-duelist-shield-superior": {
+"full": "juedouzhehudun",
+"initials": "jdzhd"
+},
+"weapon_mod-foundation-shield-superior": {
+"full": "genjihudun",
+"initials": "gjhd"
+},
+"weapon_mod-balanced-shield-deluxe": {
+"full": "pinghenghudun",
+"initials": "phhd"
+},
+"weapon_mod-control-shield-deluxe": {
+"full": "kongchanghudun",
+"initials": "kchd"
+},
+"weapon_mod-duelist-shield-deluxe": {
+"full": "juedouzhehudun",
+"initials": "jdzhd"
+},
+"weapon_mod-foundation-shield-deluxe": {
+"full": "genjihudun",
+"initials": "gjhd"
+},
+"weapon_mod-balanced-shield-enhanced": {
+"full": "pinghenghudun",
+"initials": "phhd"
+},
+"weapon_mod-control-shield-enhanced": {
+"full": "kongchanghudun",
+"initials": "kchd"
+},
+"weapon_mod-duelist-shield-enhanced": {
+"full": "juedouzhehudun",
+"initials": "jdzhd"
+},
+"weapon_mod-foundation-shield-enhanced": {
+"full": "genjihudun",
+"initials": "gjhd"
+},
+"weapon_mod-daredevil-stock-prestige": {
+"full": "wangmingzheqiangtuo",
+"initials": "wmzqt"
+},
+"weapon_mod-cantilever-stock-superior": {
+"full": "xuanbiqiangtuo",
+"initials": "xbqt"
+},
+"weapon_mod-rigidbody-stock-superior": {
+"full": "gangtiqiangtuo",
+"initials": "gtqt"
+},
+"weapon_mod-versatile-stock-superior": {
+"full": "wannengqiangtuo",
+"initials": "wnqt"
+},
+"weapon_mod-cantilever-stock-deluxe": {
+"full": "xuanbiqiangtuo",
+"initials": "xbqt"
+},
+"weapon_mod-rigidbody-stock-deluxe": {
+"full": "gangtiqiangtuo",
+"initials": "gtqt"
+},
+"weapon_mod-versatile-stock-deluxe": {
+"full": "wannengqiangtuo",
+"initials": "wnqt"
+},
+"weapon_mod-cantilever-stock-enhanced": {
+"full": "xuanbiqiangtuo",
+"initials": "xbqt"
+},
+"weapon_mod-rigidbody-stock-enhanced": {
+"full": "gangtiqiangtuo",
+"initials": "gtqt"
+},
+"weapon_mod-versatile-stock-enhanced": {
+"full": "wannengqiangtuo",
+"initials": "wnqt"
+},
+"weapon-m77-assault-rifle": {
+"full": "m77tujibuqiang",
+"initials": "m77tjbq"
+},
+"weapon-impact-h-ar": {
+"full": "chongjizhongxingtujibuqiang",
+"initials": "cjzxtjbq"
+},
+"weapon-v75-scar": {
+"full": "v75scar",
+"initials": "v75scar"
+},
+"weapon-demolition-hmg": {
+"full": "baopozhongjiqiang",
+"initials": "bpzjq"
+},
+"weapon-conquest-lmg": {
+"full": "zhengfuqingjiqiang",
+"initials": "zfqjq"
+},
+"weapon-repeater-hpr": {
+"full": "lianjizhezhongxingjingmibuqiang",
+"initials": "ljzzxjmbq"
+},
+"weapon-br33-volley-rifle": {
+"full": "br33lianfabuqiang",
+"initials": "br33lfbq"
+},
+"weapon-stryder-m1t": {
+"full": "fengxingzhem1t",
+"initials": "fxzm1t"
+},
+"weapon-twin-tap-hbr": {
+"full": "shuangjizhongxingzhandoubuqiang",
+"initials": "sjzxzdbq"
+},
+"weapon-v66-lookout": {
+"full": "v66liaowang",
+"initials": "v66lw"
+},
+"weapon-magnum-mc": {
+"full": "magenanjuji",
+"initials": "mgnjj"
+},
+"weapon-maverick": {
+"full": "duxingxia",
+"initials": "dxx"
+},
+"weapon-d54-battle-pistol": {
+"full": "d54zhandoushouqiang",
+"initials": "d54zdsq"
+},
+"weapon-ares-rg": {
+"full": "aresdiancipao",
+"initials": "aresdcp"
+},
+"weapon-v00-zeus-rg": {
+"full": "v00zeusdiancipao",
+"initials": "v00zeusdcp"
+},
+"weapon-misriah-2442": {
+"full": "misiliya2442",
+"initials": "msly2442"
+},
+"weapon-v85-circuit-breaker": {
+"full": "v85duanluqi",
+"initials": "v85dlq"
+},
+"weapon-wstr-combat-shotgun": {
+"full": "wstrzhandouxiandanqiang",
+"initials": "wstrzdxdq"
+},
+"weapon-outland": {
+"full": "bianjie",
+"initials": "bj"
+},
+"weapon-longshot": {
+"full": "yuanzheng",
+"initials": "yz"
+},
+"weapon-v99-channel-rifle": {
+"full": "v99junengbuqiang",
+"initials": "v99jnbq"
+},
+"weapon-brrt-smg": {
+"full": "brrtchongfengqiang",
+"initials": "brrtcfq"
+},
+"weapon-bully-smg": {
+"full": "ebachongfengqiang",
+"initials": "ebcfq"
+},
+"weapon-copperhead-rf": {
+"full": "tongbanshesushe",
+"initials": "tbsss"
+},
+"weapon-kkv-9sd": {
+"full": "kkv-9sd",
+"initials": "kkv-9sd"
+},
+"consumable-panacea-kit-superior": {
+"full": "wannengyaogongjubao",
+"initials": "wnygjb"
+},
+"consumable-self-revive-superior": {
+"full": "ziwofuhuo",
+"initials": "zwfh"
+},
+"consumable-advanced-patch-kit-deluxe": {
+"full": "gaojixiububao",
+"initials": "gjxbb"
+},
+"consumable-advanced-shield-charge-deluxe": {
+"full": "gaojihudundianchi",
+"initials": "gjhddc"
+},
+"consumable-signal-jammer-enhanced": {
+"full": "xinhaoganraoqi",
+"initials": "xhgrq"
+},
+"equipment-advanced-ammo-crate-deluxe": {
+"full": "gaojidanyaoxiang",
+"initials": "gjdyx"
+},
+"weapon-overrun-ar": {
+"full": "benxitujibuqiang",
+"initials": "bxtjbq"
+},
+"weapon-retaliator-lmg": {
+"full": "fuchouzheqingjiqiang",
+"initials": "fczqjq"
+},
+"weapon-hardline-pr": {
+"full": "tielvjingmibuqiang",
+"initials": "tljmbq"
+},
+"weapon-ce-tactical-sidearm": {
+"full": "jinzhanzhanshushouqiang",
+"initials": "jzzssq"
+},
+"weapon-v11-punch": {
+"full": "v11zhongquan",
+"initials": "v11zq"
+},
+"weapon-v22-volt-thrower": {
+"full": "v22futefangsheqi",
+"initials": "v22ftfsq"
+},
+"weapon-v17-flamethrower": {
+"full": "v17huoyanfangsheqi",
+"initials": "v17hyfsq"
+}
+}
