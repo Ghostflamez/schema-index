@@ -1,0 +1,22 @@
+{
+ "note": "人工校订层（主代理维护）。names: 覆盖/补充中文名（已按同名组补齐）；legacy: 默认标为旧物品的 id。由 tools/build-app-data.mjs 合并进 app-data.json。",
+ "updated_at": "2026-12-25",
+ "source": "用户导出 JSON/schema-index-20261225-0947.json",
+ "names": {
+  "weapon_mod-impulse-break-deluxe": "脉冲制退器",
+  "weapon_mod-impulse-break-enhanced": "脉冲制退器",
+  "weapon_mod-impulse-break-superior": "脉冲制退器",
+  "weapon_mod-speed-cylinder-deluxe": "速度弹巢",
+  "weapon_mod-speed-cylinder-enhanced": "速度弹巢",
+  "weapon_mod-speed-cylinder-superior": "速度弹巢",
+  "weapon_mod-stability-cylinder-deluxe": "稳定弹巢",
+  "weapon_mod-stability-cylinder-enhanced": "稳定弹巢",
+  "weapon_mod-stability-cylinder-superior": "稳定弹巢",
+  "weapon_mod-stabilizing-barrel-deluxe": "稳定枪管",
+  "weapon_mod-stabilizing-barrel-enhanced": "稳定枪管",
+  "weapon_mod-stabilizing-barrel-superior": "稳定枪管"
+ },
+ "legacy": [
+  "weapon_mod-shortwave-optic-lens-superior"
+ ]
+}
