@@ -1,0 +1,7 @@
+# GPT 子代理的任务、日志与结果（含本机路径与大量运行输出）
+.codex-tasks/
+# 用户个人的拥有记录导出
+JSON/
+# 本机 Claude Code 设置
+.claude/settings.local.json
+node_modules/
