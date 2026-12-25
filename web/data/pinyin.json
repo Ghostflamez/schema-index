@@ -1824,8 +1824,8 @@
 "initials": "wssysys"
 },
 "key-maintenance-key-deluxe": {
-"full": "weihubuyaoshi",
-"initials": "whbys"
+"full": "weihubuchoushuijiyaoshi",
+"initials": "whbcsjys"
 },
 "key-command-facility-key-prestige": {
 "full": "zhihuiqusheshiyaoshi",
@@ -3519,6 +3519,58 @@
 "full": "gaojidanyaoxiang",
 "initials": "gjdyx"
 },
+"core-recon-hot-pursuit-enhanced": {
+"full": "huorezhuiji",
+"initials": "hrzj"
+},
+"core-vandal-out-of-dodge-enhanced": {
+"full": "xiedunsanre",
+"initials": "xdsr"
+},
+"core-bishop-launch-control-enhanced": {
+"full": "fashekongzhi",
+"initials": "fskz"
+},
+"core-assassin-breathing-space-enhanced": {
+"full": "chuanxikongjian",
+"initials": "cxkj"
+},
+"core-bishop-security-exploit-enhanced": {
+"full": "anquanloudong",
+"initials": "aqld"
+},
+"core-sentinel-hurt-locker-enhanced": {
+"full": "zhansunbaozhang",
+"initials": "zsbz"
+},
+"core-thief-greed-is-good-enhanced": {
+"full": "tanlanwuzui",
+"initials": "tlwz"
+},
+"core-destroyer-heavy-ordnance-enhanced": {
+"full": "zhongxingjunhuo",
+"initials": "zxjh"
+},
+"core-triage-high-voltage-enhanced": {
+"full": "gaoyadian",
+"initials": "gyd"
+},
+"weapon_mod-bounty-hunter-enhanced": {
+"full": "shangjinlieren",
+"initials": "sjlr"
+},
+"consumable-mercy-kit-enhanced": {
+"full": "renxinbao",
+"initials": "rxb"
+},
+"equipment-enhanced-ammo-crate-enhanced": {
+"full": "qianghuadanyaoxiang",
+"initials": "qhdyx"
+},
+"key-processing-upper-level-key-deluxe": {
+"full": "chulizhanshangcengyaoshi",
+"initials": "clzscys"
+},
 "weapon-overrun-ar": {
 "full": "benxitujibuqiang",
 "initials": "bxtjbq"
@@ -3546,9 +3598,5 @@
 "weapon-v17-flamethrower": {
 "full": "v17huoyanfangsheqi",
 "initials": "v17hyfsq"
-},
-"core-recon-hot-pursuit-enhanced": {
-"full": "huorezhuiji",
-"initials": "hrzj"
 }
 }

@@ -9,14 +9,14 @@ import { liveData } from './catalog-fixture.mjs';
 const { items } = liveData;
 const index = indexItems(items);
 const expected = {
-  weapon_mod: [['chip','武器芯片',58],['optic','武器瞄准镜',66],['generator','武器发电机',13],
+  weapon_mod: [['chip','武器芯片',59],['optic','武器瞄准镜',66],['generator','武器发电机',13],
     ['magazine','武器弹匣',121],['muzzle','武器枪口',58],['grip','武器前握把',25],['special','专用武器模组',34]],
   implant: [['Head','头部',113],['Torso','躯干',108],['Leg','腿部',112],['Shield','护盾',5]],
-  core: [['Assassin','刺客',11],['Bishop','毕肖',8],['Destroyer','毁灭者',13],['Recon','侦察',12],
-    ['Sentinel','哨兵',9],['Thief','盗贼',11],['Triage','救援',13],['Vandal','暴徒',11]]
+  core: [['Assassin','刺客',12],['Bishop','毕肖',10],['Destroyer','毁灭者',14],['Recon','侦察',12],
+    ['Sentinel','哨兵',10],['Thief','盗贼',12],['Triage','救援',14],['Vandal','暴徒',12]]
 };
 
-test('800 条模组、植入物和核心按类型、部位和外壳分组，组内按编号升序', () => {
+test('810 条模组、植入物和核心按类型、部位和外壳分组，组内按编号升序', () => {
   assert.deepEqual(subcategoryLabels,{weapon_mod:'类型',implant:'部位',core:'外壳'});
   const state = defaults();
   state.settings.showLegacy = true;
@@ -33,10 +33,10 @@ test('800 条模组、植入物和核心按类型、部位和外壳分组，组�
   }
 });
 
-test('375 条模组的 sub 逐项匹配只读 slot 表，类型合法，旧物品排除在进度外', () => {
+test('376 条模组的 sub 逐项匹配只读 slot 表，类型合法，旧物品排除在进度外', () => {
   const slots = JSON.parse(readFileSync(new URL('../web/data/mod-slots.json',import.meta.url)));
   const mods = items.filter(i=>i.cat==='weapon_mod');
-  assert.equal(mods.length,375);
+  assert.equal(mods.length,376);
   assert.equal(Object.keys(slots).length,mods.length);
   for (const item of mods) {
     assert.ok(Object.hasOwn(subcategories.weapon_mod,item.sub),item.id);
@@ -112,21 +112,21 @@ test('部位与外壳分别多选，不影响武器，取消父类别只清理�
   state.settings.showLegacy = true;
   let filters = readFilters({cat:['weapon','implant','core']});
   const count = () => search(index,'',state,filters).items.length;
-  assert.equal(count(),32+338+88);
+  assert.equal(count(),32+338+96);
   filters = toggleFilter(filters,'sub','Head','implant');
-  assert.equal(count(),32+113+88);
+  assert.equal(count(),32+113+96);
   filters = toggleFilter(filters,'sub','Leg','implant');
   filters = toggleFilter(filters,'sub','Bishop','core');
   filters = toggleFilter(filters,'sub','Thief','core');
-  assert.equal(count(),32+113+112+8+11);
+  assert.equal(count(),32+113+112+10+12);
   filters = toggleFilter(filters,'cat','implant');
   assert.deepEqual(filters.sub,{weapon_mod:[],implant:[],core:['Bishop','Thief']});
-  assert.equal(count(),32+8+11);
+  assert.equal(count(),32+10+12);
   filters = toggleFilter(filters,'cat','implant');
-  assert.equal(count(),32+338+8+11);
+  assert.equal(count(),32+338+10+12);
   filters = defaultFilters();
   assert.ok(!hasFilters(filters));
-  assert.equal(count(),907);
+  assert.equal(count(),919);
 });
 
 test('读取筛选兼容旧格式，丢弃未选父类别、跨类别和无效子类值', () => {

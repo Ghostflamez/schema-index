@@ -13,7 +13,7 @@ const index = indexItems(items);
 test('v1.2 快照中的 906 个 id 编号完全不变，补录物品接在方案编号末尾', () => {
   const before = JSON.parse(read('./v1.2-numbers.json'));
   assert.equal(Object.keys(before).length,906);
-  assert.equal(items.length,907);
+  assert.equal(items.length,919);
   const source = new Map(JSON.parse(read('../web/data/items.json')).map(i=>[i.id,i]));
   for (const {id,no} of items) {
     if (Object.hasOwn(before,id)) assert.equal(no,before[id],id);

@@ -11,12 +11,12 @@ const index = indexItems(baseItems);
 const id = 'weapon-m77-assault-rifle';
 const find = (q, state = defaults(), filters, reveal) => search(index,q,state,filters,reveal);
 
-test('907 条数据、分级、唯一编号、排序与图标文件', () => {
-  assert.equal(data.count,907);
-  assert.equal(data.items.length,907);
-  assert.equal(new Set(data.items.map(i => i.id)).size,907);
-  assert.equal(new Set(data.items.map(i => code(i.no,i.tier))).size,907);
-  assert.equal(data.items.filter(i => i.tier === 'confirmed').length,47);
+test('919 条数据、分级、唯一编号、排序与图标文件', () => {
+  assert.equal(data.count,919);
+  assert.equal(data.items.length,919);
+  assert.equal(new Set(data.items.map(i => i.id)).size,919);
+  assert.equal(new Set(data.items.map(i => code(i.no,i.tier))).size,919);
+  assert.equal(data.items.filter(i => i.tier === 'confirmed').length,59);
   for (const item of data.items) assert.ok(existsSync(new URL('../web/'+item.icon,import.meta.url)));
 });
 test('全部 899 个原有 SCH 编号与 v1.0 的 ID 序列完全一致，补录物品从 900 起', () => {
@@ -89,8 +89,8 @@ test('旧物品临时显示、多维筛选、自定义名和统计', () => {
   s.legacy[id] = true;
   assert.deepEqual(find('m77',s,f),{items:[],hidden:1});
   assert.equal(find('m77',s,defaultFilters(),true).items.length,1);
-  assert.equal(find('',s).items.length,906);
+  assert.equal(find('',s).items.length,918);
   s.settings.showLegacy = true;
   assert.equal(find('m77',s).items.length,1);
-  assert.deepEqual(statistics(baseItems,s).all,{owned:0,total:899});
+  assert.deepEqual(statistics(baseItems,s).all,{owned:0,total:911});
 });
