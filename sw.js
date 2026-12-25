@@ -1,12 +1,14 @@
 // Bump this version whenever deploying a new application shell.
 const base = new URL('./',self.location.href);
 const prefix = 'schema-index:' + base.pathname + ':';
-const version = 'v1.2.1';
+const version = 'v1.3.0';
 const shell = prefix + 'shell-' + version;
 const icons = prefix + 'icons-' + version;
 const files = [
   './', 'index.html', 'manifest.webmanifest', 'data/app-data.json',
   'assets/icon-192.png', 'assets/icon-512.png', 'assets/maskable-512.png', 'assets/symbols.svg',
+  ...['all','weapon','mod','implant','core','backpack','consumable','equipment','key']
+    .map(name => 'assets/category-pixel/' + name + '.svg'),
   'src/styles/tokens.css', 'src/styles/app.css',
   'src/main.js', 'src/config.js', 'src/data.js', 'src/store.js', 'src/search.js',
   'src/ui/common.js', 'src/ui/catalog.js', 'src/ui/filters.js', 'src/ui/settings.js'

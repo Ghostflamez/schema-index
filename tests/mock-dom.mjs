@@ -5,7 +5,7 @@ export class Element {
     this.value = this.className = this.textContent = '';
     this.dataset = {};
     this.children = [];
-    this.style = {setProperty(){}};
+    this.style = {setProperty(key,value){this[key]=value;},getPropertyValue(key){return this[key] ?? '';}};
     this.scrollTop = 0;
     this.classList = {
       add: cls => this.className += ' ' + cls,

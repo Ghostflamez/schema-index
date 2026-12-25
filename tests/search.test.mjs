@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { baseItems, liveData as data } from './catalog-fixture.mjs';
 import { createHash } from 'node:crypto';
 import { indexItems, search, statistics, highlights, defaultFilters, hasFilters, readFilters } from '../src/search.js';
@@ -25,12 +25,17 @@ test('全部 899 个 SCH 编号与 v1.0 的 ID 序列完全一致', () => {
   // 生成 v1.1 前从 v1.0 app-data.json 按 no 取出的 ID 数组摘要。
   const digest = createHash('sha256').update(JSON.stringify(schemas.map(i=>i.id))).digest('hex');
   assert.equal(digest,'425da7898594d0fec98147e83a106e4b98df57bba3dcb552909eedade52a35ed');
-  const pos = (list, key) => Object.keys(list).indexOf(key);
+  // 编号按原始分类排序，合并后的植入物包含两段独立的稀有度序列。
+  const source = JSON.parse(readFileSync(new URL('../data/items.json',import.meta.url)));
+  const original = new Map(source.map(i=>[i.id,i.category]));
+  const order = Object.keys(categories);
+  order.splice(order.indexOf('implant'),0,'shield');
+  const ranks = Object.keys(rarities);
   schemas.forEach((b,i) => {
     assert.equal(b.no,i+1);
     const a = schemas[i-1];
-    if (a) assert.ok((pos(categories,a.cat)-pos(categories,b.cat) ||
-      pos(rarities,a.rar)-pos(rarities,b.rar) || a.en.localeCompare(b.en,'en')) <= 0);
+    if (a) assert.ok((order.indexOf(original.get(a.id))-order.indexOf(original.get(b.id)) ||
+      ranks.indexOf(a.rar)-ranks.indexOf(b.rar) || a.en.localeCompare(b.en,'en')) <= 0);
   });
 });
 test('真实校订数据的可见行、搜索和进度按当前默认旧物品计算', () => {

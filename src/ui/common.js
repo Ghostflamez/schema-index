@@ -1,3 +1,5 @@
+import { categoryIcons } from '../config.js';
+
 export const $ = selector => document.querySelector(selector);
 export function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -6,6 +8,14 @@ export function el(tag, cls, text) {
   return node;
 }
 export const span = (cls, text) => el('span', cls, text);
+// 外部 SVG 作为透明度蒙版，图案保留源文件的 crispEdges，颜色继承所在控件。
+export function categoryIcon(category) {
+  const icon = span('category-icon');
+  const file = new URL('../../assets/category-pixel/' + categoryIcons[category] + '.svg', import.meta.url);
+  icon.style.setProperty('--pixel-icon','url("' + file.href + '")');
+  icon.setAttribute('aria-hidden','true');
+  return icon;
+}
 export function symbol(id) {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns,'svg');

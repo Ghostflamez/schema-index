@@ -1,12 +1,15 @@
-import { categories, code, descriptions, isDefault, rarities, rarityColor, tiers } from '../config.js';
+import { categories, subcategories, code, descriptions, isDefault, rarities, rarityColor, tiers } from '../config.js';
 import { hasFilters, highlights, normalize } from '../search.js';
 import { isLegacy } from '../store.js';
-import { el, span, symbol, button, closeButton } from './common.js';
+import { el, span, symbol, categoryIcon, button, closeButton } from './common.js';
 
 export const nameOf = (item,state) => state.names[item.id] || item.zh || item.en;
 function art(item) {
   const box = span('art');
-  const fallback = () => box.replaceChildren(symbol(item.cat));
+  const fallback = () => {
+    box.classList.add('fallback');
+    box.replaceChildren(categoryIcon(item.cat));
+  };
   if (!item.icon) fallback();
   else {
     const img = el('img');
@@ -123,7 +126,7 @@ export function updateRows(root,changed,state,query,stats) {
     open.title = nameOf(item,state) + ' · ' + item.en;
     updateOwned(row,item,state);
   }
-  for (const h of root.querySelectorAll('.group-title')) h.textContent = groupTitle(h.dataset.cat,stats);
+  for (const h of root.querySelectorAll('.group-title')) h.lastChild.textContent = groupTitle(h.dataset.cat,stats);
 }
 
 let frame;
@@ -156,7 +159,8 @@ export function renderResults(root,result,state,query,stats,actions,filters,keep
       if (last !== item.cat) {
         last = item.cat;
         const group = el('section','group');
-        const h = el('h3','group-title',groupTitle(last,actions.stats()));
+        const h = el('h3','group-title');
+        h.append(categoryIcon(last),span('',groupTitle(last,actions.stats())));
         h.dataset.cat = last;
         list = el('ul');
         group.append(h,list);
@@ -187,8 +191,10 @@ export function detail(root,item,state,actions,close) {
   const en = span('english',item.en);
   en.lang = 'en';
   const type = el('div','type');
-  const sub = item.type_zh || item.sub;
-  type.append(span('rarity',rarities[item.rar]),span('',categories[item.cat] + (sub ? ' · ' + sub : '')));
+  const sub = item.type_zh || subcategories[item.sub] || item.sub;
+  const category = span('type-category',categories[item.cat] + (sub ? ' · ' + sub : ''));
+  category.prepend(categoryIcon(item.cat));
+  type.append(span('rarity',rarities[item.rar]),category);
   info.append(title,en,type);
   if (isDefault(item)) {
     info.append(el('p','default-note',descriptions.default));

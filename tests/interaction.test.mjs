@@ -5,6 +5,7 @@ import { applyOverrides } from '../tools/overrides.mjs';
 import { installDOM, Element } from './mock-dom.mjs';
 import { buildNameGroups } from '../src/data.js';
 import { defaults, key } from '../src/store.js';
+import { categories, categoryIcons } from '../src/config.js';
 import {baseItems, liveData as data} from './catalog-fixture.mjs';
 
 const group = buildNameGroups(baseItems).get('implant-leg-adrenal-converter-standard');
@@ -54,6 +55,39 @@ async function start(t,wide) {
   const close = () => (dialog() || $('#preview')).querySelector('.icon-btn').click();
   return { $, row, click, dialog, search, details, close, flush, reload, saved:()=>JSON.parse(local.get(key)) };
 }
+
+test('模拟 DOM：类别筛选、分组、护盾详情和加载失败回退均使用像素图标',async t=>{
+  const { $, row, details, flush } = await start(t,true);
+  const checkIcon = (node,cat) => {
+    const icon = node.querySelector('.category-icon');
+    assert.ok(icon.style.getPropertyValue('--pixel-icon').endsWith('/category-pixel/'+categoryIcons[cat]+'.svg")'));
+  };
+  const chips = $('#filters').querySelectorAll('[data-field="cat"]');
+  assert.deepEqual(chips.map(b=>b.dataset.value),Object.keys(categories));
+  assert.ok(!$('#filters').text.includes('护盾'));
+  checkIcon($('#filters').querySelector('[data-value="all"]'),'all');
+  for (const chip of chips) {
+    const cat = chip.dataset.value;
+    assert.ok(chip.text.includes(categories[cat]));
+    checkIcon(chip,cat);
+  }
+  $('#filters').querySelector('[data-value="implant"]').click();
+  flush();
+  const heading = $('#results').querySelector('.group-title');
+  checkIcon(heading,'implant');
+  const shield = baseItems.find(i=>i.no===401);
+  const first = row(shield);
+  assert.equal($('#results').querySelector('li').dataset.id,shield.id);
+  first.querySelector('img').onerror();
+  checkIcon(first.querySelector('.art'),'implant');
+  first.querySelector('.open').click();
+  assert.ok(details().querySelector('.type').text.includes('植入物 · 护盾'));
+  checkIcon(details().querySelector('.type'),'implant');
+  details().querySelector('img').onerror();
+  checkIcon(details().querySelector('.visual'),'implant');
+  details().querySelector('[data-action="own"]').click();
+  checkIcon($('#results').querySelector('.group-title'),'implant');
+});
 
 for (const wide of [false,true]) {
   test('模拟 DOM '+(wide?'桌面侧栏':'移动抽屉')+'：中部改名、跳转、恢复、切换拥有与旧标记保持位置和焦点',async t=>{

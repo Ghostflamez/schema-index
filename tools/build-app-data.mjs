@@ -7,7 +7,9 @@ const read = file => JSON.parse(readFileSync(path('data/' + file), 'utf8'));
 const pinyin = read('pinyin.json');
 const ids = new Set();
 const order = labels => Object.keys(labels);
-const cats = order(categories);
+// 编号沿用 v1.2 原始类别顺序，护盾的编号段仍在植入物之前。
+const sourceCats = order(categories);
+sourceCats.splice(sourceCats.indexOf('implant'),0,'shield');
 const ranks = order(rarities);
 const alpha = new Intl.Collator('en');
 
@@ -21,7 +23,7 @@ function convert(row) {
   const { id, category: cat, rarity: rar } = row;
   if (!id || ids.has(id)) throw Error('无效或重复 id：' + id);
   ids.add(id);
-  if (!cats.includes(cat) || !ranks.includes(rar)) throw Error('未知分类或稀有度：' + id);
+  if (!sourceCats.includes(cat) || !ranks.includes(rar)) throw Error('未知分类或稀有度：' + id);
   const icon = row.icon ? 'data/' + row.icon : '';
   if (!icon || !existsSync(path(icon))) console.warn('缺少图标：', id, icon);
   return {
@@ -35,12 +37,15 @@ function convert(row) {
 // 两个编号系列独立排序和编号，合并时不改变已有方案序号。
 const schemas = read('items.json').map(convert);
 const weapons = read('default-unlocked.json').map(convert);
-schemas.sort((a, b) => cats.indexOf(a.cat) - cats.indexOf(b.cat)
+schemas.sort((a, b) => sourceCats.indexOf(a.cat) - sourceCats.indexOf(b.cat)
   || ranks.indexOf(a.rar) - ranks.indexOf(b.rar)
   || alpha.compare(a.en, b.en) || alpha.compare(a.id, b.id));
 weapons.sort((a,b) => alpha.compare(a.en,b.en) || alpha.compare(a.id,b.id));
 for (const series of [schemas, weapons]) {
-  series.forEach((item, index) => item.no = index + 1);
+  series.forEach((item, index) => {
+    item.no = index + 1;
+    if (item.cat === 'shield') item.cat = 'implant';
+  });
 }
 const combined = [...schemas];
 combined.splice(schemas.findLastIndex(item => item.cat === 'weapon') + 1, 0, ...weapons);

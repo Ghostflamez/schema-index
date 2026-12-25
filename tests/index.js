@@ -5,3 +5,4 @@ import './offline.test.mjs';
 import './default-unlocked.test.mjs';
 import './revisions.test.mjs';
 import './interaction.test.mjs';
+import './categories.test.mjs';

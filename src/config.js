@@ -1,7 +1,13 @@
-// 插入顺序也是生成数据与展示筛选项的顺序。
+// 展示顺序。生成时先按原始类别编号，再把护盾并入植入物。
 export const categories = {
-  weapon: '武器', weapon_mod: '武器配件', shield: '护盾', implant: '植入物',
+  weapon: '武器', weapon_mod: '模组', implant: '植入物',
   core: '核心', backpack: '背包', consumable: '消耗品', equipment: '装备', key: '钥匙'
+};
+export const subcategories = { Shield: '护盾', Shields: '护盾' };
+export const categoryAliases = { weapon_mod: ['武器配件','配件','mod'] };
+export const categoryIcons = {
+  all: 'all', weapon: 'weapon', weapon_mod: 'mod', implant: 'implant', core: 'core',
+  backpack: 'backpack', consumable: 'consumable', equipment: 'equipment', key: 'key'
 };
 export const rarities = {
   Standard: '标准', Enhanced: '强化', Deluxe: '豪华', Superior: '卓越', Prestige: '尊享', '': '未知'

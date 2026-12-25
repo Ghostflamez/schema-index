@@ -1,7 +1,11 @@
-import { categories, groups, isDefault } from './config.js';
+import { categories, categoryAliases, groups, isDefault } from './config.js';
 import { isLegacy } from './store.js';
 
 export const normalize = text => text.toLowerCase().replace(/[\s·'’\-]/gu, '');
+const categoryTerms = new Map();
+for (const [cat,label] of Object.entries(categories)) {
+  for (const term of [label,...(categoryAliases[cat] ?? [])]) categoryTerms.set(normalize(term),cat);
+}
 export const defaultFilters = () => ({ status: 'all', cat: [], rar: [], tier: [] });
 export const hasFilters = filters => filters.status !== 'all' || Object.keys(groups).some(key => filters[key].length > 0);
 export function readFilters(raw) {
@@ -40,6 +44,7 @@ function score({item, fields, starts}, name, query, words, number, prefix) {
 
 export function search(index, text, state, filters = defaultFilters(), reveal = false) {
   const query = normalize(text);
+  const category = categoryTerms.get(query);
   const words = text.split(/\s+/u).map(normalize).filter(Boolean);
   const [, prefix, digits] = query.match(/^(sch|def)?(\d+)$/) || [];
   const number = Number(digits);
@@ -51,7 +56,8 @@ export function search(index, text, state, filters = defaultFilters(), reveal = 
     const { id } = item;
     if (filters.status !== 'all' && (isDefault(item) || Object.hasOwn(state.owned, id) !== (filters.status === 'owned'))) continue;
     if (active.some(key => !filters[key].includes(item[key]))) continue;
-    const rank = query ? score(entry, state.names[id], query, words, number, prefix) : 0;
+    let rank = query ? score(entry, state.names[id], query, words, number, prefix) : 0;
+    if (rank < 0 && category && item.cat === category) rank = 4;
     if (rank < 0) continue;
     if (isLegacy(state,item) && !state.settings.showLegacy && !(query && reveal)) {
       if (query) hidden++;

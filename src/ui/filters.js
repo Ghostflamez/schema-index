@@ -1,7 +1,7 @@
 import { groups, groupLabels, rarityColor } from '../config.js';
 import { hasFilters } from '../search.js';
 import { isLegacy } from '../store.js';
-import { el, span, symbol, button, $ } from './common.js';
+import { el, span, categoryIcon, button, $ } from './common.js';
 
 export function filtersPanel(change, defaultItems) {
   const root = $('#filters');
@@ -16,7 +16,7 @@ export function filtersPanel(change, defaultItems) {
       b.dataset.field = field;
       b.dataset.value = value;
       const inner = span('chip-body');
-      if (field === 'cat') inner.append(symbol(value));
+      if (field === 'cat' || (field === 'status' && value === 'all')) inner.append(categoryIcon(value));
       if (field === 'rar') {
         const swatch = span('swatch');
         swatch.style.backgroundColor = rarityColor(value);
@@ -82,7 +82,9 @@ export function statsPanel(root,stats) {
       if (field === 'tier' && value === 'default') continue;
       const pair = stats[field][value];
       const row = el('div','stat');
-      row.append(span('',label),meter(pair,label,field === 'rar' && rarityColor(value)),span('mono',pair.owned + '/' + pair.total));
+      const title = span('stat-label',label);
+      if (field === 'cat') title.prepend(categoryIcon(value));
+      row.append(title,meter(pair,label,field === 'rar' && rarityColor(value)),span('mono',pair.owned + '/' + pair.total));
       root.append(row);
     }
   }
