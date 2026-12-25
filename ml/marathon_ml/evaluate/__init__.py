@@ -1,0 +1,97 @@
+from collections import defaultdict
+import numpy as np
+
+from ..data import golden, synthetic
+from ..nn import L2Normalize
+
+FUSION = dict(weight=.5, high=.82, margin=.12)
+
+
+def gallery(net, cat, users):
+    keys = list(cat.references)
+    vectors = net.embed(list(cat.references.values()))
+    refs = dict(zip(keys, vectors))
+    sums = defaultdict(lambda: np.zeros(64, "f"))
+    counts = defaultdict(int)
+    if users:
+        for (_, en, weight), vec in zip(users, net.embed([u[0] for u in users])):
+            sums[en] += vec * weight
+            counts[en] += 1
+    rows, matrix = [], []
+    for en, group in cat.groups.items():
+        label = cat.labels[group[0]]
+
+        def add(vec, count):
+            rows.append(dict(key=en, en=en, scope=label["scope"], shape=label["shape"], count=count))
+            matrix.append(vec)
+
+        for key in group[:3 if counts[en] else 4]:
+            add(refs[key], 1)
+        if counts[en]:
+            add(L2Normalize().forward(sums[en]), counts[en])
+    return rows, np.stack(matrix)
+
+
+def hand(gray, wide):
+    # Only the 64x64 grayscale crop is available on the server. Recompute
+    # foreground + gradient descriptors in this coordinate system.
+    a = np.asarray(gray, "f")
+    if wide:
+        a = np.pad(np.maximum(a[25:39, 24:40]-95, 0), ((16, 16), (18, 18)))
+    else:
+        a = np.maximum(a[14:60, 6:58]-max(55, np.median(a[:, -3:])+20), 0)
+    dy, dx = np.gradient(a)
+    unit = L2Normalize()
+    return unit.forward(np.concatenate([unit.forward(a.ravel()), unit.forward(np.hypot(dx, dy).ravel())]))
+
+
+def descriptors(cat):
+    return (list(cat.labels.values()), [hand(gray, cat.labels[k]["shape"] == "wide")
+                                        for k, gray in cat.references.items()])
+
+
+def scores(refs, scope, vector):
+    labels, vecs = refs
+    result = {}
+    for i, row in enumerate(labels):
+        if row["scope"] == scope:
+            name = row["en"]
+            result[name] = max(result.get(name, -1.), float(vecs[i] @ vector))
+    return result
+
+
+def exam(extra=(), *, cat):
+    return [*golden(), *extra, *synthetic(cat, np.random.default_rng(1061), exam=True)]
+
+
+def evaluate(net, refs, samples, manual, fusion=FUSION):
+    vectors = net.embed([row[0] for row in samples])
+    categories = defaultdict(list)
+    high = []
+    top3 = top1 = 0
+    for (gray, truth, scope), vector in zip(samples, vectors):
+        model = scores(refs, scope, vector)
+        ranked = sorted(model, key=model.get, reverse=True)
+        hit = bool(ranked) and truth == ranked[0]
+        categories[scope.split("/")[0]].append(hit)
+        top1 += hit
+        top3 += truth in ranked[:3]
+        if not ranked:
+            continue
+        wide = scope.split("/")[0] in ("implant", "core", "equipment", "weapon")
+        base = scores(manual, scope, hand(gray, wide))
+        if base and ranked[0] == max(base, key=base.get):
+            weight = fusion["weight"]
+            values = sorted((weight*v+(1-weight)*base.get(en, 0)
+                             for en, v in model.items()), reverse=True)
+            if values[0] >= fusion["high"] and values[0] - (values+[0])[1] >= fusion["margin"]:
+                high.append(hit)
+    size = len(samples)
+    return dict(top1=top1/size, top3=top3/size, evalSize=size,
+                byCategory={k: sum(v)/len(v) for k, v in categories.items()},
+                highPrecision=sum(high)/max(1, len(high)), highCoverage=len(high)/size)
+
+
+def publishable(candidate, current):
+    return current is None or (candidate["top1"] >= current["top1"] and
+                               candidate["highPrecision"] >= current["highPrecision"] - .002)

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>SCHEMA//INDEX 模型离线验证</title>
+<style>
+body{max-width:48rem;margin:4rem auto;padding:1rem;font:16px/1.65 system-ui;background:#101414;color:#eee}
+label{display:block;margin:1rem 0}input,button{display:block;margin:.4rem 0}button{background:#b0e805;border:0;padding:.7rem 1rem;font-weight:bold}pre{white-space:pre-wrap}
+</style>
+<h1>SCHEMA//INDEX 模型离线验证</h1>
+<p>在本页载入可信的本地 TensorFlow.js 4.22.0 和初始模型。文件只在当前浏览器中读取。</p>
+<label>选择 tf.min.js<input id="runtime" type="file" accept=".js"></label>
+<label>同时选中 model.json、weights.bin 和 golden-io.json<input id="files" type="file" multiple></label>
+<button id="check">检查嵌入误差和单张耗时</button>
+<pre id="output" role="status"></pre>
+<script>
+const $ = id => document.getElementById(id)
+async function verify() {
+  if (!window.tf) {
+    const file = $('runtime').files[0]
+    if (file?.name !== 'tf.min.js') throw Error('请选择 tf.min.js')
+    const src = URL.createObjectURL(file)
+    try {
+      await new Promise((resolve,reject)=>{
+        const script = document.createElement('script')
+        script.src=src
+        script.onload=resolve
+        script.onerror=()=>reject(Error('TF.js 加载失败'))
+        document.head.append(script)
+      })
+    } finally {URL.revokeObjectURL(src)}
+  }
+  await tf.ready()
+  const files = Object.fromEntries(Array.from($('files').files,f=>[f.name,f]))
+  for (const name of ['model.json','weights.bin','golden-io.json']) {
+    if (!files[name]) throw Error('缺少 '+name)
+  }
+  const cases=JSON.parse(await files['golden-io.json'].text())
+  const model=await tf.loadLayersModel(tf.io.browserFiles([files['model.json'],files['weights.bin']]))
+  try {
+    if(cases.length!==5) throw Error('应有五组测试样本')
+    const inputs=cases.map(c=>Float32Array.from(atob(c.gray),ch=>ch.charCodeAt(0)/255))
+    const predict=x=>tf.tidy(()=>model.predict(tf.tensor4d(x,[1,64,64,1])).dataSync())
+    const errors=inputs.map((x,i)=>{
+      const y=predict(x)
+      if(y.length!==64) throw Error('输出维度错误')
+      return Math.max(...y.map((v,j)=>Math.abs(v-cases[i].embedding[j])))
+    })
+    const start=performance.now()
+    for(let i=0;i<100;i++) predict(inputs[i%5])
+    const ms=(performance.now()-start)/100
+    return {backend:tf.getBackend(),params:model.countParams(),errors,ms,
+            numericalPass:Math.max(...errors)<1e-4,latencyPass:ms<5}
+  } finally {model.dispose()}
+}
+$('check').onclick=async ()=>{
+  $('check').disabled=true
+  $('output').textContent='正在验证…'
+  try {$('output').textContent=JSON.stringify(await verify(),null,2)}
+  catch(e) {$('output').textContent=e.message}
+  finally {$('check').disabled=false}
+}
+</script>
+</html>
