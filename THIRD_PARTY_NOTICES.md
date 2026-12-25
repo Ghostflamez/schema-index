@@ -7,6 +7,7 @@
 | 内容 | 位置 | 权利人 / 来源 |
 |---|---|---|
 | 《Marathon》游戏名称、物品名称、物品效果文本、游戏数据 | `data/items.json`、`data/default-unlocked.json`、`data/app-data.json` | Bungie, Inc. |
+| 像素分类图标（据游戏 UI 分类图标的截图描摹重绘） | `assets/category-pixel/` | 图形设计源自 Bungie, Inc. 的《Marathon》游戏界面 |
 | 物品图标 | `data/icons/` | Bungie, Inc.；由 [Marathon Fandom Wiki](https://marathonthegame.fandom.com/) 社区整理上传 |
 | 方案清单、稀有度等社区整理信息 | `data/` 内 | Marathon Fandom Wiki 社区（Fandom 文本内容通常采用 CC BY-SA 许可） |
 | 中英文本对照、游戏数据解析 | `data/` 内 | [marathon.uesc.top](https://marathon.uesc.top/) 及其仓库 |
