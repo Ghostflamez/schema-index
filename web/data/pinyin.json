@@ -1756,12 +1756,12 @@
 "initials": "hsz"
 },
 "key-hauler-observation-key-prestige": {
-"full": "tuoyunzhanguanchashiyaoshi",
-"initials": "tyzgcsys"
+"full": "tuoyunzhanjiankongshiyaoshi",
+"initials": "tyzjksys"
 },
 "key-south-relay-observatory-key-prestige": {
-"full": "nanzhongjizhanguanchashiyaoshi",
-"initials": "nzjzgcsys"
+"full": "nanzhongjizhanjiankongshiyaoshi",
+"initials": "nzjzjksys"
 },
 "key-data-wall-upper-level-key-superior": {
 "full": "shujuqiangshangcengyaoshi",
@@ -1780,20 +1780,20 @@
 "initials": "bzjzckys"
 },
 "key-station-security-key-deluxe": {
-"full": "stationsecuritykey",
-"initials": "stationsecuritykey"
+"full": "zhongxinzhananbaoyaoshi",
+"initials": "zxzabys"
 },
 "key-terrace-key-deluxe": {
-"full": "terracekey",
-"initials": "terracekey"
+"full": "pingtaiyaoshi",
+"initials": "ptys"
 },
 "key-tunnel-office-key-deluxe": {
 "full": "suidaobangongshiyaoshi",
 "initials": "sdbgsys"
 },
 "key-ai-uplink-servers-key-prestige": {
-"full": "aishanghangfuwuyaoshi",
-"initials": "aishfwys"
+"full": "aishanghangxitongfuwuqiyaoshi",
+"initials": "aishxtfwqys"
 },
 "key-greenhouse-operations-key-prestige": {
 "full": "wenshicaozuoshiyaoshi",
@@ -1804,8 +1804,8 @@
 "initials": "swyjscgys"
 },
 "key-maintenance-canal-key-superior": {
-"full": "weihubuchoushuijiyaoshi",
-"initials": "whbcsjys"
+"full": "weihubuguangaiquyaoshi",
+"initials": "whbggqys"
 },
 "key-quarantine-morgue-key-superior": {
 "full": "geliqutaipingjianyaoshi",
@@ -1828,12 +1828,12 @@
 "initials": "whbcsjys"
 },
 "key-command-facility-key-prestige": {
-"full": "zhihuiqusheshiyaoshi",
-"initials": "zhqssys"
+"full": "zhihuisheshiyaoshi",
+"initials": "zhssys"
 },
 "key-destroyed-wing-key-prestige": {
-"full": "sunhuijiyiyaoshi",
-"initials": "shjyys"
+"full": "sunhuiquyaoshi",
+"initials": "shqys"
 },
 "key-flight-control-key-superior": {
 "full": "feikongsheshiyaoshi",
@@ -1860,28 +1860,28 @@
 "initials": "hyzxys"
 },
 "key-cryo-monitoring-cryo-archive-04-key-prestige": {
-"full": "diwenjiankong04",
-"initials": "dwjk04"
+"full": "diwenjiankong04yaoshi",
+"initials": "dwjk04ys"
 },
 "key-pump-station-cryo-archive-03-key-prestige": {
-"full": "diwenbengzhan03",
-"initials": "dwbz03"
+"full": "bengzhan03yaoshi",
+"initials": "bz03ys"
 },
 "key-secret-cargo-cryo-archive-05-key-prestige": {
-"full": "diwenmimihuocang05",
-"initials": "dwmmhc05"
+"full": "mimihuocang05yaoshi",
+"initials": "mmhc05ys"
 },
 "key-cryo-maintenance-cryo-archive-01-key-superior": {
-"full": "cryomaintenancecryoarchive01key",
-"initials": "cryomaintenancecryoarchive01key"
+"full": "diwenweihushi01yaoshi",
+"initials": "dwwhs01ys"
 },
 "key-dna-access-card-superior": {
 "full": "dnaquanxianka",
 "initials": "dnaqxk"
 },
 "key-generator-room-cryo-archive-02-key-superior": {
-"full": "generatorroomcryoarchive02key",
-"initials": "generatorroomcryoarchive02key"
+"full": "fadianjishi02yaoshi",
+"initials": "fdjs02ys"
 },
 "shield-reinforced-shields-v2-prestige": {
 "full": "jiaguhudunv2",
