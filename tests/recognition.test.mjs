@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {recognizeFixtures} from './recognition-fixture.mjs';
-import {sections,rarity} from '../src/recognize/grid.js';
-import {match,quantize,unpack} from '../src/recognize/match.js';
-import {readTitles} from '../src/recognize/ocr.js';
-import {titleScope} from '../src/recognize/titles.js';
-import {learn,loadTemplates,clearTemplates,maxTemplates} from '../src/recognize/templates.js';
-import {batchOwned,choose,summarize} from '../src/recognize/review.js';
+import {sections,rarity} from '../web/src/recognize/grid.js';
+import {match,quantize,unpack} from '../web/src/recognize/match.js';
+import {readTitles} from '../web/src/recognize/ocr.js';
+import {titleScope} from '../web/src/recognize/titles.js';
+import {learn,loadTemplates,clearTemplates,maxTemplates} from '../web/src/recognize/templates.js';
+import {batchOwned,choose,summarize} from '../web/src/recognize/review.js';
 import {installDOM,Element} from './mock-dom.mjs';
 
 const shots=recognizeFixtures();
@@ -150,7 +150,7 @@ test('模拟结果面板的低置信度候选、旧物品、手选稀有度、�
   installDOM(t);
   globalThis.Option=class extends Element { constructor(label,value){super('option');this.value=value;this.textContent=label;} };
   t.after(()=>delete globalThis.Option);
-  const {showResults}=await import('../src/ui/recognition.js');
+  const {showResults}=await import('../web/src/ui/recognition.js');
   const root=document.body;
   const rows=[first,low].map(r=>({...r,cell:{...r.cell,thumb:new Element('canvas')}}));
   const state={owned:{},names:{},legacy:{[first.item.id]:true}};

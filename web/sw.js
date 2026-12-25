@@ -1,8 +1,8 @@
 // Bump this version whenever deploying a new application shell.
 const base = new URL('./',self.location.href);
 const prefix = 'schema-index:' + base.pathname + ':';
-const version = 'v1.7.1';
-const shell = prefix + 'shell-' + version;
+const version = 'v2.0.0';
+const shell = prefix + 'shell-' + version + '-es2017';
 const icons = prefix + 'icons-' + version;
 const ocr = prefix + 'ocr-v1';
 const files = [
@@ -12,8 +12,9 @@ const files = [
     .map(name => 'assets/category-pixel/' + name + '.svg'),
   'src/styles/tokens.css', 'src/styles/app.css',
   'src/main.js', 'src/config.js', 'src/data.js', 'src/store.js', 'src/search.js',
+  ...['account','cache','index','sync'].map(name=>'src/api/'+name+'.js'),
   'src/ui/recognition.js', 'src/ui/pending.js',
-  ...['grid','match','images','ocr','review','templates','titles'].map(name=>'src/recognize/'+name+'.js'),
+  ...['model','grid','match','images','ocr','review','templates','titles'].map(name=>'src/recognize/'+name+'.js'),
   'src/ui/common.js', 'src/ui/catalog.js', 'src/ui/filters.js', 'src/ui/settings.js', 'src/ui/implants.js'
 ];
 const shellPaths = new Set(files.map(file => new URL(file,base).pathname));
@@ -63,6 +64,11 @@ self.addEventListener('fetch',event => {
   const {request} = event;
   const url = new URL(request.url);
   if (request.method !== 'GET') return;
+  if (url.href==='https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.es2017.min.js' ||
+      url.href===new URL('vendor/tf.es2017.min.js',base).href) {
+    event.respondWith(cachedResource(request,shell));
+    return;
+  }
   if (url.origin==='https://cdn.jsdelivr.net' &&
       /^\/(?:npm\/tesseract\.js(?:-core)?@|gh\/tesseract-ocr\/tessdata_fast@)/.test(url.pathname)) {
     event.respondWith(cachedResource(request,ocr));

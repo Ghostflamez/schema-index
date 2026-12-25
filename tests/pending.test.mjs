@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {liveData} from './catalog-fixture.mjs';
 import {installDOM,Element} from './mock-dom.mjs';
 import {recognitionDB} from './mock-recognition-db.mjs';
-import {buildNameGroups} from '../src/data.js';
-import {indexItems} from '../src/search.js';
-import {defaults} from '../src/store.js';
-import {trainingCrop} from '../src/recognize/match.js';
-import {searchGroups,summarize} from '../src/recognize/review.js';
-import {maxSamples,countSamples,saveSamples,deleteSamples,loadTemplates} from '../src/recognize/templates.js';
+import {buildNameGroups} from '../web/src/data.js';
+import {indexItems} from '../web/src/search.js';
+import {defaults} from '../web/src/store.js';
+import {trainingCrop} from '../web/src/recognize/match.js';
+import {searchGroups,summarize} from '../web/src/recognize/review.js';
+import {maxSamples,countSamples,saveSamples,deleteSamples,loadTemplates} from '../web/src/recognize/templates.js';
 
 const {items}=liveData;
 const index=indexItems(items);
@@ -41,7 +41,7 @@ async function panel(t,rar='Enhanced') {
   installDOM(t);
   globalThis.Option=class extends Element {constructor(){super('option');}};
   t.after(()=>delete globalThis.Option);
-  const {showResults}=await import('../src/ui/recognition.js');
+  const {showResults}=await import('../web/src/ui/recognition.js');
   const root=document.body;
   const state=defaults();
   const rows=[duck,gift,drive].map((item,i)=>({

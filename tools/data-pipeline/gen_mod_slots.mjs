@@ -1,4 +1,4 @@
-// 生成武器模组子类 -> data/mod-slots.json   { "<id>": "chip|optic|generator|magazine|muzzle|grip|special" }
+// 生成武器模组子类 -> web/data/mod-slots.json   { "<id>": "chip|optic|generator|magazine|muzzle|grip|special" }
 // 用法：node tools/data-pipeline/gen_mod_slots.mjs <uesc_equipment.json 路径> <项目根>
 // 规则（用户 2026-12-25 确认）：
 //   专用武器模组 special = 机枪的护盾(Shield Mods) + 冲锋枪的库存模组(Stock Mods) + 射手步枪/狙击枪的精密枪管
@@ -21,7 +21,7 @@ const mods = new Map(), weps = new Map();
 
 const BASE = { 'Chip Mods': 'chip', 'Optic Mods': 'optic', 'Generator Mods': 'generator', 'Magazine Mods': 'magazine',
   'Barrel Mods': 'muzzle', 'Grip Mods': 'grip', 'Shield Mods': 'special', 'Stock Mods': 'special' };
-const items = JSON.parse(fs.readFileSync(path.join(root, 'data/items.json'), 'utf8')).filter(i => i.category === 'weapon_mod');
+const items = JSON.parse(fs.readFileSync(path.join(root, 'web/data/items.json'), 'utf8')).filter(i => i.category === 'weapon_mod');
 const out = {}, stat = {}, unknown = [];
 for (const i of items) {
   let slot = BASE[i.subcategory];
@@ -36,5 +36,5 @@ for (const i of items) {
   }
   out[i.id] = slot; stat[slot] = (stat[slot] || 0) + 1;
 }
-fs.writeFileSync(path.join(root, 'data/mod-slots.json'), JSON.stringify(Object.fromEntries(Object.entries(out).sort()), null, 0).replace(/,"/g, ',\n"'));
+fs.writeFileSync(path.join(root, 'web/data/mod-slots.json'), JSON.stringify(Object.fromEntries(Object.entries(out).sort()), null, 0).replace(/,"/g, ',\n"'));
 console.log(JSON.stringify(stat), '| Barrel 无官方数据（留在 muzzle）:', unknown.length, unknown.join(' '));

@@ -132,7 +132,32 @@ export function match(cell,library,scope,templates=[]) {
   for (const g of ranked) {
     g.item=g.variants.find(i=>i.rar===cell.rar) || g.variants.find(isDefault);
   }
+  let thresholds=limits,agree=true,modelVersion;
+  if(cell.model) {
+    const {vec,gallery,fusion}=cell.model;
+    const scores=new Map();
+    for(const ref of gallery) {
+      if(!scope && (ref.shape==='wide')!==cell.wide) continue;
+      const name=ref.en.trim();
+      scores.set(name,Math.max(scores.get(name)??-Infinity,similarity(vec,ref.vec)));
+    }
+    const covered=ranked.filter(g=>scores.has(g.variants[0].en.trim()));
+    if(covered.length) {
+      modelVersion=cell.model.version;
+      const manual=ranked[0];
+      const w=fusion.weight??.5;
+      let best=-Infinity,winner;
+      for(const group of ranked) {
+        const cosine=scores.get(group.variants[0].en.trim());
+        if(cosine!==undefined && cosine>best) { best=cosine;winner=group; }
+        if(cosine!==undefined) group.score=w*cosine+(1-w)*group.score;
+      }
+      ranked.sort((a,b)=>b.score-a.score);
+      agree=manual===winner && winner===ranked[0];
+      thresholds={score:fusion.high??limits.score,margin:fusion.margin??limits.margin};
+    }
+  }
   const top=ranked[0], score=top?.score??0, margin=score-(ranked[1]?.score??0);
-  const high=!!top?.item && score>=limits.score && margin>=limits.margin;
-  return {choices:ranked.slice(0,3),item:top?.item,score,margin,high,learned:false};
+  const high=!!top?.item && agree && score>=thresholds.score && margin>=thresholds.margin;
+  return {choices:ranked.slice(0,3),item:top?.item,score,margin,high,learned:false,...(modelVersion?{modelVersion}:{})};
 }

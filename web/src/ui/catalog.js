@@ -1,3 +1,4 @@
+import {resources} from '../api/index.js';
 import { categories, subcategories, subcategoryKey, subcategoryLabels, code, descriptions, isDefault, rarities, rarityColor, tiers } from '../config.js';
 import { hasFilters, highlights, normalize } from '../search.js';
 import { isLegacy } from '../store.js';
@@ -272,7 +273,7 @@ export function detail(root,item,state,actions,close) {
   for (const url of item.src) {
     if (!/^https?:\/\//i.test(url)) continue;
     const a = el('a','',new URL(url).hostname);
-    a.href = url;
+    if(resources.mode!=='local') a.href = url;
     a.title = url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';

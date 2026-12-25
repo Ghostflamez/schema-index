@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {baseItems as items} from './catalog-fixture.mjs';
 import {applyOverrides} from '../tools/overrides.mjs';
-import {buildNameGroups} from '../src/data.js';
-import {indexItems,search,statistics} from '../src/search.js';
-import {defaults,setOwned,setGroupName,isLegacy,setLegacy,applyImport,parseState} from '../src/store.js';
+import {buildNameGroups} from '../web/src/data.js';
+import {indexItems,search,statistics} from '../web/src/search.js';
+import {defaults,setOwned,setGroupName,isLegacy,setLegacy,applyImport,parseState} from '../web/src/store.js';
 
 const groups = buildNameGroups(items);
 const group = groups.get('implant-leg-adrenal-converter-standard');

@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { categoryIcons } from '../src/config.js';
+import { categoryIcons } from '../web/src/config.js';
 
 const base = 'https://example.test/project/';
-const read = path => readFileSync(new URL('../' + path,import.meta.url),'utf8');
+const read = path => readFileSync(new URL('../web/' + path,import.meta.url),'utf8');
 
 test('子路径部署、外壳预缓存、图标复用、离线刷新与数据更新', async () => {
   const listeners = {}, cachesByName = new Map(), notices = [];
@@ -15,7 +15,7 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
     if (request.url.startsWith('https://cdn.jsdelivr.net/')) return new Response('ocr');
     assert.ok(request.url.startsWith(base));
     const path = request.url.slice(base.length) || 'index.html';
-    assert.ok(existsSync(new URL('../' + path,import.meta.url)),path);
+    assert.ok(existsSync(new URL('../web/' + path,import.meta.url)),path);
     return new Response(path === 'data/app-data.json'
       ? JSON.stringify({version,count:1,items:[{}]}) : path);
   }
@@ -60,13 +60,16 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
   await send('activate');
   assert.ok(cachesByName.has('another-app'));
   assert.ok(!cachesByName.has('schema-index:/project/:shell-v1.7.0'));
-  assert.ok(cachesByName.has('schema-index:/project/:shell-v1.7.1'));
+  assert.ok(cachesByName.has('schema-index:/project/:shell-v2.0.0-es2017'));
   assert.deepEqual(notices,['updated']);
   const icon = JSON.parse(read('data/app-data.json')).items[0].icon;
   await send('fetch',icon);
   const model='https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@4.1.0/eng.traineddata';
+  const tf='https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.es2017.min.js';
+  await send('fetch',tf);
   await send('fetch',model);
   online = false;
+  assert.equal(await (await send('fetch',tf)).text(),'ocr');
   assert.equal(await (await send('fetch',model)).text(),'ocr');
   assert.equal(await (await send('fetch','src/ui/recognition.js')).text(),'src/ui/recognition.js');
   assert.equal(await (await send('fetch','src/ui/pending.js')).text(),'src/ui/pending.js');

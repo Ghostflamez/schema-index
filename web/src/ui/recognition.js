@@ -1,3 +1,5 @@
+import {model} from '../recognize/model.js';
+import {resources} from '../api/index.js';
 import {rarities,rarityColor} from '../config.js';
 import {isLegacy} from '../store.js';
 import {button,el,modal,span,topDialog} from './common.js';
@@ -77,6 +79,25 @@ function resultRow(row,state,redraw,number,note) {
   return line;
 }
 
+// Report what actually contributed to this scan, even if the provider has since updated.
+export function recognitionMethod(blocks) {
+  const rows=blocks.flatMap(b=>b.rows);
+  const fused=rows.filter(r=>r.modelVersion);
+  const templates=rows.filter(r=>r.learned).length;
+  const methods=[];
+  if(fused.length) {
+    const versions=[...new Set(fused.map(r=>r.modelVersion))].join(' / ');
+    methods.push('模型 '+versions+' · 融合打分 '+fused.length+' 格');
+  }
+  if(templates) methods.push('本机模板 '+templates+' 格');
+  const other=rows.length-fused.length-templates;
+  if(other) {
+    const reason=blocks.find(b=>b.modelReason)?.modelReason || '缺少匹配的参考向量';
+    methods.push('模型不可用（'+reason+'），已使用图标比对 '+other+' 格');
+  }
+  return methods.join(' · ');
+}
+
 export function showResults(root,blocks,state,apply,changeScope,find=()=>[]) {
   const summary=el('p','scan-summary');
   summary.setAttribute('aria-live','polite');
@@ -95,6 +116,7 @@ export function showResults(root,blocks,state,apply,changeScope,find=()=>[]) {
     summary.textContent='共识别 '+total+' 格，其中已拥有 '+existing+' 件'+hidden+'，默认解锁或其他 '+other+
       ' 件，重复 '+duplicates+' 格；新增 '+result.added+' 件，待确认 '+pending.length+' 格'+
       (ignored.length?'，忽略 '+ignored.length+' 格':'');
+    summary.append(el('span','scan-method',recognitionMethod(blocks)));
     confirm.textContent='标记为已拥有（'+selected.length+'）';
     confirm.disabled=!selected.length;
     if (!rebuild) return;
@@ -173,7 +195,7 @@ export function setupRecognition(trigger,items,getState,commit,find) {
       el('p','muted','可多选，也可拖放或按 Ctrl+V 粘贴。首次使用将下载中英文 OCR，离线可手选区块。'),input);
     const status=el('p','muted');
     status.setAttribute('role','status');
-    content.append(el('p','signal',privacy),intro,status);
+    content.append(el('p','signal',resources.mode==='cloud'?'截图只在本机处理。确认后上传 64×64 灰度格子和标签，用于公共模型训练。':privacy),intro,status);
     async function processFiles(incoming) {
       if (!content.isConnected || session.signal.aborted) return;
       const images=[...incoming].filter(f=>f.type.startsWith('image/'));
@@ -209,6 +231,7 @@ export function setupRecognition(trigger,items,getState,commit,find) {
       const templates=await loadTemplates().catch(()=>[]);
       async function identify(block,scope) {
         const library=await libraryFor(items,scope,progress,session.signal);
+        block.modelReason=await model.prepare(block.cells,scope);
         const previous=block.rows;
         block.scope=scope;
         block.incomplete=library.some(entry=>!entry.vector);

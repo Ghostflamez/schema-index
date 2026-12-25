@@ -1,3 +1,4 @@
+import {resources} from '../api/index.js';
 import {titleScope} from './titles.js';
 
 const cdn='https://cdn.jsdelivr.net/';
@@ -10,9 +11,10 @@ const files=[js+'tesseract.min.js',js+'worker.min.js',
 // Fetch in the controlled page so even blob workers can start offline.
 // Only these fixed URLs are requested. No crop is included in the requests.
 async function createReader(progress,signal) {
+  const base=resources.mode==='local'?new URL('./vendor/',document.baseURI).href:cdn;
   let loaded=0;
   const buffers=await Promise.all(files.map(async path=>{
-    const response=await fetch(cdn+path,{signal,credentials:'omit'});
+    const response=await fetch(base+path,{signal,credentials:'omit'});
     if (!response.ok) throw Error('OCR download failed');
     const bytes=await response.arrayBuffer();
     if (!signal.aborted) progress('加载中英文 OCR · '+(++loaded)+' / '+files.length);
@@ -31,12 +33,12 @@ async function createReader(progress,signal) {
     progress('正在初始化中英文 OCR');
     // Tesseract expects a directory, while blob URLs are individual files.
     // Resolve the two language requests inside this worker only.
-    const models={[cdn+fast+'chi_sim.traineddata']:urls[3],[cdn+fast+'eng.traineddata']:urls[4]};
+    const models={[base+fast+'chi_sim.traineddata']:urls[3],[base+fast+'eng.traineddata']:urls[4]};
     const bootstrap='const getModel=self.fetch.bind(self), models='+JSON.stringify(models)+';'+
       'self.fetch=(path,opts)=>getModel(models[path]||path,opts);importScripts('+JSON.stringify(urls[1])+');';
     urls.push(URL.createObjectURL(new Blob([bootstrap],{type:'text/javascript'})));
     const worker=await globalThis.Tesseract.createWorker('chi_sim+eng',1,{
-      workerPath:urls[5],workerBlobURL:false,corePath:urls[2]+'#core.js',langPath:cdn+fast.slice(0,-1),
+      workerPath:urls[5],workerBlobURL:false,corePath:urls[2]+'#core.js',langPath:base+fast.slice(0,-1),
       cacheMethod:'none',gzip:false,errorHandler:()=>{}
     });
     if (signal.aborted) { await worker.terminate(); signal.throwIfAborted(); }

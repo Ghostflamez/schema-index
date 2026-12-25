@@ -1,3 +1,4 @@
+import {model} from '../recognize/model.js';
 import { defaults, makeExport, parseState, applyImport, unknownCount } from '../store.js';
 import { button, el, modal, span, toast } from './common.js';
 import { nameOf } from './catalog.js';
@@ -66,9 +67,37 @@ function confirmClear(reset,exportFile,commit) {
   input.focus();
 }
 
-export function settingsPanel(data,lookup,defaultIds,getState,update,commit) {
+const percent=value=>Number.isFinite(value)?(value*100).toFixed(1)+'%':'—';
+const date=value=>value?new Date(value).toLocaleString('zh-CN'):'—';
+
+export function modelPanel(root,provider=model) {
+  const title=el('h3','subhead','识别模型');
+  const version=el('p','signal'),metrics=el('p','mono'),updated=el('p','muted');
+  const info=el('p','muted');
+  info.setAttribute('role','status');
+  const check=button('检查更新','secondary',()=>provider.check());
+  root.append(title,version,updated,metrics,info,check);
+  const unsubscribe=provider.subscribe(state=>{
+    const offline=state.mode==='static';
+    version.textContent=state.version?'模型 '+state.version:offline?'静态模式 · 图标比对':state.checking?'模型加载中':'模型不可用';
+    metrics.textContent='Top 1 '+percent(state.metrics?.top1)+' · Top 3 '+percent(state.metrics?.top3);
+    updated.textContent='模型更新时间 · '+date(state.createdAt);
+    metrics.hidden=updated.hidden=!state.version;
+    info.textContent=state.reason || (state.checkedAt?'上次检查 · '+date(state.checkedAt):'');
+    info.className=state.reason?'caution':'muted';
+    check.disabled=state.checking || offline;
+    check.textContent=state.checking?'正在检查…':'检查更新';
+    check.hidden=offline;
+  });
+  root.closest('dialog')?.addEventListener('close',unsubscribe,{once:true});
+  return unsubscribe;
+}
+
+export function settingsPanel(data,lookup,defaultIds,getState,update,commit,account) {
   const sheet = modal('设置','SYS-02');
   const root = sheet.content;
+  account?.settings?.(root);
+  modelPanel(root);
   const exportFile = () => download(getState(),data.version);
   const theme = el('select');
   for (const [value,label] of Object.entries({system:'跟随系统',dark:'深色',light:'浅色'})) {
@@ -97,7 +126,13 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit) {
     unknown.textContent = '有 ' + count + ' 条记录对应的物品已不在数据中';
   }
   sync();
+  const writable=()=>{
+    if(!account?.readOnly?.()) return true;
+    toast('当前为只读模式',null,'',true);
+    return false;
+  };
   function replace(next,backup,reset) {
+    if(!writable()) return false;
     if (!commit(next,backup,reset)) return false;
     sync();
     return true;
@@ -138,6 +173,7 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit) {
       catch { total.textContent='不可用'; }
     };
     const control=button('清除'+label,'secondary',async()=>{
+      if(!writable()) return;
       try { await clear(); await refresh();toast('已清除本机'+label); }
       catch { toast('无法访问本机'+label,null,'',true); }
     });

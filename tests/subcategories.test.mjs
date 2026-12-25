@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { subcategories, subcategoryKey, subcategoryLabels } from '../src/config.js';
-import { defaultFilters, hasFilters, indexItems, readFilters, search, statistics, toggleFilter } from '../src/search.js';
-import { defaults } from '../src/store.js';
+import { subcategories, subcategoryKey, subcategoryLabels } from '../web/src/config.js';
+import { defaultFilters, hasFilters, indexItems, readFilters, search, statistics, toggleFilter } from '../web/src/search.js';
+import { defaults } from '../web/src/store.js';
 import { liveData } from './catalog-fixture.mjs';
 
 const { items } = liveData;
@@ -34,7 +34,7 @@ test('800 条模组、植入物和核心按类型、部位和外壳分组，组�
 });
 
 test('375 条模组的 sub 逐项匹配只读 slot 表，类型合法，旧物品排除在进度外', () => {
-  const slots = JSON.parse(readFileSync(new URL('../data/mod-slots.json',import.meta.url)));
+  const slots = JSON.parse(readFileSync(new URL('../web/data/mod-slots.json',import.meta.url)));
   const mods = items.filter(i=>i.cat==='weapon_mod');
   assert.equal(mods.length,375);
   assert.equal(Object.keys(slots).length,mods.length);
@@ -75,7 +75,7 @@ test('中英文模组简称检索覆盖各自整组，名称匹配先于类型�
 });
 
 test('搜索“专用”覆盖 14 条护盾、10 条库存模组及 21 条精密枪管', () => {
-  const raw = JSON.parse(readFileSync(new URL('../data/items.json',import.meta.url)));
+  const raw = JSON.parse(readFileSync(new URL('../web/data/items.json',import.meta.url)));
   const source = new Map(raw.map(i=>[i.id,i.subcategory]));
   const state = defaults();
   state.settings.showLegacy = true;

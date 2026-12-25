@@ -1,4 +1,4 @@
-// 生成植入物属性词条 -> data/implant-stats.json
+// 生成植入物属性词条 -> web/data/implant-stats.json
 // 用法：node tools/data-pipeline/gen_implant_stats.mjs <uesc_equipment.json> <MarathonDB api_implants.json> <项目根>
 // 规则（用户 2026-12-25 确认）：
 //   优先用 uesc（当前版本 1.3.0.1，中文属性名）；没有则用 MarathonDB（2026-08 第 2 赛季旧数据），标 verify=true（待核对）。
@@ -27,7 +27,7 @@ const U = new Map(uesc.map(x => [norm(x.en, TIER[x.tier]), x]));
 const M = new Map(JSON.parse(fs.readFileSync(mdbPath, 'utf8')).data
   .map(x => [norm(x.name.replace(/\.$/, ''), x.rarity[0].toUpperCase() + x.rarity.slice(1)), x]));
 
-const items = JSON.parse(fs.readFileSync(path.join(root, 'data/app-data.json'), 'utf8')).items.filter(i => i.cat === 'implant');
+const items = JSON.parse(fs.readFileSync(path.join(root, 'web/data/app-data.json'), 'utf8')).items.filter(i => i.cat === 'implant');
 const out = {}; const stat = { uesc: 0, mdb: 0, none: 0 }; const unknownKeys = new Set();
 for (const i of items) {
   const k = norm(i.en, i.rar); const u = U.get(k), m = M.get(k);
@@ -41,5 +41,5 @@ for (const i of items) {
 }
 if (unknownKeys.size) throw new Error('未知属性名: ' + [...unknownKeys].join(','));
 const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
-fs.writeFileSync(path.join(root, 'data/implant-stats.json'), JSON.stringify(sorted).replace(/\},"/g, '},\n"') + '\n');
+fs.writeFileSync(path.join(root, 'web/data/implant-stats.json'), JSON.stringify(sorted).replace(/\},"/g, '},\n"') + '\n');
 console.log(JSON.stringify(stat), '共', items.length);

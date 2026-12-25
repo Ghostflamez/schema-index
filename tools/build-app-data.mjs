@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { categories, rarities, subcategories, tiers } from '../src/config.js';
+import { categories, rarities, subcategories, tiers } from '../web/src/config.js';
 import { applyOverrides } from './overrides.mjs';
 
-const path = file => new URL('../' + file, import.meta.url);
+const path = file => new URL('../web/' + file, import.meta.url);
 const read = file => JSON.parse(readFileSync(path('data/' + file), 'utf8'));
 const pinyin = read('pinyin.json');
 const modSlots = read('mod-slots.json');

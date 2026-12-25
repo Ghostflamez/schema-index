@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>训练记录 · SCHEMA//INDEX</title>
+<style>
+body{margin:auto;padding:5vw;background:#131619;color:#eee;max-width:1100px;font:16px/1.6 system-ui}
+h1,button{color:#ceff45} input,button{padding:12px;background:#22272b;border:1px solid #677078;color:inherit}
+section{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}
+td,th{text-align:left;padding:.65rem;border-bottom:1px solid #434950;font:14px monospace}
+canvas{background:#1c2124;width:100%;height:180px}
+</style>
+<h1>SCHEMA//INDEX · 训练记录</h1>
+<form><input type="password" required placeholder="管理令牌" aria-label="管理令牌" autocomplete="off"> <button>读取最近 50 次</button></form>
+<p role="status">令牌仅用于本次读取。</p>
+<h2>候选模型趋势</h2><p>从早到晚 · 0–100%　<span style="color:#ceff45">Top 1</span>　<span style="color:#6edce4">高置信精确率</span></p>
+<canvas width="1100" height="180"></canvas>
+<section><table><thead><tr><th>开始时间 UTC</th><th>触发</th><th>状态</th><th>新样本</th><th>Top 1</th><th>Top 3</th><th>精确率</th><th>覆盖率</th><th>耗时（秒）</th><th>发布版本</th><th>备注</th></tr></thead><tbody></tbody></table></section>
+<script src="/admin/admin.js"></script></html>

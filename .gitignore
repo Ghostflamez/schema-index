@@ -5,3 +5,9 @@ JSON/
 # 本机 Claude Code 设置
 .claude/settings.local.json
 node_modules/
+
+userdata/
+web/vendor/*
+deploy/docker/.env
+deploy/portable/out/
+*.zip

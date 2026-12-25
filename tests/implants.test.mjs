@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { implantStats } from '../src/config.js';
+import { implantStats } from '../web/src/config.js';
 import { applyOverrides } from '../tools/overrides.mjs';
-import { defaults, setImplant, normalizeState, load, key, makeExport, parseState, applyImport } from '../src/store.js';
+import { defaults, setImplant, normalizeState, load, key, makeExport, parseState, applyImport } from '../web/src/store.js';
 import { liveData } from './catalog-fixture.mjs';
 import { installDOM } from './mock-dom.mjs';
 
-const read = file => JSON.parse(readFileSync(new URL('../data/'+file,import.meta.url)));
+const read = file => JSON.parse(readFileSync(new URL('../web/data/'+file,import.meta.url)));
 const source = read('implant-stats.json');
 const overrides = read('overrides.json').implants ?? {};
 const lookup = new Map(liveData.items.map(i=>[i.id,i]));
@@ -52,7 +52,7 @@ test('内存校订可独立覆盖效果或属性，沿用其他字段，清除�
 
 async function renderer(t) {
   installDOM(t);
-  const {detail} = await import('../src/ui/catalog.js');
+  const {detail} = await import('../web/src/ui/catalog.js');
   return (item,state=defaults())=>{
     const root = document.createElement('div');
     detail(root,item,state,{members:i=>[i]});

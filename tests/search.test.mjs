@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { baseItems, liveData as data } from './catalog-fixture.mjs';
 import { createHash } from 'node:crypto';
-import { indexItems, search, statistics, highlights, defaultFilters, hasFilters, readFilters } from '../src/search.js';
-import { defaults } from '../src/store.js';
-import { categories, code, isDefault, rarities } from '../src/config.js';
+import { indexItems, search, statistics, highlights, defaultFilters, hasFilters, readFilters } from '../web/src/search.js';
+import { defaults } from '../web/src/store.js';
+import { categories, code, isDefault, rarities } from '../web/src/config.js';
 
 const index = indexItems(baseItems);
 const id = 'weapon-m77-assault-rifle';
@@ -17,7 +17,7 @@ test('906 条数据、分级、唯一编号、排序与图标文件', () => {
   assert.equal(new Set(data.items.map(i => i.id)).size,906);
   assert.equal(new Set(data.items.map(i => code(i.no,i.tier))).size,906);
   assert.equal(data.items.filter(i => i.tier === 'confirmed').length,47);
-  for (const item of data.items) assert.ok(existsSync(new URL('../'+item.icon,import.meta.url)));
+  for (const item of data.items) assert.ok(existsSync(new URL('../web/'+item.icon,import.meta.url)));
 });
 test('全部 899 个 SCH 编号与 v1.0 的 ID 序列完全一致', () => {
   const schemas = data.items.filter(i => !isDefault(i));
@@ -26,7 +26,7 @@ test('全部 899 个 SCH 编号与 v1.0 的 ID 序列完全一致', () => {
   const digest = createHash('sha256').update(JSON.stringify(schemas.map(i=>i.id))).digest('hex');
   assert.equal(digest,'425da7898594d0fec98147e83a106e4b98df57bba3dcb552909eedade52a35ed');
   // 编号按原始分类排序，合并后的植入物包含两段独立的稀有度序列。
-  const source = JSON.parse(readFileSync(new URL('../data/items.json',import.meta.url)));
+  const source = JSON.parse(readFileSync(new URL('../web/data/items.json',import.meta.url)));
   const original = new Map(source.map(i=>[i.id,i.category]));
   const order = Object.keys(categories);
   order.splice(order.indexOf('implant'),0,'shield');

@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {inflateSync} from 'node:zlib';
 
 export function png(path) {
-  const buf = readFileSync(new URL('../' + path, import.meta.url));
+  const buf = readFileSync(new URL((path.startsWith('ref/')?'../':'../web/') + path, import.meta.url));
   const width = buf.readUInt32BE(16), height = buf.readUInt32BE(20);
   const channels = {2:3,6:4}[buf[25]];
   if (buf[24] !== 8 || !channels || buf[28]) throw Error('Expected non-interlaced RGB(A) PNG');

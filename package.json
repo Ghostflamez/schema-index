@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "dev:local": "node server/src/dev.js",
+    "test": "node --experimental-test-isolation=none --test tests/index.js server/test/index.mjs"
+  }
+}

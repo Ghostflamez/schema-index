@@ -1,0 +1,53 @@
+services:
+  server:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.server
+    environment:
+      MODE: cloud
+      ML_URL: http://ml:8731
+      ML_KEY: ${ML_KEY:?set ML_KEY}
+      USER_HASH_SECRET: ${USER_HASH_SECRET:?set USER_HASH_SECRET}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN}
+      LICENSE_VERSION: ${LICENSE_VERSION:-2026-12-25-draft}
+      TRUST_PROXY: "1"
+    volumes:
+      - server-data:/data
+    depends_on: [ml]
+    ports: ["127.0.0.1:${SERVER_PORT:-8730}:8730"]
+    networks: [internal, edge]
+    restart: unless-stopped
+  ml:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.ml
+    environment:
+      ML_MODE: cloud
+      ML_KEY: ${ML_KEY:?set ML_KEY}
+      TRAIN_INTERVAL_MIN: ${TRAIN_INTERVAL_MIN:-30}
+    volumes:
+      - ml-data:/data
+    networks: [internal]
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    profiles: [https]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [edge]
+    depends_on: [server]
+    restart: unless-stopped
+volumes:
+  server-data:
+  ml-data:
+  caddy-data:
+  caddy-config:
+networks:
+  internal:
+    internal: true
+  edge: {}

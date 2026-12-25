@@ -1,3 +1,6 @@
+import {detect,useResources} from './api/index.js';
+import {connect} from './api/account.js';
+import {model} from './recognize/model.js';
 import { buildNameGroups, loadData } from './data.js';
 import { isDefault } from './config.js';
 import { defaultFilters, indexItems, readFilters, search, statistics, toggleFilter } from './search.js';
@@ -34,7 +37,14 @@ function applySettings() {
 }
 applySettings();
 systemLight.addEventListener('change',applySettings);
-if (navigator.onLine) $('#fonts').media = 'all';
+const api=await detect();
+useResources(api.mode,$('#fonts'));
+model.start(api);
+if(api.mode==='cloud') {
+  const note='原始截图不会上传，确认后上传灰度格子与标签';
+  $('#recognize').title=note;
+  $('#recognize').setAttribute('aria-label','截图识别，'+note);
+}
 
 function start(data) {
   const index = indexItems(data.items);
@@ -97,13 +107,24 @@ function start(data) {
     initial = false;
   }
 
+  const account=connect(api,()=>state,next=>{
+    if(storage.blocked || !save(next)) throw Error('无法保存清单');
+    state=next;
+    refreshStats();
+    render();
+  },warn);
   function persist(next,backup) {
+    if(account.readOnly?.() && ['owned','legacy','names','implants'].some(p=>next[p]!==state[p])) {
+      toast('清单只读，请到设置中登录或签署许可',null,'',true);
+      return false;
+    }
     if (storage.blocked || !save(next,backup)) {
       warn('无法保存，请检查浏览器的存储权限或剩余空间。');
       toast('无法保存，本次修改未生效',null,'',true);
       return false;
     }
     state = next;
+    if(!account.readOnly?.()) account.track?.(next);
     return true;
   }
   function changeSetting(key,value) {
@@ -244,6 +265,10 @@ function start(data) {
       warn('训练样本保存失败，拥有记录已单独保存。');
       return [];
     });
+    const uploaded=account.upload && saved.then(keys=>keys.length?account.upload(rows,stamp):[]).catch(()=>{
+      warn('样本上传排队失败，本机记录已保留。');
+      return [];
+    });
     learn(rows).catch(()=>warn('无法保存识别模板。'));
     refreshStats();
     render(items);
@@ -252,6 +277,7 @@ function start(data) {
       if (persist(batchOwned(state,undo))) {
         refreshStats();
         render(undo);
+        uploaded?.then(ids=>account.undo(ids)).catch(()=>warn('上传撤销排队失败。'));
         saved.then(keys=>keys.length && deleteSamples(keys)).catch(()=>warn('本次训练样本删除失败。'));
       }
     });
@@ -265,7 +291,7 @@ function start(data) {
     if (reset) actions.reset();
     else searchChanged();
     return true;
-  });
+  },account);
   for (const b of $('#views').children) b.onclick = () => changeSetting('view',b.dataset.view);
   results.addEventListener('click',e=>{
     const row = e.target.closest('li');

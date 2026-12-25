@@ -190,6 +190,7 @@ footer .t-label { margin-bottom:8px }
 dialog .sheet:has(.scan) { width:min(100%,710px); max-height:94dvh }
 .scan { font-size:.875rem }
 .scan-intro { display:grid; gap:12px; margin-top:16px }
+.scan-method { display:block; margin-top:6px; color:var(--text-2); font-size:.875rem; overflow-wrap:anywhere }
 .scan-summary { line-height:1.6; margin:12px 0; padding:12px; background:var(--bg-1) }
 .scan-section-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,55%); gap:4px 12px;
   align-items:center; padding:12px 0; border-top:1px solid var(--line-strong) }
@@ -328,7 +329,10 @@ select { appearance:auto }
 [aria-checked=true] .switch { background:var(--signal) }
 [aria-checked=true] .switch::after { background:var(--on-signal); transform:translateX(16px) }
 .toast { display:flex; align-items:center; gap:8px; position:fixed; z-index:var(--z-toast); inset:auto 0 calc(16px + env(safe-area-inset-bottom)); margin:auto; padding:0 8px 0 12px; height:48px; background:var(--bg-3); font-size:.875rem; width:min(100% - 32px,420px); border:1px solid var(--line-strong); border-left:4px solid var(--signal); animation:slide var(--dur-base) var(--ease-out) }
-.toast.error { border-left-color:var(--danger) }
+.toast.error { border-left-color:var(--danger); min-height:48px; height:auto }
+.toast.error .truncate { white-space:normal; overflow-wrap:anywhere; padding-block:8px }
+.toast.error .icon-btn { margin-left:auto; flex:none }
+.sheet > .toast { position:static; width:100%; margin:0; flex:none; animation:none; background:var(--bg-1) }
 .toast .ghost { margin-left:auto; flex:none; color:var(--signal-text) }
 .toast.leaving { opacity:0; transition:opacity var(--dur-fast) }
 .bottom .toast { bottom:calc(84px + env(safe-area-inset-bottom)) }
@@ -476,3 +480,10 @@ select { appearance:auto }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important }
 }
+
+.account-form { display:grid; gap:14px; min-width:0; }
+.terms { white-space:pre-wrap; overflow:auto; overflow-wrap:anywhere; overscroll-behavior:contain;
+  padding:12px; border:1px solid var(--line-strong); background:var(--bg-0); color:var(--text-1);
+  height:clamp(150px,32vh,360px); font-size:.875rem; line-height:1.7; }
+.consent { display:flex; align-items:center; min-height:44px; gap:10px; font-size:.875rem; }
+.consent input { width:20px; height:20px; accent-color:var(--accent); flex-shrink:0; }

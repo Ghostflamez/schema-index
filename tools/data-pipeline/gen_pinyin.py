@@ -1,4 +1,4 @@
-"""为 data/items.json 中有中文名的条目生成拼音索引 -> data/pinyin.json
+"""为 web/data/items.json 中有中文名的条目生成拼音索引 -> web/data/pinyin.json
 用法：python -I tools/data-pipeline/gen_pinyin.py <项目根目录>
 输出：{ id: { "full": "m77tujibuqiang", "initials": "m77tjbq" } }
 """
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from pypinyin import Style, lazy_pinyin
 
-root = Path(sys.argv[1])
+root = Path(sys.argv[1]) / "web"
 items = json.loads((root / "data" / "items.json").read_text(encoding="utf-8"))
 _extra = root / "data" / "default-unlocked.json"
 if _extra.exists():

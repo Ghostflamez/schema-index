@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { defaults, parseState, makeExport, change, validate, applyImport, load, save, unknownCount, key, normalizeState } from '../src/store.js';
+import { defaults, parseState, makeExport, change, validate, applyImport, load, save, unknownCount, key, normalizeState } from '../web/src/store.js';
 import { liveData } from './catalog-fixture.mjs';
 
 function memory() {

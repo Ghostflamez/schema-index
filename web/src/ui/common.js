@@ -39,13 +39,13 @@ export function closeButton(click) {
 }
 
 const toastBox = el('div','toast');
-let timeout, remaining, started, paused;
+let timeout, remaining, started, paused, isError;
 function dismiss() {
   clearTimeout(timeout);
   toastBox.remove();
 }
 function resume() {
-  if (!toastBox.isConnected || toastBox.matches(':focus-within') ||
+  if (isError || !toastBox.isConnected || toastBox.matches(':focus-within') ||
     (matchMedia('(hover:hover)').matches && toastBox.matches(':hover'))) return;
   paused = false;
   clearTimeout(timeout);
@@ -56,7 +56,7 @@ function resume() {
   }, remaining);
 }
 function pause() {
-  if (paused) return;
+  if (isError || paused) return;
   paused = true;
   clearTimeout(timeout);
   remaining = Math.max(0,remaining - (Date.now() - started));
@@ -68,14 +68,26 @@ toastBox.onfocusin = pause;
 toastBox.onfocusout = () => queueMicrotask(resume);
 export const topDialog = () => [...document.querySelectorAll('dialog[open]')].at(-1);
 
+function placeToast() {
+  const header=topDialog()?.querySelector('.sheet-head');
+  if(header) header.after(toastBox);
+  else document.body.append(toastBox);
+}
+
 export function toast(message, action, label = '撤销', error = false) {
   dismiss();
+  isError=error;
   toastBox.className = 'toast' + (error ? ' error' : '');
   toastBox.setAttribute('role',error ? 'alert' : 'status');
   toastBox.replaceChildren(span('truncate',message));
   toastBox.title = message;
   if (action) toastBox.append(button(label,'ghost',() => { dismiss(); action(); }));
-  (topDialog() || document.body).append(toastBox);
+  placeToast();
+  if(error) {
+    toastBox.append(closeButton(dismiss));
+    timeout=setTimeout(dismiss,6000);
+    return;
+  }
   remaining = action ? 6000 : 4000;
   paused = true;
   resume();
@@ -118,8 +130,8 @@ export function modal(title, number, danger = false, opener = document.activeEle
   function close() {
     dialog.close();
     if (dialog.contains(toastBox)) {
-      (topDialog() || document.body).append(toastBox);
-      resume();
+      if(isError) dismiss();
+      else { placeToast(); resume(); }
     }
     dialog.remove();
     restoreFocus();

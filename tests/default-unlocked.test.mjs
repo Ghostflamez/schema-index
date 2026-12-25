@@ -2,12 +2,12 @@ import test from 'node:test';
 import { installDOM } from './mock-dom.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { code, isDefault } from '../src/config.js';
-import { indexItems, search, statistics, readFilters } from '../src/search.js';
-import { defaults, enterTarget, setOwned, load, parseState, applyImport, change } from '../src/store.js';
+import { code, isDefault } from '../web/src/config.js';
+import { indexItems, search, statistics, readFilters } from '../web/src/search.js';
+import { defaults, enterTarget, setOwned, load, parseState, applyImport, change } from '../web/src/store.js';
 import { baseItems as items, liveData } from './catalog-fixture.mjs';
 
-const read = name => JSON.parse(readFileSync(new URL('../data/' + name,import.meta.url)));
+const read = name => JSON.parse(readFileSync(new URL('../web/data/' + name,import.meta.url)));
 const index = indexItems(items);
 const weapons = items.filter(isDefault);
 const defaultIds = new Set(weapons.map(item => item.id));
@@ -95,7 +95,7 @@ test('所有默认武器禁用 Enter 和拥有切换，方案仍可标记', () =
 
 test('模拟 DOM 验证默认武器的行、快速确认卡与详情操作', async t => {
   installDOM(t);
-  const {renderResults,detail} = await import('../src/ui/catalog.js');
+  const {renderResults,detail} = await import('../web/src/ui/catalog.js');
   const state = defaults();
   const stats = statistics(items,state);
   for (const weapon of weapons) {

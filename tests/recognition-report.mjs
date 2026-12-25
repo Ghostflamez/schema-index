@@ -1,5 +1,5 @@
 import {recognizeFixtures} from './recognition-fixture.mjs';
-import {rarities} from '../src/config.js';
+import {rarities} from '../web/src/config.js';
 
 console.log('# v1.7 军械库逐格实测\n');
 console.log('运行 `node tests/recognition-report.mjs` 可重现。使用原图与当前图标库，模拟标题 OCR，未加载学习模板。编号在每张图内从 0 开始，按行从左到右。分数和领先差均保留三位小数，判定使用未舍入的值。缺少对应稀有度时列出最相似的种类，需手选。\n');

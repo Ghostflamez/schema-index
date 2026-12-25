@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const read = name => JSON.parse(readFileSync(new URL('../data/' + name,import.meta.url)));
+const read = name => JSON.parse(readFileSync(new URL('../web/data/' + name,import.meta.url)));
 export const liveData = read('app-data.json');
 
 // 用原始名称和空的旧物品列表测试固定场景，不写入任何数据文件。

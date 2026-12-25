@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { applyOverrides } from '../tools/overrides.mjs';
 import { installDOM, Element } from './mock-dom.mjs';
-import { buildNameGroups } from '../src/data.js';
-import { defaults, key } from '../src/store.js';
-import { categories, categoryIcons, rarities } from '../src/config.js';
+import { buildNameGroups } from '../web/src/data.js';
+import { defaults, key } from '../web/src/store.js';
+import { categories, categoryIcons, rarities } from '../web/src/config.js';
 import {baseItems, liveData as data} from './catalog-fixture.mjs';
 import {png} from './png.mjs';
 import {recognitionDB,settle} from './mock-recognition-db.mjs';
@@ -16,7 +16,7 @@ const corrected = baseItems.find(i=>!i.zh);
 async function start(t,wide,live = false) {
   const flush = installDOM(t);
   const $ = selector => document.querySelector(selector);
-  const html = readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const html = readFileSync(new URL('../web/index.html',import.meta.url),'utf8');
   for (const [,tag,id] of html.matchAll(/<(\w+) [^>]*?id="([^"]+)"/g)) {
     const node = new Element(tag);
     node.id = id;
@@ -45,7 +45,7 @@ async function start(t,wide,live = false) {
     $('#filters').replaceChildren();
     $('#preview').replaceChildren();
     $('#query').value = '';
-    await import('../src/main.js?test=' + encodeURIComponent(t.name) + '&load=' + (++revision));
+    await import('../web/src/main.js?test=' + encodeURIComponent(t.name) + '&load=' + (++revision));
     flush();
   }
   await reload();
@@ -249,7 +249,7 @@ test('模拟 DOM：类别筛选、分组、护盾详情和加载失败回退均�
 
 test('真实数据：同名组中每个成员的详情都列出整组，单件物品不显示稀有度切换行',async t=>{
   installDOM(t);
-  const { detail } = await import('../src/ui/catalog.js');
+  const { detail } = await import('../web/src/ui/catalog.js');
   const groups = buildNameGroups(data.items);
   const members = item=>groups.get(item.id) ?? [item];
   const root = document.createElement('div');

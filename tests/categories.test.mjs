@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { categories, categoryIcons, subcategories, subcategoryKey } from '../src/config.js';
-import { indexItems, readFilters, search, statistics } from '../src/search.js';
-import { defaults } from '../src/store.js';
+import { categories, categoryIcons, subcategories, subcategoryKey } from '../web/src/config.js';
+import { indexItems, readFilters, search, statistics } from '../web/src/search.js';
+import { defaults } from '../web/src/store.js';
 import { liveData } from './catalog-fixture.mjs';
 
 const read = path => readFileSync(new URL(path,import.meta.url),'utf8');
@@ -18,7 +18,7 @@ test('全部 906 个 id 的编号与升级前保存的 v1.2 快照完全一致',
 });
 
 test('原 5 条护盾保留子类别和编号，按 v1.4 部位顺序排在植入物末尾', () => {
-  const source = JSON.parse(read('../data/items.json'));
+  const source = JSON.parse(read('../web/data/items.json'));
   const shields = source.filter(i=>i.category === 'shield');
   const implants = source.filter(i=>['shield','implant'].includes(i.category));
   const byId = new Map(items.map(i=>[i.id,i]));
@@ -75,7 +75,7 @@ test('全部入口和 8 类物品均使用指定的 18×18 单色像素 SVG', ()
     core:'core',backpack:'backpack',consumable:'consumable',equipment:'equipment',key:'key'});
   assert.deepEqual(Object.keys(categoryIcons),['all',...Object.keys(categories)]);
   for (const name of Object.values(categoryIcons)) {
-    const svg = read('../assets/category-pixel/' + name + '.svg');
+    const svg = read('../web/assets/category-pixel/' + name + '.svg');
     assert.match(svg,/viewBox="0 0 18 18"/);
     assert.match(svg,/fill="currentColor"/);
     assert.match(svg,/shape-rendering="crispEdges"/);

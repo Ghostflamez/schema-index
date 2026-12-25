@@ -1,0 +1,10 @@
+FROM node:22-bookworm-slim
+WORKDIR /app
+COPY web/ web/
+COPY server/src/ server/src/
+COPY server/admin/ server/admin/
+COPY server/license/ server/license/
+RUN mkdir /data && chown node:node /data
+USER node
+ENV DB_PATH=/data/server.db MODE=cloud PORT=8730
+CMD ["node","server/src/main.js"]

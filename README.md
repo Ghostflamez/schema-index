@@ -2,19 +2,49 @@
 
 《失落星船：马拉松》方案拥有记录工具。界面使用原生 HTML、CSS 和 ES Modules，应用和测试均无 npm 依赖。数据和图标随站点发布。Google Fonts 不可用时自动使用系统字体。
 
-## 本地运行
+## 静态运行
 
 在项目根目录执行以下命令。
 
 ```sh
-python -m http.server 8000
+python -m http.server 8090 --bind 127.0.0.1 --directory web
 ```
 
-打开 [http://localhost:8000/](http://localhost:8000/)。请保持主机名与端口一致，浏览器按来源单独保存记录。直接双击 HTML 文件会受到浏览器模块和数据加载限制。如仅在本机使用，可在命令后加 `--bind 127.0.0.1`。
+打开 [http://127.0.0.1:8090/](http://127.0.0.1:8090/)。请保持主机名与端口一致，浏览器按来源单独保存记录。直接双击 HTML 文件会受到浏览器模块和数据加载限制。启动时请求 `/api/v1/config`，静态服务器返回 404 属于预期行为。静态模式沿用 v1.7.1 本机存储、手工特征与模板识别。
+
+## v2.0 主程序
+
+使用 Node.js 22.19 或更新的 22.x，主程序无 npm 运行时依赖。在项目根目录执行命令。Windows PowerShell 如限制 npm 脚本，可用 npm.cmd。
+
+### 本地版
+
+首次准备离线资源需要联网，在 Windows PowerShell 执行 `./deploy/portable/vendor.ps1`。脚本将 TF.js、Tesseract、简体中文及英文 OCR 模型和字体写入 `web/vendor/`。缺少资源时保留系统字体、手动选择区块和手工特征匹配。本地运行不请求 CDN。
+
+```sh
+npm run dev:local
+```
+
+默认打开 [本地站点](http://127.0.0.1:8730/)。开发命令优先使用本机 Python 的 marathon_ml 服务，需预先安装 ML 轨道的依赖。启动不可用时使用内存 mock-ml，终端会提示。mock 只校验格式与空白图，提供固定清单、小型测试模型和示例日志，不训练。设置 PORT、ML_PORT 可分别修改默认的 8730、8731，PYTHON 指定 Python 可执行文件。单独运行主程序用 `node server/src/main.js --mode local`，配套服务通过 ML_URL 和 ML_KEY 指定。本地模式只允许回环地址。
+
+### 云端版
+
+运行 `node server/src/main.js --mode cloud`，设置 ML_URL、ML_KEY、USER_HASH_SECRET、ADMIN_TOKEN。请使用独立的随机密钥，保持用户哈希密钥稳定。HOST 和 PORT 设置监听地址，DB_PATH 默认为 userdata/server.db。命令行支持同名小写连字符参数，例如 `--license-version 2026-12-25-draft`。正式部署前需审阅许可、补充联系方式，并将每个新版本存为 server/license/USER_LICENSE.<版本>.md，修改 LICENSE_VERSION 后重启。拒签时清单只读，仍可导出或删除账号。
+
+部署时在 deploy/docker 下复制 .env.example 为 .env，替换域名和三个密钥。使用 `docker compose --profile https up -d --build` 启动 Caddy、主程序和真实 ML。构建需要 ML 轨道的 requirements.txt、代码和初始模型。已有 HTTPS 代理时可省略 profile，转发到仅绑定回环的 SERVER_PORT。启用 TRUST_PROXY=1 时代理必须覆盖 X-Real-IP。管理页位于 /admin/，输入 ADMIN_TOKEN 只读查看当日统计和训练趋势。数据库与模型由独立命名卷保存。
+
+### 数据与同步
+
+首次注册需读完许可并勾选同意。保存完整 ID 和四位 PIN，换设备时在恢复账号页输入。首次登录有本机记录时可合并或以服务器为准。每次编辑先写浏览器，再发送更改。联网恢复或每 15 秒重试并检查其他设备的更改。设置中显示同步状态。仅同步 owned、legacy、names、implants，界面偏好按设备保存。
+
+清单操作采用 `{path:"owned",key:"物品 ID",value:时间戳或 null,at:毫秒时间戳}`。服务器按 path 和 key 保留时间较新的记录，同时间保留先到值。返回 state[path][key] 为 {value,at}，删除时保留 null 以防旧操作复活。时间以设备时钟为准。样本按 200 条和 1 MiB 两项上限自动拆分，日配额按 UTC 计算。主程序按批幂等，失败的转发、删除和隔离在 SQLite 中排队，服务恢复后继续处理。统计反映主程序收到的过滤结论，ML 后续自动晋升暂无逐样本回传接口。
+
+### Windows 便携版
+
+在 Windows x64 PowerShell 执行 `./deploy/portable/build.ps1`。脚本下载 Node 22、Python 3.11 嵌入版和 cp311 win_amd64 的 NumPy、Pillow wheel，下载前端资源并做导入检查。包内保留压缩 wheel，首次启动时解包到 userdata/site-packages，运行期需要额外磁盘空间。NumPy 与 Pillow 版本直接读取 ml/requirements.txt 中的固定版本。输出 deploy/portable/out/SchemaIndex-portable-win64.zip，构建日志会显示解压后大小。解压后双击启动.bat，关闭启动窗口结束服务。服务端数据在 userdata/，浏览器离线副本仍保存在浏览器中。
 
 ## 截图识别
 
-点击顶栏的“截图识别”，选择一张或多张军械库截图，也可直接拖入图片或按 Ctrl+V 粘贴。请保留区块标题与完整格子。图片只在本机处理，不会上传。首次使用通过 jsDelivr 加载 Tesseract.js 及简体中文、英文模型，Service Worker 会缓存这些资源。可跳过 OCR，按截图标题手选类别。离线时只有已缓存的图标能参与首次比对。
+点击顶栏的“截图识别”，选择一张或多张军械库截图，也可直接拖入图片或按 Ctrl+V 粘贴。请保留区块标题与完整格子。原始截图只在本机处理。云端在用户确认后上传 64×64 灰度格子及标签用于公共训练，本地版只发往本机服务。静态与云端模式首次使用通过 jsDelivr 加载 Tesseract.js 及简体中文、英文模型，Service Worker 会缓存这些资源。可跳过 OCR，按截图标题手选类别。离线时只有已缓存的图标能参与首次比对。
 
 核对新增清单。高置信度结果默认勾选，低置信度可点选候选。选“都不是”后，该格进入列表末尾的待确认栏。输入中文、英文或拼音，在当前区块或全库搜索，用方向键和回车或直接点选。免费格也算解锁，颜色不明确时请手选稀有度。手动确认后可改选，忽略后可撤回。
 
@@ -24,7 +54,7 @@ python -m http.server 8000
 
 ## 记录与搜索
 
-- v1.7.1 共收录 899 个方案和 7 把默认解锁武器。默认武器可直接在军械库购买，支持改名和标记旧物品。它们不计入方案进度，按回车不会标记或清空搜索。
+- 当前目录共收录 899 个方案和 7 把默认解锁武器。默认武器可直接在军械库购买，支持改名和标记旧物品。它们不计入方案进度，按回车不会标记或清空搜索。
 - 植入物和护盾的详情卡显示中文效果与属性增量。青绿色表示增加，红色表示减少，条长表示增量绝对值在 0 到 100 刻度上的位置。第 2 赛季旧数据有待核对提示。
 - 使用“编辑属性”或“添加属性”可修改当前稀有度的中文效果和最多 6 条属性。每条增量须为 -100 到 100 的整数。修改仅保存在当前物品上，可恢复默认。导出包含这些修改，导入兼容旧版文件。合并时属性列表和中文效果分开处理，同一字段以导入值为准。
 - 模组按武器芯片、武器瞄准镜、武器发电机、武器弹匣、武器枪口、武器前握把和专用武器模组分组。搜索“专用”可找到机枪护盾、冲锋枪库存模组和精密枪管。
@@ -37,7 +67,7 @@ python -m http.server 8000
 - 详情操作会保留列表位置和筛选。关闭详情时焦点回到原行，原行已隐藏时会优先选择相邻行。
 - 类别、稀有度和数据分级各组内取并集，组间取交集。筛选保存在当前标签页的 sessionStorage。旧物品默认隐藏。显示旧物品只影响浏览，进度分母和已拥有计数始终排除旧物品。
 - 编号按类别、稀有度和英文名生成。当前 `SCH-0004` 和 `sch-4` 均可查到 M77 突击步枪，`sch-1` 对应马格南巨级。数据更新可能改变序号，记录始终以原始 id 关联。
-- 记录仅保存在本机浏览器的 `schema-index:v1`。换设备、清理浏览器数据或重置前，请先在设置中导出 JSON。合并保留本机设置，标记时间和自定义名冲突时采用导入值。替换会恢复导入文件中的设置。导入前在同一来源下保留最近三次备份，键名前缀为 `schema-index:v1:backup-`。清空拥有记录只移除拥有标记。重置会恢复初始状态，历史备份单独保存。
+- 浏览器优先写入 `schema-index:v1`。换设备、清理浏览器数据或重置前，请先在设置中导出 JSON。合并保留本机设置，标记时间和自定义名冲突时采用导入值。替换会恢复导入文件中的设置。导入前在同一来源下保留最近三次备份，键名前缀为 `schema-index:v1:backup-`。清空拥有记录只移除拥有标记。重置会恢复初始状态，历史备份单独保存。
 
 ## 重新生成数据与运行测试
 
@@ -45,27 +75,29 @@ python -m http.server 8000
 
 ```sh
 node tools/build-app-data.mjs
-node --test tests/
+npm test
 ```
 
-生成脚本读取 `data/items.json`、`data/default-unlocked.json`、`data/pinyin.json`、`data/mod-slots.json` 和只读校订文件 `data/overrides.json`，检查图标路径后写入 `data/app-data.json`。模组类型缺失或无效时会告警并保留原子类别。重复 id 会中止生成，缺失图标和未知校订 id 只告警。更新数据版本时同步修改脚本中的 version。
+旧测试保留在 tests/，可用 `node --test tests/` 单独运行 87 项回归。npm test 同时运行 server/test/ 和 tests/v2.test.mjs，测试服务仅使用随机回环端口。若尚未下载 web/vendor/tf.es2017.min.js，真实 TF.js 推理用例会明确标为跳过。可执行 `./deploy/portable/vendor.ps1 -TensorFlowOnly` 获取 ES2017 运行时后重跑，测试会对照预训练模型的 golden-io.json 校验五组嵌入。
 
-植入物默认属性来自 `data/implant-stats.json`。校订文件可在 `implants` 中按 id 覆盖 `stats` 或 `eff_zh`，校订后不再标记为待核对。加载或导入记录时会移除与默认值相同的植入物字段，以及未知 id 和非植入物的属性记录。
+生成脚本读取 `web/data/items.json`、`web/data/default-unlocked.json`、`web/data/pinyin.json`、`web/data/mod-slots.json` 和只读校订文件 `web/data/overrides.json`，检查图标路径后写入 `web/data/app-data.json`。模组类型缺失或无效时会告警并保留原子类别。重复 id 会中止生成，缺失图标和未知校订 id 只告警。更新数据版本时同步修改脚本中的 version。
+
+植入物默认属性来自 `web/data/implant-stats.json`。校订文件可在 `implants` 中按 id 覆盖 `stats` 或 `eff_zh`，校订后不再标记为待核对。加载或导入记录时会移除与默认值相同的植入物字段，以及未知 id 和非植入物的属性记录。
 
 校订名按单个 id 覆盖中文名，拼音仍来自拼音索引。用户自定义名优先，恢复默认后显示校订名或原名。旧物品状态也优先采用用户选择。取消默认旧物品标记会保存 `false`，重新标记时移除本地覆盖。打开应用和导入记录时，会自动清理与当前数据完全一致的本地名称和旧物品标记。未知 id 的拥有、名称和旧物品记录会保留。
 
 若运行环境限制 Node 创建子进程，出现 `spawn EPERM`，可用以下命令在当前进程中执行相同的测试入口。
 
 ```sh
-node --experimental-test-isolation=none --test tests/index.js
+node --experimental-test-isolation=none --test tests/index.js server/test/index.mjs
 ```
 
 ## 部署到 GitHub Pages
 
-1. 将 `index.html`、`manifest.webmanifest`、`sw.js`、`src/`、`assets/`、`data/app-data.json` 和 `data/icons/` 按当前相对位置放在发布目录，提交到要发布的分支。
-2. 在仓库 Settings → Pages 中选择 Deploy from a branch，选择该分支和包含入口的根目录，保存。无需打包，站点支持仓库名子路径。
+1. 以 `web/` 的内容作为静态发布根，保留所有内部相对路径。无需发布 server、ml、contracts 或项目根目录。
+2. 在 Pages 发布工作流将上传目录设为 web/。站点支持仓库名子路径。
 3. 打开 Pages 的 HTTPS 地址。第一次联网访问会安装 Service Worker，第二次访问后可断网刷新。类别像素图标随应用预缓存，物品图标按需缓存。离线时未缓存的物品图标会显示对应类别的像素图标。
-4. 发布外壳或图标变更时，递增 `sw.js` 中的 version 并同步 files 列表。仅更新数据时，后台检查新的 generated_at 和 version，按“刷新”载入新版。离线功能需要 HTTPS 或本机 localhost 环境。
+4. 发布外壳或图标变更时，递增 `web/sw.js` 中的 version 并同步 files 列表。仅更新数据时，后台检查新的 generated_at 和 version，按“刷新”载入新版。离线功能需要 HTTPS 或本机 localhost 环境。
 
 ## 浏览器复核
 

@@ -1,0 +1,158 @@
+import {record} from '../api/cache.js';
+
+function requireTF() {
+  if(typeof globalThis.tf?.loadLayersModel!=='function')
+    throw Error('TF.js 初始化失败，缺少 tf.loadLayersModel');
+  return globalThis.tf;
+}
+export async function loadTF(mode) {
+  if(globalThis.tf) return requireTF();
+  await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    // A CORS response lets the service worker cache a successful CDN load.
+    if(mode==='cloud') script.crossOrigin='anonymous';
+    script.src=mode==='local'?'./vendor/tf.es2017.min.js':'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.es2017.min.js';
+    const timer=setTimeout(()=>{ script.remove();reject(Error('TF.js 加载超时')); },30000);
+    script.onload=()=>{clearTimeout(timer);resolve();};
+    script.onerror=()=>{clearTimeout(timer);reject(Error('无法加载 TF.js · '+script.src));};
+    document.head.append(script);
+  });
+  return requireTF();
+}
+function unit(vec) {
+  const norm=Math.hypot(...vec);
+  if(!Number.isFinite(norm)) throw Error('Invalid embedding');
+  return Float32Array.from(vec,v=>v/(norm||1));
+}
+async function download(m) {
+  const [model,weights,galleryIndex,gallery]=await Promise.all(['model','weights','galleryIndex','gallery'].map(async k=>{
+    const url=m.files[k];
+    if(!url.startsWith('/api/v1/model/files/'+m.version+'/')) throw Error('Invalid file path');
+    const r=await fetch(url,{signal:AbortSignal.timeout(30000)});
+    if(!r.ok) throw Error('模型文件下载失败 · '+k+' HTTP '+r.status);
+    return k==='model'||k==='galleryIndex'?r.json():r.arrayBuffer();
+  }));
+  return {m,model,weights,galleryIndex,gallery};
+}
+export async function buildModel(tf,{m,model,weights,galleryIndex,gallery}) {
+  const d=m.embeddingDim, data=new Float32Array(gallery);
+  if(!Number.isInteger(d)||d<1||d>4096||!galleryIndex.length||data.length!==galleryIndex.length*d)
+    throw Error('Gallery dimensions');
+  const rows=galleryIndex.map((row,i)=>({...row,vec:unit(data.subarray(i*d,(i+1)*d))}));
+  const net=await tf.loadLayersModel(tf.io.fromMemory({modelTopology:model.modelTopology,
+    weightSpecs:model.weightsManifest.flatMap(w=>w.weights),weightData:weights}));
+  function embed(grays) {
+    const results=[];
+    for(let n=0;n<grays.length;n+=32) {
+      const batch=grays.slice(n,n+32);
+      const input=new Float32Array(batch.length*4096);
+      batch.forEach((g,i)=>{
+        if(g.length!==4096) throw Error('Expected a 64×64 image');
+        input.set(g,i*4096);
+      });
+      const values=tf.tidy(()=>net.predict(tf.tensor4d(input,[batch.length,64,64,1]).div(255)).dataSync());
+      if(values.length!==batch.length*d) throw Error('Model dimensions');
+      batch.forEach((_,i)=>results.push(unit(values.subarray(i*d,(i+1)*d))));
+    }
+    return results;
+  }
+  try { embed([new Uint8Array(4096).fill(128)]); }
+  catch(e) { net.dispose();throw e; }
+  return {version:m.version,rows,embed,fusion:m.fusion||{},dispose:()=>net.dispose()};
+}
+
+export function provider({store=record,fetchBundle=download,runtime=loadTF,build=buildModel}={}) {
+  let active,timer,updating,source,manifest,checkedAt;
+  let reason='';
+  const listeners=new Set();
+  const status=()=>({
+    version:active?.version,createdAt:manifest?.createdAt,metrics:manifest?.metrics,
+    checking:!!updating,checkedAt,reason,mode:source?.mode??'static'
+  });
+  const notify=()=>listeners.forEach(fn=>fn(status()));
+  function failure(error) {
+    reason=error?.message || '模型加载或推理失败';
+    console.warn('[SCHEMA//INDEX] '+reason,error);
+  }
+  async function refresh(api) {
+    const current='model:'+api.mode+':';
+    const read=key=>store(current+key).catch(()=>null);
+    let m;
+    reason='';
+    try {
+      m=await api.call('/model/current');
+      if(!m?.version) throw Error('模型清单缺少版本');
+    } catch(error) { failure(error); }
+    const fallback=await read('version');
+    for(const version of new Set([m?.version,fallback])) {
+      if(!version) continue;
+      if(active?.version===version) return;
+      try {
+        let bundle=await read(version);
+        if(!bundle && version===m?.version) bundle=await fetchBundle(m);
+        if(!bundle) continue;
+        const next=await build(await runtime(api.mode),bundle);
+        const old=active;
+        active=next;
+        manifest=bundle.m;
+        old?.dispose();
+        try {
+          if(fallback!==version) await store(current+version,bundle);
+          await store(current+'version',version);
+          if(fallback && fallback!==version) await store(current+fallback,null);
+        } catch {}
+        return;
+      } catch(error) { failure(error); }
+    }
+  }
+  function check(api=source) {
+    if(!api || api.mode==='static') return Promise.resolve();
+    if(updating) return updating;
+    source=api;
+    updating=refresh(api).catch(failure).finally(()=>{
+      checkedAt=new Date().toISOString();
+      updating=null;
+      notify();
+    });
+    notify();
+    return updating;
+  }
+  return {
+    start(api) {
+      source=api;
+      clearInterval(timer);
+      if(api.mode==='static') return;
+      timer=setInterval(()=>check(),30*60*1000);
+      return check();
+    },
+    check,status,
+    subscribe(fn) {
+      listeners.add(fn);
+      fn(status());
+      return ()=>listeners.delete(fn);
+    },
+    available:async()=>!!active,
+    version:()=>active?.version??null,
+    embed:async grays=>active?.embed(grays)??[],
+    gallery:async scope=>active?.rows.filter(r=>!scope||r.scope===scope||r.scope.startsWith(scope+'/'))??[],
+    async prepare(cells,scope) {
+      for(const cell of cells) delete cell.model;
+      if(!active) return reason || (updating?'模型加载中':source?.mode==='static'?'静态模式':'尚未加载模型');
+      try {
+        const snapshot=active;
+        const vectors=await this.embed(cells.map(c=>c.gray));
+        const gallery=await this.gallery(scope);
+        if(active!==snapshot) return '模型版本切换中';
+        if(!gallery.length) return '当前区块缺少参考向量';
+        cells.forEach((cell,i)=>{
+          if(vectors[i]?.some(Boolean)) cell.model={vec:vectors[i],gallery,fusion:snapshot.fusion,version:snapshot.version};
+        });
+      } catch(error) {
+        failure(error);
+        notify();
+        return reason;
+      }
+    }
+  };
+}
+export const model=provider();
