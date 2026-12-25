@@ -1,7 +1,7 @@
 // Bump this version whenever deploying a new application shell.
 const base = new URL('./',self.location.href);
 const prefix = 'schema-index:' + base.pathname + ':';
-const version = 'v1.7.0';
+const version = 'v1.7.1';
 const shell = prefix + 'shell-' + version;
 const icons = prefix + 'icons-' + version;
 const ocr = prefix + 'ocr-v1';
@@ -12,7 +12,7 @@ const files = [
     .map(name => 'assets/category-pixel/' + name + '.svg'),
   'src/styles/tokens.css', 'src/styles/app.css',
   'src/main.js', 'src/config.js', 'src/data.js', 'src/store.js', 'src/search.js',
-  'src/ui/recognition.js',
+  'src/ui/recognition.js', 'src/ui/pending.js',
   ...['grid','match','images','ocr','review','templates','titles'].map(name=>'src/recognize/'+name+'.js'),
   'src/ui/common.js', 'src/ui/catalog.js', 'src/ui/filters.js', 'src/ui/settings.js', 'src/ui/implants.js'
 ];

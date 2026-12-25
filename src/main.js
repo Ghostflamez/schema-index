@@ -8,7 +8,8 @@ import { filtersPanel, meter, statsPanel, summary } from './ui/filters.js';
 import { settingsPanel, editName } from './ui/settings.js';
 import { editImplant } from './ui/implants.js';
 import { setupRecognition } from './ui/recognition.js';
-import { batchOwned } from './recognize/review.js';
+import { batchOwned, searchGroups } from './recognize/review.js';
+import { learn, saveSamples, deleteSamples } from './recognize/templates.js';
 
 const systemLight = matchMedia('(prefers-color-scheme: light)');
 const wide = matchMedia('(min-width: 1200px)');
@@ -235,9 +236,15 @@ function start(data) {
   $('.barcode').textContent = data.version;
   $('#erase').onclick = clearSearch;
   $('#clear').onclick = resetFilters;
-  setupRecognition($('#recognize'),data.items,()=>state,items=>{
+  setupRecognition($('#recognize'),data.items,()=>state,(items,rows)=>{
     const stamp=Date.now();
     if (!persist(batchOwned(state,items,stamp))) return false;
+    // An immediate undo may run before IndexedDB has allocated the batch keys.
+    const saved=saveSamples(rows,stamp).catch(()=>{
+      warn('训练样本保存失败，拥有记录已单独保存。');
+      return [];
+    });
+    learn(rows).catch(()=>warn('无法保存识别模板。'));
     refreshStats();
     render(items);
     toast('OK // 已标记 '+items.length+' 件方案',()=>{
@@ -245,10 +252,11 @@ function start(data) {
       if (persist(batchOwned(state,undo))) {
         refreshStats();
         render(undo);
+        saved.then(keys=>keys.length && deleteSamples(keys)).catch(()=>warn('本次训练样本删除失败。'));
       }
     });
     return true;
-  });
+  },(text,scope)=>searchGroups(index,members,state,text,scope));
   $('#stats').onclick = $('#summary').onclick = () => statsPanel(modal('拥有统计','SYS-00').content,stats);
   $('#settings').onclick = () => settingsPanel(data,lookup,defaultIds,()=>state,changeSetting,(next,backup,reset)=>{
     if (!persist(next,backup)) return false;

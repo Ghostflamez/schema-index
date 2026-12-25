@@ -8,6 +8,7 @@ import { defaults, key } from '../src/store.js';
 import { categories, categoryIcons, rarities } from '../src/config.js';
 import {baseItems, liveData as data} from './catalog-fixture.mjs';
 import {png} from './png.mjs';
+import {recognitionDB,settle} from './mock-recognition-db.mjs';
 
 const group = buildNameGroups(baseItems).get('implant-leg-adrenal-converter-standard');
 const corrected = baseItems.find(i=>!i.zh);
@@ -58,6 +59,7 @@ async function start(t,wide,live = false) {
 }
 
 test('截图入口、多图去重、离线手选、批量保存及撤销均保留搜索和滚动',async t=>{
+  const db=recognitionDB(t);
   const { $,dialog,flush,saved,search }=await start(t,true,true);
   search('植入物');
   document.scrollingElement.scrollTop=720;
@@ -96,6 +98,24 @@ test('截图入口、多图去重、离线手选、批量保存及撤销均保�
     picker.value='implant/Leg';
     await picker.onchange();
   }
+  dialog().querySelector('.scan-choices button').click();
+  dialog().querySelectorAll('.scan-correct button')[1].click();
+  const manual=dialog().querySelector('.scan-pending input');
+  manual.value='M77';
+  manual.oninput();
+  assert.equal(dialog().querySelectorAll('.pending-option').length,0);
+  dialog().querySelector('.pending-scope button').click();
+  dialog().querySelector('.pending-option').click();
+  if (dialog().querySelector('.pending-option')) dialog().querySelector('.pending-option').click();
+  assert.match(dialog().text,/手动/);
+  const scopePicker=dialog().querySelector('.scan-section-head select');
+  scopePicker.value='implant';
+  await scopePicker.onchange();
+  assert.match(dialog().text,/手动/);
+  const restoreScope=dialog().querySelector('.scan-section-head select');
+  restoreScope.value='implant/Leg';
+  await restoreScope.onchange();
+  dialog().querySelector('.scan-choices button').click();
   const count=dialog().querySelectorAll('.scan-main input').filter(n=>n.checked).length;
   assert.ok(count>10 && count<25);
   assert.equal(saved(),null);
@@ -104,10 +124,44 @@ test('截图入口、多图去重、离线手选、批量保存及撤销均保�
   assert.equal(Object.keys(saved().owned).length,count);
   assert.equal(document.scrollTop,720);
   assert.equal($('#query').value,'植入物');
+  await settle();
+  assert.equal(db.samples.values.size,count);
+  assert.equal(db.templates.values.size,count);
+  assert.deepEqual(new Set([...db.samples.values.values()].map(s=>s.source)),new Set(['auto','candidate','manual']));
+  const selected=[...db.samples.values.values()].find(s=>s.source==='manual');
+  assert.equal(selected.id,'weapon-m77-assault-rifle');
+  assert.equal(selected.scope,'implant/Leg');
+  assert.equal(selected.shape,'wide');
+  assert.ok(selected.gray instanceof Uint8Array && selected.gray.length===4096);
+  assert.equal(selected.timestamp,saved().owned[selected.id]);
+  assert.ok([...db.templates.values.values()].some(t=>t.id===selected.id));
   $('.toast button').click();
   flush();
+  await settle();
+  assert.equal(db.samples.values.size,0);
+  assert.equal(db.templates.values.size,count);
   assert.deepEqual(saved().owned,{});
   assert.equal(document.scrollTop,720);
+});
+
+test('设置显示两种存储条数，清除模板与训练样本互不影响',async t=>{
+  const db=recognitionDB(t,{id:'old',bytes:new Uint8Array([1])});
+  const { $,dialog }=await start(t,true,true);
+  $('#settings').click();
+  await settle();
+  const control=label=>dialog().querySelectorAll('button').find(b=>b.text.startsWith('清除'+label));
+  assert.equal(control('识别模板').text,'清除识别模板1 条');
+  assert.equal(control('训练样本').text,'清除训练样本0 条');
+  db.samples.add({id:'sample'});
+  control('识别模板').click();
+  await settle();
+  assert.equal(control('识别模板').text,'清除识别模板0 条');
+  assert.equal(db.samples.values.size,1);
+  db.templates.add({id:'new'});
+  control('训练样本').click();
+  await settle();
+  assert.equal(db.samples.values.size,0);
+  assert.equal(db.templates.values.size,1);
 });
 
 test('模拟 DOM：19 个子标题、详情中文名、拥有和旧物品引起的子类进度变化',async t=>{

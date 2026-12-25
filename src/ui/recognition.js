@@ -5,8 +5,9 @@ import {art,nameOf} from './catalog.js';
 import {titles} from '../recognize/titles.js';
 import {readTitles} from '../recognize/ocr.js';
 import {scanFile,libraryFor} from '../recognize/images.js';
-import {learn,loadTemplates} from '../recognize/templates.js';
-import {available,choose,reviewCell,summarize} from '../recognize/review.js';
+import {loadTemplates} from '../recognize/templates.js';
+import {available,choose,defer,reviewCell,summarize} from '../recognize/review.js';
+import {pendingRow} from './pending.js';
 
 const privacy='图片只在本机处理，不会上传';
 
@@ -19,7 +20,7 @@ function select(label,options,value,onChange) {
   return control;
 }
 
-function resultRow(row,state,redraw) {
+function resultRow(row,state,redraw,number,note) {
   const line=el('article','scan-result');
   const group=row.choices[row.choice];
   const item=row.item || group.variants.find(i=>available(i,state.owned)) || group.variants[0];
@@ -28,19 +29,24 @@ function resultRow(row,state,redraw) {
   const check=el('input');
   check.type='checkbox';
   check.checked=row.checked;
-  check.disabled=!row.item;
-  check.onchange=()=>{row.checked=check.checked;row.manual=true;redraw(false);};
+  check.disabled=!available(row.item,state.owned);
+  check.onchange=()=>{row.checked=check.checked;row.edited=true;redraw(false);};
   const info=el('div');
   const level=span('scan-level',row.item?rarities[item.rar]:'待选稀有度');
   level.style.setProperty('--level',rarityColor(row.item?.rar));
   info.append(el('strong','',nameOf(item,state)),el('br'),level);
   if (row.cell.free) info.append(span('badge','免费'));
   if (isLegacy(state,item)) info.append(span('badge','旧物品'));
-  info.append(el('div',row.high?'mono signal':'mono muted',
-    row.learned?'高置信度 · 本机模板':row.high?'高置信度':'低置信度 · 请核对'));
+  const manual=row.source==='manual';
+  if (manual) info.append(span('badge','手动'));
+  const confidence=row.learned?'高置信度 · 本机模板':row.high?'高置信度':'低置信度 · 请核对';
+  info.append(el('div',row.high?'mono signal':'mono muted','第 '+number+' 行'+(manual?'':' · '+confidence)));
+  if (note) info.append(el('div','caution',note));
   label.append(check,row.cell.thumb,art(item),info);
   line.append(label);
-  if (!row.high || !row.item) {
+  const correct=()=>{defer(row);redraw(true,row);};
+  if (manual) line.append(button('改选','ghost scan-reselect',correct));
+  else if (!row.high || !row.item) {
     const choices=el('div','scan-choices');
     row.choices.forEach((g,i)=>{
       const candidate=g.variants.find(v=>v.rar===row.rar && available(v,state.owned))
@@ -63,7 +69,7 @@ function resultRow(row,state,redraw) {
     actions.append(select('选择稀有度',options,row.item?.rar||'',rar=>{
       choose(row,row.choice,rar,state.owned);
       redraw();
-    }),button('都不是','ghost',()=>{row.ignored=true;redraw();}));
+    }),button('都不是','ghost',correct));
     if (!row.item && row.cell.rar) line.append(el('p','muted',
       '截图为'+rarities[row.cell.rar]+'，当前候选没有可新增的对应方案。请核对候选或稀有度。'));
     line.append(actions);
@@ -71,29 +77,30 @@ function resultRow(row,state,redraw) {
   return line;
 }
 
-export function showResults(root,blocks,state,apply,changeScope) {
+export function showResults(root,blocks,state,apply,changeScope,find=()=>[]) {
   const summary=el('p','scan-summary');
   summary.setAttribute('aria-live','polite');
   const list=el('div');
   const footer=el('div','scan-footer');
-  const confirm=button('','primary',async()=>{
+  const confirm=button('','primary',()=>{
     const {selected}=summarize(blocks,state.owned);
-    if (!selected.length || !apply(selected.map(row=>row.item))) return;
-    try { await learn(selected); }
-    catch { /* Owning records and undo must work without IndexedDB. */ }
+    if (selected.length) apply(selected.map(row=>row.item),selected);
   });
   footer.append(confirm);
   root.append(summary,list,footer);
-  function redraw(rebuild=true) {
+  function redraw(rebuild=true,target) {
     const result=summarize(blocks,state.owned);
-    const {total,existing,other,duplicates,selected}=result;
-    summary.textContent='共识别 '+total+' 格，其中已拥有 '+existing+' 件（不显示），默认解锁或其他 '+other+
-      ' 件，重复 '+duplicates+' 格；新增 '+result.list.length+' 件';
+    const {total,existing,other,duplicates,selected,pending,ignored,notes}=result;
+    const hidden=[...notes.values()].includes('已拥有')?'':'（不显示）';
+    summary.textContent='共识别 '+total+' 格，其中已拥有 '+existing+' 件'+hidden+'，默认解锁或其他 '+other+
+      ' 件，重复 '+duplicates+' 格；新增 '+result.added+' 件，待确认 '+pending.length+' 格'+
+      (ignored.length?'，忽略 '+ignored.length+' 格':'');
     confirm.textContent='标记为已拥有（'+selected.length+'）';
     confirm.disabled=!selected.length;
     if (!rebuild) return;
     const y=root.scrollTop;
-    const visible=new Set(result.list);
+    const visible=new Map(result.list.map((row,i)=>[row,i+1]));
+    let focus;
     list.replaceChildren();
     blocks.forEach((block,index)=>{
       const section=el('section','scan-section');
@@ -109,15 +116,40 @@ export function showResults(root,blocks,state,apply,changeScope) {
       section.append(head);
       if (!block.scope) section.append(el('p','muted','标题未识别，请选择类别或子类以缩小范围。'));
       if (block.incomplete) section.append(el('p','caution','部分图标不可用，联网后重试可补全比对。'));
-      for (const row of block.rows) if (visible.has(row)) section.append(resultRow(row,state,redraw));
+      for (const row of block.rows) if (visible.has(row)) {
+        const line=resultRow(row,state,redraw,visible.get(row),notes.get(row));
+        section.append(line);
+        if (row===target) focus=line.querySelector('.scan-reselect');
+      }
       list.append(section);
     });
+    if (pending.length) {
+      const section=el('section','scan-queue');
+      section.append(el('h3','subhead','待确认（'+pending.length+'）'));
+      pending.forEach((row,i)=>{
+        const line=pendingRow(row,i+1,state,find,redraw);
+        section.append(line);
+        if (row===target) focus=line.querySelector('input');
+      });
+      list.append(section);
+    }
+    for (const row of ignored) {
+      const line=el('div','scan-ignored');
+      const undo=button('撤回','ghost',()=>{row.ignored=false;redraw(true,row);});
+      line.append(row.cell.thumb,span('muted','已忽略'),undo);
+      list.append(line);
+      if (row===target) focus=undo;
+    }
     root.scrollTop=y;
+    if (focus) {
+      focus.focus({preventScroll:true});
+      focus.scrollIntoView?.({block:'center'});
+    }
   }
   redraw();
 }
 
-export function setupRecognition(trigger,items,getState,commit) {
+export function setupRecognition(trigger,items,getState,commit,find) {
   let receive;
   function open(files) {
     const {content,close}=modal('截图识别','SYS-06');
@@ -177,6 +209,7 @@ export function setupRecognition(trigger,items,getState,commit) {
       const templates=await loadTemplates().catch(()=>[]);
       async function identify(block,scope) {
         const library=await libraryFor(items,scope,progress,session.signal);
+        const previous=block.rows;
         block.scope=scope;
         block.incomplete=library.some(entry=>!entry.vector);
         block.rows=[];
@@ -186,17 +219,22 @@ export function setupRecognition(trigger,items,getState,commit) {
             progress('比对图标 · '+(i+1)+' / '+block.cells.length);
             await new Promise(resolve=>setTimeout(resolve,0));
           }
-          block.rows.push(reviewCell(cell,library,scope,templates));
+          const prior=previous?.[i];
+          if (prior?.pending || prior?.source==='manual') {
+            prior.scope=scope;
+            prior.variants=null;
+            block.rows.push(prior);
+          } else block.rows.push(reviewCell(cell,library,scope,templates));
         }
         progress(failed?failed+' 张图片未找到格子，已跳过。':'');
       }
       try {
         for (const b of blocks) await identify(b,b.scope);
-        if (content.isConnected) showResults(content,blocks,getState(),selected=>{
-          if (!commit(selected)) return false;
+        if (content.isConnected) showResults(content,blocks,getState(),(selected,rows)=>{
+          if (!commit(selected,rows)) return false;
           close();
           return true;
-        },identify);
+        },identify,find);
       } catch { if (content.isConnected) progress('无法完成比对，请重新选择截图。'); }
     }
     receive=processFiles;

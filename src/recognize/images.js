@@ -1,5 +1,5 @@
 import {crop,rarity,sections} from './grid.js';
-import {feature,inScope} from './match.js';
+import {feature,inScope,trainingCrop} from './match.js';
 
 function canvas(width,height) {
   const node=document.createElement('canvas');
@@ -35,7 +35,9 @@ export async function scanFile(file) {
     scope:'', title:title.height?preview(crop(image,title),true):null,
     cells:cells.map(rect=>{
       const cell=crop(image,rect);
-      return {...rarity(cell),vector:feature(cell),wide:rect.width>1.5*rect.height,thumb:preview(cell)};
+      const badge=rarity(cell);
+      return {...badge,vector:feature(cell),gray:trainingCrop(cell,badge.free),
+        wide:rect.width>1.5*rect.height,thumb:preview(cell)};
     })
   }));
 }

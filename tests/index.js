@@ -9,3 +9,4 @@ import './categories.test.mjs';
 import './subcategories.test.mjs';
 import './implants.test.mjs';
 import './recognition.test.mjs';
+import './pending.test.mjs';

@@ -12,18 +12,45 @@ const unit=a=>{
   }
   return a;
 };
+const masked=(x,y,w,h)=>x<w*.32 && y>h*.7 || y<h*.31 && x<w*(w>h*1.5 ? .48 : .72);
+const intensity=(data,k)=>(data[k]+data[k+1]+data[k+2])/3*data[k+3]/255;
+const background=edge=>edge.sort((a,b)=>a-b)[edge.length>>1];
+
+// Preserve the full cell outline for training, including dark object details.
+export function trainingCrop({width:w,height:h,data},free=false) {
+  const edge=[];
+  for (let y=Math.ceil(h*.31);y<h;y++) for (let x=Math.floor(w*.94);x<w;x++)
+    edge.push(intensity(data,(y*w+x)*4));
+  const bg=Math.round(background(edge)??0);
+  const pixels=new Uint8Array(64*64).fill(bg);
+  const scale=Math.max(w,h)/64;
+  const samples=Math.ceil(scale);
+  for (let y=0;y<64;y++) for (let x=0;x<64;x++) {
+    let sum=0;
+    for (let a=0;a<samples;a++) for (let b=0;b<samples;b++) {
+      const u=Math.floor(w/2+(x-32+(a+.5)/samples)*scale);
+      const v=Math.floor(h/2+(y-32+(b+.5)/samples)*scale);
+      // The free banner reaches the right edge on square slots.
+      const banner=free && w<=h*1.5 && v<h*.31;
+      sum+=u<0 || u>=w || v<0 || v>=h || banner || masked(u,v,w,h) ? bg : intensity(data,(v*w+u)*4);
+    }
+    pixels[y*64+x]=Math.round(sum/(samples*samples));
+  }
+  return pixels;
+}
+
 export function feature({width:w,height:h,data}) {
   const wide=w>h*1.5;
   const gray=new Float32Array(w*h), edge=[];
   for (let y=0;y<h;y++) for (let x=0;x<w;x++) {
     const i=y*w+x, k=i*4;
     const r=data[k],g=data[k+1],b=data[k+2];
-    const v=(r+g+b)/3*data[k+3]/255;
+    const v=intensity(data,k);
     if (x>w*.94) edge.push(v);
-    if (x<w*.32 && y>h*.7 || y<h*.31 && x<w*(wide ? .48 : .72)) continue;
+    if (masked(x,y,w,h)) continue;
     if (Math.max(r,g,b)-Math.min(r,g,b)<Math.max(32,v*.32)) gray[i]=v;
   }
-  const bg=edge.sort((a,b)=>a-b)[edge.length>>1];
+  const bg=background(edge);
   // Limit the crop to the object, excluding the shared base of implant cases.
   const floor=Math.max(wide?95:55,bg+20);
   let left=w,right=0,top=h,bottom=0;

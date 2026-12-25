@@ -16,7 +16,7 @@ const first=blocks[0].rows[0];
 const low=leg.rows[9];
 
 test('原图网格含暗色图标与鼠标遮挡格，标题位于第一行上方',()=>{
-  // The actual optic rows contain 8 + 6, not the PRD estimate of 13.
+  // The actual optic rows contain 8 + 6.
   assert.deepEqual(shots.map(s=>s.blocks.map(b=>b.cells.length)),[[14,6,19],[9,5,11],[25]]);
   assert.deepEqual(blocks[0].cells.slice(8).map(c=>[c.x,c.y]),
     [25,185,345,505,665,825].map(x=>[x,240]));
