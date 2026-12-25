@@ -1,0 +1,7626 @@
+{
+ "build": "27320986",
+ "generated": "2026-12-26",
+ "source": "本机只读解包（tiger-pkg + uesc 导出脚本），见 README.md",
+ "items": {
+  "backpack-24xs-ammo-pack-plus-prestige": {
+   "status": "schema",
+   "hash": "EA74237D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包"
+   ]
+  },
+  "backpack-24xs-med-pack-plus-prestige": {
+   "status": "schema",
+   "hash": "67CC7158",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包"
+   ]
+  },
+  "backpack-24xs-sneak-pack-plus-prestige": {
+   "status": "schema",
+   "hash": "D5464F88",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包"
+   ]
+  },
+  "backpack-24xs-ammo-pack-superior": {
+   "status": "schema",
+   "hash": "4CAA0E0A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包"
+   ]
+  },
+  "backpack-24xs-base-pack-superior": {
+   "status": "schema",
+   "hash": "F37993C9",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "backpack-24xs-med-pack-superior": {
+   "status": "schema",
+   "hash": "7CDCE76D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包",
+    "奖励"
+   ]
+  },
+  "backpack-24xs-sneak-pack-superior": {
+   "status": "schema",
+   "hash": "8990A274",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包",
+    "奖励"
+   ]
+  },
+  "backpack-16xs-ammo-pack-deluxe": {
+   "status": "schema",
+   "hash": "4BAA0C9D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "配装包",
+    "奖励"
+   ]
+  },
+  "backpack-16xs-base-pack-deluxe": {
+   "status": "schema",
+   "hash": "F0798F72",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "backpack-16xs-med-pack-deluxe": {
+   "status": "schema",
+   "hash": "79DCE296",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包",
+    "奖励"
+   ]
+  },
+  "backpack-16xs-sneak-pack-deluxe": {
+   "status": "schema",
+   "hash": "8C90A6CF",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "配装包",
+    "奖励"
+   ]
+  },
+  "backpack-8xs-ammo-pack-enhanced": {
+   "status": "schema",
+   "hash": "4AAA0B20",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包",
+    "奖励"
+   ]
+  },
+  "backpack-8xs-med-pack-enhanced": {
+   "status": "schema",
+   "hash": "7ADCE40B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包",
+    "奖励"
+   ]
+  },
+  "backpack-8xs-sneak-pack-enhanced": {
+   "status": "schema",
+   "hash": "8B90A55E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包",
+    "奖励"
+   ]
+  },
+  "consumable-cardio-kick-deluxe": {
+   "status": "schema",
+   "hash": "25D9538B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "consumable-energy-amp-deluxe": {
+   "status": "schema",
+   "hash": "09F751F1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "consumable-advanced-mechanic-s-kit-enhanced": {
+   "status": "schema",
+   "hash": "A1EF470C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "consumable-advanced-os-debug-enhanced": {
+   "status": "schema",
+   "hash": "5D1B617A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "consumable-anti-virus-pack-enhanced": {
+   "status": "schema",
+   "hash": "A0434CFA",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "core-assassin-minus-sights-prestige": {
+   "status": "schema",
+   "hash": "D6A9D377",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-assassin-shadow-strike-prestige": {
+   "status": "schema",
+   "hash": "D6A9D372",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-assassin-silent-killer-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-assassin-ambush-superior": {
+   "status": "schema",
+   "hash": "D6A9D371",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-assassin-cloak-and-dagger-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-assassin-guerrilla-superior": {
+   "status": "schema",
+   "hash": "D6A9D376",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-assassin-flexweave-casing-deluxe": {
+   "status": "schema",
+   "hash": "D6A9D373",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-assassin-patience-deluxe": {
+   "status": "schema",
+   "hash": "D6A9D378",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-assassin-safe-landings-deluxe": {
+   "status": "schema",
+   "hash": "D6A9D375",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-assassin-ghost-protocol-enhanced": {
+   "status": "schema",
+   "hash": "D6A9D374",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "core-assassin-prowl-kit-enhanced": {
+   "status": "schema",
+   "hash": "D7A9D4E3",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-destroyer-counter-attack-prestige": {
+   "status": "schema",
+   "hash": "892EE077",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-destroyer-impact-siphons-prestige": {
+   "status": "schema",
+   "hash": "892EE07C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-destroyer-reinforced-plating-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-destroyer-adaptive-barrier-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-destroyer-bullrush-superior": {
+   "status": "schema",
+   "hash": "892EE07A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-destroyer-intake-vents-superior": {
+   "status": "schema",
+   "hash": "892EE07B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-destroyer-ankle-breaker-deluxe": {
+   "status": "schema",
+   "hash": "892EE078",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-destroyer-lock-n-load-deluxe": {
+   "status": "schema",
+   "hash": "892EE07E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-destroyer-missile-barrage-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-destroyer-myrmidon-deluxe": {
+   "status": "schema",
+   "hash": "892EE076",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-destroyer-bombardier-enhanced": {
+   "status": "schema",
+   "hash": "892EE07D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-destroyer-bombing-run-enhanced": {
+   "status": "schema",
+   "hash": "892EE079",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "core-destroyer-explosive-payload-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-vandal-calling-card-prestige": {
+   "status": "schema",
+   "hash": "EEA159BC",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-vandal-microjet-efficiency-package-prestige": {
+   "status": "schema",
+   "hash": "EEA159BD",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-vandal-adrenal-core-superior": {
+   "status": "schema",
+   "hash": "EEA159BB",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-vandal-high-octane-propellant-superior": {
+   "status": "schema",
+   "hash": "EEA159B0",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-vandal-blast-off-deluxe": {
+   "status": "schema",
+   "hash": "EEA159BE",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-vandal-cut-to-the-chase-deluxe": {
+   "status": "schema",
+   "hash": "EEA159BF",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-vandal-extended-amp-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-vandal-mechanized-holsters-deluxe": {
+   "status": "schema",
+   "hash": "EEA159B8",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-vandal-adrenaline-rush-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-vandal-low-profile-enhanced": {
+   "status": "schema",
+   "hash": "EEA159B1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-vandal-tag-enhanced": {
+   "status": "schema",
+   "hash": "EEA159BA",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-triage-double-dose-prestige": {
+   "status": "schema",
+   "hash": "B8591048",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-triage-emergency-response-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；无法确认游戏中对应的物品",
+   "exists": "unknown",
+   "item_obtainable": "unknown"
+  },
+  "core-triage-samaritan-prestige": {
+   "status": "schema",
+   "hash": "B959123A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-triage-extended-field-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-triage-med-drone-overcharge-superior": {
+   "status": "schema",
+   "hash": "B9591239",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-triage-no-good-deed-superior": {
+   "status": "schema",
+   "hash": "B959123E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-triage-combat-medic-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-triage-electron-recapture-sinks-deluxe": {
+   "status": "schema",
+   "hash": "B9591238",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "core-triage-friendly-face-deluxe": {
+   "status": "schema",
+   "hash": "B9591232",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-triage-hypocritic-oath-deluxe": {
+   "status": "schema",
+   "hash": "B959123D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-triage-field-medic-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；无法确认游戏中对应的物品",
+   "exists": "unknown",
+   "item_obtainable": "unknown"
+  },
+  "core-triage-fresh-install-enhanced": {
+   "status": "schema",
+   "hash": "B959123F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-triage-ounce-of-prevention-enhanced": {
+   "status": "schema",
+   "hash": "B959123C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-recon-early-warning-system-prestige": {
+   "status": "schema",
+   "hash": "5294DA66",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-recon-intuition-prestige": {
+   "status": "schema",
+   "hash": "5294DA61",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-recon-advanced-tracking-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-recon-cluster-payload-superior": {
+   "status": "schema",
+   "hash": "5294DA67",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-recon-echo-chamber-superior": {
+   "status": "schema",
+   "hash": "5294DA63",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-recon-pulse-amplifier-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-recon-hunter-killer-deluxe": {
+   "status": "schema",
+   "hash": "5294DA68",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-recon-on-the-trail-deluxe": {
+   "status": "schema",
+   "hash": "5394DBD3",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-recon-predator-deluxe": {
+   "status": "schema",
+   "hash": "5294DA62",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-recon-bad-cop-enhanced": {
+   "status": "schema",
+   "hash": "5294DA69",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "core-recon-eye-in-the-sky-enhanced": {
+   "status": "schema",
+   "hash": "5294DA64",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-thief-break-and-enter-prestige": {
+   "status": "schema",
+   "hash": "4084FE06",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-thief-partner-in-crime-prestige": {
+   "status": "schema",
+   "hash": "4084FE03",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-thief-x-ray-vision-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-thief-case-the-joint-superior": {
+   "status": "schema",
+   "hash": "4084FE00",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-thief-extended-battery-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品",
+   "exists": false,
+   "item_obtainable": "unknown"
+  },
+  "core-thief-hideout-superior": {
+   "status": "schema",
+   "hash": "4084FE08",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-thief-hit-and-run-deluxe": {
+   "status": "schema",
+   "hash": "4084FE02",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "core-thief-keen-eye-deluxe": {
+   "status": "schema",
+   "hash": "4084FE07",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-thief-premium-package-deluxe": {
+   "status": "schema",
+   "hash": "4084FE04",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-thief-boutique-enhanced": {
+   "status": "schema",
+   "hash": "4084FE05",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-thief-crime-spree-enhanced": {
+   "status": "schema",
+   "hash": "4084FE09",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-sentinel-eminent-domain-prestige": {
+   "status": "schema",
+   "hash": "1AE20D54",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-sentinel-threat-assessment-prestige": {
+   "status": "schema",
+   "hash": "1BE20EC5",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-sentinel-bandolier-superior": {
+   "status": "schema",
+   "hash": "1AE20D53",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-sentinel-explosives-expert-superior": {
+   "status": "schema",
+   "hash": "1AE20D5A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-sentinel-active-recon-deluxe": {
+   "status": "schema",
+   "hash": "1AE20D5B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-sentinel-safe-space-deluxe": {
+   "status": "schema",
+   "hash": "1AE20D56",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-sentinel-wellness-beacon-deluxe": {
+   "status": "schema",
+   "hash": "1AE20D51",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-sentinel-reversal-enhanced": {
+   "status": "schema",
+   "hash": "1AE20D55",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-sentinel-safeguard-enhanced": {
+   "status": "schema",
+   "hash": "1AE20D50",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-bishop-double-edged-sword-prestige": {
+   "status": "schema",
+   "hash": "06B25AD4",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-bishop-fan-of-blades-prestige": {
+   "status": "schema",
+   "hash": "06B25AD3",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-bishop-complex-geometry-superior": {
+   "status": "schema",
+   "hash": "06B25AD2",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-bishop-downforce-superior": {
+   "status": "schema",
+   "hash": "06B25AD0",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-bishop-airborne-assault-deluxe": {
+   "status": "schema",
+   "hash": "06B25AD1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-bishop-data-miner-deluxe": {
+   "status": "schema",
+   "hash": "06B25AD5",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-bishop-vanishing-act-deluxe": {
+   "status": "schema",
+   "hash": "06B25AD6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-bishop-exhaust-control-enhanced": {
+   "status": "schema",
+   "hash": "06B25ADE",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "equipment-bubble-shield-superior": {
+   "status": "schema",
+   "hash": "7BDCF584",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "equipment-superior-medical-crate-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "34D18C13",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "equipment-advanced-medical-crate-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "091926B1",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "equipment-chem-grenade-deluxe": {
+   "status": "schema",
+   "hash": "00CFADDE",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "equipment-emp-grenade-deluxe": {
+   "status": "schema",
+   "hash": "7594BBA7",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "equipment-medical-crate-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "65A4CF31",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "equipment-proximity-sensor-enhanced": {
+   "status": "schema",
+   "hash": "94D55592",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "equipment-trap-pack-enhanced": {
+   "status": "schema",
+   "hash": "0A82D791",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "equipment-flechette-grenade-enhanced": {
+   "status": "schema",
+   "hash": "E91E6925",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "equipment-frag-grenade-enhanced": {
+   "status": "schema",
+   "hash": "E5A11C05",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "奖励",
+    "局内掉落",
+    "配装包"
+   ]
+  },
+  "equipment-frost-mine-enhanced": {
+   "status": "schema",
+   "hash": "81E3BE87",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "equipment-hack-grenade-enhanced": {
+   "status": "schema",
+   "hash": "E1C2D684",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包"
+   ]
+  },
+  "equipment-heat-grenade-enhanced": {
+   "status": "schema",
+   "hash": "BE797093",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "局内掉落",
+    "配装包"
+   ]
+  },
+  "equipment-throwing-knife-enhanced": {
+   "status": "schema",
+   "hash": "66BE7AC6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包"
+   ]
+  },
+  "equipment-vector-grenade-enhanced": {
+   "status": "schema",
+   "hash": "AA1C156B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "equipment-blue-signal-flare-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C4EE9738",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "equipment-green-signal-flare-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "83CD2299",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "奖励"
+   ]
+  },
+  "implant-head-augmented-capacitors-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "82DC0C50",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-backdraft-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "DF59B215",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-bedside-manner-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5684639C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-blindside-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6B4CAB88",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-checkmate-prestige": {
+   "status": "schema",
+   "hash": "40B17B31",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-clean-slate-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8ACD050D",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-counter-intel-prestige": {
+   "status": "schema",
+   "hash": "65799717",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-covert-recovery-prestige": {
+   "status": "schema",
+   "hash": "2C96FD49",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-dynamo-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6B05DEFC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-efficient-curatives-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "45A0E406",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-emergency-intel-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A64B6D82",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-energy-harvester-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2766410A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-energy-reservoir-prestige": {
+   "status": "schema",
+   "hash": "263F683A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-head-group-therapy-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "55D1A7B5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-hack-n-slash-prestige": {
+   "status": "schema",
+   "hash": "E593E378",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-head-immune-response-prestige": {
+   "status": "schema",
+   "hash": "0C55154D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-in-plain-sight-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C0E4A769",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-last-train-out-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "625C72C2",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-logic-bomb-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "24DCD0A8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-neural-stabilizer-prestige": {
+   "status": "schema",
+   "hash": "3F6733E2",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-never-there-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "E0EFE757",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-no-stone-unturned-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "41350141",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-ordnance-report-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8525103B",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-overclocked-cooling-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "692F52EF",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-pinata-prestige": {
+   "status": "schema",
+   "hash": "CAB31A3C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-ping-plus-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "3ECDC52D",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-head-regen-matrix-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "EA747491",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-sprint-kit-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "E2B86E91",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-targeting-brace-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A840C8C7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-thick-skull-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "CD24F2DF",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-tox-injectors-prestige": {
+   "status": "schema",
+   "hash": "7ED391CA",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-volt-resistance-prestige": {
+   "status": "schema",
+   "hash": "F11E2D3E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-walk-it-off-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "9B8A2333",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-backdraft-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "DF59B212",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物"
+   ]
+  },
+  "implant-head-bedside-manner-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5684639B",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-blindside-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6B4CAB8F",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-checkmate-superior": {
+   "status": "schema",
+   "hash": "40B17B36",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-clean-slate-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8ACD050A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-counter-intel-superior": {
+   "status": "schema",
+   "hash": "65799710",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-covert-recovery-superior": {
+   "status": "schema",
+   "hash": "2C96FD4E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-dynamo-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6B05DEFB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-efficient-curatives-superior": {
+   "status": "schema",
+   "hash": "45A0E401",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-head-emergency-intel-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A64B6D85",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-energy-reservoir-superior": {
+   "status": "schema",
+   "hash": "263F683D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-group-therapy-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "55D1A7B2",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-hack-n-slash-superior": {
+   "status": "schema",
+   "hash": "E593E37F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-head-immune-response-superior": {
+   "status": "schema",
+   "hash": "0C55154A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-in-plain-sight-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C0E4A76E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-last-train-out-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "625C72C5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-logic-bomb-superior": {
+   "status": "schema",
+   "hash": "24DCD0AF",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-head-neural-stabilizer-superior": {
+   "status": "schema",
+   "hash": "3F6733E5",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-never-there-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "E0EFE750",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-no-stone-unturned-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "41350146",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-ordnance-report-superior": {
+   "status": "schema",
+   "hash": "8525103C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-head-overclocked-cooling-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "692F52E8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-pinata-superior": {
+   "status": "schema",
+   "hash": "CAB31A3B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-sprint-kit-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "E2B86E96",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-targeting-brace-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A840C8C0",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-thick-skull-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "CD24F2D8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-tox-injectors-superior": {
+   "status": "schema",
+   "hash": "7ED391CD",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-volt-resistance-superior": {
+   "status": "schema",
+   "hash": "F11E2D39",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-walk-it-off-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "9B8A2334",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-bedside-manner-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5684639A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-blindside-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6B4CAB8E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-checkmate-deluxe": {
+   "status": "schema",
+   "hash": "40B17B37",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-clean-slate-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8ACD050B",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-counter-intel-deluxe": {
+   "status": "schema",
+   "hash": "65799711",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-covert-recovery-deluxe": {
+   "status": "schema",
+   "hash": "2C96FD4F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-efficient-curatives-deluxe": {
+   "status": "schema",
+   "hash": "45A0E400",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-head-emergency-intel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A64B6D84",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-energy-reservoir-deluxe": {
+   "status": "schema",
+   "hash": "263F683C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-group-therapy-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "55D1A7B3",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-hack-n-slash-deluxe": {
+   "status": "schema",
+   "hash": "E593E37E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-head-immune-response-deluxe": {
+   "status": "schema",
+   "hash": "0C55154B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-in-plain-sight-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C0E4A76F",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-last-train-out-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "625C72C4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-neural-stabilizer-deluxe": {
+   "status": "schema",
+   "hash": "3F6733E4",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-never-there-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "E0EFE751",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-no-stone-unturned-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "41350147",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-ordnance-report-deluxe": {
+   "status": "schema",
+   "hash": "8525103D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-head-overclocked-cooling-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "692F52E9",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-head-pinata-deluxe": {
+   "status": "schema",
+   "hash": "CAB31A3A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-targeting-brace-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A840C8C1",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-tox-injectors-deluxe": {
+   "status": "schema",
+   "hash": "7ED391CC",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-head-volt-resistance-deluxe": {
+   "status": "schema",
+   "hash": "F11E2D38",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-walk-it-off-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "9B8A2335",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-bedside-manner-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "56846399",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-blindside-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6B4CAB8D",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-checkmate-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "40B17B34",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-clean-slate-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8ACD0508",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-covert-recovery-enhanced": {
+   "status": "schema",
+   "hash": "2C96FD4C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-head-emergency-intel-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A64B6D87",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-energy-reservoir-enhanced": {
+   "status": "schema",
+   "hash": "263F683F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-group-therapy-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "55D1A7B0",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-immune-response-enhanced": {
+   "status": "schema",
+   "hash": "0C551548",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-head-last-train-out-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "625C72C7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-neural-stabilizer-enhanced": {
+   "status": "schema",
+   "hash": "3F6733E7",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-head-never-there-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "E0EFE752",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-ordnance-report-enhanced": {
+   "status": "schema",
+   "hash": "8525103E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包"
+   ]
+  },
+  "implant-head-overclocked-cooling-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "692F52EA",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-head-pinata-enhanced": {
+   "status": "schema",
+   "hash": "CAB31A39",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-tox-injectors-enhanced": {
+   "status": "schema",
+   "hash": "7ED391CF",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-head-volt-resistance-enhanced": {
+   "status": "schema",
+   "hash": "F11E2D3B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-head-blindside-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6B4CAB8C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-clean-slate-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8ACD0509",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-energy-reservoir-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "263F683E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-last-train-out-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "625C72C6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-neural-stabilizer-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "3F6733E6",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-head-never-there-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "E0EFE753",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-ordnance-report-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8525103F",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-overclocked-cooling-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "692F52EB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-head-tox-injectors-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7ED391CE",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-head-volt-resistance-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F11E2D3A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-amped-up-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A704BEC6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-autonomous-emergency-kit-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2A8BDF9D",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-back-in-action-prestige": {
+   "status": "schema",
+   "hash": "8A673E45",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-ballistic-resistance-prestige": {
+   "status": "schema",
+   "hash": "C0CDC492",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-chain-reaction-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "21313665",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-cold-cuts-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6D8E3281",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-crowd-control-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D536241C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-dr-killjoy-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "72E4E712",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-edge-runner-prestige": {
+   "status": "schema",
+   "hash": "21054056",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-enzyme-suppressants-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F9CCF4EC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-escape-artist-prestige": {
+   "status": "schema",
+   "hash": "356668E4",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-fight-club-prestige": {
+   "status": "schema",
+   "hash": "AF8788AA",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-freeloader-prestige": {
+   "status": "schema",
+   "hash": "F9E74512",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-going-dark-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "E294A888",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-haptic-feedback-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5930F6D2",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-helping-hands-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8EDC1D8C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-herd-immunity-prestige": {
+   "status": "schema",
+   "hash": "BE5A7303",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-torso-hurting-hands-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D95A4226",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-impact-ping-prestige": {
+   "status": "schema",
+   "hash": "99D39693",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-inoculation-kit-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4C7A0B7E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-knife-fight-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "1F969D00",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-nimble-fingers-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B8DBA11E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-petty-theft-prestige": {
+   "status": "schema",
+   "hash": "7BFDE8B6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-savior-complex-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "90C450DC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-sleight-of-hand-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "EFB37BD9",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-snapshot-rifling-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "DBC8594A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-spectre-protocol-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "29C206C7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-splash-guard-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B9E9F265",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-stolen-intel-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F3C664B5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-survival-kit-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "23693713",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-sympathetic-reflex-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "89E06466",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-triage-cloak-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "48364867",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-amped-up-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A704BEC1",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-autonomous-emergency-kit-superior": {
+   "status": "schema",
+   "hash": "2A8BDF9A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-torso-back-in-action-superior": {
+   "status": "schema",
+   "hash": "8A673E42",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-ballistic-resistance-superior": {
+   "status": "schema",
+   "hash": "C0CDC495",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-chain-reaction-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "21313662",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物"
+   ]
+  },
+  "implant-torso-cold-cuts-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6D8E3286",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-crowd-control-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D536241B",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-dr-killjoy-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "72E4E715",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-edge-runner-superior": {
+   "status": "schema",
+   "hash": "21054051",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-enzyme-suppressants-superior": {
+   "status": "schema",
+   "hash": "F9CCF4EB",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-torso-escape-artist-superior": {
+   "status": "schema",
+   "hash": "356668E3",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-fight-club-superior": {
+   "status": "schema",
+   "hash": "AF8788AD",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-freeloader-superior": {
+   "status": "schema",
+   "hash": "F9E74515",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-going-dark-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "E294A88F",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-haptic-feedback-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5930F6D5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-helping-hands-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8EDC1D8B",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-herd-immunity-superior": {
+   "status": "schema",
+   "hash": "BE5A7304",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-impact-ping-superior": {
+   "status": "schema",
+   "hash": "99D39694",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-inoculation-kit-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4C7A0B79",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-nimble-fingers-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B8DBA119",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-petty-theft-superior": {
+   "status": "schema",
+   "hash": "7BFDE8B1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-torso-savior-complex-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "90C450DB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-sleight-of-hand-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "EFB37BDE",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-torso-snapshot-rifling-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "DBC8594D",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-spectre-protocol-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "29C206C0",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-splash-guard-superior": {
+   "status": "schema",
+   "hash": "B9E9F262",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-torso-stolen-intel-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F3C664B2",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-sympathetic-reflex-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "89E06461",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-triage-cloak-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "48364860",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-amped-up-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A704BEC0",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-back-in-action-deluxe": {
+   "status": "schema",
+   "hash": "8A673E43",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-ballistic-resistance-deluxe": {
+   "status": "schema",
+   "hash": "C0CDC494",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-cold-cuts-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6D8E3287",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-crowd-control-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D536241A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-dr-killjoy-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "72E4E714",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-edge-runner-deluxe": {
+   "status": "schema",
+   "hash": "21054050",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-enzyme-suppressants-deluxe": {
+   "status": "schema",
+   "hash": "F9CCF4EA",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-torso-escape-artist-deluxe": {
+   "status": "schema",
+   "hash": "356668E2",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-fight-club-deluxe": {
+   "status": "schema",
+   "hash": "AF8788AC",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-freeloader-deluxe": {
+   "status": "schema",
+   "hash": "F9E74514",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-haptic-feedback-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5930F6D4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-herd-immunity-deluxe": {
+   "status": "schema",
+   "hash": "BE5A7305",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-impact-ping-deluxe": {
+   "status": "schema",
+   "hash": "99D39695",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-petty-theft-deluxe": {
+   "status": "schema",
+   "hash": "7BFDE8B0",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-torso-savior-complex-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "90C450DA",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-sleight-of-hand-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "EFB37BDF",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-torso-snapshot-rifling-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "DBC8594C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-splash-guard-deluxe": {
+   "status": "schema",
+   "hash": "B9E9F263",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-torso-stolen-intel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F3C664B3",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-sympathetic-reflex-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "89E06460",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-back-in-action-enhanced": {
+   "status": "schema",
+   "hash": "8A673E40",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-torso-ballistic-resistance-enhanced": {
+   "status": "schema",
+   "hash": "C0CDC497",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-cold-cuts-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6D8E3284",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-crowd-control-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D5362419",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-dr-killjoy-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "72E4E717",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-edge-runner-enhanced": {
+   "status": "schema",
+   "hash": "21054053",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-enzyme-suppressants-enhanced": {
+   "status": "schema",
+   "hash": "F9CCF4E9",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-torso-escape-artist-enhanced": {
+   "status": "schema",
+   "hash": "356668E1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-torso-fight-club-enhanced": {
+   "status": "schema",
+   "hash": "AF8788AF",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-torso-freeloader-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F9E74517",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-haptic-feedback-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5930F6D7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-herd-immunity-enhanced": {
+   "status": "schema",
+   "hash": "BE5A7306",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-torso-petty-theft-enhanced": {
+   "status": "schema",
+   "hash": "7BFDE8B3",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-torso-savior-complex-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "90C450D9",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-sleight-of-hand-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "EFB37BDC",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-torso-splash-guard-enhanced": {
+   "status": "schema",
+   "hash": "B9E9F260",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-torso-stolen-intel-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F3C664B0",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-torso-sympathetic-reflex-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "89E06463",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-back-in-action-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8A673E41",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-haptic-feedback-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5930F6D6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-herd-immunity-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "BE5A7307",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-petty-theft-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7BFDE8B2",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-torso-savior-complex-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "90C450D8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-sleight-of-hand-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "EFB37BDD",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-splash-guard-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B9E9F261",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-torso-stolen-intel-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F3C664B1",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-leg-adrenal-converter-prestige": {
+   "status": "schema",
+   "hash": "CADB1217",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-balancing-act-prestige": {
+   "status": "schema",
+   "hash": "9B9D06AE",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-bionic-legs-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "91794397",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-carnage-cartridge-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "25EEC7B4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-crouching-tiger-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "AE06E2B0",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-distance-runner-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C318A7ED",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-divebomb-prestige": {
+   "status": "schema",
+   "hash": "1D98366D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-duck-and-cover-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "72191090",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-escape-vector-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4F1E04EF",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-evasive-maneuvers-prestige": {
+   "status": "schema",
+   "hash": "F935A625",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-explosive-and-melee-resistance-prestige": {
+   "status": "schema",
+   "hash": "58EC49A2",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-fast-twitch-fiber-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A6108B06",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-finish-the-job-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D20BD1EB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-frenzy-matrix-prestige": {
+   "status": "schema",
+   "hash": "F5E9A528",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-graceful-landings-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "70C439FF",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-heat-siphon-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "530DBFE5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-lucky-looter-prestige": {
+   "status": "schema",
+   "hash": "E60EAD33",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-muscular-augments-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2FD5C5A2",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-overdrive-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "AB027783",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-panic-response-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D73C28F5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-parting-gift-prestige": {
+   "status": "schema",
+   "hash": "E1D278CE",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-rat-pack-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "883DC790",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-reactive-holster-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "0C8AB78C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-recycler-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "975643AC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-risk-reward-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7FEE01DE",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "奖励"
+   ]
+  },
+  "implant-leg-second-wind-prestige": {
+   "status": "schema",
+   "hash": "B08C9A37",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-solid-stance-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B24F3BD3",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-stealth-servos-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "00579E7F",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-strike-kit-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "11820152",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-the-first-law-prestige": {
+   "status": "schema",
+   "hash": "70392141",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-thermal-sinks-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "94817A0D",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-trailblazer-kit-prestige": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "70275012",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-adrenal-converter-superior": {
+   "status": "schema",
+   "hash": "CADB1210",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-balancing-act-superior": {
+   "status": "schema",
+   "hash": "9B9D06A9",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-leg-bionic-legs-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "91794390",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-carnage-cartridge-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "25EEC7B3",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-crouching-tiger-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "AE06E2B7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-divebomb-superior": {
+   "status": "schema",
+   "hash": "1D98366A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-duck-and-cover-superior": {
+   "status": "schema",
+   "hash": "72191097",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-escape-vector-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4F1E04E8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-evasive-maneuvers-superior": {
+   "status": "schema",
+   "hash": "F935A622",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-explosive-and-melee-resistance-superior": {
+   "status": "schema",
+   "hash": "58EC49A5",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-leg-fast-twitch-fiber-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A6108B01",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-finish-the-job-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D20BD1EC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-frenzy-matrix-superior": {
+   "status": "schema",
+   "hash": "F5E9A52F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-heat-siphon-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "530DBFE2",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-lucky-looter-superior": {
+   "status": "schema",
+   "hash": "E60EAD34",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-muscular-augments-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2FD5C5A5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-overdrive-superior": {
+   "status": "schema",
+   "hash": "AB027784",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-panic-response-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D73C28F2",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-parting-gift-superior": {
+   "status": "schema",
+   "hash": "E1D278C9",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-rat-pack-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "883DC797",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-reactive-holster-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "0C8AB78B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物"
+   ]
+  },
+  "implant-leg-recycler-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "975643AB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-risk-reward-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7FEE01D9",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "奖励"
+   ]
+  },
+  "implant-leg-second-wind-superior": {
+   "status": "schema",
+   "hash": "B08C9A30",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-solid-stance-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B24F3BD4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-stealth-servos-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "00579E78",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-the-first-law-superior": {
+   "status": "schema",
+   "hash": "70392146",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-thermal-sinks-superior": {
+   "status": "schema",
+   "hash": "94817A0A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-trailblazer-kit-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "70275015",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-adrenal-converter-deluxe": {
+   "status": "schema",
+   "hash": "CADB1211",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-balancing-act-deluxe": {
+   "status": "schema",
+   "hash": "9B9D06A8",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-leg-crouching-tiger-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "AE06E2B6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-divebomb-deluxe": {
+   "status": "schema",
+   "hash": "1D98366B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-duck-and-cover-deluxe": {
+   "status": "schema",
+   "hash": "72191096",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-escape-vector-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4F1E04E9",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-evasive-maneuvers-deluxe": {
+   "status": "schema",
+   "hash": "F935A623",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-explosive-and-melee-resistance-deluxe": {
+   "status": "schema",
+   "hash": "58EC49A4",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-leg-fast-twitch-fiber-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A6108B00",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-leg-finish-the-job-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D20BD1ED",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-frenzy-matrix-deluxe": {
+   "status": "schema",
+   "hash": "F5E9A52E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-heat-siphon-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "530DBFE3",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-lucky-looter-deluxe": {
+   "status": "schema",
+   "hash": "E60EAD35",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-muscular-augments-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2FD5C5A4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-overdrive-deluxe": {
+   "status": "schema",
+   "hash": "AB027785",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-panic-response-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D73C28F3",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-leg-parting-gift-deluxe": {
+   "status": "schema",
+   "hash": "E1D278C8",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-rat-pack-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "883DC796",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-recycler-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "975643AA",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-risk-reward-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7FEE01D8",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "奖励"
+   ]
+  },
+  "implant-leg-second-wind-deluxe": {
+   "status": "schema",
+   "hash": "B08C9A31",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-stealth-servos-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "00579E79",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-the-first-law-deluxe": {
+   "status": "schema",
+   "hash": "70392147",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-thermal-sinks-deluxe": {
+   "status": "schema",
+   "hash": "94817A0B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-adrenal-converter-enhanced": {
+   "status": "schema",
+   "hash": "CADB1212",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-balancing-act-enhanced": {
+   "status": "schema",
+   "hash": "9B9D06AB",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-leg-crouching-tiger-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "AE06E2B5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-divebomb-enhanced": {
+   "status": "schema",
+   "hash": "1D983668",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-duck-and-cover-enhanced": {
+   "status": "schema",
+   "hash": "72191095",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-escape-vector-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4F1E04EA",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-evasive-maneuvers-enhanced": {
+   "status": "schema",
+   "hash": "F935A620",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "implant-leg-explosive-and-melee-resistance-enhanced": {
+   "status": "schema",
+   "hash": "58EC49A7",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "implant-leg-fast-twitch-fiber-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A6108B03",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-leg-finish-the-job-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D20BD1EE",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-muscular-augments-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2FD5C5A7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-panic-response-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D73C28F0",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-leg-parting-gift-enhanced": {
+   "status": "schema",
+   "hash": "E1D278CB",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-rat-pack-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "883DC795",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-recycler-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "975643A9",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-risk-reward-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7FEE01DB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-second-wind-enhanced": {
+   "status": "schema",
+   "hash": "B08C9A32",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "implant-leg-adrenal-converter-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "CADB1213",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-balancing-act-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "9B9D06AA",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-leg-crouching-tiger-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "AE06E2B4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-escape-vector-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4F1E04EB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-explosive-and-melee-resistance-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "58EC49A6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-fast-twitch-fiber-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A6108B02",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-muscular-augments-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2FD5C5A6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-panic-response-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D73C28F1",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "配装包"
+   ]
+  },
+  "implant-leg-rat-pack-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "883DC794",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "implant-leg-recycler-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "975643A8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "key-hauler-observation-key-prestige": {
+   "status": "schema",
+   "hash": "D1E7D101",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-south-relay-observatory-key-prestige": {
+   "status": "schema",
+   "hash": "31882351",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-data-wall-upper-level-key-superior": {
+   "status": "schema",
+   "hash": "C389F7E1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-overflow-laboratory-key-superior": {
+   "status": "schema",
+   "hash": "6ED72929",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-reservoir-storage-key-superior": {
+   "status": "schema",
+   "hash": "C52B07CF",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-north-relay-storage-key-deluxe": {
+   "status": "schema",
+   "hash": "755BB251",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-station-security-key-deluxe": {
+   "status": "schema",
+   "hash": "2CBC01A9",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-terrace-key-deluxe": {
+   "status": "schema",
+   "hash": "AE630666",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-tunnel-office-key-deluxe": {
+   "status": "schema",
+   "hash": "E5CB1C45",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-ai-uplink-servers-key-prestige": {
+   "status": "schema",
+   "hash": "198F391F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-greenhouse-operations-key-prestige": {
+   "status": "schema",
+   "hash": "30D3BED3",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-bio-research-tank-key-superior": {
+   "status": "schema",
+   "hash": "B0EF2580",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-maintenance-canal-key-superior": {
+   "status": "schema",
+   "hash": "C2C1D6CE",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-quarantine-morgue-key-superior": {
+   "status": "schema",
+   "hash": "D965260E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-algae-ponds-office-key-deluxe": {
+   "status": "schema",
+   "hash": "BCDB4E2C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-complex-shed-key-deluxe": {
+   "status": "schema",
+   "hash": "5B7C4AF1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-greenhouse-lab-key-deluxe": {
+   "status": "schema",
+   "hash": "58D62BDD",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-maintenance-key-deluxe": {
+   "status": "schema",
+   "hash": "4C5D8DF6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-command-facility-key-prestige": {
+   "status": "schema",
+   "hash": "D2D71FFE",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-destroyed-wing-key-prestige": {
+   "status": "schema",
+   "hash": "7B69A1B0",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-flight-control-key-superior": {
+   "status": "schema",
+   "hash": "7B7D1767",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-processing-basement-key-superior": {
+   "status": "schema",
+   "hash": "ABC3F30E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-drone-wing-key-superior": {
+   "status": "schema",
+   "hash": "DB3E006F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-airfield-building-key-deluxe": {
+   "status": "schema",
+   "hash": "CD30F234",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-dormitories-key-deluxe": {
+   "status": "schema",
+   "hash": "7EF57DB0",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-welcome-center-key-deluxe": {
+   "status": "schema",
+   "hash": "E51A6E2D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "key-cryo-monitoring-cryo-archive-04-key-prestige": {
+   "status": "schema",
+   "hash": "1B7CE8E4",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "其他固定产出"
+   ]
+  },
+  "key-pump-station-cryo-archive-03-key-prestige": {
+   "status": "schema",
+   "hash": "F522F5B7",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "其他固定产出"
+   ]
+  },
+  "key-secret-cargo-cryo-archive-05-key-prestige": {
+   "status": "schema",
+   "hash": "E5AEDD09",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "其他固定产出"
+   ]
+  },
+  "key-cryo-maintenance-cryo-archive-01-key-superior": {
+   "status": "schema",
+   "hash": "BE45C7CD",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "其他固定产出"
+   ]
+  },
+  "key-dna-access-card-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2F5744BE",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "key-generator-room-cryo-archive-02-key-superior": {
+   "status": "schema",
+   "hash": "DDD11A5A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "其他固定产出"
+   ]
+  },
+  "shield-reinforced-shields-v2-prestige": {
+   "status": "schema",
+   "hash": "399ACAFB",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "shield-spectre-armor-prestige": {
+   "status": "schema",
+   "hash": "CDC8D025",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包"
+   ]
+  },
+  "shield-protector-v3-superior": {
+   "status": "schema",
+   "hash": "A0F202E7",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "shield-protector-v2-deluxe": {
+   "status": "schema",
+   "hash": "A0F202E6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "其他固定产出",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "shield-reinforced-shields-v1-enhanced": {
+   "status": "schema",
+   "hash": "399ACAF8",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-flechette-split-action-prestige": {
+   "status": "schema",
+   "hash": "48F8FD5A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-ghost-muzzle-prestige": {
+   "status": "schema",
+   "hash": "3631F754",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-lockout-muzzle-brake-prestige": {
+   "status": "schema",
+   "hash": "66F57040",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-mips-slug-converter-prestige": {
+   "status": "schema",
+   "hash": "E2EEB2CC",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-outland-suppressor-prestige": {
+   "status": "schema",
+   "hash": "2D24F39E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-overcharge-lens-prestige": {
+   "status": "schema",
+   "hash": "C261D422",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-sonar-shot-prestige": {
+   "status": "schema",
+   "hash": "DBCAC3C9",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-triple-barrel-prestige": {
+   "status": "schema",
+   "hash": "DE2F65A5",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-accu-point-barrel-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "93AC8EE6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-accu-point-dampener-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8778523C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-farshot-barrel-superior": {
+   "status": "schema",
+   "hash": "B70791D7",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-hi-focus-dampener-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A64E6C04",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hipshot-dampener-superior": {
+   "status": "schema",
+   "hash": "4118BE61",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-impulse-break-superior": {
+   "status": "schema",
+   "hash": "3CD90533",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-ironhold-barrel-superior": {
+   "status": "schema",
+   "hash": "3FB3B34E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-ironhold-choke-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "866325B0",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-long-range-barrel-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B2A16C39",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-nano-suppressor-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "EE61EAEE",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-pinpoint-barrel-superior": {
+   "status": "schema",
+   "hash": "4CA4B16B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-precision-barrel-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8D0EFE0E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-precision-choke-superior": {
+   "status": "schema",
+   "hash": "9F97238E",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-quickfire-barrel-superior": {
+   "status": "schema",
+   "hash": "1043B499",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-rocksteady-barrel-superior": {
+   "status": "schema",
+   "hash": "0D95003B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-stabilizing-barrel-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "98F12521",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-steady-barrel-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "34510FAC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-suppression-dampener-superior": {
+   "status": "schema",
+   "hash": "2ADCF4F6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-tru-shot-barrel-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "98A42E70",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "奖励"
+   ]
+  },
+  "weapon_mod-weighted-barrel-superior": {
+   "status": "schema",
+   "hash": "2A520F42",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-accu-point-barrel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "93AC8EE5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-accu-point-dampener-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8778523F",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-farshot-barrel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B70791D4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-focus-dampener-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A64E6C07",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hipshot-dampener-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4118BE62",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-impulse-break-deluxe": {
+   "status": "schema",
+   "hash": "3CD90530",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-ironhold-barrel-deluxe": {
+   "status": "schema",
+   "hash": "3FB3B34D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-ironhold-choke-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "866325B3",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-long-range-barrel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B2A16C3A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-nano-suppressor-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "EE61EAED",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-pinpoint-barrel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4CA4B168",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-precision-barrel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8D0EFE0D",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-precision-choke-deluxe": {
+   "status": "schema",
+   "hash": "9F97238D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-quickfire-barrel-deluxe": {
+   "status": "schema",
+   "hash": "1043B49A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-rocksteady-barrel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "0D950038",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-stabilizing-barrel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "98F12522",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-steady-barrel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "34510FAF",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-suppression-dampener-deluxe": {
+   "status": "schema",
+   "hash": "2ADCF4F5",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-tru-shot-barrel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "98A42E73",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-weighted-barrel-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2A520F41",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-accu-point-barrel-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "93AC8EE4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-accu-point-dampener-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8778523E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-farshot-barrel-enhanced": {
+   "status": "schema",
+   "hash": "B70791D5",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-hi-focus-dampener-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A64E6C06",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hipshot-dampener-enhanced": {
+   "status": "schema",
+   "hash": "4118BE63",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-impulse-break-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "3CD90531",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-ironhold-barrel-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "3FB3B34C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-ironhold-choke-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "866325B2",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-long-range-barrel-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B2A16C3B",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-nano-suppressor-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "EE61EAEC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-pinpoint-barrel-enhanced": {
+   "status": "schema",
+   "hash": "4CA4B169",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-precision-barrel-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8D0EFE0C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-precision-choke-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "9F97238C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-quickfire-barrel-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "1043B49B",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-rocksteady-barrel-enhanced": {
+   "status": "schema",
+   "hash": "0D950039",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-stabilizing-barrel-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "98F12523",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-steady-barrel-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "34510FAE",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-suppression-dampener-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2ADCF4F4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-tru-shot-barrel-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "98A42E72",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "奖励"
+   ]
+  },
+  "weapon_mod-weighted-barrel-enhanced": {
+   "status": "schema",
+   "hash": "2A520F40",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-alternating-current-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2B5773B9",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-blue-blood-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B4E96659",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-brain-freeze-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2F1674AE",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-circuit-tracers-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C69B9C85",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-ego-challenge-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B0161D9C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物"
+   ]
+  },
+  "weapon_mod-hurricane-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "0A00B80A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-mini-jammer-superior": {
+   "status": "schema",
+   "hash": "B2B3C2FC",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-nervous-energy-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "1AC773B6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物"
+   ]
+  },
+  "weapon_mod-pocket-change-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7F6D60A5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-punishment-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "49D81647",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-reckless-behavior-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5D22D83C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-reverse-card-superior": {
+   "status": "schema",
+   "hash": "B6CB9D11",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-see-ya-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "62036AAF",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-stack-overflow-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-tactical-scrape-superior": {
+   "status": "schema",
+   "hash": "940D5DE2",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-testament-superior": {
+   "status": "legacy",
+   "reason": "方案仅在旧版本中提供，版本窗口已结束",
+   "hash": "F04CD72A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-the-hourglass-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C363A9AA",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物"
+   ]
+  },
+  "weapon_mod-toxic-replicator-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "FB3BA585",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-afterburner-deluxe": {
+   "status": "schema",
+   "hash": "536EA8CD",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-bits-per-second-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C91062BF",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-bushwhack-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "31F2F237",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-clarity-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "600C4B83",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-common-enemy-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "0D400BD9",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-exit-buddy-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C5ABF0D0",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hacker-surge-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8E6E3302",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-last-resort-deluxe": {
+   "status": "schema",
+   "hash": "E9EC6B69",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-opportunist-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "91B4EF4A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-refocuser-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4AE98ECE",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-rocket-start-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "0957DAC9",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-scrapyard-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "29AA078A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-self-sharpening-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B2476EC6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-slip-protocol-deluxe": {
+   "status": "schema",
+   "hash": "B75522F4",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-sucker-punch-deluxe": {
+   "status": "schema",
+   "hash": "B24F6BCE",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-torch-bug-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "BF7B15D8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-trigger-discipline-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "E69BD81A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-alarmist-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6F993C63",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-battle-runner-enhanced": {
+   "status": "schema",
+   "hash": "88223913",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-buffer-overflow-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8E4F2D41",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-chaos-theory-enhanced": {
+   "status": "schema",
+   "hash": "C0F4D5E9",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-cloudborn-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "458BCF9A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-cycling-strike-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "EE4AADA6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-entomologist-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "182FA136",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-exterminator-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A717B27D",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-eyes-on-fire-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5505C38C",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-ghillie-suit-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "14C52610",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-insurrection-enhanced": {
+   "status": "schema",
+   "hash": "7B4A0876",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-keyboard-warrior-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "D5B6AFC3",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-ornithologist-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "124682EC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-secret-compartment-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F0D1D966",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-swarm-directive-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "9F62D6DB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-trick-reload-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C7D80AB8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-urgent-care-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6C920520",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-background-process-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A4E12C47",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-endless-runner-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B987B020",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-five-finger-discount-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "48E63B2A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-heat-sink-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "79ACA1DA",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-insurance-plan-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B90C76DB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-optimal-prime-standard": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2FB675F4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-overclocked-generator-prestige": {
+   "status": "schema",
+   "hash": "88164135",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-null-grav-generator-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "CAB7C4F8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-stabilizing-generator-superior": {
+   "status": "schema",
+   "hash": "FED06087",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-tuned-generator-superior": {
+   "status": "schema",
+   "hash": "F2644A38",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-turbo-generator-superior": {
+   "status": "schema",
+   "hash": "F98E4C73",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-null-grav-generator-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "CAB7C4FB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-stabilizing-generator-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "FED06084",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-tuned-generator-deluxe": {
+   "status": "schema",
+   "hash": "F2644A3B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-turbo-generator-deluxe": {
+   "status": "schema",
+   "hash": "F98E4C70",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-null-grav-generator-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "CAB7C4FA",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-stabilizing-generator-enhanced": {
+   "status": "schema",
+   "hash": "FED06085",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-tuned-generator-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F2644A3A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-turbo-generator-enhanced": {
+   "status": "schema",
+   "hash": "F98E4C71",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-full-auto-selector-prestige": {
+   "status": "schema",
+   "hash": "774DA5D3",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-combat-grip-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "0BD99690",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-guarded-grip-superior": {
+   "status": "schema",
+   "hash": "6F741701",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-hipshot-grip-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "64AC65FA",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-quickdraw-grip-superior": {
+   "status": "schema",
+   "hash": "64EF1C02",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-snapshot-grip-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7290744A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-speed-scout-grip-superior": {
+   "status": "schema",
+   "hash": "AA610FCB",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-sturdy-brace-grip-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "64E323A5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-vigilant-grip-superior": {
+   "status": "schema",
+   "hash": "02C8A91C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-combat-grip-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "0BD99693",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-guarded-grip-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6F741702",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hipshot-grip-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "64AC65F9",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-quickdraw-grip-deluxe": {
+   "status": "schema",
+   "hash": "64EF1C01",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-snapshot-grip-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "72907449",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-speed-scout-grip-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "AA610FC8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-sturdy-brace-grip-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "64E323A6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-vigilant-grip-deluxe": {
+   "status": "schema",
+   "hash": "02C8A91F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-combat-grip-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "0BD99692",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-guarded-grip-enhanced": {
+   "status": "schema",
+   "hash": "6F741703",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-hipshot-grip-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "64AC65F8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-quickdraw-grip-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "64EF1C00",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-snapshot-grip-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "72907448",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-speed-scout-grip-enhanced": {
+   "status": "schema",
+   "hash": "AA610FC9",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-sturdy-brace-grip-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "64E323A7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-vigilant-grip-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "02C8A91E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-adaptive-mag-prestige": {
+   "status": "schema",
+   "hash": "BB0EB687",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-adrenal-feedback-rounds-prestige": {
+   "status": "schema",
+   "hash": "5B1F71B2",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-flechette-drum-prestige": {
+   "status": "schema",
+   "hash": "F81E1C03",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-impact-shockwave-prestige": {
+   "status": "schema",
+   "hash": "6906E278",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-infinity-belt-prestige": {
+   "status": "schema",
+   "hash": "4618B89F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-interval-mag-prestige": {
+   "status": "schema",
+   "hash": "8E4C08BC",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-kingmaker-mag-prestige": {
+   "status": "schema",
+   "hash": "E975A689",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-outlaw-legacy-prestige": {
+   "status": "schema",
+   "hash": "D39DA0A9",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-overclocked-delimiter-prestige": {
+   "status": "schema",
+   "hash": "357BB34B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-ram-page-mag-prestige": {
+   "status": "schema",
+   "hash": "DB8AE69A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-rodeo-mag-prestige": {
+   "status": "schema",
+   "hash": "7A3EDD87",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-stopping-mag-prestige": {
+   "status": "schema",
+   "hash": "00951DAE",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-thermal-surge-battery-prestige": {
+   "status": "schema",
+   "hash": "2E1FFFB8",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-air-cooled-chamber-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "53B05AD9",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-balanced-belt-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "57B8A37A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-balanced-mag-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "263FF652",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-balanced-payload-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7C8D12D4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-bfm-superior": {
+   "status": "schema",
+   "hash": "D9A00AA1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-cloudfeather-belt-superior": {
+   "status": "schema",
+   "hash": "24DCB516",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-cloudfeather-chamber-superior": {
+   "status": "schema",
+   "hash": "0C1A3B46",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-combat-mag-superior": {
+   "status": "schema",
+   "hash": "DA90E6C6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-compartmental-mag-iii-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "43D6589B",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-compression-chamber-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "1D6F03DA",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-drum-mag-superior": {
+   "status": "schema",
+   "hash": "4FF2D095",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-extra-mag-iii-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2DBA4201",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-fastload-mag-iii-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "904E3960",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-feather-mag-superior": {
+   "status": "schema",
+   "hash": "66C94B55",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-hi-cap-chamber-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "CAB377D2",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-cap-cylinder-superior": {
+   "status": "schema",
+   "hash": "4B46C225",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-hi-cap-heatsink-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "44055F92",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-cap-mag-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "55EBABCB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-speed-mag-superior": {
+   "status": "schema",
+   "hash": "CEA24CF3",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-hi-velocity-payload-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "239A8814",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hollow-case-rounds-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5899D3E3",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-mega-belt-superior": {
+   "status": "schema",
+   "hash": "6AC27FE5",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-mega-drive-superior": {
+   "status": "schema",
+   "hash": "02EBE031",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-null-grav-chamber-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "10C3762B",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-range-cylinder-superior": {
+   "status": "schema",
+   "hash": "0DED692A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-reloader-mag-superior": {
+   "status": "schema",
+   "hash": "79A4D3F8",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-slick-mag-iii-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "17A0A0E1",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-speed-cylinder-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "48AF65EC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-stability-cylinder-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "990CC068",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-stabilizing-mag-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "46133CAC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-steady-mag-superior": {
+   "status": "schema",
+   "hash": "6E77F887",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-steady-rounds-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "244177BC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-tapered-heat-sink-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "BE5CA41D",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-turbo-belt-superior": {
+   "status": "schema",
+   "hash": "4C8DACD3",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-turbo-chamber-superior": {
+   "status": "schema",
+   "hash": "88414BC8",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-turbo-drive-superior": {
+   "status": "schema",
+   "hash": "F2C75F43",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-air-cooled-chamber-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "53B05ADA",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-balanced-belt-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "57B8A379",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-balanced-mag-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "263FF651",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-balanced-payload-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7C8D12D7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-bfm-deluxe": {
+   "status": "schema",
+   "hash": "D9A00AA2",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-cloudfeather-belt-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "24DCB515",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-cloudfeather-chamber-deluxe": {
+   "status": "schema",
+   "hash": "0C1A3B45",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-combat-mag-deluxe": {
+   "status": "schema",
+   "hash": "DA90E6C5",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-compartmental-mag-ii-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "43D65898",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-compression-chamber-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "1D6F03D9",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-drum-mag-deluxe": {
+   "status": "schema",
+   "hash": "4FF2D096",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-extra-mag-ii-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2DBA4202",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-fastload-mag-ii-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "904E3963",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-feather-mag-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "66C94B56",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-cap-chamber-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "CAB377D1",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-cap-cylinder-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4B46C226",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-cap-heatsink-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "44055F91",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-cap-mag-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "55EBABC8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-speed-mag-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "CEA24CF0",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-velocity-payload-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "239A8817",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hollow-case-rounds-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5899D3E0",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-mega-belt-deluxe": {
+   "status": "schema",
+   "hash": "6AC27FE6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-mega-drive-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "02EBE032",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "奖励"
+   ]
+  },
+  "weapon_mod-null-grav-chamber-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "10C37628",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-range-cylinder-deluxe": {
+   "status": "schema",
+   "hash": "0DED6929",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-reloader-mag-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "79A4D3FB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-slick-mag-ii-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "17A0A0E2",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-speed-cylinder-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "48AF65EF",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-stability-cylinder-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "990CC06B",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-stabilizing-mag-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "46133CAF",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-steady-mag-deluxe": {
+   "status": "schema",
+   "hash": "6E77F884",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-steady-rounds-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "244177BF",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-tapered-heat-sink-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "BE5CA41E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-turbo-belt-deluxe": {
+   "status": "schema",
+   "hash": "4C8DACD0",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-turbo-chamber-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "88414BCB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-turbo-drive-deluxe": {
+   "status": "schema",
+   "hash": "F2C75F40",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-air-cooled-chamber-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "53B05ADB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-balanced-belt-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "57B8A378",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-balanced-mag-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "263FF650",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-balanced-payload-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7C8D12D6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-bfm-enhanced": {
+   "status": "schema",
+   "hash": "D9A00AA3",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-cloudfeather-belt-enhanced": {
+   "status": "schema",
+   "hash": "24DCB514",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-cloudfeather-chamber-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "0C1A3B44",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-combat-mag-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "DA90E6C4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-compartmental-mag-i-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "43D65899",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-compression-chamber-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "1D6F03D8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-drum-mag-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4FF2D097",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-extra-mag-i-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "2DBA4203",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-fastload-mag-i-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "904E3962",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-feather-mag-enhanced": {
+   "status": "schema",
+   "hash": "66C94B57",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-hi-cap-chamber-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "CAB377D0",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-cap-cylinder-enhanced": {
+   "status": "schema",
+   "hash": "4B46C227",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-hi-cap-heatsink-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "44055F90",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-cap-mag-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "55EBABC9",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-speed-mag-enhanced": {
+   "status": "schema",
+   "hash": "CEA24CF1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-hi-velocity-payload-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "239A8816",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hollow-case-rounds-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5899D3E1",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-mega-belt-enhanced": {
+   "status": "schema",
+   "hash": "6AC27FE7",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-mega-drive-enhanced": {
+   "status": "schema",
+   "hash": "02EBE033",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-null-grav-chamber-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "10C37629",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-range-cylinder-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "0DED6928",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-reloader-mag-enhanced": {
+   "status": "schema",
+   "hash": "79A4D3FA",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-slick-mag-i-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "17A0A0E3",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-speed-cylinder-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "48AF65EE",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-stability-cylinder-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "990CC06A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-stabilizing-mag-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "46133CAE",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-steady-mag-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6E77F885",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-steady-rounds-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "244177BE",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-tapered-heat-sink-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "BE5CA41F",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-turbo-belt-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4C8DACD1",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-turbo-chamber-enhanced": {
+   "status": "schema",
+   "hash": "88414BCA",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-turbo-drive-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F2C75F41",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-charge-coupled-optic-prestige": {
+   "status": "schema",
+   "hash": "4AAEB87B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-lever-overhaul-interface-prestige": {
+   "status": "schema",
+   "hash": "A596A3BE",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-pistol-scope-prestige": {
+   "status": "schema",
+   "hash": "1E485ADF",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-q-tap-regen-optic-prestige": {
+   "status": "schema",
+   "hash": "C6D2433A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-vital-intel-prestige": {
+   "status": "schema",
+   "hash": "017C10B6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-accu-sight-lens-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "A4F11D4E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-accu-sight-optic-superior": {
+   "status": "schema",
+   "hash": "74562C11",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-clear-eyed-lens-superior": {
+   "status": "schema",
+   "hash": "7E8E03C4",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-cold-vigilance-scope-superior": {
+   "status": "schema",
+   "hash": "44309C23",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-darksight-holo-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "6C66F756",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-darksight-lens-superior": {
+   "status": "schema",
+   "hash": "A61755F1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-darksight-optic-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "5793CDE8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-darksight-scope-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4ACB86A4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-darksight-surveyor-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "554D276D",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-duelist-lens-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "57C39913",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-far-reach-optic-superior": {
+   "status": "schema",
+   "hash": "31313388",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-hi-zoom-optic-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F03E3ED8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-long-scope-iii-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "1F94D171",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-mid-sight-optic-superior": {
+   "status": "schema",
+   "hash": "4902EA21",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-neuro-optic-lens-superior": {
+   "status": "schema",
+   "hash": "8254A2BB",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-optic-1-4x-iii-superior": {
+   "status": "schema",
+   "hash": "3EAE2066",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-oracle-lens-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "72AFAF01",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-rangefinder-lens-superior": {
+   "status": "schema",
+   "hash": "4FBAED75",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-rangefinder-optic-superior": {
+   "status": "schema",
+   "hash": "BE8BF2A1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-rangefinder-optic-1-3x-iii-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "29B6E7A4",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-shortwave-optic-lens-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案；无法确认游戏中对应的物品",
+   "exists": "unknown",
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-shortwave-scout-optic-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "80D4D234",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-sp-scope-iii-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "859453CC",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-thermal-optic-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "79A929C7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-twinscope-optic-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C323629A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-vigilant-lens-superior": {
+   "status": "schema",
+   "hash": "845AED20",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-accu-sight-optic-deluxe": {
+   "status": "schema",
+   "hash": "74562C12",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-clear-eyed-lens-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "7E8E03C7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-cold-vigilance-scope-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "44309C20",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-darksight-holo-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "164247B1",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-darksight-lens-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "04B4658E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-darksight-optic-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C26021BB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-darksight-scope-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "FC7E41EF",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-darksight-surveyor-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "FCABA292",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-far-reach-optic-deluxe": {
+   "status": "schema",
+   "hash": "3131338B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-hi-zoom-optic-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F03E3EDB",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-long-scope-ii-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "1F94D172",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-mid-sight-optic-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4902EA22",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-neuro-optic-lens-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8254A2B8",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-optic-1-4x-ii-deluxe": {
+   "status": "schema",
+   "hash": "3EAE2065",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-oracle-lens-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "72AFAF02",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-rangefinder-lens-deluxe": {
+   "status": "schema",
+   "hash": "4FBAED76",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-rangefinder-optic-deluxe": {
+   "status": "schema",
+   "hash": "BE8BF2A2",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-rangefinder-optic-1-3x-ii-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "29B6E7A7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-twinscope-optic-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C3236299",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-vigilant-lens-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "845AED23",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-accu-sight-optic-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "74562C13",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-clear-eyed-lens-enhanced": {
+   "status": "schema",
+   "hash": "7E8E03C6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-cold-vigilance-scope-enhanced": {
+   "status": "schema",
+   "hash": "44309C21",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-far-reach-optic-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "3131338A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-hi-zoom-optic-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "F03E3EDA",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-long-scope-i-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "1F94D173",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-mid-sight-optic-enhanced": {
+   "status": "schema",
+   "hash": "4902EA23",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-neuro-optic-lens-enhanced": {
+   "status": "schema",
+   "hash": "8254A2B9",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-optic-1-4x-i-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "3EAE2064",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-oracle-lens-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "72AFAF03",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-rangefinder-lens-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "4FBAED77",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-rangefinder-optic-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "BE8BF2A3",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-rangefinder-optic-1-3x-i-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "29B6E7A6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-twinscope-optic-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "C3236298",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-vigilant-lens-enhanced": {
+   "status": "schema",
+   "hash": "845AED22",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-circuit-shield-prestige": {
+   "status": "schema",
+   "hash": "29CCD41F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-overclocked-shield-prestige": {
+   "status": "schema",
+   "hash": "73C2103B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-balanced-shield-superior": {
+   "status": "schema",
+   "hash": "60EBF132",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-control-shield-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "9652EBA5",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-duelist-shield-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8039C90D",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-foundation-shield-superior": {
+   "status": "schema",
+   "hash": "323667A6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-balanced-shield-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "60EBF131",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-control-shield-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "9652EBA6",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-duelist-shield-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8039C90E",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-foundation-shield-deluxe": {
+   "status": "schema",
+   "hash": "323667A5",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-balanced-shield-enhanced": {
+   "status": "schema",
+   "hash": "60EBF130",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon_mod-control-shield-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "9652EBA7",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-duelist-shield-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8039C90F",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-foundation-shield-enhanced": {
+   "status": "schema",
+   "hash": "323667A4",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-daredevil-stock-prestige": {
+   "status": "schema",
+   "hash": "93B4DBC7",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-cantilever-stock-superior": {
+   "status": "schema",
+   "hash": "B262A103",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-rigidbody-stock-superior": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8D4E2888",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-versatile-stock-superior": {
+   "status": "schema",
+   "hash": "9F11DE22",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-cantilever-stock-deluxe": {
+   "status": "schema",
+   "hash": "B262A100",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-rigidbody-stock-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8D4E288B",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-versatile-stock-deluxe": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "9F11DE21",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-cantilever-stock-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "B262A101",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-rigidbody-stock-enhanced": {
+   "status": "none",
+   "reason": "当前方案清单中没有该物品的方案",
+   "hash": "8D4E288A",
+   "exists": true,
+   "item_obtainable": "unknown"
+  },
+  "weapon_mod-versatile-stock-enhanced": {
+   "status": "schema",
+   "hash": "9F11DE20",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon-m77-assault-rifle": {
+   "status": "schema",
+   "hash": "6F95AD10",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-impact-h-ar": {
+   "status": "schema",
+   "hash": "EA9F475F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon-v75-scar": {
+   "status": "blocked",
+   "reason": "方案已被游戏屏蔽",
+   "hash": "8A399235",
+   "exists": true,
+   "item_obtainable": "unknown",
+   "routes": [
+    "奖励",
+    "配装包"
+   ]
+  },
+  "weapon-demolition-hmg": {
+   "status": "schema",
+   "hash": "A08DD0B1",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-conquest-lmg": {
+   "status": "schema",
+   "hash": "B29BAD62",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-repeater-hpr": {
+   "status": "schema",
+   "hash": "6B3F177D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-br33-volley-rifle": {
+   "status": "schema",
+   "hash": "ED7C6490",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-stryder-m1t": {
+   "status": "schema",
+   "hash": "95579489",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-twin-tap-hbr": {
+   "status": "schema",
+   "hash": "6885FEDF",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-v66-lookout": {
+   "status": "schema",
+   "hash": "B80D4230",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-magnum-mc": {
+   "status": "schema",
+   "hash": "88510E14",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包",
+    "奖励"
+   ]
+  },
+  "weapon-maverick": {
+   "status": "schema",
+   "hash": "F0F8B532",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包"
+   ]
+  },
+  "weapon-d54-battle-pistol": {
+   "status": "schema",
+   "hash": "F3D66647",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包"
+   ]
+  },
+  "weapon-ares-rg": {
+   "status": "schema",
+   "hash": "AFE6ED2C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-v00-zeus-rg": {
+   "status": "schema",
+   "hash": "895E544F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-misriah-2442": {
+   "status": "schema",
+   "hash": "5012EBFF",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包",
+    "奖励"
+   ]
+  },
+  "weapon-v85-circuit-breaker": {
+   "status": "schema",
+   "hash": "9349575F",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon-wstr-combat-shotgun": {
+   "status": "schema",
+   "hash": "5012EBFC",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包"
+   ]
+  },
+  "weapon-outland": {
+   "status": "schema",
+   "hash": "202E5840",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-longshot": {
+   "status": "schema",
+   "hash": "202E5843",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "配装包",
+    "奖励"
+   ]
+  },
+  "weapon-v99-channel-rifle": {
+   "status": "schema",
+   "hash": "F0FEC680",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon-brrt-smg": {
+   "status": "schema",
+   "hash": "D96E0003",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-bully-smg": {
+   "status": "schema",
+   "hash": "36AA52B8",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "weapon-copperhead-rf": {
+   "status": "schema",
+   "hash": "D96E0000",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "weapon-kkv-9sd": {
+   "status": "schema",
+   "hash": "C33FDB60",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "consumable-panacea-kit-superior": {
+   "status": "schema",
+   "hash": "1B62AE2D",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "consumable-self-revive-superior": {
+   "status": "schema",
+   "hash": "C5A47495",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "以物易物",
+    "军械库",
+    "奖励",
+    "局内掉落",
+    "配装包"
+   ]
+  },
+  "consumable-advanced-patch-kit-deluxe": {
+   "status": "schema",
+   "hash": "5F0F4D15",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "consumable-advanced-shield-charge-deluxe": {
+   "status": "schema",
+   "hash": "39B1B87A",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "consumable-signal-jammer-enhanced": {
+   "status": "schema",
+   "hash": "BD1B34E5",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "equipment-advanced-ammo-crate-deluxe": {
+   "status": "schema",
+   "hash": "E9348CC8",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "core-recon-hot-pursuit-enhanced": {
+   "status": "schema",
+   "hash": "5294DA65",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-vandal-out-of-dodge-enhanced": {
+   "status": "schema",
+   "hash": "EDA157C6",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "core-bishop-launch-control-enhanced": {
+   "status": "schema",
+   "hash": "05B25964",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-assassin-breathing-space-enhanced": {
+   "status": "schema",
+   "hash": "D6A9D379",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-bishop-security-exploit-enhanced": {
+   "status": "schema",
+   "hash": "06B25ADF",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-sentinel-hurt-locker-enhanced": {
+   "status": "schema",
+   "hash": "1AE20D57",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-thief-greed-is-good-enhanced": {
+   "status": "schema",
+   "hash": "3F84FCAE",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-destroyer-heavy-ordnance-enhanced": {
+   "status": "schema",
+   "hash": "882EDE8C",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "core-triage-high-voltage-enhanced": {
+   "status": "schema",
+   "hash": "B9591233",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "weapon_mod-bounty-hunter-enhanced": {
+   "status": "schema",
+   "hash": "9CE89B4B",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  },
+  "consumable-mercy-kit-enhanced": {
+   "status": "schema",
+   "hash": "A89E6D23",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励"
+   ]
+  },
+  "equipment-enhanced-ammo-crate-enhanced": {
+   "status": "schema",
+   "hash": "A4ECEDA4",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库",
+    "奖励",
+    "配装包"
+   ]
+  },
+  "key-processing-upper-level-key-deluxe": {
+   "status": "schema",
+   "hash": "217A53C9",
+   "exists": true,
+   "item_obtainable": true,
+   "routes": [
+    "军械库"
+   ]
+  }
+ }
+}
