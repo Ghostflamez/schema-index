@@ -6,7 +6,7 @@ import {receive} from './transfer.js';
 import {restoreView,scrollRestorer,updates} from './updates.js';
 import { buildNameGroups, loadData } from './data.js';
 import { isDefault } from './config.js';
-import { defaultFilters, indexItems, readFilters, search, statistics, toggleFilter } from './search.js';
+import { countsForProgress, defaultFilters, indexItems, readFilters, search, statistics, toggleFilter, unavailable } from './search.js';
 import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setImplant, setLegacy, setOwned } from './store.js';
 import { $, el, span, button, toast, modal, rememberFocus, topDialog } from './ui/common.js';
 import { detail, nameOf, renderResults, updateRows, retryIcons } from './ui/catalog.js';
@@ -68,10 +68,11 @@ function start(data) {
   state = storage.state;
   applySettings();
   if (storage.warning) warn(storage.warning);
-  let reveal = false, selected, restoreRowFocus, mobileDetail, result, stats;
+  let reveal = false, revealUnavailable = false, selected, restoreRowFocus, mobileDetail, result, stats, progressOwned;
   if(savedView) {
     query.value=savedView.query;
     reveal=savedView.reveal;
+    revealUnavailable=!!savedView.revealUnavailable;
     if(savedView.selected===null || lookup.has(savedView.selected)) selected=savedView.selected;
   }
   let writing=0;
@@ -86,9 +87,12 @@ function start(data) {
   const refreshFilters = filtersPanel(changeFilter, defaultItems);
   const dashboard=paper(api.mode,changeFilter,reduced);
 
-  function filterChanged() {
+  function saveFilters() {
     try { sessionStorage.setItem(filterKey,JSON.stringify(filters)); }
     catch { warn('无法保存本次筛选条件'); }
+  }
+  function filterChanged() {
+    saveFilters();
     searchChanged();
   }
   function resetFilters() {
@@ -97,6 +101,7 @@ function start(data) {
   }
   function searchChanged() {
     reveal = false;
+    revealUnavailable = false;
     selected = undefined;
     restoreRowFocus = null;
     window.scrollTo(0,0);
@@ -114,15 +119,19 @@ function start(data) {
     const num = span('signal mono',owned);
     $('#count').replaceChildren(num,span('mono','/' + total));
     $('#stats').setAttribute('aria-label','拥有统计，已拥有 ' + owned + '，共 ' + total);
-    $('.barcode').replaceChildren(barcode(state.owned),span('',data.version));
+    progressOwned = Object.fromEntries(Object.entries(state.owned).filter(([id]) =>
+      lookup.has(id) && countsForProgress(state,lookup.get(id))));
+    $('.barcode').replaceChildren(barcode(progressOwned),span('',data.version));
     $('#mini').replaceChildren(meter(stats.all,'拥有进度'));
   }
 
   const account=connect(api,()=>state,next=>{
     if(storage.blocked || !save(next)) throw Error('无法保存清单');
+    const visibilityChanged = next.settings.showUnavailable !== state.settings.showUnavailable;
     state=next;
     refreshStats();
-    render(undefined,true);
+    if (visibilityChanged) searchChanged();
+    else render(undefined,true);
   },warn,dashboard.pending);
   function persist(next,backup) {
     if(account.readOnly?.() && ['owned','legacy','names','implants'].some(p=>next[p]!==state[p])) {
@@ -141,7 +150,7 @@ function start(data) {
   function changeSetting(key,value) {
     if (!persist(change(state,'settings',key,value))) return false;
     applySettings();
-    if (key === 'showLegacy') searchChanged();
+    if (key === 'showLegacy' || key === 'showUnavailable') searchChanged();
     return true;
   }
   function showPreview() {
@@ -212,10 +221,11 @@ function start(data) {
     return true;
   }
   const actions = {
-    resetFilters, clearSearch, members, switchDetail,
+    resetFilters, clearSearch, members, switchDetail, schemaBuild:data.schemaBuild,
     open, toggle, state: () => state, stats: () => stats, selected: () => wide.matches ? selected : null,
     reset() { query.value = ''; resetFilters(); query.focus(); },
     reveal() { reveal = true; render(); },
+    revealUnavailable() { revealUnavailable = true; render(); },
     editImplant(item,trigger) {
       const root = trigger.closest('.sheet-body') || preview;
       const top = root.scrollTop;
@@ -246,17 +256,22 @@ function start(data) {
     const previous = result;
     const page = document.scrollingElement;
     const scrollTop = page.scrollTop;
-    result = search(index,query.value,state,filters,reveal);
+    if (!state.settings.showUnavailable && filters.sch.length) {
+      filters.sch = [];
+      saveFilters();
+    }
+    result = search(index,query.value,state,filters,reveal,revealUnavailable);
     const sameRows = changed && result.items.length > 1 && previous.hidden === result.hidden &&
+      previous.hiddenUnavailable === result.hiddenUnavailable &&
       previous.items.length === result.items.length && result.items.every((item,i) => previous.items[i] === item);
     const restoreFocus = changed && !sameRows && results.contains(document.activeElement)
       ? rememberFocus(document.activeElement) : null;
     $('#erase').hidden = !query.value;
     $('kbd').hidden = !!query.value;
-    $('#found').textContent = '找到 ' + result.items.length + (result.items.some(isDefault) ? ' 个物品' : ' 个方案');
+    $('#found').textContent = '找到 ' + result.items.length + (result.items.some(i=>isDefault(i)||unavailable(i)) ? ' 个物品' : ' 个方案');
     if (!reduced.matches) $('#found').animate([{opacity:.55},{opacity:1}],{duration:150,easing:'steps(4)'});
     refreshFilters(filters,stats,state);
-    dashboard.render(stats,statistics(result.items,state),state,filters);
+    dashboard.render(stats,statistics(result.items,state),progressOwned,filters);
     if (changed && !restoreRowFocus && selected && !result.items.includes(lookup.get(selected))) selected = undefined;
     showPreview();
     if (sameRows) updateRows(results,changed,state,query.value,stats,members);
@@ -347,7 +362,7 @@ function start(data) {
   updates({
     offline,
     busy:()=>({recognition:recognizing(),sync:account.busy?.(),upload:writing,model:model.status().checking}),
-    view:()=>({query:query.value,reveal,selected,scroll:window.scrollY,preview:preview.scrollTop}),
+    view:()=>({query:query.value,reveal,revealUnavailable,selected,scroll:window.scrollY,preview:preview.scrollTop}),
     notify:text=>toast(text),
     announce(version,notes) {
       const panel=el('details','update-notes');

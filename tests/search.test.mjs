@@ -42,12 +42,13 @@ test('全部 899 个原有 SCH 编号与 v1.0 的 ID 序列完全一致，补录
   });
 });
 test('真实校订数据的可见行、搜索和进度按当前默认旧物品计算', () => {
-  const visible = data.items.filter(item=>!item.legacy);
+  const visible = data.items.filter(item=>!item.legacy && (isDefault(item) || item.sch==='schema'));
   const state = defaults();
   const liveIndex = indexItems(data.items);
   assert.deepEqual(search(liveIndex,'',state).items.map(i=>i.id).sort(),visible.map(i=>i.id).sort());
   assert.deepEqual(statistics(data.items,state).all,{owned:0,total:visible.filter(i=>!isDefault(i)).length});
   state.settings.showLegacy = true;
+  state.settings.showUnavailable = true;
   for (const item of data.items.filter(i=>i.zh_src === 'override')) {
     assert.ok(search(liveIndex,item.zh,state).items.includes(item),item.id);
   }
@@ -87,10 +88,10 @@ test('旧物品临时显示、多维筛选、自定义名和统计', () => {
   assert.equal(find('新名字',s,f).items.length,1);
   assert.equal(find('m77',s,{...f, rar:['Deluxe']}).items.length,0);
   s.legacy[id] = true;
-  assert.deepEqual(find('m77',s,f),{items:[],hidden:1});
+  assert.deepEqual(find('m77',s,f),{items:[],hidden:1,hiddenUnavailable:0});
   assert.equal(find('m77',s,defaultFilters(),true).items.length,1);
-  assert.equal(find('',s).items.length,918);
+  assert.equal(find('',s).items.length,455);
   s.settings.showLegacy = true;
   assert.equal(find('m77',s).items.length,1);
-  assert.deepEqual(statistics(baseItems,s).all,{owned:0,total:911});
+  assert.deepEqual(statistics(baseItems,s).all,{owned:0,total:448});
 });

@@ -116,7 +116,8 @@ export function connect(api,getState,apply,warn,onPending=()=>{}) {
     }
     const resume=localStorage.getItem(name+':resume');
     if(resume && !hasData(getState())) {
-      apply({...getState(),...JSON.parse(resume)});
+      const saved=JSON.parse(resume);
+      apply({...getState(),...saved,settings:{...getState().settings,...saved.settings}});
       localStorage.removeItem(name+':resume');
     }
     if(cloud && hasData(getState()) && (queue.initial || localStorage.getItem('schema-index:owner')!==user.id)) {
@@ -190,9 +191,10 @@ export function connect(api,getState,apply,warn,onPending=()=>{}) {
     await api.call(path,pin!==undefined?'DELETE':'POST',pin!==undefined?{pin}:undefined);
     stopped=true;
     const ownData=queue || localStorage.getItem('schema-index:owner')===user.id;
-    const {owned,legacy,names,implants}=getState();
+    const {owned,legacy,names,implants,settings}=getState();
     if(pin===undefined && queue?.pending()) {
-      localStorage.setItem(prefix()+':resume',JSON.stringify({owned,legacy,names,implants}));
+      localStorage.setItem(prefix()+':resume',JSON.stringify({owned,legacy,names,implants,
+        settings:{showUnavailable:settings.showUnavailable}}));
     } else {
       localStorage.removeItem(prefix());
       localStorage.removeItem(prefix()+':resume');

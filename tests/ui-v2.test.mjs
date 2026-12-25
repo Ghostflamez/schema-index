@@ -82,7 +82,7 @@ test('UI v2 · 同步状态和七帧统计数字，减弱动效时直接显示�
   const {statistics,defaultFilters}=await import('../web/src/search.js');
   const state={owned:{}},stats=statistics([],state),reduced={matches:false};
   const head=paper('cloud',()=>{},reduced);
-  const change=n=>{stats.all={owned:n,total:100};head.render(stats,stats,state,defaultFilters());};
+  const change=n=>{stats.all={owned:n,total:100};head.render(stats,stats,state.owned,defaultFilters());};
   change(0);
   const label=document.querySelector('.record-state');
   assert.equal(label.text,'ON FILE');

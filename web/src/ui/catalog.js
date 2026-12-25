@@ -1,6 +1,6 @@
 import {resources} from '../api/index.js';
 import { categories, subcategories, subcategoryKey, subcategoryLabels, code, descriptions, isDefault, rarities, rarityColor, tiers } from '../config.js';
-import { hasFilters, highlights, normalize } from '../search.js';
+import { hasFilters, highlights, normalize, schemaGroup, schemaLabels, unavailable } from '../search.js';
 import { isLegacy } from '../store.js';
 import { el, span, symbol, categoryIcon, button, closeButton } from './common.js';
 import { appendImplant } from './implants.js';
@@ -57,6 +57,7 @@ function labels(item,state) {
   if (state.names[item.id]) tags.push(span('badge','自定义'));
   else if (!item.zh) tags.push(span('badge','无译名'));
   if (isLegacy(state,item)) tags.push(span('badge','旧'));
+  if (unavailable(item)) tags.push(span('badge availability',schemaLabels[schemaGroup(item)]));
   return tags;
 }
 function tier(item) {
@@ -65,6 +66,7 @@ function tier(item) {
 function decorate(node,item,state) {
   node.style.setProperty('--rarity',rarityColor(item.rar));
   node.classList.toggle('legacy',isLegacy(state,item));
+  node.classList.toggle('unavailable',unavailable(item));
 }
 function identity(item,state,query) {
   const name = nameOf(item,state);
@@ -197,7 +199,7 @@ export function renderResults(root,result,state,query,stats,actions,filters,keep
       }
     });
   }
-  const { items, hidden } = result;
+  const { items, hidden, hiddenUnavailable } = result;
   // 删除节点会使页面暂时变矮。先记录原渲染范围，确保首批覆盖之前的视口。
   const firstBatch = keepPosition ? Math.max(24,root.querySelectorAll('li').length) : 24;
   const previous=items.length===1 && root.querySelector('.quick');
@@ -253,6 +255,8 @@ export function renderResults(root,result,state,query,stats,actions,filters,keep
     if (i < items.length) frame = requestAnimationFrame(batch);
     else {
       if (hidden) root.append(button('另有 ' + hidden + ' 个旧物品匹配 · 显示','secondary reveal',actions.reveal));
+      if (hiddenUnavailable) root.append(button('另有 ' + hiddenUnavailable + ' 个无方案 / 暂不可获取物品匹配 · 显示',
+        'secondary reveal reveal-unavailable',actions.revealUnavailable));
       onComplete?.();
     }
   }
@@ -288,6 +292,10 @@ export function detail(root,item,state,actions,close) {
     info.append(el('p','default-note',descriptions.default));
   } else {
     const owned = Object.hasOwn(state.owned,item.id);
+    if (unavailable(item)) {
+      info.append(el('p','schema-reason',item.sch_reason),el('p','muted','依据：游戏数据 build ' + actions.schemaBuild));
+      if (owned) info.append(el('p','default-note','该物品当前无方案，拥有记录已保留，不计入进度'));
+    }
     const changeOwned = button(owned ? '取消已拥有' : '标记为已拥有',owned ? 'secondary' : 'primary',
       () => actions.toggle(item),owned ? 'check' : 'plus');
     changeOwned.dataset.action = 'own';

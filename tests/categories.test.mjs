@@ -37,6 +37,7 @@ test('原 5 条护盾保留子类别和编号，按 v1.4 部位顺序排在植�
     assert.equal(subcategories.implant[subcategoryKey(item)],'护盾');
   }
   const state = defaults();
+  state.settings.showUnavailable = true;
   state.settings.showLegacy = true;
   const filters = readFilters({cat:['shield','implant']});
   assert.deepEqual(filters.cat,['implant']);
@@ -47,8 +48,8 @@ test('原 5 条护盾保留子类别和编号，按 v1.4 部位顺序排在植�
   const stats = statistics(items,state).cat;
   assert.ok(!Object.hasOwn(stats,'shield'));
   assert.deepEqual(stats.implant,{
-    total:results.filter(i=>!i.legacy).length,
-    owned:shields.filter(row=>!byId.get(row.id).legacy).length
+    total:results.filter(i=>!i.legacy && i.sch==='schema').length,
+    owned:shields.filter(row=>!byId.get(row.id).legacy && byId.get(row.id).sch==='schema').length
   });
 });
 
@@ -56,6 +57,7 @@ test('模组及中英文别名覆盖整类，仍遵循旧物品与类别筛选',
   assert.equal(categories.weapon_mod,'模组');
   const mods = items.filter(i=>i.cat === 'weapon_mod');
   const state = defaults();
+  state.settings.showUnavailable = true;
   for (const show of [false,true]) {
     state.settings.showLegacy = show;
     for (const q of ['武器配件','配件','模组','mod','MOD']) {

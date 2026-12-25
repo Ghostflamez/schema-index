@@ -1,9 +1,14 @@
 import {subcategoryKey} from '../config.js';
 import {record} from './cache.js';
 
-const fields=['owned','legacy','names','implants'];
-const maps=state=>Object.fromEntries(fields.map(path=>[path,state[path]||{}]));
-export const hasData=state=>fields.some(p=>Object.keys(state[p]||{}).length);
+const collectionFields=['owned','legacy','names','implants'];
+const fields=[...collectionFields,'settings'];
+// 默认关闭不产生初始写入，避免新设备第一次拉取时覆盖服务器的选择。
+const maps=state=>({
+  ...Object.fromEntries(collectionFields.map(path=>[path,state[path]||{}])),
+  settings:state.settings?.showUnavailable ? {showUnavailable:true} : {}
+});
+export const hasData=state=>collectionFields.some(p=>Object.keys(state[p]||{}).length) || !!state.settings?.showUnavailable;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function batches(ops) {
   const result=[];
@@ -33,7 +38,7 @@ export function collectionQueue(api,key,getState,apply,storage=localStorage) {
     for(const path of fields) {
       const before=shadow?.[path]||{};
       for(const key of new Set([...Object.keys(before),...Object.keys(next[path])])) {
-        const value=next[path][key]??null;
+        const value=next[path][key]??(path==='settings'?false:null);
         if(same(before[key]??null,value)) continue;
         last=Math.max(Date.now(),last+1);
         ops=ops.filter(op=>op.key!==key||op.path!==path);
@@ -55,7 +60,7 @@ export function collectionQueue(api,key,getState,apply,storage=localStorage) {
     rev=response.rev;
     const next=maps({});
     for(const path of fields) {
-      for(const [key,{value,at}] of Object.entries(response.state[path])) {
+      for(const [key,{value,at}] of Object.entries(response.state[path]||{})) {
         if(value!==null) next[path][key]=value;
         last=Math.max(last,at);
       }
@@ -65,8 +70,10 @@ export function collectionQueue(api,key,getState,apply,storage=localStorage) {
       if(value===null) delete next[path][key];
       else next[path][key]=value;
     }
-    if(!same(maps(getState()),next)) apply({...getState(),...next});
-    shadow=next;
+    const synced=maps(next), local=getState();
+    if(!same(maps(local),synced)) apply({...local,...synced,
+      settings:{...local.settings,showUnavailable:!!synced.settings.showUnavailable}});
+    shadow=synced;
     persist();
   }
   return {track,flush,initial:!shadow,pending:()=>ops.length,

@@ -52,8 +52,8 @@ export const rarityColor = key => key ? 'var(--rarity-' + key.toLowerCase() + ')
 export const tiers = { confirmed: '已确认', current: '当前物品', unverified: '未确认', default: '默认解锁' };
 export const descriptions = {
   confirmed: '当前版本已确认存在该方案',
-  current: '物品存在于当前游戏数据，方案未经确认',
-  unverified: '来自社区方案总表，可能是旧赛季已移除物品',
+  current: '原始目录中有游戏数据记录，方案状态以本次核对结果为准',
+  unverified: '来自社区方案总表，原始目录未确认，方案状态以本次核对结果为准',
   default: '该武器默认可在军械库购买，没有方案，无需记录'
 };
 export const groups = { cat: categories, rar: rarities, tier: tiers };

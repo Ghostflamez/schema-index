@@ -126,7 +126,7 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit,acco
   root.append(row);
   const switches = {};
   for (const [key,label] of Object.entries({ autofocus:'打开时自动聚焦搜索框',vibrate:'振动反馈',
-    showLegacy:'显示旧物品',searchAtBottom:'搜索框置底' })) {
+    showLegacy:'显示旧物品',showUnavailable:'显示无方案和暂不可获取的物品',searchAtBottom:'搜索框置底' })) {
     const control = button(label,'setting',() => { update(key,!getState().settings[key]); sync(); });
     control.setAttribute('role','switch');
     control.append(span('switch'));

@@ -1,5 +1,5 @@
 import { groups, groupLabels, rarityColor, subcategories, subcategoryLabels } from '../config.js';
-import { hasFilters } from '../search.js';
+import { hasFilters, schemaLabels } from '../search.js';
 import { isLegacy } from '../store.js';
 import { el, span, categoryIcon, button, $ } from './common.js';
 
@@ -10,7 +10,7 @@ export function filtersPanel(change, defaultItems) {
   const choices = { status:{ all:'全部',owned:'已拥有',missing:'未拥有' }, ...groups };
   function options(field,labels,cat) {
     const section = el('div','options ' + field);
-    const title = cat ? subcategoryLabels[cat] : groupLabels[field];
+    const title = cat ? subcategoryLabels[cat] : field === 'sch' ? '方案状态' : groupLabels[field];
     section.setAttribute('role','group');
     section.setAttribute('aria-label',title || '拥有状态');
     if (title) section.append(el(cat ? 'h4' : 'h3','filter-title',title));
@@ -34,6 +34,7 @@ export function filtersPanel(change, defaultItems) {
     return section;
   }
   for (const [field,labels] of Object.entries(choices)) strip.append(options(field,labels));
+  const schemaOptions = options('sch',schemaLabels);
   const desktop = matchMedia('(min-width: 768px)');
   const panels = Object.entries(subcategories).map(([cat,labels])=>{
     const parent = strip.querySelector('[data-value="' + cat + '"]');
@@ -62,6 +63,8 @@ export function filtersPanel(change, defaultItems) {
   strip.onscroll = sync;
   new ResizeObserver(sync).observe(strip);
   return (filters,stats,state) => {
+    if (!state.settings.showUnavailable) schemaOptions.remove();
+    else if (!schemaOptions.isConnected) strip.append(schemaOptions);
     let changed = false;
     for (const entry of panels) {
       const active = filters.cat.includes(entry.cat);
@@ -139,7 +142,7 @@ export function paper(mode,change,reduced) {
   let last,frame;
   return {
     pending(value) { status.textContent=mode==='static'?'LOCAL':value?'SYNC':'ON FILE'; },
-    render(stats,filtered,state,filters) {
+    render(stats,filtered,ownedIds,filters) {
       const pair=filtered.all;
       total.textContent='/ '+pair.total;
       rate.textContent=Math.round(percent(pair))+'%';
@@ -159,7 +162,7 @@ export function paper(mode,change,reduced) {
         if(previous===last) number.textContent=last;
         else decode(start);
       }
-      marks.replaceChildren(barcode(state.owned),span('','SCH-INDEX '+pair.owned+'/'+pair.total));
+      marks.replaceChildren(barcode(ownedIds),span('','SCH-INDEX '+pair.owned+'/'+pair.total));
       squares.replaceChildren();
       for(const [key,label] of Object.entries(groups.rar)) {
         const ratio=filtered.rar[key],box=span('rar-square');

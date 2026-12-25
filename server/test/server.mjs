@@ -106,6 +106,35 @@ test('清单 · 两个独立浏览器队列、同键冲突、删除墓碑及跨�
   assert.equal((await call('/collection',undefined,(await register()).token)).rev,0);
   await call('/collection/ops',{baseRev:0,ops:[{key:'__proto__',path:'names',value:'x',at:2}]},token,400);
 });
+test('云端 · 跨设备同步显示无方案设置，关闭也能同步，其他偏好保留在本机',async t=>{
+  const {base,call,register}=await fixture(t);
+  const {token,id}=await register();
+  function device(token,theme) {
+    const api=adapter('cloud',(url,opts)=>fetch(base+url,opts));
+    api.token=token;
+    const tab={state:defaults()};
+    tab.state.settings.theme=theme;
+    tab.queue=collectionQueue(api,'key',()=>tab.state,next=>tab.state=next,{getItem(){},setItem(){}});
+    tab.queue.initialize();
+    return tab;
+  }
+  const a=device(token,'dark');
+  a.state.settings.showUnavailable=true;
+  a.queue.track(a.state);
+  await a.queue.flush();
+  const b=device((await call('/recover',{id,pin:signup.pin})).token,'light');
+  assert.equal(b.queue.pending(),0);
+  await b.queue.flush();
+  assert.deepEqual(b.state.settings,{...defaults().settings,theme:'light',showUnavailable:true});
+  b.state.settings.showUnavailable=false;
+  b.queue.track(b.state);
+  await b.queue.flush();
+  await a.queue.flush();
+  assert.deepEqual(a.state.settings,{...defaults().settings,theme:'dark'});
+  for(const [key,value] of [['theme','dark'],['showUnavailable',1],['showUnavailable',null]]) {
+    await call('/collection/ops',{baseRev:0,ops:[{path:'settings',key,value,at:1}]},token,400);
+  }
+});
 test('样本 · 格式、空白过滤、HMAC、幂等、撤销及账号删除',async t=>{
   const {call,ml,register}=await fixture(t);
   const {id,token}=await register();

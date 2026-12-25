@@ -92,6 +92,7 @@ kbd { display:none; border:1px solid var(--line-strong); color:var(--text-2); pa
 .sidebar { grid-row:2; top:calc(var(--top) + 52px); min-width:0; z-index:11 }
 .bottom .sidebar { top:var(--top) }
 .filter-title,#preview { display:none }
+.sch .filter-title { display:block; font-size:.8125rem; color:var(--text-2) }
 .filter-strip,.options { display:flex; align-items:center; gap:6px }
 .filter-strip,.options.sub { overflow-x:auto; overflow-y:hidden; scroll-snap-type:x proximity; scrollbar-width:none }
 .filter-strip::-webkit-scrollbar,.options.sub::-webkit-scrollbar,.sidebar::-webkit-scrollbar { display:none }
@@ -202,7 +203,9 @@ ul { list-style:none; padding:0 }
 @media (min-width:480px) { .grid .rar-track { display:none } }
 .art.fallback { border:0; box-shadow:inset 0 3px var(--rarity) }
 .art .category-icon { width:36px; height:36px }
-.legacy .art,.legacy.item::before { opacity:.6 }
+:is(.legacy,.unavailable) .art,:is(.legacy,.unavailable).item::before { opacity:.6 }
+.unavailable .title { flex-wrap:wrap }
+.schema-reason { margin-top:12px }
 .identity { min-width:0; flex:1; display:grid; gap:3px }
 .title,.meta { display:flex; align-items:center; gap:6px; min-width:0 }
 .title { line-height:var(--lh-item) }
@@ -232,7 +235,7 @@ mark { background:none; color:inherit; text-decoration:underline 2px var(--signa
 .empty strong { font-size:2rem; line-height:1.5 }
 .empty p { margin:8px 0 }
 .empty button { width:auto; margin:20px auto 0 }
-.reveal { margin:12px 0 }
+.reveal { margin:12px 0; max-width:100%; white-space:normal; height:auto; min-height:var(--touch); padding-block:8px }
 .quick { padding:12px; border:2px dashed var(--line-strong); margin-bottom:12px; animation:wipe var(--dur-base) var(--ease-out) }
 .quick:not(.default-item) { background:black; color:white; --text-2:#ddd; --text-3:#bbb; --bg-1:#171717 }
 .quick.default-item { border-style:solid; background:var(--bg-2); color:var(--text-1) }
@@ -455,7 +458,7 @@ select { appearance:auto }
   .open { padding-right:0 }
   .item { padding-right:0 }
   .title:has(.badge + .badge) { flex-wrap:wrap }
-  .title:has(.badge + .badge) .name { width:100% }
+  .title:has(.badge + .badge) .name,.unavailable .title .name { width:100% }
   .quick .category { display:none }
   .quick .identity { gap:4px }
   .bar { gap:4px }

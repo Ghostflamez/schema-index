@@ -1,5 +1,5 @@
 {
-  "version": "2.4.2",
+  "version": "2.5.0",
   "scripts": {
     "release": "node tools/release.mjs",
     "dev:local": "node server/src/dev.js",

@@ -1,6 +1,12 @@
 import { categories, categoryAliases, groups, isDefault, subcategories, subcategoryAliases, subcategoryKey } from './config.js';
 import { isLegacy } from './store.js';
 
+export const schemaLabels = {schema:'有方案', none:'无方案', blocked:'暂不可获取'};
+const filterGroups = {...groups, sch:schemaLabels};
+export const schemaGroup = item => item.sch === 'legacy' ? 'blocked' : item.sch;
+export const unavailable = item => item.sch != null && item.sch !== 'schema';
+export const countsForProgress = (state,item) => !isDefault(item) && !unavailable(item) && !isLegacy(state,item);
+
 export const normalize = text => text.toLowerCase().replace(/[\s·'’\-]/gu, '');
 const categoryTerms = new Map();
 for (const [cat,label] of Object.entries(categories)) {
@@ -12,14 +18,14 @@ for (const [cat,label] of Object.entries(categories)) {
   }
 }
 export const defaultFilters = () => ({
-  status: 'all', cat: [], rar: [], tier: [],
+  status: 'all', cat: [], rar: [], tier: [], sch: [],
   sub: Object.fromEntries(Object.keys(subcategories).map(cat=>[cat,[]]))
 });
-export const hasFilters = filters => filters.status !== 'all' || Object.keys(groups).some(key => filters[key].length > 0);
+export const hasFilters = filters => filters.status !== 'all' || Object.keys(filterGroups).some(key => filters[key]?.length > 0);
 export function readFilters(raw) {
   const clean = defaultFilters();
   if (['all','owned','missing'].includes(raw?.status)) clean.status = raw.status;
-  for (const [key, labels] of Object.entries(groups)) {
+  for (const [key, labels] of Object.entries(filterGroups)) {
     clean[key] = Object.keys(labels).filter(v => Array.isArray(raw?.[key]) && raw[key].includes(v));
   }
   for (const cat of clean.cat) {
@@ -75,7 +81,8 @@ function score({item, fields, starts}, name, query, words, number, prefix) {
   return -1;
 }
 
-export function search(index, text, state, filters = defaultFilters(), reveal = false) {
+// 识别的手动搜索传入 true，继续检索完整目录。列表分别控制两种临时显示。
+export function search(index, text, state, filters = defaultFilters(), reveal = false, revealUnavailable = reveal) {
   const query = normalize(text);
   const alias = categoryTerms.get(query);
   const words = text.split(/\s+/u).map(normalize).filter(Boolean);
@@ -83,25 +90,28 @@ export function search(index, text, state, filters = defaultFilters(), reveal = 
   const number = Number(digits);
   const active = Object.keys(groups).filter(key => filters[key].length);
   const matches = [];
-  let hidden = 0;
+  let hidden = 0, hiddenUnavailable = 0;
   for (const entry of index) {
     const { item } = entry;
     const { id } = item;
     if (filters.status !== 'all' && (isDefault(item) || Object.hasOwn(state.owned, id) !== (filters.status === 'owned'))) continue;
     if (active.some(key => !filters[key].includes(item[key]))) continue;
+    if (state.settings.showUnavailable && filters.sch?.length && !filters.sch.includes(schemaGroup(item))) continue;
     const selected = filters.sub?.[item.cat];
     if (selected?.length && !selected.includes(entry.sub)) continue;
     let rank = query ? score(entry, state.names[id], query, words, number, prefix) : 0;
     if (rank < 0 && alias && item.cat === alias.cat && (!alias.sub || alias.sub === entry.sub)) rank = 4;
     if (rank < 0) continue;
-    if (isLegacy(state,item) && !state.settings.showLegacy && !(query && reveal)) {
-      if (query) hidden++;
-    } else matches.push({ item, rank, categoryOrder: entry.categoryOrder, subOrder:entry.subOrder });
+    const hideOld = isLegacy(state,item) && !state.settings.showLegacy && !(query && reveal);
+    const hideUnavailable = unavailable(item) && !state.settings.showUnavailable && !(query && revealUnavailable);
+    if (query && hideOld) hidden++;
+    if (query && hideUnavailable) hiddenUnavailable++;
+    if (!hideOld && !hideUnavailable) matches.push({ item, rank, categoryOrder: entry.categoryOrder, subOrder:entry.subOrder });
   }
   // 搜索先保证名称优先。同一匹配级别内和无搜索词时按类别、子类和原编号排列。
   matches.sort((a,b) => a.rank - b.rank || a.categoryOrder - b.categoryOrder || a.subOrder - b.subOrder
     || isDefault(a.item) - isDefault(b.item) || a.item.no - b.item.no);
-  return { items: matches.map(m => m.item), hidden };
+  return { items: matches.map(m => m.item), hidden, hiddenUnavailable };
 }
 
 // Map normalized matches back to offsets in the original label, keeping punctuation intact.
@@ -132,7 +142,7 @@ export function statistics(items, state) {
     result[key] = Object.fromEntries(Object.keys(labels).map(v => [v, pair()]));
   }
   for (const item of items) {
-    if (isDefault(item) || isLegacy(state,item)) continue;
+    if (!countsForProgress(state,item)) continue;
     const buckets = [result.all, result.cat[item.cat], result.rar[item.rar], result.tier[item.tier]];
     const sub = subcategoryKey(item);
     if (sub) buckets.push(result.sub[item.cat][sub]);

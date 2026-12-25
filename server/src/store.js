@@ -41,10 +41,11 @@ export function collection(db,id,body,now) {
     for(const op of ops) {
       check(object(op));
       const {key,path,value,at}=op;
-      check(['owned','legacy','names','implants'].includes(path) && string(key,256) &&
+      check(['owned','legacy','names','implants','settings'].includes(path) && string(key,256) &&
         !Object.hasOwn(Object.prototype,key) && Number.isSafeInteger(at) && at>=0 &&
         (typeof value!=='string'||value.length<=1024) && (value?.eff_zh?.length??0)<=8192);
-      if(value!==null) {
+      if(path==='settings') check(key==='showUnavailable' && typeof value==='boolean');
+      else if(value!==null) {
         try { validate({...defaults(),[path]:{[key]:value}}); } catch { check(false); }
       }
     }
@@ -60,7 +61,7 @@ export function collection(db,id,body,now) {
   }
   const state={owned:{},legacy:{},names:{},implants:{}};
   for(const r of db.all('SELECT * FROM entries WHERE id=?',id)) {
-    state[r.path][r.key]={at:r.at,value:JSON.parse(r.value)};
+    (state[r.path]??={})[r.key]={at:r.at,value:JSON.parse(r.value)};
   }
   const {rev,updatedAt}=db.get('SELECT rev,updatedAt FROM users WHERE id=?',id);
   return body?{rev,state}:{rev,state,updatedAt};

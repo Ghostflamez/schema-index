@@ -20,6 +20,7 @@ test('810 条模组、植入物和核心按类型、部位和外壳分组，组�
   assert.deepEqual(subcategoryLabels,{weapon_mod:'类型',implant:'部位',core:'外壳'});
   const state = defaults();
   state.settings.showLegacy = true;
+  state.settings.showUnavailable = true;
   for (const [cat,rows] of Object.entries(expected)) {
     assert.deepEqual(Object.entries(subcategories[cat]),rows.map(([key,name])=>[key,name]));
     const list = search(index,'',state,readFilters({cat:[cat]})).items;
@@ -42,16 +43,16 @@ test('376 条模组的 sub 逐项匹配只读 slot 表，类型合法，旧物�
     assert.ok(Object.hasOwn(subcategories.weapon_mod,item.sub),item.id);
     assert.equal(item.sub,slots[item.id],item.id);
   }
-  const lens = mods.find(i=>i.id==='weapon_mod-shortwave-optic-lens-superior');
+  const lens = mods.find(i=>i.id==='weapon_mod-clear-eyed-lens-enhanced');
   assert.equal(lens.sub,'optic');
   const state = defaults();
   for (const mod of mods) state.legacy[mod.id] = mod === lens;
   state.owned[lens.id] = 1;
   const filters = readFilters({cat:['weapon_mod'],sub:{weapon_mod:['optic']}});
-  assert.equal(search(index,'',state,filters).items.length,65);
-  assert.deepEqual(statistics(items,state).sub.weapon_mod.optic,{owned:0,total:65});
+  assert.equal(search(index,'',state,filters).items.length,25);
+  assert.deepEqual(statistics(items,state).sub.weapon_mod.optic,{owned:0,total:25});
   state.legacy[lens.id] = false;
-  assert.deepEqual(statistics(items,state).sub.weapon_mod.optic,{owned:1,total:66});
+  assert.deepEqual(statistics(items,state).sub.weapon_mod.optic,{owned:1,total:26});
 });
 
 test('中英文模组简称检索覆盖各自整组，名称匹配先于类型别名', () => {
@@ -62,6 +63,7 @@ test('中英文模组简称检索覆盖各自整组，名称匹配先于类型�
   };
   const state = defaults();
   state.settings.showLegacy = true;
+  state.settings.showUnavailable = true;
   for (const [sub,,count] of expected.weapon_mod) {
     for (const q of terms[sub]) {
       const matches = search(index,q,state).items.filter(i=>i.cat==='weapon_mod' && i.sub===sub);
@@ -79,6 +81,7 @@ test('搜索“专用”覆盖 14 条护盾、10 条库存模组及 10 条狙击
   const source = new Map(raw.map(i=>[i.id,i.subcategory]));
   const state = defaults();
   state.settings.showLegacy = true;
+  state.settings.showUnavailable = true;
   const special = search(index,'专用',state).items.filter(i=>i.cat==='weapon_mod' && i.sub==='special');
   assert.equal(special.length,34);
   for (const [key,count] of [['Shield Mods',14],['Stock Mods',10],['Barrel Mods',10]]) {
@@ -91,14 +94,15 @@ test('子类进度排除旧物品和默认物品，兼容 Shields 与本地取�
   const stats = statistics(items,state);
   for (const [cat,rows] of Object.entries(expected)) {
     for (const [key] of rows) {
-      const total = items.filter(i=>i.cat===cat && subcategoryKey(i)===key && !i.legacy).length;
+      const total = items.filter(i=>i.cat===cat && subcategoryKey(i)===key && !i.legacy && i.sch==='schema').length;
       assert.deepEqual(stats.sub[cat][key],{owned:0,total});
     }
   }
-  const shield = items.find(i=>i.cat==='implant' && subcategoryKey(i)==='Shield');
+  const shield = items.find(i=>i.cat==='implant' && subcategoryKey(i)==='Shield' && i.sch==='schema');
   const sample = [{...shield,sub:'Shields',legacy:true},{...shield,id:'free',tier:'default'}];
   state.owned = {[shield.id]:1,free:2};
   state.settings.showLegacy = true;
+  state.settings.showUnavailable = true;
   assert.deepEqual(statistics(sample,state).sub.implant.Shield,{owned:0,total:0});
   state.legacy[shield.id] = false;
   assert.deepEqual(statistics(sample,state).sub.implant.Shield,{owned:1,total:1});
@@ -110,6 +114,7 @@ test('子类进度排除旧物品和默认物品，兼容 Shields 与本地取�
 test('部位与外壳分别多选，不影响武器，取消父类别只清理对应子类', () => {
   const state = defaults();
   state.settings.showLegacy = true;
+  state.settings.showUnavailable = true;
   let filters = readFilters({cat:['weapon','implant','core']});
   const count = () => search(index,'',state,filters).items.length;
   assert.equal(count(),32+338+96);
@@ -142,6 +147,7 @@ test('读取筛选兼容旧格式，丢弃未选父类别、跨类别和无效�
 test('全部中英文子类别名可检索，名称子串匹配优先于子类别名', () => {
   const state = defaults();
   state.settings.showLegacy = true;
+  state.settings.showUnavailable = true;
   for (const [cat,rows] of Object.entries(expected)) {
     for (const [sub,label,count] of rows) {
       for (const term of [sub.toLowerCase(),label]) {

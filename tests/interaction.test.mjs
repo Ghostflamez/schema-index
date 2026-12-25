@@ -16,7 +16,7 @@ import {model} from '../web/src/recognize/model.js';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const group = buildNameGroups(baseItems).get('implant-leg-adrenal-converter-standard');
-const corrected = baseItems.find(i=>!i.zh);
+const corrected = baseItems.find(i=>!i.zh && i.sch==='schema');
 
 async function start(t,wide,live = false,localServer) {
   const flush = installDOM(t);
@@ -78,9 +78,74 @@ async function start(t,wide,live = false,localServer) {
   return { $, row, click, dialog, search, details, close, flush, reload, saved:()=>JSON.parse(local.get(key) ?? 'null') };
 }
 
+const availabilitySetting = '显示无方案和暂不可获取的物品';
+function switchAvailability({$,click,dialog,close,flush}) {
+  $('#settings').click();
+  click(dialog(),availabilitySetting);
+  close();
+  flush();
+}
+async function startFull(t,wide,live) {
+  const ui = await start(t,wide,live);
+  switchAvailability(ui);
+  return ui;
+}
+
+for(const wide of [true,false]) test('方案状态 · '+(wide?'桌面预览':'手机详情')+'、临时显示、持久筛选与零进度',async t=>{
+  const ui=await start(t,wide,true);
+  const {$,search,flush,click,close,details,dialog,saved,reload}=ui;
+  const chip=value=>$('#filters').querySelector('[data-value="'+value+'"]');
+  const bars=()=>$('#machine').querySelectorAll('rect').map(b=>[b.x,b.width]);
+  const before=bars();
+  assert.equal($('#count').text,'0/449');
+  assert.equal($('.paper-total').text,'/ 449');
+  assert.equal(chip('none'),null);
+  search('明目张胆');
+  assert.equal($('#results').querySelector('li'),null);
+  assert.equal($('.reveal-unavailable').text,'另有 3 个无方案 / 暂不可获取物品匹配 · 显示');
+  $('.reveal-unavailable').click();flush();
+  assert.equal($('#results').querySelectorAll('.availability').length,3);
+  assert.equal($('#results .availability').text,'无方案');
+  search('V75 SCAR');
+  assert.equal($('#results').querySelector('li'),null);
+  switchAvailability(ui);
+  assert.ok(saved().settings.showUnavailable);
+  assert.equal($('.quick .availability').text,'暂不可获取');
+  assert.equal($('#results li .availability').text,'暂不可获取');
+  if(!wide) $('.quick .open').click();
+  assert.equal(details().querySelector('.availability').text,'暂不可获取');
+  assert.match(details().text,/方案已被游戏屏蔽.*依据：游戏数据 build 27320986/);
+  click(details(),'标记为已拥有');flush();
+  assert.match(details().text,/该物品当前无方案，拥有记录已保留，不计入进度/);
+  if(!wide) close();
+  assert.ok(saved().owned['weapon-v75-scar']);
+  assert.equal($('#count').text,'0/449');
+  assert.equal($('.paper-total').text,'/ 0');
+  assert.equal($('#results .band-count').text,'已拥有 0/24');
+  assert.deepEqual(bars(),before);
+  assert.equal($('#machine [data-cat="weapon"]').title,'武器 · 已拥有 0/24');
+  $('#stats').click();
+  assert.match(dialog().text,/武器0\/24/);
+  close();
+  search('');
+  chip('blocked').click();flush();
+  assert.equal($('#results').querySelectorAll('li').length,2);
+  assert.equal($('#results').querySelectorAll('.availability').length,2);
+  chip('none').click();flush();
+  assert.equal($('#results').querySelectorAll('li').length,444);
+  await reload();
+  assert.equal(chip('blocked')['aria-pressed'],'true');
+  assert.equal(chip('none')['aria-pressed'],'true');
+  switchAvailability(ui);
+  assert.equal(chip('none'),null);
+  assert.equal($('#results').querySelectorAll('li').length,456);
+  assert.deepEqual(JSON.parse(sessionStorage.getItem('schema-index:filters')).sch,[]);
+  assert.ok(saved().owned['weapon-v75-scar']);
+});
+
 test('绿纸统计 · 分类计数筛选、条码、稀有度占比、同名全亮及撤销保持一致',async t=>{
   const {$,row,flush,dialog,click,saved}=await start(t,true,true);
-  const items=data.items.filter(i=>i.en==='Duck and Cover');
+  const items=data.items.filter(i=>i.en==='Covert Recovery');
   const bars=()=>$('#machine').querySelectorAll('rect').map(b=>[b.x,b.width]);
   const previous=bars();
   assert.ok(previous.length>8);
@@ -119,11 +184,11 @@ test('绿纸统计 · 分类计数筛选、条码、稀有度占比、同名全�
 });
 
 test('更新后搜索枪管，等列表分批渲染及布局稳定后恢复 700px，桌面默认预览和主动关闭均保留',async t=>{
-  const {$,search,reload,details,close}=await start(t,true,true);
+  const {$,search,reload,details,close}=await startFull(t,true,true);
   search('枪管');
   const first=$('#results li');
   assert.equal(first.querySelector('.name').text,'精瞄枪管');
-  assert.equal(details().querySelector('.detail-title').text,'精瞄枪管');
+  assert.equal(details().querySelector('.detail-title').text,'精瞄枪管无方案');
   const count=$('#results').querySelectorAll('li').length;
   assert.ok(count>24);
   const snapshot=selected=>sessionStorage.setItem('schema-index:update-view',
@@ -146,7 +211,7 @@ test('更新后搜索枪管，等列表分批渲染及布局稳定后恢复 700p
   assert.equal(window.scrollY,700);
   assert.equal(window.history.scrollRestoration,'auto');
   assert.equal(details().scrollTop,32);
-  assert.equal(details().querySelector('.detail-title').text,'精瞄枪管');
+  assert.equal(details().querySelector('.detail-title').text,'精瞄枪管无方案');
   close();
   assert.equal(details().querySelector('.detail-title'),null);
   snapshot(null);
@@ -399,7 +464,7 @@ test('模拟 DOM：模组详情显示类型全称，专用模组拥有进度同�
   const special = $('#results').querySelector('[data-sub="special"]');
   special.closest('.subgroup').querySelector('.open').click();
   assert.equal(details().querySelector('.type-category').text,'模组 · 专用武器模组');
-  const total = data.items.filter(i=>i.cat==='weapon_mod' && i.sub==='special' && !i.legacy).length;
+  const total = data.items.filter(i=>i.cat==='weapon_mod' && i.sub==='special' && !i.legacy && i.sch==='schema').length;
   click(details(),'标记为已拥有');
   assert.equal(special.text,'专用武器模组 · 已拥有 1/'+total);
   $('#stats').click();
@@ -470,8 +535,10 @@ test('真实数据：同名组中每个成员的详情都列出整组，单件�
 });
 
 test('属性弹窗：新增与删除、重复选项禁用、六行上限、数值校验和取消',async t=>{
-  const {row,details,dialog,click,saved} = await start(t,true,true);
+  const {$,search,row,details,dialog,click,saved} = await start(t,true,true);
   const missing = data.items.find(i=>i.cat==='implant' && !i.stats_src && !i.legacy);
+  search('SCH-'+missing.no);
+  $('.reveal-unavailable').click();
   row(missing).querySelector('.open').click();
   click(details(),'添加属性');
   const editor = dialog();
@@ -516,7 +583,7 @@ test('属性弹窗：新增与删除、重复选项禁用、六行上限、数�
 
 for (const wide of [false,true]) {
   test('模拟 DOM '+(wide?'桌面':'手机')+'：属性保存保留两处滚动位置，刷新和恢复默认后提示正确',async t=>{
-    const {row,details,dialog,click,saved,reload,close} = await start(t,wide,true);
+    const {row,details,dialog,click,saved,reload,close} = await startFull(t,wide,true);
     const item = data.items.find(i=>i.id==='implant-head-clean-slate-standard');
     const open = ()=>row(item).querySelector('.open').click();
     open();
@@ -560,7 +627,7 @@ for (const wide of [false,true]) {
   });
 
   test('模拟 DOM '+(wide?'桌面预览':'手机详情')+'：尊享按钮超出可视区 16px，首次切换不滚动',async t=>{
-    const {row,details,close} = await start(t,wide,true);
+    const {row,details,close} = await startFull(t,wide,true);
     const initial = [667,667,719,719,771];
     let root;
     const buttons = ()=>root.querySelectorAll('.variant');
@@ -640,7 +707,7 @@ for (const wide of [false,true]) {
     const chip = key=>$('#filters').querySelector('[data-value="' + key + '"]');
     const select = key=>{chip(key).click();flush();};
     const count = ()=>$('#results').querySelectorAll('li').length;
-    const visible = (cat,sub)=>data.items.filter(i=>!i.legacy && i.cat===cat && (!sub || i.sub===sub)).length;
+    const visible = (cat,sub)=>data.items.filter(i=>!i.legacy && (!i.sch || i.sch==='schema') && i.cat===cat && (!sub || i.sub===sub)).length;
     const head = visible('implant','Head'), weapons = visible('weapon'), assassin = visible('core','Assassin');
     const mods = visible('weapon_mod','optic') + visible('weapon_mod','special');
     const session = ()=>JSON.parse(sessionStorage.getItem('schema-index:filters'));
@@ -696,11 +763,11 @@ for (const wide of [false,true]) {
     flush();
     assert.deepEqual(session().sub,{weapon_mod:[],implant:[],core:[]});
     assert.ok(!chip('chip') && !chip('Head') && !chip('Assassin') && $('#clear').hidden);
-    assert.equal(count(),data.items.filter(i=>!i.legacy).length);
+    assert.equal(count(),data.items.filter(i=>!i.legacy && (!i.sch || i.sch==='schema')).length);
   });
 
   test('模拟 DOM '+(wide?'桌面侧栏':'移动抽屉')+'：中部改名、跳转、恢复、切换拥有与旧标记保持位置和焦点',async t=>{
-    const { $, row, click, dialog, search, details, close, flush, saved } = await start(t,wide);
+    const { $, row, click, dialog, search, details, close, flush, saved } = await startFull(t,wide);
     const page = document.scrollingElement;
     const top = 28400;
     page.scrollTop = top;
@@ -761,7 +828,7 @@ for (const wide of [false,true]) {
 }
 
 test('模拟 DOM：编辑框回车只保存一次，焦点返回编辑按钮而不重开弹窗',async t=>{
-  const {row,click,dialog,saved} = await start(t,false);
+  const {row,click,dialog,saved} = await startFull(t,false);
   row(group[0]).querySelector('.open').click();
   const detail = dialog();
   click(detail,'编辑中文名');
@@ -809,7 +876,7 @@ test('模拟 DOM：合并和替换导入都写回规范化状态，刷新后不�
 
 test('模拟 DOM：校订名无标签、默认旧物品可取消、重新标记删除本地键',async t=>{
   const { $,click,dialog,details,search,close,reload,saved } = await start(t,true);
-  assert.equal($('#count').text,'0/911');
+  assert.equal($('#count').text,'0/448');
   search('人工名称');
   assert.match($('#results').text,/另有 1 个旧物品匹配/);
   $('#settings').click();
@@ -821,7 +888,7 @@ test('模拟 DOM：校订名无标签、默认旧物品可取消、重新标记�
   list.querySelector('li .open').click();
   click(details(),'取消旧物品标记');
   assert.equal(saved().legacy[corrected.id],false);
-  assert.equal($('#count').text,'0/912');
+  assert.equal($('#count').text,'0/449');
   assert.ok(!list.querySelector('.badge'));
   $('#settings').click();
   click(dialog(),'显示旧物品');
@@ -829,7 +896,7 @@ test('模拟 DOM：校订名无标签、默认旧物品可取消、重新标记�
   await reload();
   search('人工名称');
   assert.equal(saved().legacy[corrected.id],false);
-  assert.equal($('#count').text,'0/912');
+  assert.equal($('#count').text,'0/449');
   assert.equal(list.querySelectorAll('li').length,1);
   assert.doesNotMatch(list.text,/无译名|自定义|旧物品匹配/);
   click(details(),'标记为旧物品');

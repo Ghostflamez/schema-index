@@ -22,6 +22,7 @@ test('同名组按英文名 trim 后严格匹配，排除默认武器',()=>{
 
 test('整组改名、检索和恢复不会同步拥有或旧物品标记',()=>{
   const original = setLegacy(setOwned(defaults(),group[0],123),group[1],true);
+  original.settings.showUnavailable = true;
   const edited = setGroupName(original,group,'联动测试名称');
   assert.deepEqual(original.names,{});
   assert.deepEqual(edited.owned,{[group[0].id]:123});
@@ -53,7 +54,9 @@ test('内存校订只覆盖指定 id，保留拼音，未知 id 不计入统计'
   assert.deepEqual(output.items[0],{...a,zh:'校订名',zh_src:'override'});
   assert.deepEqual(output.items[1],{...b,legacy:true});
   assert.deepEqual(output.items.slice(2),group.slice(2));
-  assert.deepEqual(search(indexItems(output.items),'校订名',defaults()).items,[output.items[0]]);
+  const state = defaults();
+  state.settings.showUnavailable = true;
+  assert.deepEqual(search(indexItems(output.items),'校订名',state).items,[output.items[0]]);
 });
 
 test('本地布尔值优先，回到数据默认值时移除本地键',()=>{
@@ -76,10 +79,10 @@ test('本地布尔值优先，回到数据默认值时移除本地键',()=>{
 });
 
 test('默认旧物品隐藏、提示、进度排除及本地取消后刷新',()=>{
-  const [item] = applyOverrides(group,{legacy:[group[0].id]}).items;
+  const [item] = applyOverrides([group[1]],{legacy:[group[1].id]}).items;
   const index = indexItems([item]);
   const state = setOwned(defaults(),item,7);
-  assert.deepEqual(search(index,item.en,state),{items:[],hidden:1});
+  assert.deepEqual(search(index,item.en,state),{items:[],hidden:1,hiddenUnavailable:0});
   assert.deepEqual(statistics([item],state).all,{owned:0,total:0});
   state.settings.showLegacy = true;
   assert.deepEqual(search(index,item.en,state).items,[item]);

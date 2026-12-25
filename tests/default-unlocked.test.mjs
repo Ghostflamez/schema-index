@@ -17,7 +17,9 @@ test('武器分组先列 25 个方案，再列按英文名排序的 7 把默认�
   const source = read('default-unlocked.json').sort((a,b) => a.name_en.localeCompare(b.name_en,'en'));
   assert.equal(weapons.length,7);
   assert.deepEqual(weapons.map(w => w.id),source.map(w => w.id));
-  for (const list of [items,find('')]) {
+  const full = defaults();
+  full.settings.showUnavailable = true;
+  for (const list of [items,find('',full)]) {
     assert.ok(list.slice(0,25).every(i => i.cat === 'weapon' && !isDefault(i)));
     assert.deepEqual(list.slice(25,32),weapons);
     assert.ok(list.slice(32).every(i => i.cat !== 'weapon'));
@@ -47,14 +49,14 @@ test('默认武器只在全部状态中显示，所有进度均排除它们', ()
   for (const item of weapons) state.owned[item.id] = 2;
   const stats = statistics(items,state);
   assert.deepEqual(stats,baseline);
-  assert.deepEqual(stats.all,{owned:1,total:912});
-  assert.deepEqual(stats.cat.weapon,{owned:1,total:25});
+  assert.deepEqual(stats.all,{owned:1,total:449});
+  assert.deepEqual(stats.cat.weapon,{owned:1,total:24});
   assert.deepEqual(find('',state,{tier:['default']}),weapons);
   for (const status of ['owned','missing']) {
     assert.equal(find('',state,{status}).some(isDefault),false);
     assert.deepEqual(find('',state,{status,tier:['default']}),[]);
   }
-  assert.equal(find('',state,{cat:['weapon']}).length,32);
+  assert.equal(find('',state,{cat:['weapon']}).length,31);
 });
 
 test('读取及导入时忽略默认武器 owned，保留未知 ID、改名和旧物品标记', () => {
