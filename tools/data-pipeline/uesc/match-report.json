@@ -1,0 +1,8522 @@
+{
+ "source": "uesc catalog.json + audit.html, build 27320986",
+ "catalog": 449,
+ "matchedSchemas": 429,
+ "howCounts": {
+  "hash": 366,
+  "en+rarity": 63
+ },
+ "stat": {
+  "schema": 429,
+  "none": 469,
+  "unobtainable": 2
+ },
+ "byCat": {
+  "backpack": {
+   "schema": 14,
+   "none": 0,
+   "unobtainable": 0
+  },
+  "consumable": {
+   "schema": 10,
+   "none": 0,
+   "unobtainable": 0
+  },
+  "core": {
+   "schema": 72,
+   "none": 16,
+   "unobtainable": 0
+  },
+  "equipment": {
+   "schema": 13,
+   "none": 5,
+   "unobtainable": 0
+  },
+  "implant": {
+   "schema": 128,
+   "none": 205,
+   "unobtainable": 0
+  },
+  "key": {
+   "schema": 25,
+   "none": 7,
+   "unobtainable": 0
+  },
+  "shield": {
+   "schema": 5,
+   "none": 0,
+   "unobtainable": 0
+  },
+  "weapon_mod": {
+   "schema": 138,
+   "none": 236,
+   "unobtainable": 1
+  },
+  "weapon": {
+   "schema": 24,
+   "none": 0,
+   "unobtainable": 1
+  }
+ },
+ "unmatched": [
+  {
+   "schema": "03DBFCB7",
+   "target": "脉冲制退器",
+   "targetEn": "Impulse Brake",
+   "tier": "豪华",
+   "group": "武器配件",
+   "targetId": "3CD90530"
+  },
+  {
+   "schema": "03DBFCB4",
+   "target": "脉冲制退器",
+   "targetEn": "Impulse Brake",
+   "tier": "卓越",
+   "group": "武器配件",
+   "targetId": "3CD90533"
+  },
+  {
+   "schema": "DF7974AE",
+   "target": "赏金猎人",
+   "targetEn": "Bounty Hunter",
+   "tier": "强化",
+   "group": "武器配件",
+   "targetId": "9CE89B4B"
+  },
+  {
+   "schema": "7C10F3D8",
+   "target": "卸盾散热",
+   "targetEn": "Out of Dodge",
+   "tier": "强化",
+   "group": "核心",
+   "targetId": "EDA157C6"
+  },
+  {
+   "schema": "BCDAE4DB",
+   "target": "发射控制",
+   "targetEn": "Launch Control",
+   "tier": "强化",
+   "group": "核心",
+   "targetId": "05B25964"
+  },
+  {
+   "schema": "8FBD5779",
+   "target": "喘息空间",
+   "targetEn": "Breathing Space",
+   "tier": "强化",
+   "group": "核心",
+   "targetId": "D6A9D379"
+  },
+  {
+   "schema": "BBDAE360",
+   "target": "安全漏洞",
+   "targetEn": "Security Exploit",
+   "tier": "豪华",
+   "group": "核心",
+   "targetId": "06B25ADF"
+  },
+  {
+   "schema": "AD0D88E4",
+   "target": "战损保障",
+   "targetEn": "Hurt Locker",
+   "tier": "强化",
+   "group": "核心",
+   "targetId": "1AE20D57"
+  },
+  {
+   "schema": "AB0C3760",
+   "target": "贪婪无罪",
+   "targetEn": "Greed Is Good",
+   "tier": "强化",
+   "group": "核心",
+   "targetId": "3F84FCAE"
+  },
+  {
+   "schema": "B5DB279A",
+   "target": "重型军火",
+   "targetEn": "Heavy Ordnance",
+   "tier": "强化",
+   "group": "核心",
+   "targetId": "882EDE8C"
+  },
+  {
+   "schema": "92EE5C41",
+   "target": "高压电",
+   "targetEn": "High Voltage",
+   "tier": "强化",
+   "group": "核心",
+   "targetId": "B9591233"
+  },
+  {
+   "schema": "97D9985C",
+   "target": "仁心包",
+   "targetEn": "Mercy Kit",
+   "tier": "强化",
+   "group": "消耗品",
+   "targetId": "A89E6D23"
+  },
+  {
+   "schema": "06E54667",
+   "target": "强化弹药箱",
+   "targetEn": "Enhanced Ammo Crate",
+   "tier": "强化",
+   "group": "装备",
+   "targetId": "A4ECEDA4"
+  },
+  {
+   "schema": "33F6B1EC",
+   "target": "低温监控\n[低温档案室04]",
+   "targetEn": "CRYO MONITORING\n[CRYO ARCHIVE 04]",
+   "tier": "尊享",
+   "group": "钥匙",
+   "targetId": "1B7CE8E4"
+  },
+  {
+   "schema": "1F1DAAD5",
+   "target": "低温维护室\n[低温档案室01]",
+   "targetEn": "CRYO MAINTENANCE\n[CRYO ARCHIVE 01]",
+   "tier": "卓越",
+   "group": "钥匙",
+   "targetId": "BE45C7CD"
+  },
+  {
+   "schema": "4F4EECE2",
+   "target": "发电机室\n[低温档案室02]",
+   "targetEn": "GENERATOR ROOM\n[CRYO ARCHIVE 02]",
+   "tier": "卓越",
+   "group": "钥匙",
+   "targetId": "DDD11A5A"
+  },
+  {
+   "schema": "C596BDAC",
+   "target": "处理站上层",
+   "targetEn": "Processing Upper Level",
+   "tier": "豪华",
+   "group": "钥匙",
+   "targetId": "217A53C9"
+  },
+  {
+   "schema": "D26D681F",
+   "target": "泵站\n[低温档案室03]",
+   "targetEn": "PUMP STATION\n[CRYO ARCHIVE 03]",
+   "tier": "尊享",
+   "group": "钥匙",
+   "targetId": "F522F5B7"
+  },
+  {
+   "schema": "79AD02B1",
+   "target": "秘密货舱\n[低温档案室05]",
+   "targetEn": "SECRET CARGO\n[CRYO ARCHIVE 05]",
+   "tier": "尊享",
+   "group": "钥匙",
+   "targetId": "E5AEDD09"
+  },
+  {
+   "schema": "A2533472",
+   "target": "维护部抽水机",
+   "targetEn": "Maintenance Pump",
+   "tier": "豪华",
+   "group": "钥匙",
+   "targetId": "4C5D8DF6"
+  }
+ ],
+ "ambiguous": [],
+ "unobtainable": [
+  {
+   "hash": "F17990EF",
+   "name": "8XS基础包",
+   "reason": "blocked",
+   "ours": []
+  },
+  {
+   "hash": "8A399235",
+   "name": "V75 SCAR",
+   "reason": "blocked",
+   "ours": [
+    "weapon-v75-scar"
+   ]
+  },
+  {
+   "hash": "B29BAD61",
+   "name": "复仇者轻机枪",
+   "reason": "blocked",
+   "ours": []
+  },
+  {
+   "hash": "6B3F177E",
+   "name": "铁律精密步枪",
+   "reason": "blocked",
+   "ours": []
+  },
+  {
+   "hash": "9A4D51C9",
+   "name": "V17火焰放射器",
+   "reason": "blocked",
+   "ours": []
+  },
+  {
+   "hash": "A0F202E5",
+   "name": "强化保护者V1",
+   "reason": "blocked",
+   "ours": []
+  },
+  {
+   "hash": "E1BF79EC",
+   "name": "堆叠溢出",
+   "reason": "blocked",
+   "ours": []
+  },
+  {
+   "hash": "111C6AF6",
+   "name": "保险库6钥匙",
+   "reason": "blocked",
+   "ours": []
+  },
+  {
+   "hash": "002F19C4",
+   "name": "特别优惠免费配装",
+   "reason": "early",
+   "ours": []
+  },
+  {
+   "hash": "A3484532",
+   "name": "豪华UESC安全包",
+   "reason": "early",
+   "ours": []
+  },
+  {
+   "hash": "09C7930E",
+   "name": "V22伏特放射器",
+   "reason": "early",
+   "ours": []
+  },
+  {
+   "hash": "F04CD72A",
+   "name": "卓越圣约",
+   "reason": "early",
+   "ours": [
+    "weapon_mod-testament-superior"
+   ]
+  },
+  {
+   "hash": "7297F333",
+   "name": "豪华超速启动",
+   "reason": "early",
+   "ours": []
+  }
+ ],
+ "none": [
+  {
+   "id": "core-assassin-silent-killer-prestige",
+   "zh": "",
+   "en": "Silent Killer",
+   "rarity": "Prestige",
+   "cat": "core",
+   "sub": "Assassin",
+   "hash": null
+  },
+  {
+   "id": "core-assassin-cloak-and-dagger-superior",
+   "zh": "",
+   "en": "Cloak and Dagger",
+   "rarity": "Superior",
+   "cat": "core",
+   "sub": "Assassin",
+   "hash": null
+  },
+  {
+   "id": "core-destroyer-reinforced-plating-prestige",
+   "zh": "",
+   "en": "Reinforced Plating",
+   "rarity": "Prestige",
+   "cat": "core",
+   "sub": "Destroyer",
+   "hash": null
+  },
+  {
+   "id": "core-destroyer-adaptive-barrier-superior",
+   "zh": "",
+   "en": "Adaptive Barrier",
+   "rarity": "Superior",
+   "cat": "core",
+   "sub": "Destroyer",
+   "hash": null
+  },
+  {
+   "id": "core-destroyer-missile-barrage-deluxe",
+   "zh": "",
+   "en": "Missile Barrage",
+   "rarity": "Deluxe",
+   "cat": "core",
+   "sub": "Destroyer",
+   "hash": null
+  },
+  {
+   "id": "core-destroyer-explosive-payload-enhanced",
+   "zh": "",
+   "en": "Explosive Payload",
+   "rarity": "Enhanced",
+   "cat": "core",
+   "sub": "Destroyer",
+   "hash": null
+  },
+  {
+   "id": "core-vandal-extended-amp-deluxe",
+   "zh": "",
+   "en": "Extended Amp",
+   "rarity": "Deluxe",
+   "cat": "core",
+   "sub": "Vandal",
+   "hash": null
+  },
+  {
+   "id": "core-vandal-adrenaline-rush-enhanced",
+   "zh": "",
+   "en": "Adrenaline Rush",
+   "rarity": "Enhanced",
+   "cat": "core",
+   "sub": "Vandal",
+   "hash": null
+  },
+  {
+   "id": "core-triage-emergency-response-prestige",
+   "zh": "",
+   "en": "Emergency Response",
+   "rarity": "Prestige",
+   "cat": "core",
+   "sub": "Triage",
+   "hash": null
+  },
+  {
+   "id": "core-triage-extended-field-superior",
+   "zh": "",
+   "en": "Extended Field",
+   "rarity": "Superior",
+   "cat": "core",
+   "sub": "Triage",
+   "hash": null
+  },
+  {
+   "id": "core-triage-combat-medic-deluxe",
+   "zh": "",
+   "en": "Combat Medic",
+   "rarity": "Deluxe",
+   "cat": "core",
+   "sub": "Triage",
+   "hash": null
+  },
+  {
+   "id": "core-triage-field-medic-enhanced",
+   "zh": "",
+   "en": "Field Medic",
+   "rarity": "Enhanced",
+   "cat": "core",
+   "sub": "Triage",
+   "hash": null
+  },
+  {
+   "id": "core-recon-advanced-tracking-superior",
+   "zh": "",
+   "en": "Advanced Tracking",
+   "rarity": "Superior",
+   "cat": "core",
+   "sub": "Recon",
+   "hash": null
+  },
+  {
+   "id": "core-recon-pulse-amplifier-superior",
+   "zh": "",
+   "en": "Pulse Amplifier",
+   "rarity": "Superior",
+   "cat": "core",
+   "sub": "Recon",
+   "hash": null
+  },
+  {
+   "id": "core-thief-x-ray-vision-prestige",
+   "zh": "",
+   "en": "X-Ray Vision",
+   "rarity": "Prestige",
+   "cat": "core",
+   "sub": "Thief",
+   "hash": null
+  },
+  {
+   "id": "core-thief-extended-battery-superior",
+   "zh": "",
+   "en": "Extended Battery",
+   "rarity": "Superior",
+   "cat": "core",
+   "sub": "Thief",
+   "hash": null
+  },
+  {
+   "id": "equipment-superior-medical-crate-superior",
+   "zh": "",
+   "en": "Superior Medical Crate",
+   "rarity": "Superior",
+   "cat": "equipment",
+   "sub": "Equipment",
+   "hash": null
+  },
+  {
+   "id": "equipment-advanced-medical-crate-deluxe",
+   "zh": "",
+   "en": "Advanced Medical Crate",
+   "rarity": "Deluxe",
+   "cat": "equipment",
+   "sub": "Equipment",
+   "hash": null
+  },
+  {
+   "id": "equipment-medical-crate-enhanced",
+   "zh": "",
+   "en": "Medical Crate",
+   "rarity": "Enhanced",
+   "cat": "equipment",
+   "sub": "Equipment",
+   "hash": null
+  },
+  {
+   "id": "equipment-blue-signal-flare-standard",
+   "zh": "",
+   "en": "Blue Signal Flare",
+   "rarity": "Standard",
+   "cat": "equipment",
+   "sub": "Equipment",
+   "hash": null
+  },
+  {
+   "id": "equipment-green-signal-flare-standard",
+   "zh": "绿色信号弹",
+   "en": "Green Signal Flare",
+   "rarity": "Standard",
+   "cat": "equipment",
+   "sub": "Equipment",
+   "hash": null
+  },
+  {
+   "id": "implant-head-augmented-capacitors-prestige",
+   "zh": "",
+   "en": "Augmented Capacitors",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-backdraft-prestige",
+   "zh": "反冲",
+   "en": "Backdraft",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-bedside-manner-prestige",
+   "zh": "",
+   "en": "Bedside Manner",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-blindside-prestige",
+   "zh": "制造盲点",
+   "en": "Blindside",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "6B4CAB88"
+  },
+  {
+   "id": "implant-head-clean-slate-prestige",
+   "zh": "",
+   "en": "Clean Slate",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-dynamo-prestige",
+   "zh": "动力核",
+   "en": "Dynamo",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "6B05DEFC"
+  },
+  {
+   "id": "implant-head-efficient-curatives-prestige",
+   "zh": "高效治疗",
+   "en": "Efficient Curatives",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-emergency-intel-prestige",
+   "zh": "",
+   "en": "Emergency Intel",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-energy-harvester-prestige",
+   "zh": "能量采集",
+   "en": "Energy Harvester",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "2766410A"
+  },
+  {
+   "id": "implant-head-group-therapy-prestige",
+   "zh": "",
+   "en": "Group Therapy",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-in-plain-sight-prestige",
+   "zh": "",
+   "en": "In Plain Sight",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-last-train-out-prestige",
+   "zh": "",
+   "en": "Last Train Out",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-logic-bomb-prestige",
+   "zh": "逻辑炸弹",
+   "en": "Logic Bomb",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-never-there-prestige",
+   "zh": "",
+   "en": "Never There",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-no-stone-unturned-prestige",
+   "zh": "",
+   "en": "No Stone Unturned",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-ordnance-report-prestige",
+   "zh": "军械报告",
+   "en": "Ordnance Report",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-overclocked-cooling-prestige",
+   "zh": "超频冷却",
+   "en": "Overclocked Cooling",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-ping-plus-prestige",
+   "zh": "",
+   "en": "Ping+",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-regen-matrix-prestige",
+   "zh": "",
+   "en": "Regen Matrix",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-sprint-kit-prestige",
+   "zh": "",
+   "en": "Sprint Kit",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-targeting-brace-prestige",
+   "zh": "",
+   "en": "Targeting Brace",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-thick-skull-prestige",
+   "zh": "",
+   "en": "Thick Skull",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-walk-it-off-prestige",
+   "zh": "",
+   "en": "Walk It Off",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-backdraft-superior",
+   "zh": "反冲",
+   "en": "Backdraft",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "DF59B212"
+  },
+  {
+   "id": "implant-head-bedside-manner-superior",
+   "zh": "",
+   "en": "Bedside Manner",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-blindside-superior",
+   "zh": "制造盲点",
+   "en": "Blindside",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "6B4CAB8F"
+  },
+  {
+   "id": "implant-head-clean-slate-superior",
+   "zh": "",
+   "en": "Clean Slate",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-dynamo-superior",
+   "zh": "动力核",
+   "en": "Dynamo",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "6B05DEFB"
+  },
+  {
+   "id": "implant-head-emergency-intel-superior",
+   "zh": "",
+   "en": "Emergency Intel",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-group-therapy-superior",
+   "zh": "",
+   "en": "Group Therapy",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-in-plain-sight-superior",
+   "zh": "",
+   "en": "In Plain Sight",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-last-train-out-superior",
+   "zh": "",
+   "en": "Last Train Out",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-never-there-superior",
+   "zh": "",
+   "en": "Never There",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-no-stone-unturned-superior",
+   "zh": "",
+   "en": "No Stone Unturned",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-overclocked-cooling-superior",
+   "zh": "超频冷却",
+   "en": "Overclocked Cooling",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-sprint-kit-superior",
+   "zh": "",
+   "en": "Sprint Kit",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-targeting-brace-superior",
+   "zh": "",
+   "en": "Targeting Brace",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-thick-skull-superior",
+   "zh": "",
+   "en": "Thick Skull",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-walk-it-off-superior",
+   "zh": "",
+   "en": "Walk It Off",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-bedside-manner-deluxe",
+   "zh": "",
+   "en": "Bedside Manner",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-blindside-deluxe",
+   "zh": "制造盲点",
+   "en": "Blindside",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "6B4CAB8E"
+  },
+  {
+   "id": "implant-head-clean-slate-deluxe",
+   "zh": "",
+   "en": "Clean Slate",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-emergency-intel-deluxe",
+   "zh": "",
+   "en": "Emergency Intel",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-group-therapy-deluxe",
+   "zh": "",
+   "en": "Group Therapy",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-in-plain-sight-deluxe",
+   "zh": "",
+   "en": "In Plain Sight",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-last-train-out-deluxe",
+   "zh": "",
+   "en": "Last Train Out",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-never-there-deluxe",
+   "zh": "",
+   "en": "Never There",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-no-stone-unturned-deluxe",
+   "zh": "",
+   "en": "No Stone Unturned",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-overclocked-cooling-deluxe",
+   "zh": "超频冷却",
+   "en": "Overclocked Cooling",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "692F52E9"
+  },
+  {
+   "id": "implant-head-targeting-brace-deluxe",
+   "zh": "",
+   "en": "Targeting Brace",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-walk-it-off-deluxe",
+   "zh": "",
+   "en": "Walk It Off",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-bedside-manner-enhanced",
+   "zh": "",
+   "en": "Bedside Manner",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-blindside-enhanced",
+   "zh": "制造盲点",
+   "en": "Blindside",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "6B4CAB8D"
+  },
+  {
+   "id": "implant-head-checkmate-enhanced",
+   "zh": "将杀",
+   "en": "Checkmate",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-clean-slate-enhanced",
+   "zh": "",
+   "en": "Clean Slate",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-emergency-intel-enhanced",
+   "zh": "",
+   "en": "Emergency Intel",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-group-therapy-enhanced",
+   "zh": "",
+   "en": "Group Therapy",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-last-train-out-enhanced",
+   "zh": "",
+   "en": "Last Train Out",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-never-there-enhanced",
+   "zh": "",
+   "en": "Never There",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-overclocked-cooling-enhanced",
+   "zh": "超频冷却",
+   "en": "Overclocked Cooling",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "692F52EA"
+  },
+  {
+   "id": "implant-head-blindside-standard",
+   "zh": "制造盲点",
+   "en": "Blindside",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "6B4CAB8C"
+  },
+  {
+   "id": "implant-head-clean-slate-standard",
+   "zh": "",
+   "en": "Clean Slate",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-energy-reservoir-standard",
+   "zh": "能量库",
+   "en": "Energy Reservoir",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-last-train-out-standard",
+   "zh": "",
+   "en": "Last Train Out",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-neural-stabilizer-standard",
+   "zh": "神经稳定剂",
+   "en": "Neural Stabilizer",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "3F6733E6"
+  },
+  {
+   "id": "implant-head-never-there-standard",
+   "zh": "",
+   "en": "Never There",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-ordnance-report-standard",
+   "zh": "军械报告",
+   "en": "Ordnance Report",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-overclocked-cooling-standard",
+   "zh": "超频冷却",
+   "en": "Overclocked Cooling",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-head-tox-injectors-standard",
+   "zh": "毒素注射",
+   "en": "Tox Injectors",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": "7ED391CE"
+  },
+  {
+   "id": "implant-head-volt-resistance-standard",
+   "zh": "伏特抗性",
+   "en": "Volt Resistance",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Head",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-amped-up-prestige",
+   "zh": "",
+   "en": "Amped Up",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-autonomous-emergency-kit-prestige",
+   "zh": "自主应急包",
+   "en": "Autonomous Emergency Kit",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-chain-reaction-prestige",
+   "zh": "连锁反应",
+   "en": "Chain Reaction",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-cold-cuts-prestige",
+   "zh": "",
+   "en": "Cold Cuts",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-crowd-control-prestige",
+   "zh": "",
+   "en": "Crowd Control",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-dr-killjoy-prestige",
+   "zh": "",
+   "en": "Dr. Killjoy",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-enzyme-suppressants-prestige",
+   "zh": "酶抑制剂",
+   "en": "Enzyme Suppressants",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-going-dark-prestige",
+   "zh": "白衣夜行",
+   "en": "Going Dark",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "E294A888"
+  },
+  {
+   "id": "implant-torso-haptic-feedback-prestige",
+   "zh": "",
+   "en": "Haptic Feedback",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-helping-hands-prestige",
+   "zh": "",
+   "en": "Helping Hands",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-hurting-hands-prestige",
+   "zh": "",
+   "en": "Hurting Hands",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-inoculation-kit-prestige",
+   "zh": "接种套组",
+   "en": "Inoculation Kit",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "4C7A0B7E"
+  },
+  {
+   "id": "implant-torso-knife-fight-prestige",
+   "zh": "",
+   "en": "Knife Fight",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-nimble-fingers-prestige",
+   "zh": "",
+   "en": "Nimble Fingers",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-savior-complex-prestige",
+   "zh": "",
+   "en": "Savior Complex",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-sleight-of-hand-prestige",
+   "zh": "出手如电",
+   "en": "Sleight Of Hand",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-snapshot-rifling-prestige",
+   "zh": "",
+   "en": "Snapshot Rifling",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-spectre-protocol-prestige",
+   "zh": "",
+   "en": "Spectre Protocol",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-splash-guard-prestige",
+   "zh": "溅射防护",
+   "en": "Splash Guard",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "B9E9F265"
+  },
+  {
+   "id": "implant-torso-stolen-intel-prestige",
+   "zh": "失窃情报",
+   "en": "Stolen Intel",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-survival-kit-prestige",
+   "zh": "",
+   "en": "Survival Kit",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-sympathetic-reflex-prestige",
+   "zh": "",
+   "en": "Sympathetic Reflex",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-triage-cloak-prestige",
+   "zh": "救援斗篷",
+   "en": "Triage Cloak",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "48364867"
+  },
+  {
+   "id": "implant-torso-amped-up-superior",
+   "zh": "",
+   "en": "Amped Up",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-chain-reaction-superior",
+   "zh": "连锁反应",
+   "en": "Chain Reaction",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "21313662"
+  },
+  {
+   "id": "implant-torso-cold-cuts-superior",
+   "zh": "",
+   "en": "Cold Cuts",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-crowd-control-superior",
+   "zh": "",
+   "en": "Crowd Control",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-dr-killjoy-superior",
+   "zh": "",
+   "en": "Dr. Killjoy",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-going-dark-superior",
+   "zh": "白衣夜行",
+   "en": "Going Dark",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "E294A88F"
+  },
+  {
+   "id": "implant-torso-haptic-feedback-superior",
+   "zh": "",
+   "en": "Haptic Feedback",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-helping-hands-superior",
+   "zh": "",
+   "en": "Helping Hands",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-inoculation-kit-superior",
+   "zh": "接种套组",
+   "en": "Inoculation Kit",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "4C7A0B79"
+  },
+  {
+   "id": "implant-torso-nimble-fingers-superior",
+   "zh": "",
+   "en": "Nimble Fingers",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-savior-complex-superior",
+   "zh": "",
+   "en": "Savior Complex",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-sleight-of-hand-superior",
+   "zh": "出手如电",
+   "en": "Sleight Of Hand",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "EFB37BDE"
+  },
+  {
+   "id": "implant-torso-snapshot-rifling-superior",
+   "zh": "",
+   "en": "Snapshot Rifling",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-spectre-protocol-superior",
+   "zh": "",
+   "en": "Spectre Protocol",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-stolen-intel-superior",
+   "zh": "失窃情报",
+   "en": "Stolen Intel",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-sympathetic-reflex-superior",
+   "zh": "",
+   "en": "Sympathetic Reflex",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-triage-cloak-superior",
+   "zh": "救援斗篷",
+   "en": "Triage Cloak",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "48364860"
+  },
+  {
+   "id": "implant-torso-amped-up-deluxe",
+   "zh": "",
+   "en": "Amped Up",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-cold-cuts-deluxe",
+   "zh": "",
+   "en": "Cold Cuts",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-crowd-control-deluxe",
+   "zh": "",
+   "en": "Crowd Control",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-dr-killjoy-deluxe",
+   "zh": "",
+   "en": "Dr. Killjoy",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-haptic-feedback-deluxe",
+   "zh": "",
+   "en": "Haptic Feedback",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-savior-complex-deluxe",
+   "zh": "",
+   "en": "Savior Complex",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-sleight-of-hand-deluxe",
+   "zh": "出手如电",
+   "en": "Sleight Of Hand",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "EFB37BDF"
+  },
+  {
+   "id": "implant-torso-snapshot-rifling-deluxe",
+   "zh": "",
+   "en": "Snapshot Rifling",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-stolen-intel-deluxe",
+   "zh": "失窃情报",
+   "en": "Stolen Intel",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-sympathetic-reflex-deluxe",
+   "zh": "",
+   "en": "Sympathetic Reflex",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-cold-cuts-enhanced",
+   "zh": "",
+   "en": "Cold Cuts",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-crowd-control-enhanced",
+   "zh": "",
+   "en": "Crowd Control",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-dr-killjoy-enhanced",
+   "zh": "",
+   "en": "Dr. Killjoy",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-freeloader-enhanced",
+   "zh": "能量转移",
+   "en": "Freeloader",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-haptic-feedback-enhanced",
+   "zh": "",
+   "en": "Haptic Feedback",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-savior-complex-enhanced",
+   "zh": "",
+   "en": "Savior Complex",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-sleight-of-hand-enhanced",
+   "zh": "出手如电",
+   "en": "Sleight Of Hand",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "EFB37BDC"
+  },
+  {
+   "id": "implant-torso-stolen-intel-enhanced",
+   "zh": "失窃情报",
+   "en": "Stolen Intel",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "F3C664B0"
+  },
+  {
+   "id": "implant-torso-sympathetic-reflex-enhanced",
+   "zh": "",
+   "en": "Sympathetic Reflex",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-back-in-action-standard",
+   "zh": "再入杀阵",
+   "en": "Back in Action",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-haptic-feedback-standard",
+   "zh": "",
+   "en": "Haptic Feedback",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-herd-immunity-standard",
+   "zh": "群体免疫",
+   "en": "Herd Immunity",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-petty-theft-standard",
+   "zh": "顺手牵羊",
+   "en": "Petty Theft",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "7BFDE8B2"
+  },
+  {
+   "id": "implant-torso-savior-complex-standard",
+   "zh": "",
+   "en": "Savior Complex",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-sleight-of-hand-standard",
+   "zh": "出手如电",
+   "en": "Sleight Of Hand",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": null
+  },
+  {
+   "id": "implant-torso-splash-guard-standard",
+   "zh": "溅射防护",
+   "en": "Splash Guard",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "B9E9F261"
+  },
+  {
+   "id": "implant-torso-stolen-intel-standard",
+   "zh": "失窃情报",
+   "en": "Stolen Intel",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Torso",
+   "hash": "F3C664B1"
+  },
+  {
+   "id": "implant-leg-bionic-legs-prestige",
+   "zh": "",
+   "en": "Bionic Legs",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-carnage-cartridge-prestige",
+   "zh": "",
+   "en": "Carnage Cartridge",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-crouching-tiger-prestige",
+   "zh": "",
+   "en": "Crouching Tiger",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-distance-runner-prestige",
+   "zh": "",
+   "en": "Distance Runner",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-duck-and-cover-prestige",
+   "zh": "卧倒掩护",
+   "en": "Duck and Cover",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "72191090"
+  },
+  {
+   "id": "implant-leg-escape-vector-prestige",
+   "zh": "",
+   "en": "Escape Vector",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-fast-twitch-fiber-prestige",
+   "zh": "快肌纤维",
+   "en": "Fast-Twitch Fiber",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-finish-the-job-prestige",
+   "zh": "",
+   "en": "Finish the Job",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-graceful-landings-prestige",
+   "zh": "",
+   "en": "Graceful Landings",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-heat-siphon-prestige",
+   "zh": "",
+   "en": "Heat Siphon",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-muscular-augments-prestige",
+   "zh": "",
+   "en": "Muscular Augments",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-overdrive-prestige",
+   "zh": "超速",
+   "en": "Overdrive",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-panic-response-prestige",
+   "zh": "恐慌反应",
+   "en": "Panic Response",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-rat-pack-prestige",
+   "zh": "",
+   "en": "Rat Pack",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-reactive-holster-prestige",
+   "zh": "反应枪套",
+   "en": "Reactive Holster",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-recycler-prestige",
+   "zh": "",
+   "en": "Recycler",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-risk-reward-prestige",
+   "zh": "风险与回报",
+   "en": "Risk Reward",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "7FEE01DE"
+  },
+  {
+   "id": "implant-leg-solid-stance-prestige",
+   "zh": "",
+   "en": "Solid Stance",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-stealth-servos-prestige",
+   "zh": "",
+   "en": "Stealth Servos",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-strike-kit-prestige",
+   "zh": "",
+   "en": "Strike Kit",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-thermal-sinks-prestige",
+   "zh": "热能吸收",
+   "en": "Thermal Sinks",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-trailblazer-kit-prestige",
+   "zh": "开拓者套组",
+   "en": "Trailblazer Kit",
+   "rarity": "Prestige",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "70275012"
+  },
+  {
+   "id": "implant-leg-bionic-legs-superior",
+   "zh": "",
+   "en": "Bionic Legs",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-carnage-cartridge-superior",
+   "zh": "",
+   "en": "Carnage Cartridge",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-crouching-tiger-superior",
+   "zh": "",
+   "en": "Crouching Tiger",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-escape-vector-superior",
+   "zh": "",
+   "en": "Escape Vector",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-fast-twitch-fiber-superior",
+   "zh": "快肌纤维",
+   "en": "Fast-Twitch Fiber",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-finish-the-job-superior",
+   "zh": "",
+   "en": "Finish the Job",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-heat-siphon-superior",
+   "zh": "",
+   "en": "Heat Siphon",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-muscular-augments-superior",
+   "zh": "",
+   "en": "Muscular Augments",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-panic-response-superior",
+   "zh": "恐慌反应",
+   "en": "Panic Response",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-rat-pack-superior",
+   "zh": "",
+   "en": "Rat Pack",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-reactive-holster-superior",
+   "zh": "反应枪套",
+   "en": "Reactive Holster",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "0C8AB78B"
+  },
+  {
+   "id": "implant-leg-recycler-superior",
+   "zh": "",
+   "en": "Recycler",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-risk-reward-superior",
+   "zh": "风险与回报",
+   "en": "Risk Reward",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "7FEE01D9"
+  },
+  {
+   "id": "implant-leg-solid-stance-superior",
+   "zh": "",
+   "en": "Solid Stance",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-stealth-servos-superior",
+   "zh": "",
+   "en": "Stealth Servos",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-trailblazer-kit-superior",
+   "zh": "开拓者套组",
+   "en": "Trailblazer Kit",
+   "rarity": "Superior",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "70275015"
+  },
+  {
+   "id": "implant-leg-crouching-tiger-deluxe",
+   "zh": "",
+   "en": "Crouching Tiger",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-escape-vector-deluxe",
+   "zh": "",
+   "en": "Escape Vector",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-fast-twitch-fiber-deluxe",
+   "zh": "快肌纤维",
+   "en": "Fast-Twitch Fiber",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "A6108B00"
+  },
+  {
+   "id": "implant-leg-finish-the-job-deluxe",
+   "zh": "",
+   "en": "Finish the Job",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-heat-siphon-deluxe",
+   "zh": "",
+   "en": "Heat Siphon",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-muscular-augments-deluxe",
+   "zh": "",
+   "en": "Muscular Augments",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-panic-response-deluxe",
+   "zh": "恐慌反应",
+   "en": "Panic Response",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "D73C28F3"
+  },
+  {
+   "id": "implant-leg-rat-pack-deluxe",
+   "zh": "",
+   "en": "Rat Pack",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-recycler-deluxe",
+   "zh": "",
+   "en": "Recycler",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-risk-reward-deluxe",
+   "zh": "风险与回报",
+   "en": "Risk Reward",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "7FEE01D8"
+  },
+  {
+   "id": "implant-leg-stealth-servos-deluxe",
+   "zh": "",
+   "en": "Stealth Servos",
+   "rarity": "Deluxe",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-crouching-tiger-enhanced",
+   "zh": "",
+   "en": "Crouching Tiger",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-escape-vector-enhanced",
+   "zh": "",
+   "en": "Escape Vector",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-fast-twitch-fiber-enhanced",
+   "zh": "快肌纤维",
+   "en": "Fast-Twitch Fiber",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "A6108B03"
+  },
+  {
+   "id": "implant-leg-finish-the-job-enhanced",
+   "zh": "",
+   "en": "Finish the Job",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-muscular-augments-enhanced",
+   "zh": "",
+   "en": "Muscular Augments",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-panic-response-enhanced",
+   "zh": "恐慌反应",
+   "en": "Panic Response",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "D73C28F0"
+  },
+  {
+   "id": "implant-leg-rat-pack-enhanced",
+   "zh": "",
+   "en": "Rat Pack",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-recycler-enhanced",
+   "zh": "",
+   "en": "Recycler",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-risk-reward-enhanced",
+   "zh": "风险与回报",
+   "en": "Risk Reward",
+   "rarity": "Enhanced",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-adrenal-converter-standard",
+   "zh": "肾上腺转换器",
+   "en": "Adrenal Converter",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-balancing-act-standard",
+   "zh": "权衡之道",
+   "en": "Balancing Act",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "9B9D06AA"
+  },
+  {
+   "id": "implant-leg-crouching-tiger-standard",
+   "zh": "",
+   "en": "Crouching Tiger",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-escape-vector-standard",
+   "zh": "",
+   "en": "Escape Vector",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-explosive-and-melee-resistance-standard",
+   "zh": "爆炸和近战抗性",
+   "en": "Explosive and Melee Resistance",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-fast-twitch-fiber-standard",
+   "zh": "快肌纤维",
+   "en": "Fast-Twitch Fiber",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-muscular-augments-standard",
+   "zh": "",
+   "en": "Muscular Augments",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-panic-response-standard",
+   "zh": "恐慌反应",
+   "en": "Panic Response",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": "D73C28F1"
+  },
+  {
+   "id": "implant-leg-rat-pack-standard",
+   "zh": "",
+   "en": "Rat Pack",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "implant-leg-recycler-standard",
+   "zh": "",
+   "en": "Recycler",
+   "rarity": "Standard",
+   "cat": "implant",
+   "sub": "Leg",
+   "hash": null
+  },
+  {
+   "id": "key-maintenance-key-deluxe",
+   "zh": "",
+   "en": "Maintenance Key",
+   "rarity": "Deluxe",
+   "cat": "key",
+   "sub": "Dire Marsh",
+   "hash": null
+  },
+  {
+   "id": "key-cryo-monitoring-cryo-archive-04-key-prestige",
+   "zh": "",
+   "en": "Cryo Monitoring Cryo Archive 04 Key",
+   "rarity": "Prestige",
+   "cat": "key",
+   "sub": "Cryo Archive",
+   "hash": null
+  },
+  {
+   "id": "key-pump-station-cryo-archive-03-key-prestige",
+   "zh": "",
+   "en": "Pump Station Cryo Archive 03 Key",
+   "rarity": "Prestige",
+   "cat": "key",
+   "sub": "Cryo Archive",
+   "hash": null
+  },
+  {
+   "id": "key-secret-cargo-cryo-archive-05-key-prestige",
+   "zh": "",
+   "en": "Secret Cargo Cryo Archive 05 Key",
+   "rarity": "Prestige",
+   "cat": "key",
+   "sub": "Cryo Archive",
+   "hash": null
+  },
+  {
+   "id": "key-cryo-maintenance-cryo-archive-01-key-superior",
+   "zh": "",
+   "en": "Cryo Maintenance Cryo Archive 01 Key",
+   "rarity": "Superior",
+   "cat": "key",
+   "sub": "Cryo Archive",
+   "hash": null
+  },
+  {
+   "id": "key-dna-access-card-superior",
+   "zh": "",
+   "en": "DNA Access Card",
+   "rarity": "Superior",
+   "cat": "key",
+   "sub": "Cryo Archive",
+   "hash": null
+  },
+  {
+   "id": "key-generator-room-cryo-archive-02-key-superior",
+   "zh": "",
+   "en": "Generator Room Cryo Archive 02 Key",
+   "rarity": "Superior",
+   "cat": "key",
+   "sub": "Cryo Archive",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-accu-point-barrel-superior",
+   "zh": "精瞄枪管",
+   "en": "Accu-Point Barrel",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "93AC8EE6"
+  },
+  {
+   "id": "weapon_mod-accu-point-dampener-superior",
+   "zh": "精瞄阻尼器",
+   "en": "Accu-Point Dampener",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-hi-focus-dampener-superior",
+   "zh": "高精聚焦阻尼器",
+   "en": "Hi-Focus Dampener",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "A64E6C04"
+  },
+  {
+   "id": "weapon_mod-impulse-break-superior",
+   "zh": "",
+   "en": "Impulse Break",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-ironhold-choke-superior",
+   "zh": "铁固收束器",
+   "en": "Ironhold Choke",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "866325B0"
+  },
+  {
+   "id": "weapon_mod-long-range-barrel-superior",
+   "zh": "远程枪管",
+   "en": "Long-Range Barrel",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-nano-suppressor-superior",
+   "zh": "纳米抑制器",
+   "en": "Nano-Suppressor",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "EE61EAEE"
+  },
+  {
+   "id": "weapon_mod-precision-barrel-superior",
+   "zh": "精密枪管",
+   "en": "Precision Barrel",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-stabilizing-barrel-superior",
+   "zh": "",
+   "en": "Stabilizing Barrel",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-steady-barrel-superior",
+   "zh": "稳固枪管",
+   "en": "Steady Barrel",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "34510FAC"
+  },
+  {
+   "id": "weapon_mod-tru-shot-barrel-superior",
+   "zh": "真视枪管",
+   "en": "Tru-Shot Barrel",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "98A42E70"
+  },
+  {
+   "id": "weapon_mod-accu-point-barrel-deluxe",
+   "zh": "精瞄枪管",
+   "en": "Accu-Point Barrel",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "93AC8EE5"
+  },
+  {
+   "id": "weapon_mod-accu-point-dampener-deluxe",
+   "zh": "精瞄阻尼器",
+   "en": "Accu-Point Dampener",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "8778523F"
+  },
+  {
+   "id": "weapon_mod-farshot-barrel-deluxe",
+   "zh": "远射枪管",
+   "en": "Farshot Barrel",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "B70791D4"
+  },
+  {
+   "id": "weapon_mod-hi-focus-dampener-deluxe",
+   "zh": "高精聚焦阻尼器",
+   "en": "Hi-Focus Dampener",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-hipshot-dampener-deluxe",
+   "zh": "腰射阻尼器",
+   "en": "Hipshot Dampener",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "4118BE62"
+  },
+  {
+   "id": "weapon_mod-impulse-break-deluxe",
+   "zh": "",
+   "en": "Impulse Break",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-ironhold-choke-deluxe",
+   "zh": "铁固收束器",
+   "en": "Ironhold Choke",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-long-range-barrel-deluxe",
+   "zh": "远程枪管",
+   "en": "Long-Range Barrel",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "B2A16C3A"
+  },
+  {
+   "id": "weapon_mod-nano-suppressor-deluxe",
+   "zh": "纳米抑制器",
+   "en": "Nano-Suppressor",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "EE61EAED"
+  },
+  {
+   "id": "weapon_mod-pinpoint-barrel-deluxe",
+   "zh": "精确枪管",
+   "en": "Pinpoint Barrel",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "4CA4B168"
+  },
+  {
+   "id": "weapon_mod-precision-barrel-deluxe",
+   "zh": "精密枪管",
+   "en": "Precision Barrel",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "8D0EFE0D"
+  },
+  {
+   "id": "weapon_mod-rocksteady-barrel-deluxe",
+   "zh": "强固枪管",
+   "en": "Rocksteady Barrel",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "0D950038"
+  },
+  {
+   "id": "weapon_mod-stabilizing-barrel-deluxe",
+   "zh": "",
+   "en": "Stabilizing Barrel",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-steady-barrel-deluxe",
+   "zh": "稳固枪管",
+   "en": "Steady Barrel",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "34510FAF"
+  },
+  {
+   "id": "weapon_mod-tru-shot-barrel-deluxe",
+   "zh": "真视枪管",
+   "en": "Tru-Shot Barrel",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-weighted-barrel-deluxe",
+   "zh": "配重枪管",
+   "en": "Weighted Barrel",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "2A520F41"
+  },
+  {
+   "id": "weapon_mod-accu-point-barrel-enhanced",
+   "zh": "精瞄枪管",
+   "en": "Accu-Point Barrel",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "93AC8EE4"
+  },
+  {
+   "id": "weapon_mod-accu-point-dampener-enhanced",
+   "zh": "精瞄阻尼器",
+   "en": "Accu-Point Dampener",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "8778523E"
+  },
+  {
+   "id": "weapon_mod-hi-focus-dampener-enhanced",
+   "zh": "高精聚焦阻尼器",
+   "en": "Hi-Focus Dampener",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "A64E6C06"
+  },
+  {
+   "id": "weapon_mod-impulse-break-enhanced",
+   "zh": "",
+   "en": "Impulse Break",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-ironhold-barrel-enhanced",
+   "zh": "铁固枪管",
+   "en": "Ironhold Barrel",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "3FB3B34C"
+  },
+  {
+   "id": "weapon_mod-ironhold-choke-enhanced",
+   "zh": "铁固收束器",
+   "en": "Ironhold Choke",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "866325B2"
+  },
+  {
+   "id": "weapon_mod-long-range-barrel-enhanced",
+   "zh": "远程枪管",
+   "en": "Long-Range Barrel",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-nano-suppressor-enhanced",
+   "zh": "纳米抑制器",
+   "en": "Nano-Suppressor",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "EE61EAEC"
+  },
+  {
+   "id": "weapon_mod-precision-barrel-enhanced",
+   "zh": "精密枪管",
+   "en": "Precision Barrel",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "8D0EFE0C"
+  },
+  {
+   "id": "weapon_mod-precision-choke-enhanced",
+   "zh": "精密收束器",
+   "en": "Precision Choke",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-quickfire-barrel-enhanced",
+   "zh": "速射枪管",
+   "en": "Quickfire Barrel",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "1043B49B"
+  },
+  {
+   "id": "weapon_mod-stabilizing-barrel-enhanced",
+   "zh": "",
+   "en": "Stabilizing Barrel",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-steady-barrel-enhanced",
+   "zh": "稳固枪管",
+   "en": "Steady Barrel",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "34510FAE"
+  },
+  {
+   "id": "weapon_mod-suppression-dampener-enhanced",
+   "zh": "抑制阻尼器",
+   "en": "Suppression Dampener",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "2ADCF4F4"
+  },
+  {
+   "id": "weapon_mod-tru-shot-barrel-enhanced",
+   "zh": "真视枪管",
+   "en": "Tru-Shot Barrel",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Barrel Mods",
+   "hash": "98A42E72"
+  },
+  {
+   "id": "weapon_mod-alternating-current-superior",
+   "zh": "交流电",
+   "en": "Alternating Current",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "2B5773B9"
+  },
+  {
+   "id": "weapon_mod-blue-blood-superior",
+   "zh": "蓝血",
+   "en": "Blue Blood",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "B4E96659"
+  },
+  {
+   "id": "weapon_mod-brain-freeze-superior",
+   "zh": "思维冻结",
+   "en": "Brain Freeze",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "2F1674AE"
+  },
+  {
+   "id": "weapon_mod-circuit-tracers-superior",
+   "zh": "电路追踪器",
+   "en": "Circuit Tracers",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "C69B9C85"
+  },
+  {
+   "id": "weapon_mod-ego-challenge-superior",
+   "zh": "自我挑战",
+   "en": "Ego Challenge",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "B0161D9C"
+  },
+  {
+   "id": "weapon_mod-hurricane-superior",
+   "zh": "飓风",
+   "en": "Hurricane",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "0A00B80A"
+  },
+  {
+   "id": "weapon_mod-nervous-energy-superior",
+   "zh": "神经能量",
+   "en": "Nervous Energy",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "1AC773B6"
+  },
+  {
+   "id": "weapon_mod-pocket-change-superior",
+   "zh": "残弹回收",
+   "en": "Pocket Change",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "7F6D60A5"
+  },
+  {
+   "id": "weapon_mod-punishment-superior",
+   "zh": "惩戒",
+   "en": "Punishment",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "49D81647"
+  },
+  {
+   "id": "weapon_mod-reckless-behavior-superior",
+   "zh": "鲁莽行动",
+   "en": "Reckless Behavior",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "5D22D83C"
+  },
+  {
+   "id": "weapon_mod-see-ya-superior",
+   "zh": "告别",
+   "en": "See Ya",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "62036AAF"
+  },
+  {
+   "id": "weapon_mod-stack-overflow-superior",
+   "zh": "堆叠溢出",
+   "en": "Stack Overflow",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-the-hourglass-superior",
+   "zh": "沙漏",
+   "en": "The Hourglass",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "C363A9AA"
+  },
+  {
+   "id": "weapon_mod-toxic-replicator-superior",
+   "zh": "毒素复制器",
+   "en": "Toxic Replicator",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "FB3BA585"
+  },
+  {
+   "id": "weapon_mod-bits-per-second-deluxe",
+   "zh": "区块节奏",
+   "en": "Bits Per Second",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "C91062BF"
+  },
+  {
+   "id": "weapon_mod-bushwhack-deluxe",
+   "zh": "猫腰伏击",
+   "en": "Bushwhack",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "31F2F237"
+  },
+  {
+   "id": "weapon_mod-clarity-deluxe",
+   "zh": "清晰",
+   "en": "Clarity",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "600C4B83"
+  },
+  {
+   "id": "weapon_mod-common-enemy-deluxe",
+   "zh": "共同敌人",
+   "en": "Common Enemy",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "0D400BD9"
+  },
+  {
+   "id": "weapon_mod-exit-buddy-deluxe",
+   "zh": "撤离伙伴",
+   "en": "Exit Buddy",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "C5ABF0D0"
+  },
+  {
+   "id": "weapon_mod-hacker-surge-deluxe",
+   "zh": "黑客能涌",
+   "en": "Hacker Surge",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "8E6E3302"
+  },
+  {
+   "id": "weapon_mod-opportunist-deluxe",
+   "zh": "机会主义",
+   "en": "Opportunist",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "91B4EF4A"
+  },
+  {
+   "id": "weapon_mod-refocuser-deluxe",
+   "zh": "重新聚焦",
+   "en": "Refocuser",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "4AE98ECE"
+  },
+  {
+   "id": "weapon_mod-rocket-start-deluxe",
+   "zh": "超速启动",
+   "en": "Rocket Start",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "0957DAC9"
+  },
+  {
+   "id": "weapon_mod-scrapyard-deluxe",
+   "zh": "废料场",
+   "en": "Scrapyard",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "29AA078A"
+  },
+  {
+   "id": "weapon_mod-self-sharpening-deluxe",
+   "zh": "自锐",
+   "en": "Self-Sharpening",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "B2476EC6"
+  },
+  {
+   "id": "weapon_mod-torch-bug-deluxe",
+   "zh": "照明虫",
+   "en": "Torch Bug",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "BF7B15D8"
+  },
+  {
+   "id": "weapon_mod-trigger-discipline-deluxe",
+   "zh": "扳机纪律",
+   "en": "Trigger Discipline",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "E69BD81A"
+  },
+  {
+   "id": "weapon_mod-alarmist-enhanced",
+   "zh": "警报主义者",
+   "en": "Alarmist",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "6F993C63"
+  },
+  {
+   "id": "weapon_mod-buffer-overflow-enhanced",
+   "zh": "缓存溢出",
+   "en": "Buffer Overflow",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "8E4F2D41"
+  },
+  {
+   "id": "weapon_mod-cloudborn-enhanced",
+   "zh": "云裔",
+   "en": "Cloudborn",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "458BCF9A"
+  },
+  {
+   "id": "weapon_mod-cycling-strike-enhanced",
+   "zh": "循环打击",
+   "en": "Cycling Strike",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "EE4AADA6"
+  },
+  {
+   "id": "weapon_mod-entomologist-enhanced",
+   "zh": "昆虫学家",
+   "en": "Entomologist",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "182FA136"
+  },
+  {
+   "id": "weapon_mod-exterminator-enhanced",
+   "zh": "灭绝者",
+   "en": "Exterminator",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "A717B27D"
+  },
+  {
+   "id": "weapon_mod-eyes-on-fire-enhanced",
+   "zh": "火眼金睛",
+   "en": "Eyes On Fire",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "5505C38C"
+  },
+  {
+   "id": "weapon_mod-ghillie-suit-enhanced",
+   "zh": "吉利服",
+   "en": "Ghillie Suit",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "14C52610"
+  },
+  {
+   "id": "weapon_mod-keyboard-warrior-enhanced",
+   "zh": "键盘战士",
+   "en": "Keyboard Warrior",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "D5B6AFC3"
+  },
+  {
+   "id": "weapon_mod-ornithologist-enhanced",
+   "zh": "鸟类学家",
+   "en": "Ornithologist",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "124682EC"
+  },
+  {
+   "id": "weapon_mod-secret-compartment-enhanced",
+   "zh": "秘密隔间",
+   "en": "Secret Compartment",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "F0D1D966"
+  },
+  {
+   "id": "weapon_mod-swarm-directive-enhanced",
+   "zh": "群体指令",
+   "en": "Swarm Directive",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "9F62D6DB"
+  },
+  {
+   "id": "weapon_mod-trick-reload-enhanced",
+   "zh": "技巧填装",
+   "en": "Trick Reload",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "C7D80AB8"
+  },
+  {
+   "id": "weapon_mod-urgent-care-enhanced",
+   "zh": "紧急护理",
+   "en": "Urgent Care",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "6C920520"
+  },
+  {
+   "id": "weapon_mod-background-process-standard",
+   "zh": "后台进程",
+   "en": "Background Process",
+   "rarity": "Standard",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "A4E12C47"
+  },
+  {
+   "id": "weapon_mod-endless-runner-standard",
+   "zh": "无尽疾行者",
+   "en": "Endless Runner",
+   "rarity": "Standard",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "B987B020"
+  },
+  {
+   "id": "weapon_mod-five-finger-discount-standard",
+   "zh": "顺手牵羊",
+   "en": "Five Finger Discount",
+   "rarity": "Standard",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "48E63B2A"
+  },
+  {
+   "id": "weapon_mod-heat-sink-standard",
+   "zh": "散热器",
+   "en": "Heat Sink",
+   "rarity": "Standard",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "79ACA1DA"
+  },
+  {
+   "id": "weapon_mod-insurance-plan-standard",
+   "zh": "保险计划",
+   "en": "Insurance Plan",
+   "rarity": "Standard",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "B90C76DB"
+  },
+  {
+   "id": "weapon_mod-optimal-prime-standard",
+   "zh": "最优主导",
+   "en": "Optimal Prime",
+   "rarity": "Standard",
+   "cat": "weapon_mod",
+   "sub": "Chip Mods",
+   "hash": "2FB675F4"
+  },
+  {
+   "id": "weapon_mod-null-grav-generator-superior",
+   "zh": "零重力发电机",
+   "en": "Null-Grav Generator",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Generator Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-null-grav-generator-deluxe",
+   "zh": "零重力发电机",
+   "en": "Null-Grav Generator",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Generator Mods",
+   "hash": "CAB7C4FB"
+  },
+  {
+   "id": "weapon_mod-stabilizing-generator-deluxe",
+   "zh": "稳定发电机",
+   "en": "Stabilizing Generator",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Generator Mods",
+   "hash": "FED06084"
+  },
+  {
+   "id": "weapon_mod-null-grav-generator-enhanced",
+   "zh": "零重力发电机",
+   "en": "Null-Grav Generator",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Generator Mods",
+   "hash": "CAB7C4FA"
+  },
+  {
+   "id": "weapon_mod-tuned-generator-enhanced",
+   "zh": "调谐发电机",
+   "en": "Tuned Generator",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Generator Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-combat-grip-superior",
+   "zh": "战斗握把",
+   "en": "Combat Grip",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-hipshot-grip-superior",
+   "zh": "腰射握把",
+   "en": "Hipshot Grip",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-snapshot-grip-superior",
+   "zh": "速射握把",
+   "en": "Snapshot Grip",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": "7290744A"
+  },
+  {
+   "id": "weapon_mod-sturdy-brace-grip-superior",
+   "zh": "坚固支架握把",
+   "en": "Sturdy Brace Grip",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-combat-grip-deluxe",
+   "zh": "战斗握把",
+   "en": "Combat Grip",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": "0BD99693"
+  },
+  {
+   "id": "weapon_mod-guarded-grip-deluxe",
+   "zh": "防护握把",
+   "en": "Guarded Grip",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": "6F741702"
+  },
+  {
+   "id": "weapon_mod-hipshot-grip-deluxe",
+   "zh": "腰射握把",
+   "en": "Hipshot Grip",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-snapshot-grip-deluxe",
+   "zh": "速射握把",
+   "en": "Snapshot Grip",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": "72907449"
+  },
+  {
+   "id": "weapon_mod-speed-scout-grip-deluxe",
+   "zh": "迅捷侦察握把",
+   "en": "Speed-Scout Grip",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": "AA610FC8"
+  },
+  {
+   "id": "weapon_mod-sturdy-brace-grip-deluxe",
+   "zh": "坚固支架握把",
+   "en": "Sturdy Brace Grip",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": "64E323A6"
+  },
+  {
+   "id": "weapon_mod-combat-grip-enhanced",
+   "zh": "战斗握把",
+   "en": "Combat Grip",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": "0BD99692"
+  },
+  {
+   "id": "weapon_mod-hipshot-grip-enhanced",
+   "zh": "腰射握把",
+   "en": "Hipshot Grip",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": "64AC65F8"
+  },
+  {
+   "id": "weapon_mod-quickdraw-grip-enhanced",
+   "zh": "快拔握把",
+   "en": "Quickdraw Grip",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-snapshot-grip-enhanced",
+   "zh": "速射握把",
+   "en": "Snapshot Grip",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": "72907448"
+  },
+  {
+   "id": "weapon_mod-sturdy-brace-grip-enhanced",
+   "zh": "坚固支架握把",
+   "en": "Sturdy Brace Grip",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": "64E323A7"
+  },
+  {
+   "id": "weapon_mod-vigilant-grip-enhanced",
+   "zh": "警戒握把",
+   "en": "Vigilant Grip",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Grip Mods",
+   "hash": "02C8A91E"
+  },
+  {
+   "id": "weapon_mod-air-cooled-chamber-superior",
+   "zh": "风冷弹膛",
+   "en": "Air-Cooled Chamber",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "53B05AD9"
+  },
+  {
+   "id": "weapon_mod-balanced-belt-superior",
+   "zh": "平衡弹链",
+   "en": "Balanced Belt",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "57B8A37A"
+  },
+  {
+   "id": "weapon_mod-balanced-mag-superior",
+   "zh": "平衡弹匣",
+   "en": "Balanced Mag",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "263FF652"
+  },
+  {
+   "id": "weapon_mod-balanced-payload-superior",
+   "zh": "平衡弹头",
+   "en": "Balanced Payload",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "7C8D12D4"
+  },
+  {
+   "id": "weapon_mod-compartmental-mag-iii-superior",
+   "zh": "分舱弹匣III",
+   "en": "Compartmental Mag III",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "43D6589B"
+  },
+  {
+   "id": "weapon_mod-compression-chamber-superior",
+   "zh": "压缩弹膛",
+   "en": "Compression Chamber",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "1D6F03DA"
+  },
+  {
+   "id": "weapon_mod-extra-mag-iii-superior",
+   "zh": "增容弹匣III",
+   "en": "Extra Mag III",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "2DBA4201"
+  },
+  {
+   "id": "weapon_mod-fastload-mag-iii-superior",
+   "zh": "速填弹匣III",
+   "en": "Fastload Mag III",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "904E3960"
+  },
+  {
+   "id": "weapon_mod-hi-cap-chamber-superior",
+   "zh": "高容弹膛",
+   "en": "Hi-Cap Chamber",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "CAB377D2"
+  },
+  {
+   "id": "weapon_mod-hi-cap-heatsink-superior",
+   "zh": "高容散热器",
+   "en": "Hi-Cap Heatsink",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "44055F92"
+  },
+  {
+   "id": "weapon_mod-hi-cap-mag-superior",
+   "zh": "高容弹匣",
+   "en": "Hi-Cap Mag",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "55EBABCB"
+  },
+  {
+   "id": "weapon_mod-hi-velocity-payload-superior",
+   "zh": "高速弹头",
+   "en": "Hi-Velocity Payload",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "239A8814"
+  },
+  {
+   "id": "weapon_mod-hollow-case-rounds-superior",
+   "zh": "空心子弹",
+   "en": "Hollow-Case Rounds",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "5899D3E3"
+  },
+  {
+   "id": "weapon_mod-null-grav-chamber-superior",
+   "zh": "零重力弹膛",
+   "en": "Null-Grav Chamber",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "10C3762B"
+  },
+  {
+   "id": "weapon_mod-slick-mag-iii-superior",
+   "zh": "顺滑弹匣III",
+   "en": "Slick Mag III",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "17A0A0E1"
+  },
+  {
+   "id": "weapon_mod-speed-cylinder-superior",
+   "zh": "",
+   "en": "Speed Cylinder",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-stability-cylinder-superior",
+   "zh": "",
+   "en": "Stability Cylinder",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-stabilizing-mag-superior",
+   "zh": "稳定弹匣",
+   "en": "Stabilizing Mag",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "46133CAC"
+  },
+  {
+   "id": "weapon_mod-steady-rounds-superior",
+   "zh": "稳固子弹",
+   "en": "Steady Rounds",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "244177BC"
+  },
+  {
+   "id": "weapon_mod-tapered-heat-sink-superior",
+   "zh": "锥形散热器",
+   "en": "Tapered Heat Sink",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "BE5CA41D"
+  },
+  {
+   "id": "weapon_mod-air-cooled-chamber-deluxe",
+   "zh": "风冷弹膛",
+   "en": "Air-Cooled Chamber",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "53B05ADA"
+  },
+  {
+   "id": "weapon_mod-balanced-belt-deluxe",
+   "zh": "平衡弹链",
+   "en": "Balanced Belt",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "57B8A379"
+  },
+  {
+   "id": "weapon_mod-balanced-mag-deluxe",
+   "zh": "平衡弹匣",
+   "en": "Balanced Mag",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "263FF651"
+  },
+  {
+   "id": "weapon_mod-balanced-payload-deluxe",
+   "zh": "平衡弹头",
+   "en": "Balanced Payload",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "7C8D12D7"
+  },
+  {
+   "id": "weapon_mod-cloudfeather-belt-deluxe",
+   "zh": "云羽弹链",
+   "en": "Cloudfeather Belt",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "24DCB515"
+  },
+  {
+   "id": "weapon_mod-compartmental-mag-ii-deluxe",
+   "zh": "分舱弹匣II",
+   "en": "Compartmental Mag II",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "43D65898"
+  },
+  {
+   "id": "weapon_mod-compression-chamber-deluxe",
+   "zh": "压缩弹膛",
+   "en": "Compression Chamber",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "1D6F03D9"
+  },
+  {
+   "id": "weapon_mod-extra-mag-ii-deluxe",
+   "zh": "增容弹匣II",
+   "en": "Extra Mag II",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "2DBA4202"
+  },
+  {
+   "id": "weapon_mod-fastload-mag-ii-deluxe",
+   "zh": "速填弹匣II",
+   "en": "Fastload Mag II",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "904E3963"
+  },
+  {
+   "id": "weapon_mod-feather-mag-deluxe",
+   "zh": "羽毛弹匣",
+   "en": "Feather Mag",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "66C94B56"
+  },
+  {
+   "id": "weapon_mod-hi-cap-chamber-deluxe",
+   "zh": "高容弹膛",
+   "en": "Hi-Cap Chamber",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "CAB377D1"
+  },
+  {
+   "id": "weapon_mod-hi-cap-cylinder-deluxe",
+   "zh": "高容弹巢",
+   "en": "Hi-Cap Cylinder",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-hi-cap-heatsink-deluxe",
+   "zh": "高容散热器",
+   "en": "Hi-Cap Heatsink",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "44055F91"
+  },
+  {
+   "id": "weapon_mod-hi-cap-mag-deluxe",
+   "zh": "高容弹匣",
+   "en": "Hi-Cap Mag",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "55EBABC8"
+  },
+  {
+   "id": "weapon_mod-hi-speed-mag-deluxe",
+   "zh": "高速弹匣",
+   "en": "Hi-Speed Mag",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "CEA24CF0"
+  },
+  {
+   "id": "weapon_mod-hi-velocity-payload-deluxe",
+   "zh": "高速弹头",
+   "en": "Hi-Velocity Payload",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "239A8817"
+  },
+  {
+   "id": "weapon_mod-hollow-case-rounds-deluxe",
+   "zh": "空心子弹",
+   "en": "Hollow-Case Rounds",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "5899D3E0"
+  },
+  {
+   "id": "weapon_mod-mega-drive-deluxe",
+   "zh": "巨型驱动",
+   "en": "Mega Drive",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "02EBE032"
+  },
+  {
+   "id": "weapon_mod-null-grav-chamber-deluxe",
+   "zh": "零重力弹膛",
+   "en": "Null-Grav Chamber",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "10C37628"
+  },
+  {
+   "id": "weapon_mod-reloader-mag-deluxe",
+   "zh": "填装者弹匣",
+   "en": "Reloader Mag",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "79A4D3FB"
+  },
+  {
+   "id": "weapon_mod-slick-mag-ii-deluxe",
+   "zh": "顺滑弹匣II",
+   "en": "Slick Mag II",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "17A0A0E2"
+  },
+  {
+   "id": "weapon_mod-speed-cylinder-deluxe",
+   "zh": "",
+   "en": "Speed Cylinder",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-stability-cylinder-deluxe",
+   "zh": "",
+   "en": "Stability Cylinder",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-stabilizing-mag-deluxe",
+   "zh": "稳定弹匣",
+   "en": "Stabilizing Mag",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "46133CAF"
+  },
+  {
+   "id": "weapon_mod-steady-rounds-deluxe",
+   "zh": "稳固子弹",
+   "en": "Steady Rounds",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "244177BF"
+  },
+  {
+   "id": "weapon_mod-tapered-heat-sink-deluxe",
+   "zh": "锥形散热器",
+   "en": "Tapered Heat Sink",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "BE5CA41E"
+  },
+  {
+   "id": "weapon_mod-turbo-chamber-deluxe",
+   "zh": "涡轮弹膛",
+   "en": "Turbo Chamber",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "88414BCB"
+  },
+  {
+   "id": "weapon_mod-air-cooled-chamber-enhanced",
+   "zh": "风冷弹膛",
+   "en": "Air-Cooled Chamber",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "53B05ADB"
+  },
+  {
+   "id": "weapon_mod-balanced-belt-enhanced",
+   "zh": "平衡弹链",
+   "en": "Balanced Belt",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "57B8A378"
+  },
+  {
+   "id": "weapon_mod-balanced-mag-enhanced",
+   "zh": "平衡弹匣",
+   "en": "Balanced Mag",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "263FF650"
+  },
+  {
+   "id": "weapon_mod-balanced-payload-enhanced",
+   "zh": "平衡弹头",
+   "en": "Balanced Payload",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "7C8D12D6"
+  },
+  {
+   "id": "weapon_mod-cloudfeather-chamber-enhanced",
+   "zh": "云羽弹膛",
+   "en": "Cloudfeather Chamber",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "0C1A3B44"
+  },
+  {
+   "id": "weapon_mod-combat-mag-enhanced",
+   "zh": "战斗弹匣",
+   "en": "Combat Mag",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "DA90E6C4"
+  },
+  {
+   "id": "weapon_mod-compartmental-mag-i-enhanced",
+   "zh": "分舱弹匣I",
+   "en": "Compartmental Mag I",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "43D65899"
+  },
+  {
+   "id": "weapon_mod-compression-chamber-enhanced",
+   "zh": "压缩弹膛",
+   "en": "Compression Chamber",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "1D6F03D8"
+  },
+  {
+   "id": "weapon_mod-drum-mag-enhanced",
+   "zh": "鼓式弹匣",
+   "en": "Drum Mag",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "4FF2D097"
+  },
+  {
+   "id": "weapon_mod-extra-mag-i-enhanced",
+   "zh": "增容弹匣I",
+   "en": "Extra Mag I",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "2DBA4203"
+  },
+  {
+   "id": "weapon_mod-fastload-mag-i-enhanced",
+   "zh": "速填弹匣I",
+   "en": "Fastload Mag I",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "904E3962"
+  },
+  {
+   "id": "weapon_mod-hi-cap-chamber-enhanced",
+   "zh": "高容弹膛",
+   "en": "Hi-Cap Chamber",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "CAB377D0"
+  },
+  {
+   "id": "weapon_mod-hi-cap-heatsink-enhanced",
+   "zh": "高容散热器",
+   "en": "Hi-Cap Heatsink",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "44055F90"
+  },
+  {
+   "id": "weapon_mod-hi-cap-mag-enhanced",
+   "zh": "高容弹匣",
+   "en": "Hi-Cap Mag",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-hi-velocity-payload-enhanced",
+   "zh": "高速弹头",
+   "en": "Hi-Velocity Payload",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "239A8816"
+  },
+  {
+   "id": "weapon_mod-hollow-case-rounds-enhanced",
+   "zh": "空心子弹",
+   "en": "Hollow-Case Rounds",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "5899D3E1"
+  },
+  {
+   "id": "weapon_mod-null-grav-chamber-enhanced",
+   "zh": "零重力弹膛",
+   "en": "Null-Grav Chamber",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "10C37629"
+  },
+  {
+   "id": "weapon_mod-range-cylinder-enhanced",
+   "zh": "射程弹巢",
+   "en": "Range Cylinder",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-slick-mag-i-enhanced",
+   "zh": "顺滑弹匣I",
+   "en": "Slick Mag I",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "17A0A0E3"
+  },
+  {
+   "id": "weapon_mod-speed-cylinder-enhanced",
+   "zh": "",
+   "en": "Speed Cylinder",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-stability-cylinder-enhanced",
+   "zh": "",
+   "en": "Stability Cylinder",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-stabilizing-mag-enhanced",
+   "zh": "稳定弹匣",
+   "en": "Stabilizing Mag",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "46133CAE"
+  },
+  {
+   "id": "weapon_mod-steady-mag-enhanced",
+   "zh": "稳固弹匣",
+   "en": "Steady Mag",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "6E77F885"
+  },
+  {
+   "id": "weapon_mod-steady-rounds-enhanced",
+   "zh": "稳固子弹",
+   "en": "Steady Rounds",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "244177BE"
+  },
+  {
+   "id": "weapon_mod-tapered-heat-sink-enhanced",
+   "zh": "锥形散热器",
+   "en": "Tapered Heat Sink",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "BE5CA41F"
+  },
+  {
+   "id": "weapon_mod-turbo-belt-enhanced",
+   "zh": "涡轮弹链",
+   "en": "Turbo Belt",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "4C8DACD1"
+  },
+  {
+   "id": "weapon_mod-turbo-drive-enhanced",
+   "zh": "涡轮驱动",
+   "en": "Turbo Drive",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Magazine Mods",
+   "hash": "F2C75F41"
+  },
+  {
+   "id": "weapon_mod-accu-sight-lens-superior",
+   "zh": "精瞄镜片",
+   "en": "Accu-Sight Lens",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "A4F11D4E"
+  },
+  {
+   "id": "weapon_mod-darksight-holo-superior",
+   "zh": "暗视全息镜",
+   "en": "Darksight Holo",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "6C66F756"
+  },
+  {
+   "id": "weapon_mod-darksight-optic-superior",
+   "zh": "暗视瞄具",
+   "en": "Darksight Optic",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "5793CDE8"
+  },
+  {
+   "id": "weapon_mod-darksight-scope-superior",
+   "zh": "暗视瞄准镜",
+   "en": "Darksight Scope",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "4ACB86A4"
+  },
+  {
+   "id": "weapon_mod-darksight-surveyor-superior",
+   "zh": "暗视勘测者",
+   "en": "Darksight Surveyor",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "554D276D"
+  },
+  {
+   "id": "weapon_mod-duelist-lens-superior",
+   "zh": "决斗者镜片",
+   "en": "Duelist Lens",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "57C39913"
+  },
+  {
+   "id": "weapon_mod-hi-zoom-optic-superior",
+   "zh": "高缩放瞄具",
+   "en": "Hi-Zoom Optic",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "F03E3ED8"
+  },
+  {
+   "id": "weapon_mod-long-scope-iii-superior",
+   "zh": "远程瞄准镜III",
+   "en": "Long-Scope III",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "1F94D171"
+  },
+  {
+   "id": "weapon_mod-oracle-lens-superior",
+   "zh": "神谕镜片",
+   "en": "Oracle Lens",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "72AFAF01"
+  },
+  {
+   "id": "weapon_mod-rangefinder-optic-1-3x-iii-superior",
+   "zh": "测距仪瞄具1.3x III",
+   "en": "Rangefinder Optic 1.3X III",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "29B6E7A4"
+  },
+  {
+   "id": "weapon_mod-shortwave-optic-lens-superior",
+   "zh": "",
+   "en": "Shortwave Optic Lens",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-shortwave-scout-optic-superior",
+   "zh": "短波侦察瞄具",
+   "en": "Shortwave Scout Optic",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "80D4D234"
+  },
+  {
+   "id": "weapon_mod-sp-scope-iii-superior",
+   "zh": "",
+   "en": "SP Scope III",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-thermal-optic-superior",
+   "zh": "热能瞄具",
+   "en": "Thermal Optic",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "79A929C7"
+  },
+  {
+   "id": "weapon_mod-twinscope-optic-superior",
+   "zh": "双镜瞄具",
+   "en": "Twinscope Optic",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "C323629A"
+  },
+  {
+   "id": "weapon_mod-clear-eyed-lens-deluxe",
+   "zh": "清视镜片",
+   "en": "Clear-Eyed Lens",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "7E8E03C7"
+  },
+  {
+   "id": "weapon_mod-cold-vigilance-scope-deluxe",
+   "zh": "冷峻警戒瞄准镜",
+   "en": "Cold-Vigilance Scope",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "44309C20"
+  },
+  {
+   "id": "weapon_mod-darksight-holo-deluxe",
+   "zh": "暗视全息镜",
+   "en": "Darksight Holo",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "164247B1"
+  },
+  {
+   "id": "weapon_mod-darksight-lens-deluxe",
+   "zh": "暗视镜片",
+   "en": "Darksight Lens",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "04B4658E"
+  },
+  {
+   "id": "weapon_mod-darksight-optic-deluxe",
+   "zh": "暗视瞄具",
+   "en": "Darksight Optic",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "C26021BB"
+  },
+  {
+   "id": "weapon_mod-darksight-scope-deluxe",
+   "zh": "暗视瞄准镜",
+   "en": "Darksight Scope",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "FC7E41EF"
+  },
+  {
+   "id": "weapon_mod-darksight-surveyor-deluxe",
+   "zh": "暗视勘测者",
+   "en": "Darksight Surveyor",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "FCABA292"
+  },
+  {
+   "id": "weapon_mod-hi-zoom-optic-deluxe",
+   "zh": "高缩放瞄具",
+   "en": "Hi-Zoom Optic",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "F03E3EDB"
+  },
+  {
+   "id": "weapon_mod-long-scope-ii-deluxe",
+   "zh": "远程瞄准镜II",
+   "en": "Long-Scope II",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "1F94D172"
+  },
+  {
+   "id": "weapon_mod-mid-sight-optic-deluxe",
+   "zh": "中距瞄具",
+   "en": "Mid-Sight Optic",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "4902EA22"
+  },
+  {
+   "id": "weapon_mod-neuro-optic-lens-deluxe",
+   "zh": "视神经镜片",
+   "en": "Neuro-Optic Lens",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "8254A2B8"
+  },
+  {
+   "id": "weapon_mod-oracle-lens-deluxe",
+   "zh": "神谕镜片",
+   "en": "Oracle Lens",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "72AFAF02"
+  },
+  {
+   "id": "weapon_mod-rangefinder-optic-1-3x-ii-deluxe",
+   "zh": "测距仪瞄具1.3x II",
+   "en": "Rangefinder Optic 1.3X II",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "29B6E7A7"
+  },
+  {
+   "id": "weapon_mod-twinscope-optic-deluxe",
+   "zh": "双镜瞄具",
+   "en": "Twinscope Optic",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "C3236299"
+  },
+  {
+   "id": "weapon_mod-vigilant-lens-deluxe",
+   "zh": "警戒镜片",
+   "en": "Vigilant Lens",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "845AED23"
+  },
+  {
+   "id": "weapon_mod-accu-sight-optic-enhanced",
+   "zh": "精瞄瞄具",
+   "en": "Accu-Sight Optic",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "74562C13"
+  },
+  {
+   "id": "weapon_mod-far-reach-optic-enhanced",
+   "zh": "远程瞄具",
+   "en": "Far Reach Optic",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "3131338A"
+  },
+  {
+   "id": "weapon_mod-hi-zoom-optic-enhanced",
+   "zh": "高缩放瞄具",
+   "en": "Hi-Zoom Optic",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "F03E3EDA"
+  },
+  {
+   "id": "weapon_mod-long-scope-i-enhanced",
+   "zh": "远程瞄准镜I",
+   "en": "Long-Scope I",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "1F94D173"
+  },
+  {
+   "id": "weapon_mod-optic-1-4x-i-enhanced",
+   "zh": "瞄具1.4x I",
+   "en": "Optic 1.4X I",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "3EAE2064"
+  },
+  {
+   "id": "weapon_mod-oracle-lens-enhanced",
+   "zh": "神谕镜片",
+   "en": "Oracle Lens",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "72AFAF03"
+  },
+  {
+   "id": "weapon_mod-rangefinder-lens-enhanced",
+   "zh": "测距仪透镜",
+   "en": "Rangefinder Lens",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "4FBAED77"
+  },
+  {
+   "id": "weapon_mod-rangefinder-optic-enhanced",
+   "zh": "测距仪瞄具",
+   "en": "Rangefinder Optic",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "BE8BF2A3"
+  },
+  {
+   "id": "weapon_mod-rangefinder-optic-1-3x-i-enhanced",
+   "zh": "测距仪瞄具1.3x I",
+   "en": "Rangefinder Optic 1.3X I",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "29B6E7A6"
+  },
+  {
+   "id": "weapon_mod-twinscope-optic-enhanced",
+   "zh": "双镜瞄具",
+   "en": "Twinscope Optic",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Optic Mods",
+   "hash": "C3236298"
+  },
+  {
+   "id": "weapon_mod-control-shield-superior",
+   "zh": "控场护盾",
+   "en": "Control Shield",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Shield Mods",
+   "hash": "9652EBA5"
+  },
+  {
+   "id": "weapon_mod-duelist-shield-superior",
+   "zh": "决斗者护盾",
+   "en": "Duelist Shield",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Shield Mods",
+   "hash": "8039C90D"
+  },
+  {
+   "id": "weapon_mod-balanced-shield-deluxe",
+   "zh": "平衡护盾",
+   "en": "Balanced Shield",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Shield Mods",
+   "hash": "60EBF131"
+  },
+  {
+   "id": "weapon_mod-control-shield-deluxe",
+   "zh": "控场护盾",
+   "en": "Control Shield",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Shield Mods",
+   "hash": "9652EBA6"
+  },
+  {
+   "id": "weapon_mod-duelist-shield-deluxe",
+   "zh": "决斗者护盾",
+   "en": "Duelist Shield",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Shield Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-control-shield-enhanced",
+   "zh": "控场护盾",
+   "en": "Control Shield",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Shield Mods",
+   "hash": "9652EBA7"
+  },
+  {
+   "id": "weapon_mod-duelist-shield-enhanced",
+   "zh": "决斗者护盾",
+   "en": "Duelist Shield",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Shield Mods",
+   "hash": "8039C90F"
+  },
+  {
+   "id": "weapon_mod-rigidbody-stock-superior",
+   "zh": "刚体枪托",
+   "en": "Rigidbody Stock",
+   "rarity": "Superior",
+   "cat": "weapon_mod",
+   "sub": "Stock Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-rigidbody-stock-deluxe",
+   "zh": "刚体枪托",
+   "en": "Rigidbody Stock",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Stock Mods",
+   "hash": "8D4E288B"
+  },
+  {
+   "id": "weapon_mod-versatile-stock-deluxe",
+   "zh": "万能枪托",
+   "en": "Versatile Stock",
+   "rarity": "Deluxe",
+   "cat": "weapon_mod",
+   "sub": "Stock Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-cantilever-stock-enhanced",
+   "zh": "悬臂枪托",
+   "en": "Cantilever Stock",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Stock Mods",
+   "hash": null
+  },
+  {
+   "id": "weapon_mod-rigidbody-stock-enhanced",
+   "zh": "刚体枪托",
+   "en": "Rigidbody Stock",
+   "rarity": "Enhanced",
+   "cat": "weapon_mod",
+   "sub": "Stock Mods",
+   "hash": null
+  }
+ ],
+ "status": {
+  "backpack-24xs-ammo-pack-plus-prestige": {
+   "status": "schema",
+   "schema": "3185CC37",
+   "how": "en+rarity",
+   "targetId": "EA74237D"
+  },
+  "backpack-24xs-med-pack-plus-prestige": {
+   "status": "schema",
+   "schema": "5232F076",
+   "how": "en+rarity",
+   "targetId": "67CC7158"
+  },
+  "backpack-24xs-sneak-pack-plus-prestige": {
+   "status": "schema",
+   "schema": "F3122FAE",
+   "how": "en+rarity",
+   "targetId": "D5464F88"
+  },
+  "backpack-24xs-ammo-pack-superior": {
+   "status": "schema",
+   "schema": "4157779D",
+   "how": "en+rarity",
+   "targetId": "4CAA0E0A"
+  },
+  "backpack-24xs-base-pack-superior": {
+   "status": "schema",
+   "schema": "42001734",
+   "how": "en+rarity",
+   "targetId": "F37993C9"
+  },
+  "backpack-24xs-med-pack-superior": {
+   "status": "schema",
+   "schema": "21C641BC",
+   "how": "en+rarity",
+   "targetId": "7CDCE76D"
+  },
+  "backpack-24xs-sneak-pack-superior": {
+   "status": "schema",
+   "schema": "5086BC5D",
+   "how": "en+rarity",
+   "targetId": "8990A274"
+  },
+  "backpack-16xs-ammo-pack-deluxe": {
+   "status": "schema",
+   "schema": "3E5772C6",
+   "how": "en+rarity",
+   "targetId": "4BAA0C9D"
+  },
+  "backpack-16xs-base-pack-deluxe": {
+   "status": "schema",
+   "schema": "45001B8F",
+   "how": "en+rarity",
+   "targetId": "F0798F72"
+  },
+  "backpack-16xs-med-pack-deluxe": {
+   "status": "schema",
+   "schema": "24C64677",
+   "how": "en+rarity",
+   "targetId": "79DCE296"
+  },
+  "backpack-16xs-sneak-pack-deluxe": {
+   "status": "schema",
+   "schema": "4D86B786",
+   "how": "en+rarity",
+   "targetId": "8C90A6CF"
+  },
+  "backpack-8xs-ammo-pack-enhanced": {
+   "status": "schema",
+   "schema": "3F5774BB",
+   "how": "en+rarity",
+   "targetId": "4AAA0B20"
+  },
+  "backpack-8xs-med-pack-enhanced": {
+   "status": "schema",
+   "schema": "23C64496",
+   "how": "en+rarity",
+   "targetId": "7ADCE40B"
+  },
+  "backpack-8xs-sneak-pack-enhanced": {
+   "status": "schema",
+   "schema": "4E86B97B",
+   "how": "en+rarity",
+   "targetId": "8B90A55E"
+  },
+  "consumable-cardio-kick-deluxe": {
+   "status": "schema",
+   "schema": "2FDD7B98",
+   "how": "en+rarity",
+   "targetId": "25D9538B"
+  },
+  "consumable-energy-amp-deluxe": {
+   "status": "schema",
+   "schema": "57D2FA72",
+   "how": "en+rarity",
+   "targetId": "09F751F1"
+  },
+  "consumable-advanced-mechanic-s-kit-enhanced": {
+   "status": "schema",
+   "schema": "E2066C25",
+   "how": "en+rarity",
+   "targetId": "A1EF470C"
+  },
+  "consumable-advanced-os-debug-enhanced": {
+   "status": "schema",
+   "schema": "3AF94441",
+   "how": "en+rarity",
+   "targetId": "5D1B617A"
+  },
+  "consumable-anti-virus-pack-enhanced": {
+   "status": "schema",
+   "schema": "1E04FB1F",
+   "how": "en+rarity",
+   "targetId": "A0434CFA"
+  },
+  "core-assassin-minus-sights-prestige": {
+   "status": "schema",
+   "schema": "8FBD5777",
+   "how": "hash",
+   "targetId": "D6A9D377"
+  },
+  "core-assassin-shadow-strike-prestige": {
+   "status": "schema",
+   "schema": "8FBD5772",
+   "how": "hash",
+   "targetId": "D6A9D372"
+  },
+  "core-assassin-silent-killer-prestige": {
+   "status": "none"
+  },
+  "core-assassin-ambush-superior": {
+   "status": "schema",
+   "schema": "8E2E3B0F",
+   "how": "hash",
+   "targetId": "D6A9D371"
+  },
+  "core-assassin-cloak-and-dagger-superior": {
+   "status": "none"
+  },
+  "core-assassin-guerrilla-superior": {
+   "status": "schema",
+   "schema": "8FBD5776",
+   "how": "hash",
+   "targetId": "D6A9D376"
+  },
+  "core-assassin-flexweave-casing-deluxe": {
+   "status": "schema",
+   "schema": "8FBD5773",
+   "how": "hash",
+   "targetId": "D6A9D373"
+  },
+  "core-assassin-patience-deluxe": {
+   "status": "schema",
+   "schema": "8FBD5778",
+   "how": "hash",
+   "targetId": "D6A9D378"
+  },
+  "core-assassin-safe-landings-deluxe": {
+   "status": "schema",
+   "schema": "8E2E3B0B",
+   "how": "hash",
+   "targetId": "D6A9D375"
+  },
+  "core-assassin-ghost-protocol-enhanced": {
+   "status": "schema",
+   "schema": "8FBD5774",
+   "how": "hash",
+   "targetId": "D6A9D374"
+  },
+  "core-assassin-prowl-kit-enhanced": {
+   "status": "schema",
+   "schema": "90BD58E3",
+   "how": "hash",
+   "targetId": "D7A9D4E3"
+  },
+  "core-destroyer-counter-attack-prestige": {
+   "status": "schema",
+   "schema": "B6DB2905",
+   "how": "hash",
+   "targetId": "892EE077"
+  },
+  "core-destroyer-impact-siphons-prestige": {
+   "status": "schema",
+   "schema": "B6DB290E",
+   "how": "hash",
+   "targetId": "892EE07C"
+  },
+  "core-destroyer-reinforced-plating-prestige": {
+   "status": "none"
+  },
+  "core-destroyer-adaptive-barrier-superior": {
+   "status": "none"
+  },
+  "core-destroyer-bullrush-superior": {
+   "status": "schema",
+   "schema": "B6DB2908",
+   "how": "hash",
+   "targetId": "892EE07A"
+  },
+  "core-destroyer-intake-vents-superior": {
+   "status": "schema",
+   "schema": "126B8E4F",
+   "how": "hash",
+   "targetId": "892EE07B"
+  },
+  "core-destroyer-ankle-breaker-deluxe": {
+   "status": "schema",
+   "schema": "B6DB290A",
+   "how": "hash",
+   "targetId": "892EE078"
+  },
+  "core-destroyer-lock-n-load-deluxe": {
+   "status": "schema",
+   "schema": "B6DB290C",
+   "how": "hash",
+   "targetId": "892EE07E"
+  },
+  "core-destroyer-missile-barrage-deluxe": {
+   "status": "none"
+  },
+  "core-destroyer-myrmidon-deluxe": {
+   "status": "schema",
+   "schema": "126B8E42",
+   "how": "hash",
+   "targetId": "892EE076"
+  },
+  "core-destroyer-bombardier-enhanced": {
+   "status": "schema",
+   "schema": "B6DB290F",
+   "how": "hash",
+   "targetId": "892EE07D"
+  },
+  "core-destroyer-bombing-run-enhanced": {
+   "status": "schema",
+   "schema": "B6DB290B",
+   "how": "hash",
+   "targetId": "892EE079"
+  },
+  "core-destroyer-explosive-payload-enhanced": {
+   "status": "none"
+  },
+  "core-vandal-calling-card-prestige": {
+   "status": "schema",
+   "schema": "7D10F54E",
+   "how": "hash",
+   "targetId": "EEA159BC"
+  },
+  "core-vandal-microjet-efficiency-package-prestige": {
+   "status": "schema",
+   "schema": "7D10F54F",
+   "how": "hash",
+   "targetId": "EEA159BD"
+  },
+  "core-vandal-adrenal-core-superior": {
+   "status": "schema",
+   "schema": "94B3684B",
+   "how": "hash",
+   "targetId": "EEA159BB"
+  },
+  "core-vandal-high-octane-propellant-superior": {
+   "status": "schema",
+   "schema": "7D10F542",
+   "how": "hash",
+   "targetId": "EEA159B0"
+  },
+  "core-vandal-blast-off-deluxe": {
+   "status": "schema",
+   "schema": "94B3684E",
+   "how": "hash",
+   "targetId": "EEA159BE"
+  },
+  "core-vandal-cut-to-the-chase-deluxe": {
+   "status": "schema",
+   "schema": "7D10F54D",
+   "how": "hash",
+   "targetId": "EEA159BF"
+  },
+  "core-vandal-extended-amp-deluxe": {
+   "status": "none"
+  },
+  "core-vandal-mechanized-holsters-deluxe": {
+   "status": "schema",
+   "schema": "7D10F54A",
+   "how": "hash",
+   "targetId": "EEA159B8"
+  },
+  "core-vandal-adrenaline-rush-enhanced": {
+   "status": "none"
+  },
+  "core-vandal-low-profile-enhanced": {
+   "status": "schema",
+   "schema": "7D10F543",
+   "how": "hash",
+   "targetId": "EEA159B1"
+  },
+  "core-vandal-tag-enhanced": {
+   "status": "schema",
+   "schema": "7D10F548",
+   "how": "hash",
+   "targetId": "EEA159BA"
+  },
+  "core-triage-double-dose-prestige": {
+   "status": "schema",
+   "schema": "91EE5AD6",
+   "how": "hash",
+   "targetId": "B8591048"
+  },
+  "core-triage-emergency-response-prestige": {
+   "status": "none"
+  },
+  "core-triage-samaritan-prestige": {
+   "status": "schema",
+   "schema": "92EE5C48",
+   "how": "hash",
+   "targetId": "B959123A"
+  },
+  "core-triage-extended-field-superior": {
+   "status": "none"
+  },
+  "core-triage-med-drone-overcharge-superior": {
+   "status": "schema",
+   "schema": "D999AF15",
+   "how": "hash",
+   "targetId": "B9591239"
+  },
+  "core-triage-no-good-deed-superior": {
+   "status": "schema",
+   "schema": "92EE5C4C",
+   "how": "hash",
+   "targetId": "B959123E"
+  },
+  "core-triage-combat-medic-deluxe": {
+   "status": "none"
+  },
+  "core-triage-electron-recapture-sinks-deluxe": {
+   "status": "schema",
+   "schema": "92EE5C4A",
+   "how": "hash",
+   "targetId": "B9591238"
+  },
+  "core-triage-friendly-face-deluxe": {
+   "status": "schema",
+   "schema": "D999AF1E",
+   "how": "hash",
+   "targetId": "B9591232"
+  },
+  "core-triage-hypocritic-oath-deluxe": {
+   "status": "schema",
+   "schema": "92EE5C4F",
+   "how": "hash",
+   "targetId": "B959123D"
+  },
+  "core-triage-field-medic-enhanced": {
+   "status": "none"
+  },
+  "core-triage-fresh-install-enhanced": {
+   "status": "schema",
+   "schema": "92EE5C4D",
+   "how": "hash",
+   "targetId": "B959123F"
+  },
+  "core-triage-ounce-of-prevention-enhanced": {
+   "status": "schema",
+   "schema": "92EE5C4E",
+   "how": "hash",
+   "targetId": "B959123C"
+  },
+  "core-recon-early-warning-system-prestige": {
+   "status": "schema",
+   "schema": "91471076",
+   "how": "hash",
+   "targetId": "5294DA66"
+  },
+  "core-recon-intuition-prestige": {
+   "status": "schema",
+   "schema": "91471071",
+   "how": "hash",
+   "targetId": "5294DA61"
+  },
+  "core-recon-advanced-tracking-superior": {
+   "status": "none"
+  },
+  "core-recon-cluster-payload-superior": {
+   "status": "schema",
+   "schema": "91471077",
+   "how": "hash",
+   "targetId": "5294DA67"
+  },
+  "core-recon-echo-chamber-superior": {
+   "status": "schema",
+   "schema": "F43D8E9D",
+   "how": "hash",
+   "targetId": "5294DA63"
+  },
+  "core-recon-pulse-amplifier-superior": {
+   "status": "none"
+  },
+  "core-recon-hunter-killer-deluxe": {
+   "status": "schema",
+   "schema": "F43D8E96",
+   "how": "hash",
+   "targetId": "5294DA68"
+  },
+  "core-recon-on-the-trail-deluxe": {
+   "status": "schema",
+   "schema": "924711E3",
+   "how": "hash",
+   "targetId": "5394DBD3"
+  },
+  "core-recon-predator-deluxe": {
+   "status": "schema",
+   "schema": "91471072",
+   "how": "hash",
+   "targetId": "5294DA62"
+  },
+  "core-recon-bad-cop-enhanced": {
+   "status": "schema",
+   "schema": "91471079",
+   "how": "hash",
+   "targetId": "5294DA69"
+  },
+  "core-recon-eye-in-the-sky-enhanced": {
+   "status": "schema",
+   "schema": "91471074",
+   "how": "hash",
+   "targetId": "5294DA64"
+  },
+  "core-thief-break-and-enter-prestige": {
+   "status": "schema",
+   "schema": "AC0C38D4",
+   "how": "hash",
+   "targetId": "4084FE06"
+  },
+  "core-thief-partner-in-crime-prestige": {
+   "status": "schema",
+   "schema": "AC0C38D1",
+   "how": "hash",
+   "targetId": "4084FE03"
+  },
+  "core-thief-x-ray-vision-prestige": {
+   "status": "none"
+  },
+  "core-thief-case-the-joint-superior": {
+   "status": "schema",
+   "schema": "AC0C38D2",
+   "how": "hash",
+   "targetId": "4084FE00"
+  },
+  "core-thief-extended-battery-superior": {
+   "status": "none"
+  },
+  "core-thief-hideout-superior": {
+   "status": "schema",
+   "schema": "CF6BD0E8",
+   "how": "hash",
+   "targetId": "4084FE08"
+  },
+  "core-thief-hit-and-run-deluxe": {
+   "status": "schema",
+   "schema": "AC0C38D0",
+   "how": "hash",
+   "targetId": "4084FE02"
+  },
+  "core-thief-keen-eye-deluxe": {
+   "status": "schema",
+   "schema": "CF6BD0E7",
+   "how": "hash",
+   "targetId": "4084FE07"
+  },
+  "core-thief-premium-package-deluxe": {
+   "status": "schema",
+   "schema": "AC0C38D6",
+   "how": "hash",
+   "targetId": "4084FE04"
+  },
+  "core-thief-boutique-enhanced": {
+   "status": "schema",
+   "schema": "AC0C38D7",
+   "how": "hash",
+   "targetId": "4084FE05"
+  },
+  "core-thief-crime-spree-enhanced": {
+   "status": "schema",
+   "schema": "AC0C38DB",
+   "how": "hash",
+   "targetId": "4084FE09"
+  },
+  "core-sentinel-eminent-domain-prestige": {
+   "status": "schema",
+   "schema": "AD0D88E7",
+   "how": "hash",
+   "targetId": "1AE20D54"
+  },
+  "core-sentinel-threat-assessment-prestige": {
+   "status": "schema",
+   "schema": "AC0D870E",
+   "how": "hash",
+   "targetId": "1BE20EC5"
+  },
+  "core-sentinel-bandolier-superior": {
+   "status": "schema",
+   "schema": "AD0D88E0",
+   "how": "hash",
+   "targetId": "1AE20D53"
+  },
+  "core-sentinel-explosives-expert-superior": {
+   "status": "schema",
+   "schema": "AD0D88E9",
+   "how": "hash",
+   "targetId": "1AE20D5A"
+  },
+  "core-sentinel-active-recon-deluxe": {
+   "status": "schema",
+   "schema": "AD0D88E8",
+   "how": "hash",
+   "targetId": "1AE20D5B"
+  },
+  "core-sentinel-safe-space-deluxe": {
+   "status": "schema",
+   "schema": "AD0D88E5",
+   "how": "hash",
+   "targetId": "1AE20D56"
+  },
+  "core-sentinel-wellness-beacon-deluxe": {
+   "status": "schema",
+   "schema": "AD0D88E2",
+   "how": "hash",
+   "targetId": "1AE20D51"
+  },
+  "core-sentinel-reversal-enhanced": {
+   "status": "schema",
+   "schema": "AD0D88E6",
+   "how": "hash",
+   "targetId": "1AE20D55"
+  },
+  "core-sentinel-safeguard-enhanced": {
+   "status": "schema",
+   "schema": "AD0D88E3",
+   "how": "hash",
+   "targetId": "1AE20D50"
+  },
+  "core-bishop-double-edged-sword-prestige": {
+   "status": "schema",
+   "schema": "BBDAE36B",
+   "how": "hash",
+   "targetId": "06B25AD4"
+  },
+  "core-bishop-fan-of-blades-prestige": {
+   "status": "schema",
+   "schema": "BBDAE36C",
+   "how": "hash",
+   "targetId": "06B25AD3"
+  },
+  "core-bishop-complex-geometry-superior": {
+   "status": "schema",
+   "schema": "BBDAE36D",
+   "how": "hash",
+   "targetId": "06B25AD2"
+  },
+  "core-bishop-downforce-superior": {
+   "status": "schema",
+   "schema": "BBDAE36F",
+   "how": "hash",
+   "targetId": "06B25AD0"
+  },
+  "core-bishop-airborne-assault-deluxe": {
+   "status": "schema",
+   "schema": "BBDAE36E",
+   "how": "hash",
+   "targetId": "06B25AD1"
+  },
+  "core-bishop-data-miner-deluxe": {
+   "status": "schema",
+   "schema": "BBDAE36A",
+   "how": "hash",
+   "targetId": "06B25AD5"
+  },
+  "core-bishop-vanishing-act-deluxe": {
+   "status": "schema",
+   "schema": "BBDAE369",
+   "how": "hash",
+   "targetId": "06B25AD6"
+  },
+  "core-bishop-exhaust-control-enhanced": {
+   "status": "schema",
+   "schema": "BBDAE361",
+   "how": "hash",
+   "targetId": "06B25ADE"
+  },
+  "equipment-bubble-shield-superior": {
+   "status": "schema",
+   "schema": "C7DC5E9B",
+   "how": "en+rarity",
+   "targetId": "7BDCF584"
+  },
+  "equipment-superior-medical-crate-superior": {
+   "status": "none"
+  },
+  "equipment-advanced-medical-crate-deluxe": {
+   "status": "none"
+  },
+  "equipment-chem-grenade-deluxe": {
+   "status": "schema",
+   "schema": "16B92B0D",
+   "how": "en+rarity",
+   "targetId": "00CFADDE"
+  },
+  "equipment-emp-grenade-deluxe": {
+   "status": "schema",
+   "schema": "BBE93F06",
+   "how": "en+rarity",
+   "targetId": "7594BBA7"
+  },
+  "equipment-medical-crate-enhanced": {
+   "status": "none"
+  },
+  "equipment-proximity-sensor-enhanced": {
+   "status": "schema",
+   "schema": "BBA21831",
+   "how": "en+rarity",
+   "targetId": "94D55592"
+  },
+  "equipment-trap-pack-enhanced": {
+   "status": "schema",
+   "schema": "56F161F8",
+   "how": "en+rarity",
+   "targetId": "0A82D791"
+  },
+  "equipment-flechette-grenade-enhanced": {
+   "status": "schema",
+   "schema": "DC94EB72",
+   "how": "en+rarity",
+   "targetId": "E91E6925"
+  },
+  "equipment-frag-grenade-enhanced": {
+   "status": "schema",
+   "schema": "607F4AD6",
+   "how": "en+rarity",
+   "targetId": "E5A11C05"
+  },
+  "equipment-frost-mine-enhanced": {
+   "status": "schema",
+   "schema": "D1AA2B8D",
+   "how": "en+rarity",
+   "targetId": "81E3BE87"
+  },
+  "equipment-hack-grenade-enhanced": {
+   "status": "schema",
+   "schema": "61BD2A85",
+   "how": "en+rarity",
+   "targetId": "E1C2D684"
+  },
+  "equipment-heat-grenade-enhanced": {
+   "status": "schema",
+   "schema": "026FB654",
+   "how": "en+rarity",
+   "targetId": "BE797093"
+  },
+  "equipment-throwing-knife-enhanced": {
+   "status": "schema",
+   "schema": "AF81A6DD",
+   "how": "en+rarity",
+   "targetId": "66BE7AC6"
+  },
+  "equipment-vector-grenade-enhanced": {
+   "status": "schema",
+   "schema": "91708E0D",
+   "how": "en+rarity",
+   "targetId": "AA1C156B"
+  },
+  "equipment-blue-signal-flare-standard": {
+   "status": "none"
+  },
+  "equipment-green-signal-flare-standard": {
+   "status": "none"
+  },
+  "implant-head-augmented-capacitors-prestige": {
+   "status": "none"
+  },
+  "implant-head-backdraft-prestige": {
+   "status": "none"
+  },
+  "implant-head-bedside-manner-prestige": {
+   "status": "none"
+  },
+  "implant-head-blindside-prestige": {
+   "status": "none"
+  },
+  "implant-head-checkmate-prestige": {
+   "status": "schema",
+   "schema": "8AAD0FA7",
+   "how": "hash",
+   "targetId": "40B17B31"
+  },
+  "implant-head-clean-slate-prestige": {
+   "status": "none"
+  },
+  "implant-head-counter-intel-prestige": {
+   "status": "schema",
+   "schema": "E7E41CE9",
+   "how": "hash",
+   "targetId": "65799717"
+  },
+  "implant-head-covert-recovery-prestige": {
+   "status": "schema",
+   "schema": "BD7274E7",
+   "how": "hash",
+   "targetId": "2C96FD49"
+  },
+  "implant-head-dynamo-prestige": {
+   "status": "none"
+  },
+  "implant-head-efficient-curatives-prestige": {
+   "status": "none"
+  },
+  "implant-head-emergency-intel-prestige": {
+   "status": "none"
+  },
+  "implant-head-energy-harvester-prestige": {
+   "status": "none"
+  },
+  "implant-head-energy-reservoir-prestige": {
+   "status": "schema",
+   "schema": "CB9680FC",
+   "how": "hash",
+   "targetId": "263F683A"
+  },
+  "implant-head-group-therapy-prestige": {
+   "status": "none"
+  },
+  "implant-head-hack-n-slash-prestige": {
+   "status": "schema",
+   "schema": "E7E1B7A3",
+   "how": "hash",
+   "targetId": "E593E378"
+  },
+  "implant-head-immune-response-prestige": {
+   "status": "schema",
+   "schema": "6E9CAD57",
+   "how": "hash",
+   "targetId": "0C55154D"
+  },
+  "implant-head-in-plain-sight-prestige": {
+   "status": "none"
+  },
+  "implant-head-last-train-out-prestige": {
+   "status": "none"
+  },
+  "implant-head-logic-bomb-prestige": {
+   "status": "none"
+  },
+  "implant-head-neural-stabilizer-prestige": {
+   "status": "schema",
+   "schema": "DF5F8630",
+   "how": "hash",
+   "targetId": "3F6733E2"
+  },
+  "implant-head-never-there-prestige": {
+   "status": "none"
+  },
+  "implant-head-no-stone-unturned-prestige": {
+   "status": "none"
+  },
+  "implant-head-ordnance-report-prestige": {
+   "status": "none"
+  },
+  "implant-head-overclocked-cooling-prestige": {
+   "status": "none"
+  },
+  "implant-head-pinata-prestige": {
+   "status": "schema",
+   "schema": "927C0926",
+   "how": "hash",
+   "targetId": "CAB31A3C"
+  },
+  "implant-head-ping-plus-prestige": {
+   "status": "none"
+  },
+  "implant-head-regen-matrix-prestige": {
+   "status": "none"
+  },
+  "implant-head-sprint-kit-prestige": {
+   "status": "none"
+  },
+  "implant-head-targeting-brace-prestige": {
+   "status": "none"
+  },
+  "implant-head-thick-skull-prestige": {
+   "status": "none"
+  },
+  "implant-head-tox-injectors-prestige": {
+   "status": "schema",
+   "schema": "ADFCE538",
+   "how": "hash",
+   "targetId": "7ED391CA"
+  },
+  "implant-head-volt-resistance-prestige": {
+   "status": "schema",
+   "schema": "4B6341E4",
+   "how": "hash",
+   "targetId": "F11E2D3E"
+  },
+  "implant-head-walk-it-off-prestige": {
+   "status": "none"
+  },
+  "implant-head-backdraft-superior": {
+   "status": "none"
+  },
+  "implant-head-bedside-manner-superior": {
+   "status": "none"
+  },
+  "implant-head-blindside-superior": {
+   "status": "none"
+  },
+  "implant-head-checkmate-superior": {
+   "status": "schema",
+   "schema": "8AAD0FA0",
+   "how": "hash",
+   "targetId": "40B17B36"
+  },
+  "implant-head-clean-slate-superior": {
+   "status": "none"
+  },
+  "implant-head-counter-intel-superior": {
+   "status": "schema",
+   "schema": "E7E41CEE",
+   "how": "hash",
+   "targetId": "65799710"
+  },
+  "implant-head-covert-recovery-superior": {
+   "status": "schema",
+   "schema": "BD7274E0",
+   "how": "hash",
+   "targetId": "2C96FD4E"
+  },
+  "implant-head-dynamo-superior": {
+   "status": "none"
+  },
+  "implant-head-efficient-curatives-superior": {
+   "status": "schema",
+   "schema": "0F9DDC42",
+   "how": "hash",
+   "targetId": "45A0E401"
+  },
+  "implant-head-emergency-intel-superior": {
+   "status": "none"
+  },
+  "implant-head-energy-reservoir-superior": {
+   "status": "schema",
+   "schema": "CB9680FB",
+   "how": "hash",
+   "targetId": "263F683D"
+  },
+  "implant-head-group-therapy-superior": {
+   "status": "none"
+  },
+  "implant-head-hack-n-slash-superior": {
+   "status": "schema",
+   "schema": "E7E1B7A4",
+   "how": "hash",
+   "targetId": "E593E37F"
+  },
+  "implant-head-immune-response-superior": {
+   "status": "schema",
+   "schema": "6E9CAD50",
+   "how": "hash",
+   "targetId": "0C55154A"
+  },
+  "implant-head-in-plain-sight-superior": {
+   "status": "none"
+  },
+  "implant-head-last-train-out-superior": {
+   "status": "none"
+  },
+  "implant-head-logic-bomb-superior": {
+   "status": "schema",
+   "schema": "AAB36CE4",
+   "how": "hash",
+   "targetId": "24DCD0AF"
+  },
+  "implant-head-neural-stabilizer-superior": {
+   "status": "schema",
+   "schema": "DF5F8637",
+   "how": "hash",
+   "targetId": "3F6733E5"
+  },
+  "implant-head-never-there-superior": {
+   "status": "none"
+  },
+  "implant-head-no-stone-unturned-superior": {
+   "status": "none"
+  },
+  "implant-head-ordnance-report-superior": {
+   "status": "schema",
+   "schema": "52E915D3",
+   "how": "hash",
+   "targetId": "8525103C"
+  },
+  "implant-head-overclocked-cooling-superior": {
+   "status": "none"
+  },
+  "implant-head-pinata-superior": {
+   "status": "schema",
+   "schema": "927C0921",
+   "how": "hash",
+   "targetId": "CAB31A3B"
+  },
+  "implant-head-sprint-kit-superior": {
+   "status": "none"
+  },
+  "implant-head-targeting-brace-superior": {
+   "status": "none"
+  },
+  "implant-head-thick-skull-superior": {
+   "status": "none"
+  },
+  "implant-head-tox-injectors-superior": {
+   "status": "schema",
+   "schema": "ADFCE53F",
+   "how": "hash",
+   "targetId": "7ED391CD"
+  },
+  "implant-head-volt-resistance-superior": {
+   "status": "schema",
+   "schema": "4B6341E3",
+   "how": "hash",
+   "targetId": "F11E2D39"
+  },
+  "implant-head-walk-it-off-superior": {
+   "status": "none"
+  },
+  "implant-head-bedside-manner-deluxe": {
+   "status": "none"
+  },
+  "implant-head-blindside-deluxe": {
+   "status": "none"
+  },
+  "implant-head-checkmate-deluxe": {
+   "status": "schema",
+   "schema": "8AAD0FA1",
+   "how": "hash",
+   "targetId": "40B17B37"
+  },
+  "implant-head-clean-slate-deluxe": {
+   "status": "none"
+  },
+  "implant-head-counter-intel-deluxe": {
+   "status": "schema",
+   "schema": "E7E41CEF",
+   "how": "hash",
+   "targetId": "65799711"
+  },
+  "implant-head-covert-recovery-deluxe": {
+   "status": "schema",
+   "schema": "BD7274E1",
+   "how": "hash",
+   "targetId": "2C96FD4F"
+  },
+  "implant-head-efficient-curatives-deluxe": {
+   "status": "schema",
+   "schema": "0F9DDC43",
+   "how": "hash",
+   "targetId": "45A0E400"
+  },
+  "implant-head-emergency-intel-deluxe": {
+   "status": "none"
+  },
+  "implant-head-energy-reservoir-deluxe": {
+   "status": "schema",
+   "schema": "CB9680FA",
+   "how": "hash",
+   "targetId": "263F683C"
+  },
+  "implant-head-group-therapy-deluxe": {
+   "status": "none"
+  },
+  "implant-head-hack-n-slash-deluxe": {
+   "status": "schema",
+   "schema": "E7E1B7A5",
+   "how": "hash",
+   "targetId": "E593E37E"
+  },
+  "implant-head-immune-response-deluxe": {
+   "status": "schema",
+   "schema": "6E9CAD51",
+   "how": "hash",
+   "targetId": "0C55154B"
+  },
+  "implant-head-in-plain-sight-deluxe": {
+   "status": "none"
+  },
+  "implant-head-last-train-out-deluxe": {
+   "status": "none"
+  },
+  "implant-head-neural-stabilizer-deluxe": {
+   "status": "schema",
+   "schema": "DF5F8636",
+   "how": "hash",
+   "targetId": "3F6733E4"
+  },
+  "implant-head-never-there-deluxe": {
+   "status": "none"
+  },
+  "implant-head-no-stone-unturned-deluxe": {
+   "status": "none"
+  },
+  "implant-head-ordnance-report-deluxe": {
+   "status": "schema",
+   "schema": "52E915D2",
+   "how": "hash",
+   "targetId": "8525103D"
+  },
+  "implant-head-overclocked-cooling-deluxe": {
+   "status": "none"
+  },
+  "implant-head-pinata-deluxe": {
+   "status": "schema",
+   "schema": "927C0920",
+   "how": "hash",
+   "targetId": "CAB31A3A"
+  },
+  "implant-head-targeting-brace-deluxe": {
+   "status": "none"
+  },
+  "implant-head-tox-injectors-deluxe": {
+   "status": "schema",
+   "schema": "ADFCE53E",
+   "how": "hash",
+   "targetId": "7ED391CC"
+  },
+  "implant-head-volt-resistance-deluxe": {
+   "status": "schema",
+   "schema": "4B6341E2",
+   "how": "hash",
+   "targetId": "F11E2D38"
+  },
+  "implant-head-walk-it-off-deluxe": {
+   "status": "none"
+  },
+  "implant-head-bedside-manner-enhanced": {
+   "status": "none"
+  },
+  "implant-head-blindside-enhanced": {
+   "status": "none"
+  },
+  "implant-head-checkmate-enhanced": {
+   "status": "none"
+  },
+  "implant-head-clean-slate-enhanced": {
+   "status": "none"
+  },
+  "implant-head-covert-recovery-enhanced": {
+   "status": "schema",
+   "schema": "BD7274E2",
+   "how": "hash",
+   "targetId": "2C96FD4C"
+  },
+  "implant-head-emergency-intel-enhanced": {
+   "status": "none"
+  },
+  "implant-head-energy-reservoir-enhanced": {
+   "status": "schema",
+   "schema": "CB9680F9",
+   "how": "hash",
+   "targetId": "263F683F"
+  },
+  "implant-head-group-therapy-enhanced": {
+   "status": "none"
+  },
+  "implant-head-immune-response-enhanced": {
+   "status": "schema",
+   "schema": "6E9CAD52",
+   "how": "hash",
+   "targetId": "0C551548"
+  },
+  "implant-head-last-train-out-enhanced": {
+   "status": "none"
+  },
+  "implant-head-neural-stabilizer-enhanced": {
+   "status": "schema",
+   "schema": "DF5F8635",
+   "how": "hash",
+   "targetId": "3F6733E7"
+  },
+  "implant-head-never-there-enhanced": {
+   "status": "none"
+  },
+  "implant-head-ordnance-report-enhanced": {
+   "status": "schema",
+   "schema": "52E915D1",
+   "how": "hash",
+   "targetId": "8525103E"
+  },
+  "implant-head-overclocked-cooling-enhanced": {
+   "status": "none"
+  },
+  "implant-head-pinata-enhanced": {
+   "status": "schema",
+   "schema": "927C0923",
+   "how": "hash",
+   "targetId": "CAB31A39"
+  },
+  "implant-head-tox-injectors-enhanced": {
+   "status": "schema",
+   "schema": "ADFCE53D",
+   "how": "hash",
+   "targetId": "7ED391CF"
+  },
+  "implant-head-volt-resistance-enhanced": {
+   "status": "schema",
+   "schema": "4B6341E1",
+   "how": "hash",
+   "targetId": "F11E2D3B"
+  },
+  "implant-head-blindside-standard": {
+   "status": "none"
+  },
+  "implant-head-clean-slate-standard": {
+   "status": "none"
+  },
+  "implant-head-energy-reservoir-standard": {
+   "status": "none"
+  },
+  "implant-head-last-train-out-standard": {
+   "status": "none"
+  },
+  "implant-head-neural-stabilizer-standard": {
+   "status": "none"
+  },
+  "implant-head-never-there-standard": {
+   "status": "none"
+  },
+  "implant-head-ordnance-report-standard": {
+   "status": "none"
+  },
+  "implant-head-overclocked-cooling-standard": {
+   "status": "none"
+  },
+  "implant-head-tox-injectors-standard": {
+   "status": "none"
+  },
+  "implant-head-volt-resistance-standard": {
+   "status": "none"
+  },
+  "implant-torso-amped-up-prestige": {
+   "status": "none"
+  },
+  "implant-torso-autonomous-emergency-kit-prestige": {
+   "status": "none"
+  },
+  "implant-torso-back-in-action-prestige": {
+   "status": "schema",
+   "schema": "9C8DDCB7",
+   "how": "hash",
+   "targetId": "8A673E45"
+  },
+  "implant-torso-ballistic-resistance-prestige": {
+   "status": "schema",
+   "schema": "8445344C",
+   "how": "hash",
+   "targetId": "C0CDC492"
+  },
+  "implant-torso-chain-reaction-prestige": {
+   "status": "none"
+  },
+  "implant-torso-cold-cuts-prestige": {
+   "status": "none"
+  },
+  "implant-torso-crowd-control-prestige": {
+   "status": "none"
+  },
+  "implant-torso-dr-killjoy-prestige": {
+   "status": "none"
+  },
+  "implant-torso-edge-runner-prestige": {
+   "status": "schema",
+   "schema": "9B9505C4",
+   "how": "hash",
+   "targetId": "21054056"
+  },
+  "implant-torso-enzyme-suppressants-prestige": {
+   "status": "none"
+  },
+  "implant-torso-escape-artist-prestige": {
+   "status": "schema",
+   "schema": "7F70F976",
+   "how": "hash",
+   "targetId": "356668E4"
+  },
+  "implant-torso-fight-club-prestige": {
+   "status": "schema",
+   "schema": "68928554",
+   "how": "hash",
+   "targetId": "AF8788AA"
+  },
+  "implant-torso-freeloader-prestige": {
+   "status": "schema",
+   "schema": "975D1824",
+   "how": "hash",
+   "targetId": "F9E74512"
+  },
+  "implant-torso-going-dark-prestige": {
+   "status": "none"
+  },
+  "implant-torso-haptic-feedback-prestige": {
+   "status": "none"
+  },
+  "implant-torso-helping-hands-prestige": {
+   "status": "none"
+  },
+  "implant-torso-herd-immunity-prestige": {
+   "status": "schema",
+   "schema": "266F904D",
+   "how": "hash",
+   "targetId": "BE5A7303"
+  },
+  "implant-torso-hurting-hands-prestige": {
+   "status": "none"
+  },
+  "implant-torso-impact-ping-prestige": {
+   "status": "schema",
+   "schema": "D29D18BD",
+   "how": "hash",
+   "targetId": "99D39693"
+  },
+  "implant-torso-inoculation-kit-prestige": {
+   "status": "none"
+  },
+  "implant-torso-knife-fight-prestige": {
+   "status": "none"
+  },
+  "implant-torso-nimble-fingers-prestige": {
+   "status": "none"
+  },
+  "implant-torso-petty-theft-prestige": {
+   "status": "schema",
+   "schema": "E34B1D80",
+   "how": "hash",
+   "targetId": "7BFDE8B6"
+  },
+  "implant-torso-savior-complex-prestige": {
+   "status": "none"
+  },
+  "implant-torso-sleight-of-hand-prestige": {
+   "status": "none"
+  },
+  "implant-torso-snapshot-rifling-prestige": {
+   "status": "none"
+  },
+  "implant-torso-spectre-protocol-prestige": {
+   "status": "none"
+  },
+  "implant-torso-splash-guard-prestige": {
+   "status": "none"
+  },
+  "implant-torso-stolen-intel-prestige": {
+   "status": "none"
+  },
+  "implant-torso-survival-kit-prestige": {
+   "status": "none"
+  },
+  "implant-torso-sympathetic-reflex-prestige": {
+   "status": "none"
+  },
+  "implant-torso-triage-cloak-prestige": {
+   "status": "none"
+  },
+  "implant-torso-amped-up-superior": {
+   "status": "none"
+  },
+  "implant-torso-autonomous-emergency-kit-superior": {
+   "status": "schema",
+   "schema": "FA2CC945",
+   "how": "hash",
+   "targetId": "2A8BDF9A"
+  },
+  "implant-torso-back-in-action-superior": {
+   "status": "schema",
+   "schema": "9C8DDCB0",
+   "how": "hash",
+   "targetId": "8A673E42"
+  },
+  "implant-torso-ballistic-resistance-superior": {
+   "status": "schema",
+   "schema": "8445344B",
+   "how": "hash",
+   "targetId": "C0CDC495"
+  },
+  "implant-torso-chain-reaction-superior": {
+   "status": "none"
+  },
+  "implant-torso-cold-cuts-superior": {
+   "status": "none"
+  },
+  "implant-torso-crowd-control-superior": {
+   "status": "none"
+  },
+  "implant-torso-dr-killjoy-superior": {
+   "status": "none"
+  },
+  "implant-torso-edge-runner-superior": {
+   "status": "schema",
+   "schema": "9B9505C3",
+   "how": "hash",
+   "targetId": "21054051"
+  },
+  "implant-torso-enzyme-suppressants-superior": {
+   "status": "schema",
+   "schema": "108E2782",
+   "how": "hash",
+   "targetId": "F9CCF4EB"
+  },
+  "implant-torso-escape-artist-superior": {
+   "status": "schema",
+   "schema": "7F70F971",
+   "how": "hash",
+   "targetId": "356668E3"
+  },
+  "implant-torso-fight-club-superior": {
+   "status": "schema",
+   "schema": "68928553",
+   "how": "hash",
+   "targetId": "AF8788AD"
+  },
+  "implant-torso-freeloader-superior": {
+   "status": "schema",
+   "schema": "975D1823",
+   "how": "hash",
+   "targetId": "F9E74515"
+  },
+  "implant-torso-going-dark-superior": {
+   "status": "none"
+  },
+  "implant-torso-haptic-feedback-superior": {
+   "status": "none"
+  },
+  "implant-torso-helping-hands-superior": {
+   "status": "none"
+  },
+  "implant-torso-herd-immunity-superior": {
+   "status": "schema",
+   "schema": "266F904A",
+   "how": "hash",
+   "targetId": "BE5A7304"
+  },
+  "implant-torso-impact-ping-superior": {
+   "status": "schema",
+   "schema": "D29D18BA",
+   "how": "hash",
+   "targetId": "99D39694"
+  },
+  "implant-torso-inoculation-kit-superior": {
+   "status": "none"
+  },
+  "implant-torso-nimble-fingers-superior": {
+   "status": "none"
+  },
+  "implant-torso-petty-theft-superior": {
+   "status": "schema",
+   "schema": "E34B1D87",
+   "how": "hash",
+   "targetId": "7BFDE8B1"
+  },
+  "implant-torso-savior-complex-superior": {
+   "status": "none"
+  },
+  "implant-torso-sleight-of-hand-superior": {
+   "status": "none"
+  },
+  "implant-torso-snapshot-rifling-superior": {
+   "status": "none"
+  },
+  "implant-torso-spectre-protocol-superior": {
+   "status": "none"
+  },
+  "implant-torso-splash-guard-superior": {
+   "status": "schema",
+   "schema": "BDA0FC59",
+   "how": "hash",
+   "targetId": "B9E9F262"
+  },
+  "implant-torso-stolen-intel-superior": {
+   "status": "none"
+  },
+  "implant-torso-sympathetic-reflex-superior": {
+   "status": "none"
+  },
+  "implant-torso-triage-cloak-superior": {
+   "status": "none"
+  },
+  "implant-torso-amped-up-deluxe": {
+   "status": "none"
+  },
+  "implant-torso-back-in-action-deluxe": {
+   "status": "schema",
+   "schema": "9C8DDCB1",
+   "how": "hash",
+   "targetId": "8A673E43"
+  },
+  "implant-torso-ballistic-resistance-deluxe": {
+   "status": "schema",
+   "schema": "8445344A",
+   "how": "hash",
+   "targetId": "C0CDC494"
+  },
+  "implant-torso-cold-cuts-deluxe": {
+   "status": "none"
+  },
+  "implant-torso-crowd-control-deluxe": {
+   "status": "none"
+  },
+  "implant-torso-dr-killjoy-deluxe": {
+   "status": "none"
+  },
+  "implant-torso-edge-runner-deluxe": {
+   "status": "schema",
+   "schema": "9B9505C2",
+   "how": "hash",
+   "targetId": "21054050"
+  },
+  "implant-torso-enzyme-suppressants-deluxe": {
+   "status": "schema",
+   "schema": "108E2783",
+   "how": "hash",
+   "targetId": "F9CCF4EA"
+  },
+  "implant-torso-escape-artist-deluxe": {
+   "status": "schema",
+   "schema": "7F70F970",
+   "how": "hash",
+   "targetId": "356668E2"
+  },
+  "implant-torso-fight-club-deluxe": {
+   "status": "schema",
+   "schema": "68928552",
+   "how": "hash",
+   "targetId": "AF8788AC"
+  },
+  "implant-torso-freeloader-deluxe": {
+   "status": "schema",
+   "schema": "975D1822",
+   "how": "hash",
+   "targetId": "F9E74514"
+  },
+  "implant-torso-haptic-feedback-deluxe": {
+   "status": "none"
+  },
+  "implant-torso-herd-immunity-deluxe": {
+   "status": "schema",
+   "schema": "266F904B",
+   "how": "hash",
+   "targetId": "BE5A7305"
+  },
+  "implant-torso-impact-ping-deluxe": {
+   "status": "schema",
+   "schema": "D29D18BB",
+   "how": "hash",
+   "targetId": "99D39695"
+  },
+  "implant-torso-petty-theft-deluxe": {
+   "status": "schema",
+   "schema": "E34B1D86",
+   "how": "hash",
+   "targetId": "7BFDE8B0"
+  },
+  "implant-torso-savior-complex-deluxe": {
+   "status": "none"
+  },
+  "implant-torso-sleight-of-hand-deluxe": {
+   "status": "none"
+  },
+  "implant-torso-snapshot-rifling-deluxe": {
+   "status": "none"
+  },
+  "implant-torso-splash-guard-deluxe": {
+   "status": "schema",
+   "schema": "BDA0FC58",
+   "how": "hash",
+   "targetId": "B9E9F263"
+  },
+  "implant-torso-stolen-intel-deluxe": {
+   "status": "none"
+  },
+  "implant-torso-sympathetic-reflex-deluxe": {
+   "status": "none"
+  },
+  "implant-torso-back-in-action-enhanced": {
+   "status": "schema",
+   "schema": "9C8DDCB2",
+   "how": "hash",
+   "targetId": "8A673E40"
+  },
+  "implant-torso-ballistic-resistance-enhanced": {
+   "status": "schema",
+   "schema": "84453449",
+   "how": "hash",
+   "targetId": "C0CDC497"
+  },
+  "implant-torso-cold-cuts-enhanced": {
+   "status": "none"
+  },
+  "implant-torso-crowd-control-enhanced": {
+   "status": "none"
+  },
+  "implant-torso-dr-killjoy-enhanced": {
+   "status": "none"
+  },
+  "implant-torso-edge-runner-enhanced": {
+   "status": "schema",
+   "schema": "9B9505C1",
+   "how": "hash",
+   "targetId": "21054053"
+  },
+  "implant-torso-enzyme-suppressants-enhanced": {
+   "status": "schema",
+   "schema": "108E2780",
+   "how": "hash",
+   "targetId": "F9CCF4E9"
+  },
+  "implant-torso-escape-artist-enhanced": {
+   "status": "schema",
+   "schema": "7F70F973",
+   "how": "hash",
+   "targetId": "356668E1"
+  },
+  "implant-torso-fight-club-enhanced": {
+   "status": "schema",
+   "schema": "68928551",
+   "how": "hash",
+   "targetId": "AF8788AF"
+  },
+  "implant-torso-freeloader-enhanced": {
+   "status": "none"
+  },
+  "implant-torso-haptic-feedback-enhanced": {
+   "status": "none"
+  },
+  "implant-torso-herd-immunity-enhanced": {
+   "status": "schema",
+   "schema": "266F9048",
+   "how": "hash",
+   "targetId": "BE5A7306"
+  },
+  "implant-torso-petty-theft-enhanced": {
+   "status": "schema",
+   "schema": "E34B1D85",
+   "how": "hash",
+   "targetId": "7BFDE8B3"
+  },
+  "implant-torso-savior-complex-enhanced": {
+   "status": "none"
+  },
+  "implant-torso-sleight-of-hand-enhanced": {
+   "status": "none"
+  },
+  "implant-torso-splash-guard-enhanced": {
+   "status": "schema",
+   "schema": "BDA0FC5B",
+   "how": "hash",
+   "targetId": "B9E9F260"
+  },
+  "implant-torso-stolen-intel-enhanced": {
+   "status": "none"
+  },
+  "implant-torso-sympathetic-reflex-enhanced": {
+   "status": "none"
+  },
+  "implant-torso-back-in-action-standard": {
+   "status": "none"
+  },
+  "implant-torso-haptic-feedback-standard": {
+   "status": "none"
+  },
+  "implant-torso-herd-immunity-standard": {
+   "status": "none"
+  },
+  "implant-torso-petty-theft-standard": {
+   "status": "none"
+  },
+  "implant-torso-savior-complex-standard": {
+   "status": "none"
+  },
+  "implant-torso-sleight-of-hand-standard": {
+   "status": "none"
+  },
+  "implant-torso-splash-guard-standard": {
+   "status": "none"
+  },
+  "implant-torso-stolen-intel-standard": {
+   "status": "none"
+  },
+  "implant-leg-adrenal-converter-prestige": {
+   "status": "schema",
+   "schema": "E91BBBAD",
+   "how": "hash",
+   "targetId": "CADB1217"
+  },
+  "implant-leg-balancing-act-prestige": {
+   "status": "schema",
+   "schema": "6BE89EE7",
+   "how": "hash",
+   "targetId": "9B9D06AE"
+  },
+  "implant-leg-bionic-legs-prestige": {
+   "status": "none"
+  },
+  "implant-leg-carnage-cartridge-prestige": {
+   "status": "none"
+  },
+  "implant-leg-crouching-tiger-prestige": {
+   "status": "none"
+  },
+  "implant-leg-distance-runner-prestige": {
+   "status": "none"
+  },
+  "implant-leg-divebomb-prestige": {
+   "status": "schema",
+   "schema": "C164D89E",
+   "how": "hash",
+   "targetId": "1D98366D"
+  },
+  "implant-leg-duck-and-cover-prestige": {
+   "status": "none"
+  },
+  "implant-leg-escape-vector-prestige": {
+   "status": "none"
+  },
+  "implant-leg-evasive-maneuvers-prestige": {
+   "status": "schema",
+   "schema": "37CBBFBC",
+   "how": "hash",
+   "targetId": "F935A625"
+  },
+  "implant-leg-explosive-and-melee-resistance-prestige": {
+   "status": "schema",
+   "schema": "F1AD84DF",
+   "how": "hash",
+   "targetId": "58EC49A2"
+  },
+  "implant-leg-fast-twitch-fiber-prestige": {
+   "status": "none"
+  },
+  "implant-leg-finish-the-job-prestige": {
+   "status": "none"
+  },
+  "implant-leg-frenzy-matrix-prestige": {
+   "status": "schema",
+   "schema": "D8F87CEF",
+   "how": "hash",
+   "targetId": "F5E9A528"
+  },
+  "implant-leg-graceful-landings-prestige": {
+   "status": "none"
+  },
+  "implant-leg-heat-siphon-prestige": {
+   "status": "none"
+  },
+  "implant-leg-lucky-looter-prestige": {
+   "status": "schema",
+   "schema": "B2522076",
+   "how": "hash",
+   "targetId": "E60EAD33"
+  },
+  "implant-leg-muscular-augments-prestige": {
+   "status": "none"
+  },
+  "implant-leg-overdrive-prestige": {
+   "status": "none"
+  },
+  "implant-leg-panic-response-prestige": {
+   "status": "none"
+  },
+  "implant-leg-parting-gift-prestige": {
+   "status": "schema",
+   "schema": "81230DA1",
+   "how": "hash",
+   "targetId": "E1D278CE"
+  },
+  "implant-leg-rat-pack-prestige": {
+   "status": "none"
+  },
+  "implant-leg-reactive-holster-prestige": {
+   "status": "none"
+  },
+  "implant-leg-recycler-prestige": {
+   "status": "none"
+  },
+  "implant-leg-risk-reward-prestige": {
+   "status": "none"
+  },
+  "implant-leg-second-wind-prestige": {
+   "status": "schema",
+   "schema": "0F7C0AFC",
+   "how": "hash",
+   "targetId": "B08C9A37"
+  },
+  "implant-leg-solid-stance-prestige": {
+   "status": "none"
+  },
+  "implant-leg-stealth-servos-prestige": {
+   "status": "none"
+  },
+  "implant-leg-strike-kit-prestige": {
+   "status": "none"
+  },
+  "implant-leg-the-first-law-prestige": {
+   "status": "schema",
+   "schema": "2FBF4AC0",
+   "how": "hash",
+   "targetId": "70392141"
+  },
+  "implant-leg-thermal-sinks-prestige": {
+   "status": "none"
+  },
+  "implant-leg-trailblazer-kit-prestige": {
+   "status": "none"
+  },
+  "implant-leg-adrenal-converter-superior": {
+   "status": "schema",
+   "schema": "E91BBBAA",
+   "how": "hash",
+   "targetId": "CADB1210"
+  },
+  "implant-leg-balancing-act-superior": {
+   "status": "schema",
+   "schema": "6BE89EE0",
+   "how": "hash",
+   "targetId": "9B9D06A9"
+  },
+  "implant-leg-bionic-legs-superior": {
+   "status": "none"
+  },
+  "implant-leg-carnage-cartridge-superior": {
+   "status": "none"
+  },
+  "implant-leg-crouching-tiger-superior": {
+   "status": "none"
+  },
+  "implant-leg-divebomb-superior": {
+   "status": "schema",
+   "schema": "C164D899",
+   "how": "hash",
+   "targetId": "1D98366A"
+  },
+  "implant-leg-duck-and-cover-superior": {
+   "status": "schema",
+   "schema": "04CE5E49",
+   "how": "hash",
+   "targetId": "72191097"
+  },
+  "implant-leg-escape-vector-superior": {
+   "status": "none"
+  },
+  "implant-leg-evasive-maneuvers-superior": {
+   "status": "schema",
+   "schema": "37CBBFBB",
+   "how": "hash",
+   "targetId": "F935A622"
+  },
+  "implant-leg-explosive-and-melee-resistance-superior": {
+   "status": "schema",
+   "schema": "F1AD84D8",
+   "how": "hash",
+   "targetId": "58EC49A5"
+  },
+  "implant-leg-fast-twitch-fiber-superior": {
+   "status": "none"
+  },
+  "implant-leg-finish-the-job-superior": {
+   "status": "none"
+  },
+  "implant-leg-frenzy-matrix-superior": {
+   "status": "schema",
+   "schema": "D8F87CE8",
+   "how": "hash",
+   "targetId": "F5E9A52F"
+  },
+  "implant-leg-heat-siphon-superior": {
+   "status": "none"
+  },
+  "implant-leg-lucky-looter-superior": {
+   "status": "schema",
+   "schema": "B2522071",
+   "how": "hash",
+   "targetId": "E60EAD34"
+  },
+  "implant-leg-muscular-augments-superior": {
+   "status": "none"
+  },
+  "implant-leg-overdrive-superior": {
+   "status": "schema",
+   "schema": "45DEF18E",
+   "how": "hash",
+   "targetId": "AB027784"
+  },
+  "implant-leg-panic-response-superior": {
+   "status": "none"
+  },
+  "implant-leg-parting-gift-superior": {
+   "status": "schema",
+   "schema": "81230DA6",
+   "how": "hash",
+   "targetId": "E1D278C9"
+  },
+  "implant-leg-rat-pack-superior": {
+   "status": "none"
+  },
+  "implant-leg-reactive-holster-superior": {
+   "status": "none"
+  },
+  "implant-leg-recycler-superior": {
+   "status": "none"
+  },
+  "implant-leg-risk-reward-superior": {
+   "status": "none"
+  },
+  "implant-leg-second-wind-superior": {
+   "status": "schema",
+   "schema": "0F7C0AFB",
+   "how": "hash",
+   "targetId": "B08C9A30"
+  },
+  "implant-leg-solid-stance-superior": {
+   "status": "none"
+  },
+  "implant-leg-stealth-servos-superior": {
+   "status": "none"
+  },
+  "implant-leg-the-first-law-superior": {
+   "status": "schema",
+   "schema": "2FBF4AC7",
+   "how": "hash",
+   "targetId": "70392146"
+  },
+  "implant-leg-thermal-sinks-superior": {
+   "status": "schema",
+   "schema": "5DE11C34",
+   "how": "hash",
+   "targetId": "94817A0A"
+  },
+  "implant-leg-trailblazer-kit-superior": {
+   "status": "none"
+  },
+  "implant-leg-adrenal-converter-deluxe": {
+   "status": "schema",
+   "schema": "E91BBBAB",
+   "how": "hash",
+   "targetId": "CADB1211"
+  },
+  "implant-leg-balancing-act-deluxe": {
+   "status": "schema",
+   "schema": "6BE89EE1",
+   "how": "hash",
+   "targetId": "9B9D06A8"
+  },
+  "implant-leg-crouching-tiger-deluxe": {
+   "status": "none"
+  },
+  "implant-leg-divebomb-deluxe": {
+   "status": "schema",
+   "schema": "C164D898",
+   "how": "hash",
+   "targetId": "1D98366B"
+  },
+  "implant-leg-duck-and-cover-deluxe": {
+   "status": "schema",
+   "schema": "04CE5E48",
+   "how": "hash",
+   "targetId": "72191096"
+  },
+  "implant-leg-escape-vector-deluxe": {
+   "status": "none"
+  },
+  "implant-leg-evasive-maneuvers-deluxe": {
+   "status": "schema",
+   "schema": "37CBBFBA",
+   "how": "hash",
+   "targetId": "F935A623"
+  },
+  "implant-leg-explosive-and-melee-resistance-deluxe": {
+   "status": "schema",
+   "schema": "F1AD84D9",
+   "how": "hash",
+   "targetId": "58EC49A4"
+  },
+  "implant-leg-fast-twitch-fiber-deluxe": {
+   "status": "none"
+  },
+  "implant-leg-finish-the-job-deluxe": {
+   "status": "none"
+  },
+  "implant-leg-frenzy-matrix-deluxe": {
+   "status": "schema",
+   "schema": "D8F87CE9",
+   "how": "hash",
+   "targetId": "F5E9A52E"
+  },
+  "implant-leg-heat-siphon-deluxe": {
+   "status": "none"
+  },
+  "implant-leg-lucky-looter-deluxe": {
+   "status": "schema",
+   "schema": "B2522070",
+   "how": "hash",
+   "targetId": "E60EAD35"
+  },
+  "implant-leg-muscular-augments-deluxe": {
+   "status": "none"
+  },
+  "implant-leg-overdrive-deluxe": {
+   "status": "schema",
+   "schema": "45DEF18F",
+   "how": "hash",
+   "targetId": "AB027785"
+  },
+  "implant-leg-panic-response-deluxe": {
+   "status": "none"
+  },
+  "implant-leg-parting-gift-deluxe": {
+   "status": "schema",
+   "schema": "81230DA7",
+   "how": "hash",
+   "targetId": "E1D278C8"
+  },
+  "implant-leg-rat-pack-deluxe": {
+   "status": "none"
+  },
+  "implant-leg-recycler-deluxe": {
+   "status": "none"
+  },
+  "implant-leg-risk-reward-deluxe": {
+   "status": "none"
+  },
+  "implant-leg-second-wind-deluxe": {
+   "status": "schema",
+   "schema": "0F7C0AFA",
+   "how": "hash",
+   "targetId": "B08C9A31"
+  },
+  "implant-leg-stealth-servos-deluxe": {
+   "status": "none"
+  },
+  "implant-leg-the-first-law-deluxe": {
+   "status": "schema",
+   "schema": "2FBF4AC6",
+   "how": "hash",
+   "targetId": "70392147"
+  },
+  "implant-leg-thermal-sinks-deluxe": {
+   "status": "schema",
+   "schema": "5DE11C35",
+   "how": "hash",
+   "targetId": "94817A0B"
+  },
+  "implant-leg-adrenal-converter-enhanced": {
+   "status": "schema",
+   "schema": "E91BBBA8",
+   "how": "hash",
+   "targetId": "CADB1212"
+  },
+  "implant-leg-balancing-act-enhanced": {
+   "status": "schema",
+   "schema": "6BE89EE2",
+   "how": "hash",
+   "targetId": "9B9D06AB"
+  },
+  "implant-leg-crouching-tiger-enhanced": {
+   "status": "none"
+  },
+  "implant-leg-divebomb-enhanced": {
+   "status": "schema",
+   "schema": "C164D89B",
+   "how": "hash",
+   "targetId": "1D983668"
+  },
+  "implant-leg-duck-and-cover-enhanced": {
+   "status": "schema",
+   "schema": "04CE5E4B",
+   "how": "hash",
+   "targetId": "72191095"
+  },
+  "implant-leg-escape-vector-enhanced": {
+   "status": "none"
+  },
+  "implant-leg-evasive-maneuvers-enhanced": {
+   "status": "schema",
+   "schema": "37CBBFB9",
+   "how": "hash",
+   "targetId": "F935A620"
+  },
+  "implant-leg-explosive-and-melee-resistance-enhanced": {
+   "status": "schema",
+   "schema": "F1AD84DA",
+   "how": "hash",
+   "targetId": "58EC49A7"
+  },
+  "implant-leg-fast-twitch-fiber-enhanced": {
+   "status": "none"
+  },
+  "implant-leg-finish-the-job-enhanced": {
+   "status": "none"
+  },
+  "implant-leg-muscular-augments-enhanced": {
+   "status": "none"
+  },
+  "implant-leg-panic-response-enhanced": {
+   "status": "none"
+  },
+  "implant-leg-parting-gift-enhanced": {
+   "status": "schema",
+   "schema": "81230DA4",
+   "how": "hash",
+   "targetId": "E1D278CB"
+  },
+  "implant-leg-rat-pack-enhanced": {
+   "status": "none"
+  },
+  "implant-leg-recycler-enhanced": {
+   "status": "none"
+  },
+  "implant-leg-risk-reward-enhanced": {
+   "status": "none"
+  },
+  "implant-leg-second-wind-enhanced": {
+   "status": "schema",
+   "schema": "0F7C0AF9",
+   "how": "hash",
+   "targetId": "B08C9A32"
+  },
+  "implant-leg-adrenal-converter-standard": {
+   "status": "none"
+  },
+  "implant-leg-balancing-act-standard": {
+   "status": "none"
+  },
+  "implant-leg-crouching-tiger-standard": {
+   "status": "none"
+  },
+  "implant-leg-escape-vector-standard": {
+   "status": "none"
+  },
+  "implant-leg-explosive-and-melee-resistance-standard": {
+   "status": "none"
+  },
+  "implant-leg-fast-twitch-fiber-standard": {
+   "status": "none"
+  },
+  "implant-leg-muscular-augments-standard": {
+   "status": "none"
+  },
+  "implant-leg-panic-response-standard": {
+   "status": "none"
+  },
+  "implant-leg-rat-pack-standard": {
+   "status": "none"
+  },
+  "implant-leg-recycler-standard": {
+   "status": "none"
+  },
+  "key-hauler-observation-key-prestige": {
+   "status": "schema",
+   "schema": "C15DC7D9",
+   "how": "en+rarity",
+   "targetId": "D1E7D101"
+  },
+  "key-south-relay-observatory-key-prestige": {
+   "status": "schema",
+   "schema": "F01250C9",
+   "how": "en+rarity",
+   "targetId": "31882351"
+  },
+  "key-data-wall-upper-level-key-superior": {
+   "status": "schema",
+   "schema": "01D98079",
+   "how": "en+rarity",
+   "targetId": "C389F7E1"
+  },
+  "key-overflow-laboratory-key-superior": {
+   "status": "schema",
+   "schema": "28620531",
+   "how": "en+rarity",
+   "targetId": "6ED72929"
+  },
+  "key-reservoir-storage-key-superior": {
+   "status": "schema",
+   "schema": "7CB717F5",
+   "how": "en+rarity",
+   "targetId": "C52B07CF"
+  },
+  "key-north-relay-storage-key-deluxe": {
+   "status": "schema",
+   "schema": "B525CAE9",
+   "how": "en+rarity",
+   "targetId": "755BB251"
+  },
+  "key-station-security-key-deluxe": {
+   "status": "schema",
+   "schema": "EEF8A7A1",
+   "how": "en+rarity",
+   "targetId": "2CBC01A9"
+  },
+  "key-terrace-key-deluxe": {
+   "status": "schema",
+   "schema": "92FDEFDE",
+   "how": "en+rarity",
+   "targetId": "AE630666"
+  },
+  "key-tunnel-office-key-deluxe": {
+   "status": "schema",
+   "schema": "D8CE00BD",
+   "how": "en+rarity",
+   "targetId": "E5CB1C45"
+  },
+  "key-ai-uplink-servers-key-prestige": {
+   "status": "schema",
+   "schema": "711C255B",
+   "how": "en+rarity",
+   "targetId": "198F391F"
+  },
+  "key-greenhouse-operations-key-prestige": {
+   "status": "schema",
+   "schema": "440CE1DF",
+   "how": "en+rarity",
+   "targetId": "30D3BED3"
+  },
+  "key-bio-research-tank-key-superior": {
+   "status": "schema",
+   "schema": "F1B5DA6C",
+   "how": "en+rarity",
+   "targetId": "B0EF2580"
+  },
+  "key-maintenance-canal-key-superior": {
+   "status": "schema",
+   "schema": "9B6FC6B2",
+   "how": "en+rarity",
+   "targetId": "C2C1D6CE"
+  },
+  "key-quarantine-morgue-key-superior": {
+   "status": "schema",
+   "schema": "2E9A9182",
+   "how": "en+rarity",
+   "targetId": "D965260E"
+  },
+  "key-algae-ponds-office-key-deluxe": {
+   "status": "schema",
+   "schema": "00B50A58",
+   "how": "en+rarity",
+   "targetId": "BCDB4E2C"
+  },
+  "key-complex-shed-key-deluxe": {
+   "status": "schema",
+   "schema": "58BFE7E5",
+   "how": "en+rarity",
+   "targetId": "5B7C4AF1"
+  },
+  "key-greenhouse-lab-key-deluxe": {
+   "status": "schema",
+   "schema": "1CD74291",
+   "how": "en+rarity",
+   "targetId": "58D62BDD"
+  },
+  "key-maintenance-key-deluxe": {
+   "status": "none"
+  },
+  "key-command-facility-key-prestige": {
+   "status": "schema",
+   "schema": "7684695F",
+   "how": "en+rarity",
+   "targetId": "D2D71FFE"
+  },
+  "key-destroyed-wing-key-prestige": {
+   "status": "schema",
+   "schema": "CABD3A91",
+   "how": "en+rarity",
+   "targetId": "7B69A1B0"
+  },
+  "key-flight-control-key-superior": {
+   "status": "schema",
+   "schema": "95569C9E",
+   "how": "en+rarity",
+   "targetId": "7B7D1767"
+  },
+  "key-processing-basement-key-superior": {
+   "status": "schema",
+   "schema": "8DCBCB79",
+   "how": "en+rarity",
+   "targetId": "ABC3F30E"
+  },
+  "key-drone-wing-key-superior": {
+   "status": "schema",
+   "schema": "0594C272",
+   "how": "en+rarity",
+   "targetId": "DB3E006F"
+  },
+  "key-airfield-building-key-deluxe": {
+   "status": "schema",
+   "schema": "0B2710D7",
+   "how": "en+rarity",
+   "targetId": "CD30F234"
+  },
+  "key-dormitories-key-deluxe": {
+   "status": "schema",
+   "schema": "6FDB7F21",
+   "how": "en+rarity",
+   "targetId": "7EF57DB0"
+  },
+  "key-welcome-center-key-deluxe": {
+   "status": "schema",
+   "schema": "FF5118D8",
+   "how": "en+rarity",
+   "targetId": "E51A6E2D"
+  },
+  "key-cryo-monitoring-cryo-archive-04-key-prestige": {
+   "status": "none"
+  },
+  "key-pump-station-cryo-archive-03-key-prestige": {
+   "status": "none"
+  },
+  "key-secret-cargo-cryo-archive-05-key-prestige": {
+   "status": "none"
+  },
+  "key-cryo-maintenance-cryo-archive-01-key-superior": {
+   "status": "none"
+  },
+  "key-dna-access-card-superior": {
+   "status": "none"
+  },
+  "key-generator-room-cryo-archive-02-key-superior": {
+   "status": "none"
+  },
+  "shield-reinforced-shields-v2-prestige": {
+   "status": "schema",
+   "schema": "E5310F9F",
+   "how": "hash",
+   "targetId": "399ACAFB"
+  },
+  "shield-spectre-armor-prestige": {
+   "status": "schema",
+   "schema": "89283829",
+   "how": "hash",
+   "targetId": "CDC8D025"
+  },
+  "shield-protector-v3-superior": {
+   "status": "schema",
+   "schema": "28E6D520",
+   "how": "hash",
+   "targetId": "A0F202E7"
+  },
+  "shield-protector-v2-deluxe": {
+   "status": "schema",
+   "schema": "28E6D521",
+   "how": "hash",
+   "targetId": "A0F202E6"
+  },
+  "shield-reinforced-shields-v1-enhanced": {
+   "status": "schema",
+   "schema": "5F8E3963",
+   "how": "hash",
+   "targetId": "399ACAF8"
+  },
+  "weapon_mod-flechette-split-action-prestige": {
+   "status": "schema",
+   "schema": "CDCBE01B",
+   "how": "hash",
+   "targetId": "48F8FD5A"
+  },
+  "weapon_mod-ghost-muzzle-prestige": {
+   "status": "schema",
+   "schema": "66A26867",
+   "how": "hash",
+   "targetId": "3631F754"
+  },
+  "weapon_mod-lockout-muzzle-brake-prestige": {
+   "status": "schema",
+   "schema": "9B1AD283",
+   "how": "hash",
+   "targetId": "66F57040"
+  },
+  "weapon_mod-mips-slug-converter-prestige": {
+   "status": "schema",
+   "schema": "4F96803B",
+   "how": "hash",
+   "targetId": "E2EEB2CC"
+  },
+  "weapon_mod-outland-suppressor-prestige": {
+   "status": "schema",
+   "schema": "29D5BBD1",
+   "how": "hash",
+   "targetId": "2D24F39E"
+  },
+  "weapon_mod-overcharge-lens-prestige": {
+   "status": "schema",
+   "schema": "5CC8C73D",
+   "how": "hash",
+   "targetId": "C261D422"
+  },
+  "weapon_mod-sonar-shot-prestige": {
+   "status": "schema",
+   "schema": "922365C6",
+   "how": "hash",
+   "targetId": "DBCAC3C9"
+  },
+  "weapon_mod-triple-barrel-prestige": {
+   "status": "schema",
+   "schema": "43794720",
+   "how": "hash",
+   "targetId": "DE2F65A5"
+  },
+  "weapon_mod-accu-point-barrel-superior": {
+   "status": "none"
+  },
+  "weapon_mod-accu-point-dampener-superior": {
+   "status": "none"
+  },
+  "weapon_mod-farshot-barrel-superior": {
+   "status": "schema",
+   "schema": "AC9E70AA",
+   "how": "hash",
+   "targetId": "B70791D7"
+  },
+  "weapon_mod-hi-focus-dampener-superior": {
+   "status": "none"
+  },
+  "weapon_mod-hipshot-dampener-superior": {
+   "status": "schema",
+   "schema": "BC1D8DA8",
+   "how": "hash",
+   "targetId": "4118BE61"
+  },
+  "weapon_mod-impulse-break-superior": {
+   "status": "none"
+  },
+  "weapon_mod-ironhold-barrel-superior": {
+   "status": "schema",
+   "schema": "FE036E41",
+   "how": "hash",
+   "targetId": "3FB3B34E"
+  },
+  "weapon_mod-ironhold-choke-superior": {
+   "status": "none"
+  },
+  "weapon_mod-long-range-barrel-superior": {
+   "status": "none"
+  },
+  "weapon_mod-nano-suppressor-superior": {
+   "status": "none"
+  },
+  "weapon_mod-pinpoint-barrel-superior": {
+   "status": "schema",
+   "schema": "339706DC",
+   "how": "hash",
+   "targetId": "4CA4B16B"
+  },
+  "weapon_mod-precision-barrel-superior": {
+   "status": "none"
+  },
+  "weapon_mod-precision-choke-superior": {
+   "status": "schema",
+   "schema": "7E926827",
+   "how": "hash",
+   "targetId": "9F97238E"
+  },
+  "weapon_mod-quickfire-barrel-superior": {
+   "status": "schema",
+   "schema": "109263D4",
+   "how": "hash",
+   "targetId": "1043B499"
+  },
+  "weapon_mod-rocksteady-barrel-superior": {
+   "status": "schema",
+   "schema": "15DB99F4",
+   "how": "hash",
+   "targetId": "0D95003B"
+  },
+  "weapon_mod-stabilizing-barrel-superior": {
+   "status": "none"
+  },
+  "weapon_mod-steady-barrel-superior": {
+   "status": "none"
+  },
+  "weapon_mod-suppression-dampener-superior": {
+   "status": "schema",
+   "schema": "7B7F2805",
+   "how": "hash",
+   "targetId": "2ADCF4F6"
+  },
+  "weapon_mod-tru-shot-barrel-superior": {
+   "status": "none"
+  },
+  "weapon_mod-weighted-barrel-superior": {
+   "status": "schema",
+   "schema": "4E271745",
+   "how": "hash",
+   "targetId": "2A520F42"
+  },
+  "weapon_mod-accu-point-barrel-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-accu-point-dampener-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-farshot-barrel-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-hi-focus-dampener-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-hipshot-dampener-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-impulse-break-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-ironhold-barrel-deluxe": {
+   "status": "schema",
+   "schema": "FE036E42",
+   "how": "hash",
+   "targetId": "3FB3B34D"
+  },
+  "weapon_mod-ironhold-choke-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-long-range-barrel-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-nano-suppressor-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-pinpoint-barrel-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-precision-barrel-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-precision-choke-deluxe": {
+   "status": "schema",
+   "schema": "7E926824",
+   "how": "hash",
+   "targetId": "9F97238D"
+  },
+  "weapon_mod-quickfire-barrel-deluxe": {
+   "status": "schema",
+   "schema": "109263D7",
+   "how": "hash",
+   "targetId": "1043B49A"
+  },
+  "weapon_mod-rocksteady-barrel-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-stabilizing-barrel-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-steady-barrel-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-suppression-dampener-deluxe": {
+   "status": "schema",
+   "schema": "7B7F2806",
+   "how": "hash",
+   "targetId": "2ADCF4F5"
+  },
+  "weapon_mod-tru-shot-barrel-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-weighted-barrel-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-accu-point-barrel-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-accu-point-dampener-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-farshot-barrel-enhanced": {
+   "status": "schema",
+   "schema": "AC9E70A8",
+   "how": "hash",
+   "targetId": "B70791D5"
+  },
+  "weapon_mod-hi-focus-dampener-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-hipshot-dampener-enhanced": {
+   "status": "schema",
+   "schema": "BC1D8DAA",
+   "how": "hash",
+   "targetId": "4118BE63"
+  },
+  "weapon_mod-impulse-break-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-ironhold-barrel-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-ironhold-choke-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-long-range-barrel-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-nano-suppressor-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-pinpoint-barrel-enhanced": {
+   "status": "schema",
+   "schema": "339706DE",
+   "how": "hash",
+   "targetId": "4CA4B169"
+  },
+  "weapon_mod-precision-barrel-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-precision-choke-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-quickfire-barrel-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-rocksteady-barrel-enhanced": {
+   "status": "schema",
+   "schema": "15DB99F6",
+   "how": "hash",
+   "targetId": "0D950039"
+  },
+  "weapon_mod-stabilizing-barrel-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-steady-barrel-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-suppression-dampener-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-tru-shot-barrel-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-weighted-barrel-enhanced": {
+   "status": "schema",
+   "schema": "4E271747",
+   "how": "hash",
+   "targetId": "2A520F40"
+  },
+  "weapon_mod-alternating-current-superior": {
+   "status": "none"
+  },
+  "weapon_mod-blue-blood-superior": {
+   "status": "none"
+  },
+  "weapon_mod-brain-freeze-superior": {
+   "status": "none"
+  },
+  "weapon_mod-circuit-tracers-superior": {
+   "status": "none"
+  },
+  "weapon_mod-ego-challenge-superior": {
+   "status": "none"
+  },
+  "weapon_mod-hurricane-superior": {
+   "status": "none"
+  },
+  "weapon_mod-mini-jammer-superior": {
+   "status": "schema",
+   "schema": "2CDDCA8B",
+   "how": "hash",
+   "targetId": "B2B3C2FC"
+  },
+  "weapon_mod-nervous-energy-superior": {
+   "status": "none"
+  },
+  "weapon_mod-pocket-change-superior": {
+   "status": "none"
+  },
+  "weapon_mod-punishment-superior": {
+   "status": "none"
+  },
+  "weapon_mod-reckless-behavior-superior": {
+   "status": "none"
+  },
+  "weapon_mod-reverse-card-superior": {
+   "status": "schema",
+   "schema": "1EE83F20",
+   "how": "hash",
+   "targetId": "B6CB9D11"
+  },
+  "weapon_mod-see-ya-superior": {
+   "status": "none"
+  },
+  "weapon_mod-stack-overflow-superior": {
+   "status": "none"
+  },
+  "weapon_mod-tactical-scrape-superior": {
+   "status": "schema",
+   "schema": "DCE01911",
+   "how": "hash",
+   "targetId": "940D5DE2"
+  },
+  "weapon_mod-testament-superior": {
+   "status": "unobtainable",
+   "reason": "early"
+  },
+  "weapon_mod-the-hourglass-superior": {
+   "status": "none"
+  },
+  "weapon_mod-toxic-replicator-superior": {
+   "status": "none"
+  },
+  "weapon_mod-afterburner-deluxe": {
+   "status": "schema",
+   "schema": "792E6360",
+   "how": "hash",
+   "targetId": "536EA8CD"
+  },
+  "weapon_mod-bits-per-second-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-bushwhack-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-clarity-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-common-enemy-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-exit-buddy-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-hacker-surge-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-last-resort-deluxe": {
+   "status": "schema",
+   "schema": "AC72E060",
+   "how": "hash",
+   "targetId": "E9EC6B69"
+  },
+  "weapon_mod-opportunist-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-refocuser-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-rocket-start-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-scrapyard-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-self-sharpening-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-slip-protocol-deluxe": {
+   "status": "schema",
+   "schema": "91A4EF7F",
+   "how": "hash",
+   "targetId": "B75522F4"
+  },
+  "weapon_mod-sucker-punch-deluxe": {
+   "status": "schema",
+   "schema": "75219789",
+   "how": "hash",
+   "targetId": "B24F6BCE"
+  },
+  "weapon_mod-torch-bug-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-trigger-discipline-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-alarmist-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-battle-runner-enhanced": {
+   "status": "schema",
+   "schema": "4B76EC12",
+   "how": "hash",
+   "targetId": "88223913"
+  },
+  "weapon_mod-buffer-overflow-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-chaos-theory-enhanced": {
+   "status": "schema",
+   "schema": "59BCD0FA",
+   "how": "hash",
+   "targetId": "C0F4D5E9"
+  },
+  "weapon_mod-cloudborn-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-cycling-strike-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-entomologist-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-exterminator-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-eyes-on-fire-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-ghillie-suit-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-insurrection-enhanced": {
+   "status": "schema",
+   "schema": "7412BDF7",
+   "how": "hash",
+   "targetId": "7B4A0876"
+  },
+  "weapon_mod-keyboard-warrior-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-ornithologist-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-secret-compartment-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-swarm-directive-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-trick-reload-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-urgent-care-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-background-process-standard": {
+   "status": "none"
+  },
+  "weapon_mod-endless-runner-standard": {
+   "status": "none"
+  },
+  "weapon_mod-five-finger-discount-standard": {
+   "status": "none"
+  },
+  "weapon_mod-heat-sink-standard": {
+   "status": "none"
+  },
+  "weapon_mod-insurance-plan-standard": {
+   "status": "none"
+  },
+  "weapon_mod-optimal-prime-standard": {
+   "status": "none"
+  },
+  "weapon_mod-overclocked-generator-prestige": {
+   "status": "schema",
+   "schema": "A8201CD3",
+   "how": "hash",
+   "targetId": "88164135"
+  },
+  "weapon_mod-null-grav-generator-superior": {
+   "status": "none"
+  },
+  "weapon_mod-stabilizing-generator-superior": {
+   "status": "schema",
+   "schema": "4A7B00BA",
+   "how": "hash",
+   "targetId": "FED06087"
+  },
+  "weapon_mod-tuned-generator-superior": {
+   "status": "schema",
+   "schema": "83F57813",
+   "how": "hash",
+   "targetId": "F2644A38"
+  },
+  "weapon_mod-turbo-generator-superior": {
+   "status": "schema",
+   "schema": "F78341C1",
+   "how": "hash",
+   "targetId": "F98E4C73"
+  },
+  "weapon_mod-null-grav-generator-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-stabilizing-generator-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-tuned-generator-deluxe": {
+   "status": "schema",
+   "schema": "83F57810",
+   "how": "hash",
+   "targetId": "F2644A3B"
+  },
+  "weapon_mod-turbo-generator-deluxe": {
+   "status": "schema",
+   "schema": "F78341C2",
+   "how": "hash",
+   "targetId": "F98E4C70"
+  },
+  "weapon_mod-null-grav-generator-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-stabilizing-generator-enhanced": {
+   "status": "schema",
+   "schema": "4A7B00B8",
+   "how": "hash",
+   "targetId": "FED06085"
+  },
+  "weapon_mod-tuned-generator-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-turbo-generator-enhanced": {
+   "status": "schema",
+   "schema": "F78341C3",
+   "how": "hash",
+   "targetId": "F98E4C71"
+  },
+  "weapon_mod-full-auto-selector-prestige": {
+   "status": "schema",
+   "schema": "C14F5592",
+   "how": "hash",
+   "targetId": "774DA5D3"
+  },
+  "weapon_mod-combat-grip-superior": {
+   "status": "none"
+  },
+  "weapon_mod-guarded-grip-superior": {
+   "status": "schema",
+   "schema": "38DAA298",
+   "how": "hash",
+   "targetId": "6F741701"
+  },
+  "weapon_mod-hipshot-grip-superior": {
+   "status": "none"
+  },
+  "weapon_mod-quickdraw-grip-superior": {
+   "status": "schema",
+   "schema": "6EB1767F",
+   "how": "hash",
+   "targetId": "64EF1C02"
+  },
+  "weapon_mod-snapshot-grip-superior": {
+   "status": "none"
+  },
+  "weapon_mod-speed-scout-grip-superior": {
+   "status": "schema",
+   "schema": "1842F62A",
+   "how": "hash",
+   "targetId": "AA610FCB"
+  },
+  "weapon_mod-sturdy-brace-grip-superior": {
+   "status": "none"
+  },
+  "weapon_mod-vigilant-grip-superior": {
+   "status": "schema",
+   "schema": "F041E5C3",
+   "how": "hash",
+   "targetId": "02C8A91C"
+  },
+  "weapon_mod-combat-grip-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-guarded-grip-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-hipshot-grip-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-quickdraw-grip-deluxe": {
+   "status": "schema",
+   "schema": "6EB1767C",
+   "how": "hash",
+   "targetId": "64EF1C01"
+  },
+  "weapon_mod-snapshot-grip-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-speed-scout-grip-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-sturdy-brace-grip-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-vigilant-grip-deluxe": {
+   "status": "schema",
+   "schema": "F041E5C0",
+   "how": "hash",
+   "targetId": "02C8A91F"
+  },
+  "weapon_mod-combat-grip-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-guarded-grip-enhanced": {
+   "status": "schema",
+   "schema": "38DAA29A",
+   "how": "hash",
+   "targetId": "6F741703"
+  },
+  "weapon_mod-hipshot-grip-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-quickdraw-grip-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-snapshot-grip-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-speed-scout-grip-enhanced": {
+   "status": "schema",
+   "schema": "1842F628",
+   "how": "hash",
+   "targetId": "AA610FC9"
+  },
+  "weapon_mod-sturdy-brace-grip-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-vigilant-grip-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-adaptive-mag-prestige": {
+   "status": "schema",
+   "schema": "DD61543A",
+   "how": "hash",
+   "targetId": "BB0EB687"
+  },
+  "weapon_mod-adrenal-feedback-rounds-prestige": {
+   "status": "schema",
+   "schema": "9DB03897",
+   "how": "hash",
+   "targetId": "5B1F71B2"
+  },
+  "weapon_mod-flechette-drum-prestige": {
+   "status": "schema",
+   "schema": "5601FE45",
+   "how": "hash",
+   "targetId": "F81E1C03"
+  },
+  "weapon_mod-impact-shockwave-prestige": {
+   "status": "schema",
+   "schema": "236BE84F",
+   "how": "hash",
+   "targetId": "6906E278"
+  },
+  "weapon_mod-infinity-belt-prestige": {
+   "status": "schema",
+   "schema": "0FF4163C",
+   "how": "hash",
+   "targetId": "4618B89F"
+  },
+  "weapon_mod-interval-mag-prestige": {
+   "status": "schema",
+   "schema": "3E6B6DBD",
+   "how": "hash",
+   "targetId": "8E4C08BC"
+  },
+  "weapon_mod-kingmaker-mag-prestige": {
+   "status": "schema",
+   "schema": "083BEFF6",
+   "how": "hash",
+   "targetId": "E975A689"
+  },
+  "weapon_mod-outlaw-legacy-prestige": {
+   "status": "schema",
+   "schema": "6522E492",
+   "how": "hash",
+   "targetId": "D39DA0A9"
+  },
+  "weapon_mod-overclocked-delimiter-prestige": {
+   "status": "schema",
+   "schema": "24B5BF14",
+   "how": "hash",
+   "targetId": "357BB34B"
+  },
+  "weapon_mod-ram-page-mag-prestige": {
+   "status": "schema",
+   "schema": "6ED46FC7",
+   "how": "hash",
+   "targetId": "DB8AE69A"
+  },
+  "weapon_mod-rodeo-mag-prestige": {
+   "status": "schema",
+   "schema": "E9AB3088",
+   "how": "hash",
+   "targetId": "7A3EDD87"
+  },
+  "weapon_mod-stopping-mag-prestige": {
+   "status": "schema",
+   "schema": "0B248CA7",
+   "how": "hash",
+   "targetId": "00951DAE"
+  },
+  "weapon_mod-thermal-surge-battery-prestige": {
+   "status": "schema",
+   "schema": "CF5EA749",
+   "how": "hash",
+   "targetId": "2E1FFFB8"
+  },
+  "weapon_mod-air-cooled-chamber-superior": {
+   "status": "none"
+  },
+  "weapon_mod-balanced-belt-superior": {
+   "status": "none"
+  },
+  "weapon_mod-balanced-mag-superior": {
+   "status": "none"
+  },
+  "weapon_mod-balanced-payload-superior": {
+   "status": "none"
+  },
+  "weapon_mod-bfm-superior": {
+   "status": "schema",
+   "schema": "D974E8F7",
+   "how": "hash",
+   "targetId": "D9A00AA1"
+  },
+  "weapon_mod-cloudfeather-belt-superior": {
+   "status": "schema",
+   "schema": "FA8BB9E5",
+   "how": "hash",
+   "targetId": "24DCB516"
+  },
+  "weapon_mod-cloudfeather-chamber-superior": {
+   "status": "schema",
+   "schema": "580BBCB9",
+   "how": "hash",
+   "targetId": "0C1A3B46"
+  },
+  "weapon_mod-combat-mag-superior": {
+   "status": "schema",
+   "schema": "76B44F93",
+   "how": "hash",
+   "targetId": "DA90E6C6"
+  },
+  "weapon_mod-compartmental-mag-iii-superior": {
+   "status": "none"
+  },
+  "weapon_mod-compression-chamber-superior": {
+   "status": "none"
+  },
+  "weapon_mod-drum-mag-superior": {
+   "status": "schema",
+   "schema": "034CAC82",
+   "how": "hash",
+   "targetId": "4FF2D095"
+  },
+  "weapon_mod-extra-mag-iii-superior": {
+   "status": "none"
+  },
+  "weapon_mod-fastload-mag-iii-superior": {
+   "status": "none"
+  },
+  "weapon_mod-feather-mag-superior": {
+   "status": "schema",
+   "schema": "9F8CCA1A",
+   "how": "hash",
+   "targetId": "66C94B55"
+  },
+  "weapon_mod-hi-cap-chamber-superior": {
+   "status": "none"
+  },
+  "weapon_mod-hi-cap-cylinder-superior": {
+   "status": "schema",
+   "schema": "B48687C4",
+   "how": "hash",
+   "targetId": "4B46C225"
+  },
+  "weapon_mod-hi-cap-heatsink-superior": {
+   "status": "none"
+  },
+  "weapon_mod-hi-cap-mag-superior": {
+   "status": "none"
+  },
+  "weapon_mod-hi-speed-mag-superior": {
+   "status": "schema",
+   "schema": "27F0A63C",
+   "how": "hash",
+   "targetId": "CEA24CF3"
+  },
+  "weapon_mod-hi-velocity-payload-superior": {
+   "status": "none"
+  },
+  "weapon_mod-hollow-case-rounds-superior": {
+   "status": "none"
+  },
+  "weapon_mod-mega-belt-superior": {
+   "status": "schema",
+   "schema": "DBDC9E9F",
+   "how": "hash",
+   "targetId": "6AC27FE5"
+  },
+  "weapon_mod-mega-drive-superior": {
+   "status": "schema",
+   "schema": "1BE6546E",
+   "how": "hash",
+   "targetId": "02EBE031"
+  },
+  "weapon_mod-null-grav-chamber-superior": {
+   "status": "none"
+  },
+  "weapon_mod-range-cylinder-superior": {
+   "status": "schema",
+   "schema": "05751695",
+   "how": "hash",
+   "targetId": "0DED692A"
+  },
+  "weapon_mod-reloader-mag-superior": {
+   "status": "schema",
+   "schema": "A2054043",
+   "how": "hash",
+   "targetId": "79A4D3F8"
+  },
+  "weapon_mod-slick-mag-iii-superior": {
+   "status": "none"
+  },
+  "weapon_mod-speed-cylinder-superior": {
+   "status": "none"
+  },
+  "weapon_mod-stability-cylinder-superior": {
+   "status": "none"
+  },
+  "weapon_mod-stabilizing-mag-superior": {
+   "status": "none"
+  },
+  "weapon_mod-steady-mag-superior": {
+   "status": "schema",
+   "schema": "CD2CD4E0",
+   "how": "hash",
+   "targetId": "6E77F887"
+  },
+  "weapon_mod-steady-rounds-superior": {
+   "status": "none"
+  },
+  "weapon_mod-tapered-heat-sink-superior": {
+   "status": "none"
+  },
+  "weapon_mod-turbo-belt-superior": {
+   "status": "schema",
+   "schema": "05EF8058",
+   "how": "hash",
+   "targetId": "4C8DACD3"
+  },
+  "weapon_mod-turbo-chamber-superior": {
+   "status": "schema",
+   "schema": "C3457FDB",
+   "how": "hash",
+   "targetId": "88414BC8"
+  },
+  "weapon_mod-turbo-drive-superior": {
+   "status": "schema",
+   "schema": "F83D1D3E",
+   "how": "hash",
+   "targetId": "F2C75F43"
+  },
+  "weapon_mod-air-cooled-chamber-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-balanced-belt-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-balanced-mag-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-balanced-payload-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-bfm-deluxe": {
+   "status": "schema",
+   "schema": "D974E8F4",
+   "how": "hash",
+   "targetId": "D9A00AA2"
+  },
+  "weapon_mod-cloudfeather-belt-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-cloudfeather-chamber-deluxe": {
+   "status": "schema",
+   "schema": "580BBCBA",
+   "how": "hash",
+   "targetId": "0C1A3B45"
+  },
+  "weapon_mod-combat-mag-deluxe": {
+   "status": "schema",
+   "schema": "76B44F90",
+   "how": "hash",
+   "targetId": "DA90E6C5"
+  },
+  "weapon_mod-compartmental-mag-ii-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-compression-chamber-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-drum-mag-deluxe": {
+   "status": "schema",
+   "schema": "034CAC81",
+   "how": "hash",
+   "targetId": "4FF2D096"
+  },
+  "weapon_mod-extra-mag-ii-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-fastload-mag-ii-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-feather-mag-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-hi-cap-chamber-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-hi-cap-cylinder-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-hi-cap-heatsink-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-hi-cap-mag-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-hi-speed-mag-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-hi-velocity-payload-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-hollow-case-rounds-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-mega-belt-deluxe": {
+   "status": "schema",
+   "schema": "DBDC9E9C",
+   "how": "hash",
+   "targetId": "6AC27FE6"
+  },
+  "weapon_mod-mega-drive-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-null-grav-chamber-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-range-cylinder-deluxe": {
+   "status": "schema",
+   "schema": "05751696",
+   "how": "hash",
+   "targetId": "0DED6929"
+  },
+  "weapon_mod-reloader-mag-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-slick-mag-ii-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-speed-cylinder-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-stability-cylinder-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-stabilizing-mag-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-steady-mag-deluxe": {
+   "status": "schema",
+   "schema": "CD2CD4E3",
+   "how": "hash",
+   "targetId": "6E77F884"
+  },
+  "weapon_mod-steady-rounds-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-tapered-heat-sink-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-turbo-belt-deluxe": {
+   "status": "schema",
+   "schema": "05EF805B",
+   "how": "hash",
+   "targetId": "4C8DACD0"
+  },
+  "weapon_mod-turbo-chamber-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-turbo-drive-deluxe": {
+   "status": "schema",
+   "schema": "F83D1D3D",
+   "how": "hash",
+   "targetId": "F2C75F40"
+  },
+  "weapon_mod-air-cooled-chamber-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-balanced-belt-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-balanced-mag-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-balanced-payload-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-bfm-enhanced": {
+   "status": "schema",
+   "schema": "D974E8F5",
+   "how": "hash",
+   "targetId": "D9A00AA3"
+  },
+  "weapon_mod-cloudfeather-belt-enhanced": {
+   "status": "schema",
+   "schema": "FA8BB9E7",
+   "how": "hash",
+   "targetId": "24DCB514"
+  },
+  "weapon_mod-cloudfeather-chamber-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-combat-mag-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-compartmental-mag-i-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-compression-chamber-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-drum-mag-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-extra-mag-i-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-fastload-mag-i-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-feather-mag-enhanced": {
+   "status": "schema",
+   "schema": "9F8CCA18",
+   "how": "hash",
+   "targetId": "66C94B57"
+  },
+  "weapon_mod-hi-cap-chamber-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-hi-cap-cylinder-enhanced": {
+   "status": "schema",
+   "schema": "B48687C6",
+   "how": "hash",
+   "targetId": "4B46C227"
+  },
+  "weapon_mod-hi-cap-heatsink-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-hi-cap-mag-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-hi-speed-mag-enhanced": {
+   "status": "schema",
+   "schema": "27F0A63E",
+   "how": "hash",
+   "targetId": "CEA24CF1"
+  },
+  "weapon_mod-hi-velocity-payload-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-hollow-case-rounds-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-mega-belt-enhanced": {
+   "status": "schema",
+   "schema": "DBDC9E9D",
+   "how": "hash",
+   "targetId": "6AC27FE7"
+  },
+  "weapon_mod-mega-drive-enhanced": {
+   "status": "schema",
+   "schema": "1BE6546C",
+   "how": "hash",
+   "targetId": "02EBE033"
+  },
+  "weapon_mod-null-grav-chamber-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-range-cylinder-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-reloader-mag-enhanced": {
+   "status": "schema",
+   "schema": "A2054041",
+   "how": "hash",
+   "targetId": "79A4D3FA"
+  },
+  "weapon_mod-slick-mag-i-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-speed-cylinder-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-stability-cylinder-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-stabilizing-mag-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-steady-mag-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-steady-rounds-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-tapered-heat-sink-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-turbo-belt-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-turbo-chamber-enhanced": {
+   "status": "schema",
+   "schema": "C3457FD9",
+   "how": "hash",
+   "targetId": "88414BCA"
+  },
+  "weapon_mod-turbo-drive-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-charge-coupled-optic-prestige": {
+   "status": "schema",
+   "schema": "748DA45A",
+   "how": "hash",
+   "targetId": "4AAEB87B"
+  },
+  "weapon_mod-lever-overhaul-interface-prestige": {
+   "status": "schema",
+   "schema": "EAE9FBB7",
+   "how": "hash",
+   "targetId": "A596A3BE"
+  },
+  "weapon_mod-pistol-scope-prestige": {
+   "status": "schema",
+   "schema": "E87D6B9E",
+   "how": "hash",
+   "targetId": "1E485ADF"
+  },
+  "weapon_mod-q-tap-regen-optic-prestige": {
+   "status": "schema",
+   "schema": "16EF0847",
+   "how": "hash",
+   "targetId": "C6D2433A"
+  },
+  "weapon_mod-vital-intel-prestige": {
+   "status": "schema",
+   "schema": "7B1C80FB",
+   "how": "hash",
+   "targetId": "017C10B6"
+  },
+  "weapon_mod-accu-sight-lens-superior": {
+   "status": "none"
+  },
+  "weapon_mod-accu-sight-optic-superior": {
+   "status": "schema",
+   "schema": "059962BA",
+   "how": "hash",
+   "targetId": "74562C11"
+  },
+  "weapon_mod-clear-eyed-lens-superior": {
+   "status": "schema",
+   "schema": "B2C94083",
+   "how": "hash",
+   "targetId": "7E8E03C4"
+  },
+  "weapon_mod-cold-vigilance-scope-superior": {
+   "status": "schema",
+   "schema": "5CC9B1B4",
+   "how": "hash",
+   "targetId": "44309C23"
+  },
+  "weapon_mod-darksight-holo-superior": {
+   "status": "none"
+  },
+  "weapon_mod-darksight-lens-superior": {
+   "status": "schema",
+   "schema": "F88F9B26",
+   "how": "hash",
+   "targetId": "A61755F1"
+  },
+  "weapon_mod-darksight-optic-superior": {
+   "status": "none"
+  },
+  "weapon_mod-darksight-scope-superior": {
+   "status": "none"
+  },
+  "weapon_mod-darksight-surveyor-superior": {
+   "status": "none"
+  },
+  "weapon_mod-duelist-lens-superior": {
+   "status": "none"
+  },
+  "weapon_mod-far-reach-optic-superior": {
+   "status": "schema",
+   "schema": "4081EECD",
+   "how": "hash",
+   "targetId": "31313388"
+  },
+  "weapon_mod-hi-zoom-optic-superior": {
+   "status": "none"
+  },
+  "weapon_mod-long-scope-iii-superior": {
+   "status": "none"
+  },
+  "weapon_mod-mid-sight-optic-superior": {
+   "status": "schema",
+   "schema": "57AF82B8",
+   "how": "hash",
+   "targetId": "4902EA21"
+  },
+  "weapon_mod-neuro-optic-lens-superior": {
+   "status": "schema",
+   "schema": "F1ECF9B8",
+   "how": "hash",
+   "targetId": "8254A2BB"
+  },
+  "weapon_mod-optic-1-4x-iii-superior": {
+   "status": "schema",
+   "schema": "B36E9D2D",
+   "how": "hash",
+   "targetId": "3EAE2066"
+  },
+  "weapon_mod-oracle-lens-superior": {
+   "status": "none"
+  },
+  "weapon_mod-rangefinder-lens-superior": {
+   "status": "schema",
+   "schema": "386F4E4A",
+   "how": "hash",
+   "targetId": "4FBAED75"
+  },
+  "weapon_mod-rangefinder-optic-superior": {
+   "status": "schema",
+   "schema": "3D4B8278",
+   "how": "hash",
+   "targetId": "BE8BF2A1"
+  },
+  "weapon_mod-rangefinder-optic-1-3x-iii-superior": {
+   "status": "none"
+  },
+  "weapon_mod-shortwave-optic-lens-superior": {
+   "status": "none"
+  },
+  "weapon_mod-shortwave-scout-optic-superior": {
+   "status": "none"
+  },
+  "weapon_mod-sp-scope-iii-superior": {
+   "status": "none"
+  },
+  "weapon_mod-thermal-optic-superior": {
+   "status": "none"
+  },
+  "weapon_mod-twinscope-optic-superior": {
+   "status": "none"
+  },
+  "weapon_mod-vigilant-lens-superior": {
+   "status": "schema",
+   "schema": "5A1562B9",
+   "how": "hash",
+   "targetId": "845AED20"
+  },
+  "weapon_mod-accu-sight-optic-deluxe": {
+   "status": "schema",
+   "schema": "059962B9",
+   "how": "hash",
+   "targetId": "74562C12"
+  },
+  "weapon_mod-clear-eyed-lens-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-cold-vigilance-scope-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-darksight-holo-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-darksight-lens-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-darksight-optic-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-darksight-scope-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-darksight-surveyor-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-far-reach-optic-deluxe": {
+   "status": "schema",
+   "schema": "4081EECE",
+   "how": "hash",
+   "targetId": "3131338B"
+  },
+  "weapon_mod-hi-zoom-optic-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-long-scope-ii-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-mid-sight-optic-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-neuro-optic-lens-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-optic-1-4x-ii-deluxe": {
+   "status": "schema",
+   "schema": "B36E9D2E",
+   "how": "hash",
+   "targetId": "3EAE2065"
+  },
+  "weapon_mod-oracle-lens-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-rangefinder-lens-deluxe": {
+   "status": "schema",
+   "schema": "386F4E49",
+   "how": "hash",
+   "targetId": "4FBAED76"
+  },
+  "weapon_mod-rangefinder-optic-deluxe": {
+   "status": "schema",
+   "schema": "3D4B827B",
+   "how": "hash",
+   "targetId": "BE8BF2A2"
+  },
+  "weapon_mod-rangefinder-optic-1-3x-ii-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-twinscope-optic-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-vigilant-lens-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-accu-sight-optic-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-clear-eyed-lens-enhanced": {
+   "status": "schema",
+   "schema": "B2C94081",
+   "how": "hash",
+   "targetId": "7E8E03C6"
+  },
+  "weapon_mod-cold-vigilance-scope-enhanced": {
+   "status": "schema",
+   "schema": "5CC9B1B6",
+   "how": "hash",
+   "targetId": "44309C21"
+  },
+  "weapon_mod-far-reach-optic-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-hi-zoom-optic-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-long-scope-i-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-mid-sight-optic-enhanced": {
+   "status": "schema",
+   "schema": "57AF82BA",
+   "how": "hash",
+   "targetId": "4902EA23"
+  },
+  "weapon_mod-neuro-optic-lens-enhanced": {
+   "status": "schema",
+   "schema": "F1ECF9BA",
+   "how": "hash",
+   "targetId": "8254A2B9"
+  },
+  "weapon_mod-optic-1-4x-i-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-oracle-lens-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-rangefinder-lens-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-rangefinder-optic-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-rangefinder-optic-1-3x-i-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-twinscope-optic-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-vigilant-lens-enhanced": {
+   "status": "schema",
+   "schema": "5A1562BB",
+   "how": "hash",
+   "targetId": "845AED22"
+  },
+  "weapon_mod-circuit-shield-prestige": {
+   "status": "schema",
+   "schema": "6407C1C6",
+   "how": "hash",
+   "targetId": "29CCD41F"
+  },
+  "weapon_mod-overclocked-shield-prestige": {
+   "status": "schema",
+   "schema": "34DE1278",
+   "how": "hash",
+   "targetId": "73C2103B"
+  },
+  "weapon_mod-balanced-shield-superior": {
+   "status": "schema",
+   "schema": "25323F9B",
+   "how": "hash",
+   "targetId": "60EBF132"
+  },
+  "weapon_mod-control-shield-superior": {
+   "status": "none"
+  },
+  "weapon_mod-duelist-shield-superior": {
+   "status": "none"
+  },
+  "weapon_mod-foundation-shield-superior": {
+   "status": "schema",
+   "schema": "B07A340A",
+   "how": "hash",
+   "targetId": "323667A6"
+  },
+  "weapon_mod-balanced-shield-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-control-shield-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-duelist-shield-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-foundation-shield-deluxe": {
+   "status": "schema",
+   "schema": "B07A3409",
+   "how": "hash",
+   "targetId": "323667A5"
+  },
+  "weapon_mod-balanced-shield-enhanced": {
+   "status": "schema",
+   "schema": "25323F99",
+   "how": "hash",
+   "targetId": "60EBF130"
+  },
+  "weapon_mod-control-shield-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-duelist-shield-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-foundation-shield-enhanced": {
+   "status": "schema",
+   "schema": "B07A3408",
+   "how": "hash",
+   "targetId": "323667A4"
+  },
+  "weapon_mod-daredevil-stock-prestige": {
+   "status": "schema",
+   "schema": "B11806CD",
+   "how": "hash",
+   "targetId": "93B4DBC7"
+  },
+  "weapon_mod-cantilever-stock-superior": {
+   "status": "schema",
+   "schema": "33046CE9",
+   "how": "hash",
+   "targetId": "B262A103"
+  },
+  "weapon_mod-rigidbody-stock-superior": {
+   "status": "none"
+  },
+  "weapon_mod-versatile-stock-superior": {
+   "status": "schema",
+   "schema": "41F73ACC",
+   "how": "hash",
+   "targetId": "9F11DE22"
+  },
+  "weapon_mod-cantilever-stock-deluxe": {
+   "status": "schema",
+   "schema": "33046CEA",
+   "how": "hash",
+   "targetId": "B262A100"
+  },
+  "weapon_mod-rigidbody-stock-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-versatile-stock-deluxe": {
+   "status": "none"
+  },
+  "weapon_mod-cantilever-stock-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-rigidbody-stock-enhanced": {
+   "status": "none"
+  },
+  "weapon_mod-versatile-stock-enhanced": {
+   "status": "schema",
+   "schema": "41F73ACE",
+   "how": "hash",
+   "targetId": "9F11DE20"
+  },
+  "weapon-m77-assault-rifle": {
+   "status": "schema",
+   "schema": "F2BE85F5",
+   "how": "hash",
+   "targetId": "6F95AD10"
+  },
+  "weapon-impact-h-ar": {
+   "status": "schema",
+   "schema": "C20A00ED",
+   "how": "hash",
+   "targetId": "EA9F475F"
+  },
+  "weapon-v75-scar": {
+   "status": "unobtainable",
+   "reason": "blocked"
+  },
+  "weapon-demolition-hmg": {
+   "status": "schema",
+   "schema": "9967B95A",
+   "how": "hash",
+   "targetId": "A08DD0B1"
+  },
+  "weapon-conquest-lmg": {
+   "status": "schema",
+   "schema": "78959A5D",
+   "how": "hash",
+   "targetId": "B29BAD62"
+  },
+  "weapon-repeater-hpr": {
+   "status": "schema",
+   "schema": "07AD319A",
+   "how": "hash",
+   "targetId": "6B3F177D"
+  },
+  "weapon-br33-volley-rifle": {
+   "status": "schema",
+   "schema": "5A0F04A7",
+   "how": "hash",
+   "targetId": "ED7C6490"
+  },
+  "weapon-stryder-m1t": {
+   "status": "schema",
+   "schema": "A2D82107",
+   "how": "hash",
+   "targetId": "95579489"
+  },
+  "weapon-twin-tap-hbr": {
+   "status": "schema",
+   "schema": "EFB20574",
+   "how": "hash",
+   "targetId": "6885FEDF"
+  },
+  "weapon-v66-lookout": {
+   "status": "schema",
+   "schema": "BF9B64D2",
+   "how": "hash",
+   "targetId": "B80D4230"
+  },
+  "weapon-magnum-mc": {
+   "status": "schema",
+   "schema": "CD57D9CD",
+   "how": "hash",
+   "targetId": "88510E14"
+  },
+  "weapon-maverick": {
+   "status": "schema",
+   "schema": "3C6B4F98",
+   "how": "hash",
+   "targetId": "F0F8B532"
+  },
+  "weapon-d54-battle-pistol": {
+   "status": "schema",
+   "schema": "D7A48863",
+   "how": "hash",
+   "targetId": "F3D66647"
+  },
+  "weapon-ares-rg": {
+   "status": "schema",
+   "schema": "41CEFD44",
+   "how": "hash",
+   "targetId": "AFE6ED2C"
+  },
+  "weapon-v00-zeus-rg": {
+   "status": "schema",
+   "schema": "2680AC15",
+   "how": "hash",
+   "targetId": "895E544F"
+  },
+  "weapon-misriah-2442": {
+   "status": "schema",
+   "schema": "30439F7E",
+   "how": "hash",
+   "targetId": "5012EBFF"
+  },
+  "weapon-v85-circuit-breaker": {
+   "status": "schema",
+   "schema": "F7EA4305",
+   "how": "hash",
+   "targetId": "9349575F"
+  },
+  "weapon-wstr-combat-shotgun": {
+   "status": "schema",
+   "schema": "30439F7D",
+   "how": "hash",
+   "targetId": "5012EBFC"
+  },
+  "weapon-outland": {
+   "status": "schema",
+   "schema": "C55025D2",
+   "how": "hash",
+   "targetId": "202E5840"
+  },
+  "weapon-longshot": {
+   "status": "schema",
+   "schema": "CCF7A0AC",
+   "how": "hash",
+   "targetId": "202E5843"
+  },
+  "weapon-v99-channel-rifle": {
+   "status": "schema",
+   "schema": "24D40EB2",
+   "how": "hash",
+   "targetId": "F0FEC680"
+  },
+  "weapon-brrt-smg": {
+   "status": "schema",
+   "schema": "588FFB14",
+   "how": "hash",
+   "targetId": "D96E0003"
+  },
+  "weapon-bully-smg": {
+   "status": "schema",
+   "schema": "AEBAE5EA",
+   "how": "hash",
+   "targetId": "36AA52B8"
+  },
+  "weapon-copperhead-rf": {
+   "status": "schema",
+   "schema": "588FFB17",
+   "how": "hash",
+   "targetId": "D96E0000"
+  },
+  "weapon-kkv-9sd": {
+   "status": "schema",
+   "schema": "16CA2CC8",
+   "how": "hash",
+   "targetId": "C33FDB60"
+  },
+  "consumable-panacea-kit-superior": {
+   "status": "schema",
+   "schema": "58C6DD9E",
+   "how": "en+rarity",
+   "targetId": "1B62AE2D"
+  },
+  "consumable-self-revive-superior": {
+   "status": "schema",
+   "schema": "5FA170AA",
+   "how": "en+rarity",
+   "targetId": "C5A47495"
+  },
+  "consumable-advanced-patch-kit-deluxe": {
+   "status": "schema",
+   "schema": "3E841678",
+   "how": "en+rarity",
+   "targetId": "5F0F4D15"
+  },
+  "consumable-advanced-shield-charge-deluxe": {
+   "status": "schema",
+   "schema": "53E247D7",
+   "how": "en+rarity",
+   "targetId": "39B1B87A"
+  },
+  "consumable-signal-jammer-enhanced": {
+   "status": "schema",
+   "schema": "B57793B8",
+   "how": "en+rarity",
+   "targetId": "BD1B34E5"
+  },
+  "equipment-advanced-ammo-crate-deluxe": {
+   "status": "schema",
+   "schema": "5E808C73",
+   "how": "en+rarity",
+   "targetId": "E9348CC8"
+  },
+  "core-recon-hot-pursuit-enhanced": {
+   "status": "schema",
+   "schema": "91471075",
+   "how": "en+rarity",
+   "targetId": "5294DA65"
+  }
+ }
+}
