@@ -40,7 +40,7 @@ async function parse(req,max) {
   return body;
 }
 
-export function http(route,{local=false,mock=false}={}) {
+export function http(route,{local=false,mock=false,migration}={}) {
   const cdn=local?'':' https://cdn.jsdelivr.net';
   const csp="default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; "+
     "script-src 'self' blob: 'wasm-unsafe-eval'"+cdn+"; worker-src 'self' blob:; connect-src 'self' blob:"+cdn+
@@ -54,16 +54,22 @@ export function http(route,{local=false,mock=false}={}) {
     res.setHeader('Content-Type','application/json; charset=utf-8');
     try {
       if(local && !/^(127\.0\.0\.1|localhost)(:\d+)?$/i.test(req.headers.host)) fail();
-      if(req.headers.origin && req.method!=='GET') {
-        check(/^https?:\/\//.test(req.headers.origin) && new URL(req.headers.origin).host===req.headers.host);
-      }
       let url,path;
       try {
         url=new URL(req.url,'http://localhost');
         path=decodeURIComponent(url.pathname);
       } catch { fail(); }
-      const body=await parse(req,mock?4*1024*1024:1024*1024);
+      const transfer=local && migration && path==='/api/v1/migration';
+      if(transfer) migration.access(req,res);
+      else if(req.headers.origin && req.method!=='GET') {
+        check(/^https?:\/\//.test(req.headers.origin) && new URL(req.headers.origin).host===req.headers.host);
+      }
+      const body=await parse(req,transfer?migration.max:mock?4*1024*1024:1024*1024);
       const out=await route({req,path,query:url.searchParams,method:req.method,body});
+      if(out?.redirect) {
+        res.writeHead(302,{Location:out.redirect});
+        return res.end();
+      }
       if(out?.type && Buffer.isBuffer(out.data)) {
         res.setHeader('Content-Type',out.type);
         if(out.immutable) res.setHeader('Cache-Control','public, max-age=31536000, immutable');

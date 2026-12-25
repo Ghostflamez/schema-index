@@ -84,6 +84,9 @@ kbd { display:none; border:1px solid var(--line-strong); color:var(--text-2); pa
 .loading,.failure { text-align:center; margin-top:24px }
 .loading::before { display:block; content:'■□□'; color:var(--signal-text); animation:load 1s steps(3) infinite }
 @keyframes load { 33% { content:'□■□' } 66% { content:'□□■' } }
+.update-notes { padding:12px; border-left:3px solid var(--signal-text); overflow-wrap:anywhere; overflow-anchor:none }
+.update-notes summary { cursor:pointer; color:var(--signal-text) }
+.update-notes p { white-space:pre-wrap }
 
 /* Facets and progress */
 .sidebar { grid-row:2; top:calc(var(--top) + 52px); min-width:0; z-index:11 }

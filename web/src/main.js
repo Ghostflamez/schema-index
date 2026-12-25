@@ -1,6 +1,9 @@
 import {detect,useResources} from './api/index.js';
 import {connect} from './api/account.js';
 import {model} from './recognize/model.js';
+import {migrate,migrationError,exclusive} from './migrations.js';
+import {receive} from './transfer.js';
+import {restoreView,scrollRestorer,updates} from './updates.js';
 import { buildNameGroups, loadData } from './data.js';
 import { isDefault } from './config.js';
 import { defaultFilters, indexItems, readFilters, search, statistics, toggleFilter } from './search.js';
@@ -18,6 +21,8 @@ const systemLight = matchMedia('(prefers-color-scheme: light)');
 const wide = matchMedia('(min-width: 1200px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const query = $('#query'), results = $('#results'), preview = $('#preview');
+const savedView=restoreView();
+const restoreScroll=scrollRestorer(savedView,preview);
 let state = defaults();
 const filterKey = 'schema-index:filters';
 let filters;
@@ -35,11 +40,18 @@ function applySettings() {
   results.classList.toggle('grid',view === 'grid');
   for (const button of $('#views').children) button.setAttribute('aria-pressed',String(button.dataset.view === view));
 }
-applySettings();
-systemLight.addEventListener('change',applySettings);
 const api=await detect();
-useResources(api.mode,$('#fonts'));
-model.start(api);
+let imported;
+async function boot() {
+  if(window.indexedDB) await exclusive(async()=>{
+    await migrate();
+    if(api.mode==='local') imported=await receive(api);
+  });
+  applySettings();
+  systemLight.addEventListener('change',applySettings);
+  useResources(api.mode,$('#fonts'));
+  model.start(api);
+}
 if(api.mode==='cloud') {
   const note='原始截图不会上传，确认后上传灰度格子与标签';
   $('#recognize').title=note;
@@ -59,6 +71,16 @@ function start(data) {
   applySettings();
   if (storage.warning) warn(storage.warning);
   let reveal = false, selected, restoreRowFocus, mobileDetail, result, stats;
+  if(savedView) {
+    query.value=savedView.query;
+    reveal=savedView.reveal;
+    if(savedView.selected===null || lookup.has(savedView.selected)) selected=savedView.selected;
+  }
+  let writing=0;
+  function trackWrite(task) {
+    writing++;
+    return task.finally(()=>writing--);
+  }
   let initial = true;
   const refreshFilters = filtersPanel((key,value,cat)=>{
     filters = toggleFilter(filters,key,value,cat);
@@ -112,7 +134,7 @@ function start(data) {
     if(storage.blocked || !save(next)) throw Error('无法保存清单');
     state=next;
     refreshStats();
-    render();
+    render(undefined,true);
   },warn);
   function persist(next,backup) {
     if(account.readOnly?.() && ['owned','legacy','names','implants'].some(p=>next[p]!==state[p])) {
@@ -231,7 +253,7 @@ function start(data) {
       }
     }
   };
-  function render(changed) {
+  function render(changed,keepPosition=!!changed) {
     const previous = result;
     const page = document.scrollingElement;
     const scrollTop = page.scrollTop;
@@ -248,8 +270,8 @@ function start(data) {
     if (changed && !restoreRowFocus && selected && !result.items.includes(lookup.get(selected))) selected = undefined;
     showPreview();
     if (sameRows) updateRows(results,changed,state,query.value,stats);
-    else renderResults(results,result,state,query.value,stats,actions,filters,!!changed);
-    if (changed) {
+    else renderResults(results,result,state,query.value,stats,actions,filters,keepPosition,restoreScroll);
+    if (keepPosition) {
       restoreFocus?.();
       page.scrollTop = scrollTop;
     }
@@ -258,19 +280,19 @@ function start(data) {
   $('.barcode').textContent = data.version;
   $('#erase').onclick = clearSearch;
   $('#clear').onclick = resetFilters;
-  setupRecognition($('#recognize'),data.items,()=>state,(items,rows)=>{
+  const recognizing=setupRecognition($('#recognize'),data.items,()=>state,(items,rows)=>{
     const stamp=Date.now();
     if (!persist(batchOwned(state,items,stamp))) return false;
     // An immediate undo may run before IndexedDB has allocated the batch keys.
-    const saved=saveSamples(rows,stamp).catch(()=>{
+    const saved=trackWrite(saveSamples(rows,stamp)).catch(()=>{
       warn('训练样本保存失败，拥有记录已单独保存。');
       return [];
     });
-    const uploaded=account.upload && saved.then(keys=>keys.length?account.upload(rows,stamp):[]).catch(()=>{
+    const uploaded=account.upload && trackWrite(saved.then(keys=>keys.length?account.upload(rows,stamp):[])).catch(()=>{
       warn('样本上传排队失败，本机记录已保留。');
       return [];
     });
-    learn(rows).catch(()=>warn('无法保存识别模板。'));
+    trackWrite(learn(rows)).catch(()=>warn('无法保存识别模板。'));
     refreshStats();
     render(items);
     toast('OK // 已标记 '+items.length+' 件方案',()=>{
@@ -278,8 +300,8 @@ function start(data) {
       if (persist(batchOwned(state,undo))) {
         refreshStats();
         render(undo);
-        uploaded?.then(ids=>account.undo(ids)).catch(()=>warn('上传撤销排队失败。'));
-        saved.then(keys=>keys.length && deleteSamples(keys)).catch(()=>warn('本次训练样本删除失败。'));
+        if(uploaded) trackWrite(uploaded.then(ids=>account.undo(ids))).catch(()=>warn('上传撤销排队失败。'));
+        trackWrite(saved.then(keys=>keys.length && deleteSamples(keys))).catch(()=>warn('本次训练样本删除失败。'));
       }
     });
     return true;
@@ -323,15 +345,28 @@ function start(data) {
   refreshStats();
   render();
   if (state.settings.autofocus) query.focus({preventScroll:true});
+  if(imported) warn(imported);
+  updates({
+    busy:()=>({recognition:recognizing(),sync:account.busy?.(),upload:writing,model:model.status().checking}),
+    view:()=>({query:query.value,reveal,selected,scroll:window.scrollY,preview:preview.scrollTop}),
+    notify:text=>toast(text),
+    announce(version,notes) {
+      const panel=el('details','update-notes');
+      const title='已更新到 v'+version;
+      if(notes) panel.append(el('summary','',title),el('p','',notes));
+      else panel.textContent=title;
+      panel.setAttribute('role','status');
+      const y=window.scrollY;
+      $('#warning').after(panel);
+      if(savedView) window.scrollTo(0,y);
+    }
+  }).catch(()=>warn('离线缓存不可用'));
 }
 
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.addEventListener('message',e=>{
-    if (e.data === 'updated') toast('有新版本 ·',()=>location.reload(),'刷新');
-  });
-  navigator.serviceWorker.register('./sw.js').catch(()=>warn('离线缓存不可用'));
-}
-loadData().then(start).catch(error=>{
+let ready=false;
+try {await boot();ready=true;}
+catch(error) {migrationError(error,document.querySelector('main'));}
+if(ready) loadData().then(start).catch(error=>{
   console.error(error);
   results.replaceChildren(el('div','hazardous failure','数据加载失败'),button('重试','secondary',()=>location.reload()));
 });

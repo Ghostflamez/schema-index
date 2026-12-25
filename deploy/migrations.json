@@ -1,0 +1,7 @@
+{
+  "paths": [{"from":"/","to":"/web/"}],
+  "origins": [
+    {"from":"http://localhost:8000","to":"http://127.0.0.1:8730"},
+    {"from":"http://127.0.0.1:8000","to":"http://127.0.0.1:8730"}
+  ]
+}

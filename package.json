@@ -1,5 +1,7 @@
 {
+  "version": "2.1.1",
   "scripts": {
+    "release": "node tools/release.mjs",
     "dev:local": "node server/src/dev.js",
     "test": "node --experimental-test-isolation=none --test tests/index.js server/test/index.mjs"
   }

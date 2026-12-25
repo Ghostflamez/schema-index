@@ -181,7 +181,11 @@ export function showResults(root,blocks,state,apply,changeScope,find=()=>[]) {
 }
 
 export function setupRecognition(trigger,items,getState,commit,find) {
-  let receive;
+  let receive,running=0;
+  async function track(work) {
+    running++;
+    try {return await work;} finally {running--;}
+  }
   function open(files) {
     const {content,close}=modal('截图识别','SYS-06');
     content.classList.add('scan');
@@ -205,7 +209,8 @@ export function setupRecognition(trigger,items,getState,commit,find) {
     const status=el('p','muted');
     status.setAttribute('role','status');
     content.append(el('p','signal',resources.mode==='cloud'?'截图只在本机处理。确认后上传 64×64 灰度格子和标签，用于公共模型训练。':privacy),intro,status);
-    async function processFiles(incoming) {
+    function processFiles(incoming) {return track(scan(incoming));}
+    async function scan(incoming) {
       if (!content.isConnected || session.signal.aborted) return;
       const images=[...incoming].filter(f=>f.type.startsWith('image/'));
       if (!images.length) { status.textContent='请选择图片文件';return; }
@@ -266,7 +271,7 @@ export function setupRecognition(trigger,items,getState,commit,find) {
           if (!commit(selected,rows)) return false;
           close();
           return true;
-        },identify,find);
+        },(...args)=>track(identify(...args)),find);
       } catch { if (content.isConnected) progress('无法完成比对，请重新选择截图。'); }
     }
     receive=processFiles;
@@ -283,4 +288,5 @@ export function setupRecognition(trigger,items,getState,commit,find) {
     if (!topDialog()) open(files);
     else if (topDialog().querySelector('.scan')) receive?.(files);
   });
+  return ()=>running>0;
 }

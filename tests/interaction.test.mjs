@@ -9,6 +9,7 @@ import { categories, categoryIcons, rarities } from '../web/src/config.js';
 import {baseItems, liveData as data} from './catalog-fixture.mjs';
 import {png} from './png.mjs';
 import {recognitionDB,settle} from './mock-recognition-db.mjs';
+import {scrollRestorer} from '../web/src/updates.js';
 
 const group = buildNameGroups(baseItems).get('implant-leg-adrenal-converter-standard');
 const corrected = baseItems.find(i=>!i.zh);
@@ -26,7 +27,7 @@ async function start(t,wide,live = false) {
   barcode.className = 'barcode';
   document.body.append(barcode,new Element('kbd'));
   const local = new Map(), session = new Map();
-  const storage = map => ({getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)});
+  const storage = map => ({getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)});
   Object.assign(globalThis,{
     matchMedia:query=>({matches:query.includes('reduce') || (wide && query.includes('min-width')),addEventListener(){}}),
     ResizeObserver:class { observe(){} },
@@ -57,6 +58,67 @@ async function start(t,wide,live = false) {
   const close = () => (dialog() || $('#preview')).querySelector('.icon-btn').click();
   return { $, row, click, dialog, search, details, close, flush, reload, saved:()=>JSON.parse(local.get(key) ?? 'null') };
 }
+
+test('更新后搜索枪管，等列表分批渲染及布局稳定后恢复 700px，桌面默认预览和主动关闭均保留',async t=>{
+  const {$,search,reload,details,close}=await start(t,true,true);
+  search('枪管');
+  const first=$('#results li');
+  assert.equal(first.querySelector('.name').text,'精瞄枪管');
+  assert.equal(details().querySelector('.detail-title').text,'精瞄枪管');
+  const count=$('#results').querySelectorAll('li').length;
+  assert.ok(count>24);
+  const snapshot=selected=>sessionStorage.setItem('schema-index:update-view',
+    JSON.stringify({query:'枪管',scroll:700,preview:32,selected}));
+  const page=document.scrollingElement;
+  page.clientHeight=800;
+  window.history={scrollRestoration:'auto'};
+  let layouts=0;
+  Object.defineProperty(page,'scrollHeight',{get(){
+    assert.equal($('#results').querySelectorAll('li').length,count);
+    assert.equal(window.history.scrollRestoration,'manual');
+    return ++layouts<3?1016:2400;
+  }});
+  page.scrollTop=216;
+  let shifts=0;
+  window.scrollTo=(_,y)=>{page.scrollTop=shifts++===0?216:y;};
+  snapshot(first.dataset.id);
+  await reload();
+  assert.equal($('#query').value,'枪管');
+  assert.equal(window.scrollY,700);
+  assert.equal(window.history.scrollRestoration,'auto');
+  assert.equal(details().scrollTop,32);
+  assert.equal(details().querySelector('.detail-title').text,'精瞄枪管');
+  close();
+  assert.equal(details().querySelector('.detail-title'),null);
+  snapshot(null);
+  await reload();
+  assert.equal(details().querySelector('.detail-title'),null);
+  assert.equal(window.scrollY,700);
+});
+
+test('更新后列表变短时恢复到可达位置，用户主动滚动后停止重试',t=>{
+  const flush=installDOM(t);
+  const events=new EventTarget();
+  window.history={scrollRestoration:'auto'};
+  window.addEventListener=events.addEventListener.bind(events);
+  const page=document.scrollingElement;
+  page.clientHeight=800;
+  page.scrollHeight=1016;
+  window.scrollTo=(_,y)=>{page.scrollTop=Math.min(y,page.scrollHeight-page.clientHeight);};
+  scrollRestorer({scroll:700},{})();
+  flush();
+  assert.equal(page.scrollTop,216);
+  assert.equal(window.history.scrollRestoration,'auto');
+  const complete=scrollRestorer({scroll:700},{});
+  complete();
+  events.dispatchEvent(new Event('wheel'));
+  page.scrollHeight=2000;
+  page.scrollTop=125;
+  complete();
+  flush();
+  assert.equal(page.scrollTop,125);
+  assert.equal(window.history.scrollRestoration,'auto');
+});
 
 test('截图入口、多图去重、离线手选、批量保存及撤销均保留搜索和滚动',async t=>{
   const db=recognitionDB(t);

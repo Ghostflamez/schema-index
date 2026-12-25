@@ -225,8 +225,9 @@ export function connect(api,getState,apply,warn) {
   window.addEventListener('online',retry);
   window.addEventListener('storage',e=>{if(cloud && e.key===loginKey) location.reload();});
   setInterval(retry,15000);
-  start().catch(updateStatus);
-  return {settings,readOnly:()=>!ready||!current(),track(next){
+  starting=true;
+  start().catch(updateStatus).finally(()=>{starting=false;});
+  return {settings,busy:()=>!!(starting||working),readOnly:()=>!ready||!current(),track(next){
     try {queue.track(next);sync();} catch {warn('本机已保存，同步队列写入失败');}
   },async upload(rows,stamp){const ids=await uploads.enqueue(rows,stamp);sync();return ids;},
   async undo(ids){await uploads.undo(ids);sync();}};

@@ -9,7 +9,7 @@ const read = path => readFileSync(new URL('../web/' + path,import.meta.url),'utf
 
 test('子路径部署、外壳预缓存、图标复用、离线刷新与数据更新', async () => {
   const listeners = {}, cachesByName = new Map(), notices = [];
-  let online = true, version = '1';
+  let online = true, version = '1',skips=0;
   async function fetch(request) {
     if (!online) throw Error('offline');
     if (request.url.startsWith('https://cdn.jsdelivr.net/')) return new Response('ocr');
@@ -38,7 +38,7 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
     async match(req,options) { return (await this.open(options.cacheName)).match(req); }
   };
   const self = {
-    location: new URL('sw.js',base), skipWaiting:async()=>{},
+    location: new URL('sw.js',base), registration:{active:{}},skipWaiting:async()=>{skips++;},
     addEventListener(name,listener) { listeners[name] = listener; },
     clients:{claim:async()=>{},matchAll:async()=>[{postMessage:m=>notices.push(m)}]}
   };
@@ -58,12 +58,18 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
   await caches.open('schema-index:/project/:shell-v2.0.0-es2017');
   await caches.open('another-app');
   await send('install');
+  assert.equal(skips,0);
+  assert.equal(notices.shift().type,'UPDATE_READY');
+  let activation;
+  listeners.message({data:'SKIP_WAITING',waitUntil:p=>activation=p});
+  await activation;
+  assert.equal(skips,1);
   await send('activate');
   assert.ok(cachesByName.has('another-app'));
   assert.ok(!cachesByName.has('schema-index:/project/:shell-v1.7.0'));
   assert.ok(!cachesByName.has('schema-index:/project/:shell-v2.0.0-es2017'));
-  assert.ok(cachesByName.has('schema-index:/project/:shell-v2.0.1-es2017'));
-  assert.deepEqual(notices,['updated']);
+  assert.ok(cachesByName.has('schema-index:/project/:shell-'+JSON.parse(read('version.json')).build));
+  assert.deepEqual(notices,[]);
   const icon = JSON.parse(read('data/app-data.json')).items[0].icon;
   await send('fetch',icon);
   const model='https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@4.1.0/eng.traineddata';
@@ -85,5 +91,5 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
   version = '2';
   assert.equal(await data(),'1');
   assert.equal(await data(),'2');
-  assert.deepEqual(notices,['updated','updated']);
+  assert.deepEqual(notices,['updated']);
 });

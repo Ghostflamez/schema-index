@@ -125,7 +125,11 @@ export function provider({store=record,fetchBundle=download,runtime=loadTF,build
         try {
           if(fallback!==version) await store(current+version,bundle);
           await store(current+'version',version);
-          if(fallback && fallback!==version) await store(current+fallback,null);
+          if(fallback && fallback!==version) {
+            const previous=await read('previous');
+            await store(current+'previous',fallback);
+            if(previous && previous!==version && previous!==fallback) await store(current+previous,null);
+          }
         } catch {}
         return;
       } catch(error) { failure(error); }

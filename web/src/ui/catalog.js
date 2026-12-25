@@ -140,7 +140,7 @@ export function updateRows(root,changed,state,query,stats) {
 }
 
 let frame;
-export function renderResults(root,result,state,query,stats,actions,filters,keepPosition = false) {
+export function renderResults(root,result,state,query,stats,actions,filters,keepPosition = false,onComplete) {
   cancelAnimationFrame(frame);
   const { items, hidden } = result;
   // 删除节点会使页面暂时变矮。先记录原渲染范围，确保首批覆盖之前的视口。
@@ -194,7 +194,10 @@ export function renderResults(root,result,state,query,stats,actions,filters,keep
       list.append(row);
     }
     if (i < items.length) frame = requestAnimationFrame(batch);
-    else if (hidden) root.append(button('另有 ' + hidden + ' 个旧物品匹配 · 显示','secondary reveal',actions.reveal));
+    else {
+      if (hidden) root.append(button('另有 ' + hidden + ' 个旧物品匹配 · 显示','secondary reveal',actions.reveal));
+      onComplete?.();
+    }
   }
   batch();
 }

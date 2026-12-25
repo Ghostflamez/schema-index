@@ -1,5 +1,8 @@
 **
 !web/
+!deploy/
+deploy/*
+!deploy/migrations.json
 !web/**
 web/vendor/
 !server/

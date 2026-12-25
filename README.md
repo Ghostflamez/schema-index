@@ -12,7 +12,19 @@ python -m http.server 8090 --bind 127.0.0.1 --directory web
 
 打开 [http://127.0.0.1:8090/](http://127.0.0.1:8090/)。请保持主机名与端口一致，浏览器按来源单独保存记录。直接双击 HTML 文件会受到浏览器模块和数据加载限制。启动时请求 `/api/v1/config`，静态服务器返回 404 属于预期行为。静态模式沿用 v1.7.1 本机存储、手工特征与模板识别。
 
-## v2.0 主程序
+## 版本发布与迁移
+
+使用 Node 22 和装有 `ml/requirements.txt` 所列依赖的 Python。执行 `npm run release patch`、`npm run release minor` 或 `npm run release major`。需要构建 Windows 便携包时追加 `-- --portable`。Windows PowerShell 也可以直接运行 `npm.cmd run release minor`。
+
+发布脚本以 package.json 的 version 为准，扫描 web/，生成 version.json、SW 的发布块、根目录过渡文件和更新记录。它运行 npm test、隔离副本中的 ML 单元测试、契约示例和发布一致性检查，失败会还原版本及生成文件。只有在 ML 轨道暂时无法运行时才用 `-- --skip-ml-tests`，并在交付时说明。脚本仅读取 git log，不提交或推送。独立复核可运行 `node --input-type=module -e "import {verify} from './tools/release.mjs';verify()"`。本地开发无需发布。
+
+根目录的 **sw.js 和 index.html** 由发布流程维护，须与 web/ 一起保留。原先从仓库根目录运行 Python 静态服务器的用户可以继续打开旧网址。浏览器导航时会检查原作用域的 sw.js，过渡 SW 接管旧页、清理对应缓存并注销。请先运行新版本地服务，在同一个浏览器配置中用原来的主机名和端口普通刷新一次。若仍停在旧缓存中，可在 Chrome 开发者工具的 Application → Service Workers 点击 Update 后刷新。不要清除站点数据。
+
+部署映射在 `deploy/migrations.json`。同源路径迁往 /web/，Node 也将根入口重定向到 /web/。旧网址 localhost:8000 和 127.0.0.1:8000 分别迁往 http://127.0.0.1:8730/。目标不在线时可点“暂时继续使用这里”，之后重新打开原网址重试。成功提交后旧站保留数据并标记已迁移，再次访问直接跳转。请在 24 小时内让新版页面完成导入。模板和样本按物品及图片内容去重，清单按键保留较新的修改，缺少修改时间且有冲突时优先本机。登录令牌不转移。单个包上限 64 MiB，仅本机服务接收，保存在数据库旁的 migration/ 下，导入后删除。仓库根目录静态服务仅应绑定回环地址，避免对外公开本机资料。
+
+同网址更新在页面加载、回到前台及每 30 分钟检查。新版下载完成后等待空闲，自动刷新并恢复筛选、搜索、详情和滚动位置。升级前在 IndexedDB 的 schema-index-backups 库保留最近三份快照。迁移失败会暂停启动，可以导出备份或重试。
+
+## 主程序
 
 使用 Node.js 22.19 或更新的 22.x，主程序无 npm 运行时依赖。在项目根目录执行命令。Windows PowerShell 如限制 npm 脚本，可用 npm.cmd。
 
@@ -97,7 +109,7 @@ node --experimental-test-isolation=none --test tests/index.js server/test/index.
 1. 以 `web/` 的内容作为静态发布根，保留所有内部相对路径。无需发布 server、ml、contracts 或项目根目录。
 2. 在 Pages 发布工作流将上传目录设为 web/。站点支持仓库名子路径。
 3. 打开 Pages 的 HTTPS 地址。第一次联网访问会安装 Service Worker，第二次访问后可断网刷新。类别像素图标随应用预缓存，物品图标按需缓存。离线时未缓存的物品图标会显示对应类别的像素图标。
-4. 发布外壳或图标变更时，递增 `web/sw.js` 中的 version 并同步 files 列表。仅更新数据时，后台检查新的 generated_at 和 version，按“刷新”载入新版。离线功能需要 HTTPS 或本机 localhost 环境。
+4. 发布前运行上文的 release 脚本。离线功能需要 HTTPS 或本机回环地址。
 
 ## 浏览器复核
 

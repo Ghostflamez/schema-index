@@ -49,6 +49,8 @@ Get-ChildItem -LiteralPath "$root\web" | Where-Object { $_.Name -ne 'vendor' } |
     Copy-Item -LiteralPath $_.FullName -Destination "$package\web" -Recurse
 }
 & "$PSScriptRoot\vendor.ps1" -Destination "$package\web\vendor"
+New-Item -ItemType Directory -Path "$package\deploy" -Force | Out-Null
+Copy-Item -LiteralPath "$root\deploy\migrations.json" -Destination "$package\deploy"
 foreach ($name in 'src','license','admin') { Copy-Item -LiteralPath "$root\server\$name" -Destination "$package\server" -Recurse }
 foreach ($name in 'marathon_ml','models\initial','eval','requirements.txt') {
     $dest="$package\ml"

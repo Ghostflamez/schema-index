@@ -2,17 +2,19 @@ import {quantize,unpack} from './match.js';
 
 export const maxTemplates=2000;
 export const maxSamples=5000;
+export const recognitionVersion=2;
+export const recognitionName='schema-index-recognition';
+export function upgradeRecognition(request,oldVersion) {
+  const db=request.result;
+  // v1.7 stored quantized templates in "samples". Preserve keys and indexes.
+  if(oldVersion===1) request.transaction.objectStore('samples').name='templates';
+  else db.createObjectStore('templates',{autoIncrement:true}).createIndex('item','id');
+  db.createObjectStore('samples',{autoIncrement:true}).createIndex('source','source');
+}
 function transaction(name,mode,run) {
   return new Promise((resolve,reject)=>{
-    const request=indexedDB.open('schema-index-recognition',2);
-    request.onupgradeneeded=event=>{
-      const db=request.result;
-      // v1.7 used "samples" for quantized matching templates. Renaming
-      // inside this versionchange transaction keeps all keys and indexes.
-      if (event.oldVersion===1) request.transaction.objectStore('samples').name='templates';
-      else db.createObjectStore('templates',{autoIncrement:true}).createIndex('item','id');
-      db.createObjectStore('samples',{autoIncrement:true}).createIndex('source','source');
-    };
+    const request=indexedDB.open(recognitionName,recognitionVersion);
+    request.onupgradeneeded=event=>upgradeRecognition(request,event.oldVersion);
     request.onerror=()=>reject(request.error);
     request.onsuccess=()=>{
       const db=request.result;

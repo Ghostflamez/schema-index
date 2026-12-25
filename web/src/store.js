@@ -224,7 +224,22 @@ export function save(next, beforeImport, getStorage = () => localStorage) {
       storage.setItem(prefix + Math.max(Date.now(), latest + 1), JSON.stringify(beforeImport));
       for (const name of copies.slice(0,-2)) storage.removeItem(name);
     }
+    const previous=storage.getItem(key);
     storage.setItem(key, JSON.stringify(next));
+    // Preserve per-key edit times, including deletions, for offline origin moves.
+    try {
+      const before=previous?JSON.parse(previous):defaults();
+      const edits=JSON.parse(storage.getItem('schema-index:edits')||'{}');
+      let changed=false;
+      for(const path of maps) {
+        for(const id of new Set([...Object.keys(before[path]||{}),...Object.keys(next[path])])) {
+          if(sameValue(before[path]?.[id],next[path][id])) continue;
+          (edits[path]??={})[id]=Date.now();
+          changed=true;
+        }
+      }
+      if(changed) storage.setItem('schema-index:edits',JSON.stringify(edits));
+    } catch { /* The collection itself has already been persisted. */ }
     return true;
   } catch { return false; }
 }
