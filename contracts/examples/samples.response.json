@@ -1,0 +1,16 @@
+{
+  "results": [
+    {
+      "sampleId": "srv-0001",
+      "status": "accepted",
+      "reasons": []
+    },
+    {
+      "sampleId": "srv-0002",
+      "status": "rejected",
+      "reasons": [
+        "blank_image"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": "2026.12.25-0730",
+  "createdAt": "2026-12-25T07:31:24Z",
+  "format": "tfjs-layers",
+  "input": {
+    "width": 64,
+    "height": 64,
+    "channels": 1,
+    "normalize": "x/255"
+  },
+  "embeddingDim": 64,
+  "files": {
+    "model": "model.json",
+    "weights": "weights.bin",
+    "gallery": "gallery.bin",
+    "galleryIndex": "gallery.json"
+  },
+  "fusion": {
+    "weight": 0.6,
+    "high": 0.82,
+    "margin": 0.12
+  },
+  "metrics": {
+    "top1": 0.91,
+    "top3": 0.98,
+    "evalSize": 420
+  },
+  "catalogHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+}
