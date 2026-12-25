@@ -78,6 +78,46 @@ async function start(t,wide,live = false,localServer) {
   return { $, row, click, dialog, search, details, close, flush, reload, saved:()=>JSON.parse(local.get(key) ?? 'null') };
 }
 
+test('绿纸统计 · 分类计数筛选、条码、稀有度占比、同名全亮及撤销保持一致',async t=>{
+  const {$,row,flush,dialog,click,saved}=await start(t,true,true);
+  const items=data.items.filter(i=>i.en==='Duck and Cover');
+  const bars=()=>$('#machine').querySelectorAll('rect').map(b=>[b.x,b.width]);
+  const previous=bars();
+  assert.ok(previous.length>8);
+  assert.equal($('#machine svg')['shape-rendering'],'crispEdges');
+  assert.equal($('#machine svg')['aria-hidden'],'true');
+  assert.equal($('.record-state').text,'LOCAL');
+  const category=$('#machine [data-cat="implant"]');
+  category.click(); flush();
+  assert.equal(category['aria-pressed'],'true');
+  assert.equal($('#results .band-name').text,'植入物');
+  assert.equal($('#results .band-no').text,'03');
+  assert.equal($('#results').querySelectorAll('.group-title').length,1);
+  assert.deepEqual(bars(),previous);
+  assert.equal($('.paper-total').text,'/ '+$('#results .band-count').text.split('/')[1]);
+  const squares=()=>$('#machine').querySelectorAll('.rar-square');
+  const track=i=>row(i).querySelector('.rar-track');
+  assert.equal(squares().length,Object.keys(rarities).length);
+  assert.equal(track(items[0]).children.length,items.length);
+  for(const item of items) {
+    assert.ok(!row(item).matches('.owned'));
+    row(item).querySelector('.owned-toggle').click();
+    flush();
+    assert.ok(row(item).matches('.owned'));
+    assert.ok(saved().owned[item.id]);
+    const box=squares()[Object.keys(rarities).indexOf(item.rar)];
+    assert.equal(box.style['--share'],1/Number(box.title.split('/')[1])*100+'%');
+  }
+  assert.notDeepEqual(bars(),previous);
+  assert.equal(Number($('.paper-number').text),items.length);
+  for(const item of items) assert.equal(track(item).querySelectorAll('.lit').length,items.length);
+  $('.toast button').click();flush();
+  assert.ok(!row(items.at(-1)).matches('.owned'));
+  assert.equal(track(items[0]).querySelectorAll('.lit').length,items.length-1);
+  $('#summary').click();
+  assert.match(dialog().text,/拥有统计/);
+});
+
 test('更新后搜索枪管，等列表分批渲染及布局稳定后恢复 700px，桌面默认预览和主动关闭均保留',async t=>{
   const {$,search,reload,details,close}=await start(t,true,true);
   search('枪管');

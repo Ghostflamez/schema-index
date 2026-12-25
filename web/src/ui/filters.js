@@ -92,6 +92,93 @@ export function filtersPanel(change, defaultItems) {
 function percent(pair) {
   return pair.total ? pair.owned / pair.total * 100 : 0;
 }
+
+export function barcode(owned) {
+  let seed=2166136261;
+  for(const ch of Object.keys(owned).sort().join('|')) seed=Math.imul(seed^ch.charCodeAt(0),16777619);
+  const svg=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
+  const bars=svg('svg');
+  bars.setAttribute('viewBox','0 0 128 20');
+  bars.setAttribute('preserveAspectRatio','none');
+  bars.setAttribute('aria-hidden','true');
+  bars.setAttribute('shape-rendering','crispEdges');
+  for(let x=0;x<128;) {
+    seed=Math.imul(seed,1664525)+1013904223;
+    const width=1+(seed>>>30);
+    const rect=svg('rect');
+    rect.setAttribute('x',x);
+    rect.setAttribute('width',width);
+    rect.setAttribute('height',20);
+    bars.append(rect);
+    x+=width+1+((seed>>>27)%3);
+  }
+  return bars;
+}
+
+const codes={weapon:'WPN',weapon_mod:'MOD',implant:'IMP',core:'CORE',backpack:'PACK',consumable:'CON',equipment:'EQP',key:'KEY'};
+export function paper(mode,change,reduced) {
+  const card=$('#summary'),machine=$('#machine');
+  const status=span('record-state',mode==='static'?'LOCAL':'ON FILE');
+  const title=span('paper-label','已拥有方案');
+  const header=span('paper-head');
+  header.append(title,status);
+  const number=span('t-display paper-number'),total=span('paper-total'),rate=span('paper-rate');
+  const values=span('paper-values');
+  values.append(number,total,rate);
+  const marks=span('paper-marks'),squares=span('paper-squares'),categories=span('paper-cats');
+  const buttons=Object.entries(codes).map(([cat,code])=>{
+    const b=button('','paper-cat',()=>change('cat',cat));
+    b.dataset.cat=cat;
+    const count=span('');
+    b.append(span('',code),count);
+    categories.append(b);
+    return {b,cat,count};
+  });
+  machine.append(marks,squares,categories);
+  $('#paper').onclick=e=>{if(!e.target.closest('button')) card.click();};
+  let last,frame;
+  return {
+    pending(value) { status.textContent=mode==='static'?'LOCAL':value?'SYNC':'ON FILE'; },
+    render(stats,filtered,state,filters) {
+      const pair=filtered.all;
+      total.textContent='/ '+pair.total;
+      rate.textContent=Math.round(percent(pair))+'%';
+      card.setAttribute('aria-label','打开统计，当前已拥有 '+pair.owned+' / '+pair.total);
+      card.replaceChildren(header,values,meter(pair,'当前拥有进度'));
+      if(pair.owned!==last) {
+        cancelAnimationFrame(frame);
+        const previous=last??0;
+        last=pair.owned;
+        const start=performance.now();
+        function decode(now) {
+          const step=reduced.matches?7:Math.min(7,Math.floor(Math.max(0,now-start)/40));
+          number.classList.toggle('decoding',step<7);
+          number.textContent=step===7?last:Math.round(previous+(last-previous)*step/7);
+          if(step<7) frame=requestAnimationFrame(decode);
+        }
+        if(previous===last) number.textContent=last;
+        else decode(start);
+      }
+      marks.replaceChildren(barcode(state.owned),span('','SCH-INDEX '+pair.owned+'/'+pair.total));
+      squares.replaceChildren();
+      for(const [key,label] of Object.entries(groups.rar)) {
+        const ratio=filtered.rar[key],box=span('rar-square');
+        box.style.setProperty('--share',percent(ratio)+'%');
+        box.title=label+' · 已拥有 '+ratio.owned+'/'+ratio.total;
+        box.setAttribute('role','img');
+        box.setAttribute('aria-label',box.title);
+        squares.append(box);
+      }
+      for(const {b,cat,count} of buttons) {
+        const {owned,total}=stats.cat[cat];
+        count.textContent=String(owned);
+        b.title=groups.cat[cat]+' · 已拥有 '+owned+'/'+total;
+        b.setAttribute('aria-label','筛选'+b.title);
+        b.setAttribute('aria-pressed',String(filters.cat.includes(cat)));
+      }
+    }
+  };
+}
 export function meter(pair,label,color) {
   const track = span('progress');
   track.setAttribute('role','progressbar');

@@ -1,6 +1,6 @@
 # SCHEMA//INDEX
 
-《失落星船：马拉松》方案拥有记录工具。界面使用原生 HTML、CSS 和 ES Modules，应用和测试均无 npm 依赖。数据和图标随站点发布。Google Fonts 不可用时自动使用系统字体。
+《失落星船：马拉松》方案拥有记录工具。界面使用原生 HTML、CSS 和 ES Modules，应用和测试均无 npm 依赖。数据、图标和字体随站点发布。字体离线可用，缺字时自动回退。
 
 ## 静态运行
 
@@ -15,6 +15,8 @@ python -m http.server 8090 --bind 127.0.0.1 --directory web
 ## 版本发布与迁移
 
 使用 Node 22 和装有 `ml/requirements.txt` 所列依赖的 Python。执行 `npm run release patch`、`npm run release minor` 或 `npm run release major`。需要构建 Windows 便携包时追加 `-- --portable`。Windows PowerShell 也可以直接运行 `npm.cmd run release minor`。
+
+发布环境另需 `python -m pip install "fonttools[woff]"`。发布时自动运行 `tools/fonts/subset.py`，从界面文案、分类和物品中文名提取字集。默认读取 Windows 的 NotoSansSC-VF.ttf，也可用环境变量 `NOTO_SANS_SC` 指向 Noto Sans SC 可变字体。没有源字体时会验证现有子集，缺字则中止发布。单独执行 `python tools/fonts/subset.py` 可重新生成 900 字重的 WOFF2。
 
 发布脚本以 package.json 的 version 为准，扫描 web/，生成 version.json、SW 的发布块、根目录过渡文件和更新记录。它运行 npm test、隔离副本中的 ML 单元测试、契约示例和发布一致性检查，失败会还原版本及生成文件。只有在 ML 轨道暂时无法运行时才用 `-- --skip-ml-tests`，并在交付时说明。脚本仅读取 git log，不提交或推送。独立复核可运行 `node --input-type=module -e "import {verify} from './tools/release.mjs';verify()"`。本地开发无需发布。
 

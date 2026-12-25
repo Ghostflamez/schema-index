@@ -49,7 +49,7 @@ async function terms(api,root,text,fn) {
 }
 
 const noUpload='截图只在本机处理，不会上传';
-export function connect(api,getState,apply,warn) {
+export function connect(api,getState,apply,warn,onPending=()=>{}) {
   if(api.mode==='static') return {watchPrivacy(notify){notify(noUpload);}};
   const cloud=api.mode==='cloud';
   let user,queue,uploads,statusNode,working,changed,ready=false,stopped=false;
@@ -65,8 +65,10 @@ export function connect(api,getState,apply,warn) {
     return ()=>listeners.delete(notify);
   }
   let status=cloud?'请登录':'同步中';
+  const showPending=()=>onPending(!!(queue?.pending() || uploads?.pending()));
   const setStatus=text=>{
     status=text;
+    showPending();
     if(statusNode) statusNode.textContent=text;
     for(const notify of listeners) notify(privacy());
   };
@@ -241,7 +243,7 @@ export function connect(api,getState,apply,warn) {
   starting=true;
   start().catch(updateStatus).finally(()=>{starting=false;});
   return {settings,watchPrivacy,busy:()=>!!(starting||working),readOnly,track(next){
-    try {queue.track(next);sync();} catch {warn('本机已保存，同步队列写入失败');}
-  },async upload(rows,stamp){const ids=await uploads.enqueue(rows,stamp);sync();return ids;},
-  async undo(ids){await uploads.undo(ids);sync();}};
+    try {queue.track(next);showPending();sync();} catch {warn('本机已保存，同步队列写入失败');}
+  },async upload(rows,stamp){const ids=await uploads.enqueue(rows,stamp);showPending();sync();return ids;},
+  async undo(ids){await uploads.undo(ids);showPending();sync();}};
 }

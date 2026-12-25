@@ -15,7 +15,7 @@ export const UNOBTAINABLE = {
   '002F19C4':['特别优惠免费配装','early'], A3484532:['豪华UESC安全包','early'], '09C7930E':['V22伏特放射器','early'],
   F04CD72A:['卓越圣约','early'], '7297F333':['豪华超速启动','early'],
 };
-const norm = s => String(s||'').toLowerCase().replace(/\[[^\]]*\]/g,'').replace(/[\s\-_'’.:]+/g,'').replace(/key$/,'');
+const norm = s => String(s||'').toLowerCase().replace(/[\[\]]/g,'').replace(/[\s\-_'’.:]+/g,'').replace(/key$/,'');
 const byHash = new Map(), byEn = new Map(), byZh = new Map();
 for (const it of items) {
   if (it.game_hash) byHash.set(it.game_hash.toUpperCase(), it);

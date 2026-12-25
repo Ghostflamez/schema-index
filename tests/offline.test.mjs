@@ -101,6 +101,9 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
   online = false;
   assert.equal(await (await send('fetch',tf)).text(),'ocr');
   assert.equal(await (await send('fetch',model)).text(),'ocr');
+  for(const font of Object.keys(JSON.parse(read('version.json')).fonts||{})) {
+    assert.equal(await (await send('fetch',font)).text(),font);
+  }
   assert.equal(await (await send('fetch','src/ui/recognition.js')).text(),'src/ui/recognition.js');
   assert.equal(await (await send('fetch','src/ui/pending.js')).text(),'src/ui/pending.js');
   const pixels = Object.values(categoryIcons).map(name=>'assets/category-pixel/' + name + '.svg');
@@ -162,16 +165,23 @@ test('缓存 · 连续发布跨 build 复用离线图标和 vendor，内容更�
   const dir=mkdtempSync(join(tmpdir(),'offline-release-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:3}));
   const web=join(dir,'web'),stores=new Map(),downloads=[];
-  for(const path of ['deploy','web/data/icons','web/vendor']) mkdirSync(join(dir,path),{recursive:true});
+  for(const path of ['deploy','web/data/icons','web/vendor','web/assets/fonts']) mkdirSync(join(dir,path),{recursive:true});
   writeFileSync(join(dir,'package.json'),'{"version":"0.0.1"}');
   writeFileSync(join(dir,'deploy/migrations.json'),'{"paths":[]}');
   const put=(path,body)=>writeFileSync(join(web,path),body);
   put('sw.js',read('sw.js'));put('index.html','ok');put('data/app-data.json','{"version":"test"}');
   const files=['data/icons/a.png','data/icons/b.png','vendor/a.js','vendor/b.js'];
+  const fonts=['assets/fonts/a.woff2','assets/fonts/b.woff2'];
+  for(const font of fonts) put(font,font);
+  const fontRequests=[];
   for(const path of files) put(path,path);
   let online=true;
   const fetch=async req=>{
     const file=req.url.slice(base.length)||'index.html';
+    if(fonts.includes(file)) {
+      fontRequests.push(file);
+      if(!online) throw Error('fonts offline');
+    }
     if(files.includes(file)) {
       downloads.push(file);
       if(!online) throw Error('offline');
@@ -185,6 +195,8 @@ test('缓存 · 连续发布跨 build 复用离线图标和 vendor，内容更�
     return {...meta,get:async path=>(await send('fetch',path)).text()};
   }
   const first=await publish();
+  assert.equal(fontRequests.length,2);
+  fontRequests.length=0;
   for(const path of files) assert.equal(await first.get(path),path);
   downloads.length=0;online=false;
   for(let i=0;i<2;i++) {
@@ -192,6 +204,8 @@ test('缓存 · 连续发布跨 build 复用离线图标和 vendor，内容更�
     assert.notEqual(first.build,next.build);
     assert.equal(first.iconsHash,next.iconsHash);
     assert.equal(first.vendorHash,next.vendorHash);
+    assert.equal(first.fontsHash,next.fontsHash);
+    for(const font of fonts) assert.equal(await next.get(font),font);
     for(const path of files) assert.equal(await next.get(path),path);
   }
   assert.deepEqual(downloads,[]);
@@ -210,6 +224,15 @@ test('缓存 · 连续发布跨 build 复用离线图标和 vendor，内容更�
   assert.equal(await last.get(files[3]),files[3]);
   assert.equal(await last.get(files[0]),'new icon');
   assert.deepEqual(downloads,[files[0],files[2]]);
+  assert.deepEqual(fontRequests,[]);
+  put(fonts[1],'updated');
+  const patched=await publish();
+  assert.notEqual(patched.fontsHash,last.fontsHash);
+  assert.equal(patched.vendorHash,last.vendorHash);
+  assert.deepEqual(fontRequests,[fonts[1]]);
+  online=false;
+  assert.equal(await patched.get(fonts[0]),fonts[0]);
+  assert.equal(await patched.get(fonts[1]),'updated');
 });
 
 test('离线图标 · 等待空闲、按列表顺序每批最多 20、跳过已有、失败延迟重试、设置页计数与立即补全',async t=>{

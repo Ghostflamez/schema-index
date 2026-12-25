@@ -11,7 +11,7 @@ import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setI
 import { $, el, span, button, toast, modal, rememberFocus, topDialog } from './ui/common.js';
 import { detail, nameOf, renderResults, updateRows, retryIcons } from './ui/catalog.js';
 import {offlineIcons} from './offline.js';
-import { filtersPanel, meter, statsPanel, summary } from './ui/filters.js';
+import { barcode, filtersPanel, meter, statsPanel, paper } from './ui/filters.js';
 import { settingsPanel, editName } from './ui/settings.js';
 import { editImplant } from './ui/implants.js';
 import { setupRecognition } from './ui/recognition.js';
@@ -50,7 +50,7 @@ async function boot() {
   });
   applySettings();
   systemLight.addEventListener('change',applySettings);
-  useResources(api.mode,$('#fonts'));
+  useResources(api.mode);
   model.start(api);
 }
 
@@ -79,11 +79,12 @@ function start(data) {
     writing++;
     return task.finally(()=>writing--);
   }
-  let initial = true;
-  const refreshFilters = filtersPanel((key,value,cat)=>{
+  function changeFilter(key,value,cat) {
     filters = toggleFilter(filters,key,value,cat);
     filterChanged();
-  }, defaultItems);
+  }
+  const refreshFilters = filtersPanel(changeFilter, defaultItems);
+  const dashboard=paper(api.mode,changeFilter,reduced);
 
   function filterChanged() {
     try { sessionStorage.setItem(filterKey,JSON.stringify(filters)); }
@@ -113,19 +114,8 @@ function start(data) {
     const num = span('signal mono',owned);
     $('#count').replaceChildren(num,span('mono','/' + total));
     $('#stats').setAttribute('aria-label','拥有统计，已拥有 ' + owned + '，共 ' + total);
-    $('#summary').replaceChildren(summary(stats.all));
+    $('.barcode').replaceChildren(barcode(state.owned),span('',data.version));
     $('#mini').replaceChildren(meter(stats.all,'拥有进度'));
-    if (initial && owned && !reduced.matches) {
-      const big = $('#summary .t-display');
-      const start = performance.now();
-      const step = now => {
-        const value = Math.floor(owned * Math.min(4,Math.max(0,Math.floor((now-start)/80)))/4);
-        num.textContent = big.textContent = value;
-        if (value < owned && num.isConnected) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-    initial = false;
   }
 
   const account=connect(api,()=>state,next=>{
@@ -133,7 +123,7 @@ function start(data) {
     state=next;
     refreshStats();
     render(undefined,true);
-  },warn);
+  },warn,dashboard.pending);
   function persist(next,backup) {
     if(account.readOnly?.() && ['owned','legacy','names','implants'].some(p=>next[p]!==state[p])) {
       toast('清单只读，请到设置中登录或签署许可',null,'',true);
@@ -266,9 +256,10 @@ function start(data) {
     $('#found').textContent = '找到 ' + result.items.length + (result.items.some(isDefault) ? ' 个物品' : ' 个方案');
     if (!reduced.matches) $('#found').animate([{opacity:.55},{opacity:1}],{duration:150,easing:'steps(4)'});
     refreshFilters(filters,stats,state);
+    dashboard.render(stats,statistics(result.items,state),state,filters);
     if (changed && !restoreRowFocus && selected && !result.items.includes(lookup.get(selected))) selected = undefined;
     showPreview();
-    if (sameRows) updateRows(results,changed,state,query.value,stats);
+    if (sameRows) updateRows(results,changed,state,query.value,stats,members);
     else renderResults(results,result,state,query.value,stats,actions,filters,keepPosition,restoreScroll);
     if (keepPosition) {
       restoreFocus?.();
@@ -276,7 +267,6 @@ function start(data) {
     }
   }
   $('#version').textContent = 'SYMBIOSIS // ' + data.version;
-  $('.barcode').textContent = data.version;
   $('#erase').onclick = clearSearch;
   $('#clear').onclick = resetFilters;
   const recognizing=setupRecognition($('#recognize'),data.items,()=>state,(items,rows)=>{

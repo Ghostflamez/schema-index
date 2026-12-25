@@ -1,3 +1,10 @@
+@font-face { font-family:Maratype; src:url('../../assets/fonts/maratype/Maratype.woff2') format('woff2'); font-weight:900; font-display:swap; ascent-override:94%; descent-override:6%; line-gap-override:0% }
+@font-face { font-family:Archivo; src:url('../../assets/fonts/archivo/archivo.woff2') format('woff2'); font-weight:900; font-display:swap; size-adjust:62%; ascent-override:94%; descent-override:6%; line-gap-override:0% }
+@font-face { font-family:"Departure Mono"; src:url('../../assets/fonts/departure-mono/DepartureMono.woff2') format('woff2'); font-display:swap; ascent-override:84%; descent-override:16%; line-gap-override:0% }
+@font-face { font-family:"Noto Sans SC"; src:url('../../assets/fonts/noto-sans-sc/NotoSansSC-900.woff2') format('woff2'); font-weight:900; font-display:swap; ascent-override:88%; descent-override:12%; line-gap-override:0% }
+@font-face { font-family:Inter; src:url('../../assets/fonts/inter/inter.woff2') format('woff2'); font-weight:400 700; font-display:swap }
+@font-face { font-family:"JetBrains Mono"; src:url('../../assets/fonts/jetbrains-mono/jetbrains-mono.woff2') format('woff2'); font-weight:400 500; font-display:swap }
+@font-face { font-family:"Display fallback"; src:local(Arial),local(Roboto),local("Helvetica Neue"); size-adjust:62%; font-weight:900; ascent-override:94%; descent-override:6%; line-gap-override:0% }
 :root {
   color-scheme: dark;
 
@@ -18,14 +25,14 @@
   --accent: var(--signal);
   --signal-press: #a8e000;
   --signal-text: #c0fe04;
-  --on-signal: #0d0d0d;
+  --on-signal: #0b0b0b;
+  --signal-ink-2: #55650e;
+  --band: #3519ec;
+  --on-band: #ffffff;
   --signal-dim: rgba(192, 254, 4, 0.12);
 
 
-  --alt-signal-text: #ff4d73;
-  --on-alt-signal: #000000;
-
-  --danger: #f24723;          /* 官网 --error */
+  --danger: #f30041;
   --danger-text: #ff6a4d;
   --on-danger: #000000;
   --warning: #ffd60a;
@@ -52,8 +59,10 @@
   --rarity-prestige: var(--card-prestige);
 
   /* ---- 字体 ---- */
-  --font-display: "Archivo", "Inter", system-ui, sans-serif;
-  --font-body: "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: Maratype, Archivo, "Display fallback", sans-serif;
+  --font-title: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-machine: "Departure Mono", "JetBrains Mono", Consolas, monospace;
+  --font-body: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
 
   --fs-display: 2.5rem;  --lh-display: 1;
@@ -107,10 +116,6 @@
 
   /* ---- 装饰 ---- */
   --hazard: repeating-linear-gradient(-45deg, var(--warning) 0 6px, var(--bg-0) 6px 12px);
-  --barcode: repeating-linear-gradient(90deg,
-      var(--text-3) 0 1px, transparent 1px 3px,
-      var(--text-3) 3px 5px, transparent 5px 6px,
-      var(--text-3) 6px 7px, transparent 7px 10px);
   --dither: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 3px 3px;
 }
 
@@ -125,11 +130,10 @@
   --line-strong: #6b6b6b;
   --text-1: #0a0a0a;
   --text-2: #5c5c5c;
-  --text-3: #6b6b6b;
+  --text-3: #626262;
   --text-disabled: #8f8f8f;
   --signal-text: #3f5c00;
   --signal-dim: rgba(192, 254, 4, 0.35);
-  --alt-signal-text: #c40035;
   --danger-text: #b8301a;
   --rarity-standard: #5c605e;
   --rarity-enhanced: #17723f;
@@ -167,6 +171,6 @@ body { margin: 0; background-color: var(--bg-0); font-size: var(--fs-body); line
 [data-theme="light"] :focus-visible { outline-color: var(--text-1); box-shadow: 0 0 0 4px var(--signal); }
 
 .t-label { font-family: var(--font-mono); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 500; letter-spacing: var(--tracking-widest); text-transform: uppercase; }
-.t-display { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; letter-spacing: var(--tracking-tight); text-transform: uppercase; }
+.t-display { font-family:var(--font-display); font-weight:900; letter-spacing:.012em; text-transform:uppercase; font-synthesis:none }
 .notch { clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%); }
 

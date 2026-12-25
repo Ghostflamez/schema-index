@@ -36,6 +36,7 @@ export function useResources(mode,fonts) {
       if((await detect()).mode!=='static') location.reload();
     });
   }
+  if(!fonts) return;
   if(resources.mode==='local') fonts.href='./vendor/fonts.css';
   else if(navigator.onLine) fonts.href=fonts.dataset?.href;
   fonts.media='all';

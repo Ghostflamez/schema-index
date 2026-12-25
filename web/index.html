@@ -8,9 +8,10 @@
   <link rel="icon" href="./assets/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" href="./assets/fonts/maratype/Maratype.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/departure-mono/DepartureMono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./src/styles/tokens.css">
   <link rel="stylesheet" href="./src/styles/app.css">
-  <link id="fonts" rel="stylesheet" media="print" data-href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <script type="module" src="./src/main.js"></script>
 </head>
 <body>
@@ -29,7 +30,10 @@
   </header>
   <main class="wrap layout">
     <aside class="sidebar" aria-label="统计与筛选">
-      <button id="summary" aria-label="打开统计"></button>
+      <div id="paper">
+        <button id="summary" aria-label="打开统计"></button>
+        <div id="machine"></div>
+      </div>
       <div id="filters"></div>
     </aside>
     <section id="catalog" aria-label="方案索引">
@@ -56,7 +60,8 @@
       <footer>
         <div class="t-label" id="version"></div>
         非官方粉丝工具，与 Bungie 无关联。Marathon 是 Bungie, Inc. 的商标。<br>
-        物品图标来自 Marathon Fandom Wiki 社区
+        物品图标来自 Marathon Fandom Wiki 社区<br>
+        致谢 · 标题字体 Maratype（imago）· Noto Sans SC · Departure Mono
       </footer>
     </section>
     <aside id="preview" aria-label="方案详情"></aside>

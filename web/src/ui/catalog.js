@@ -92,7 +92,20 @@ function updateOwned(row,item,state) {
   toggle.setAttribute('aria-label',owned ? '取消标记 ' + name : '标记 ' + name + ' 为已拥有');
   toggle.lastChild.textContent = owned ? '已拥有' : '未拥有';
 }
-function rowOf(item,state,query) {
+function variants(row,group,state) {
+  if(group.length<2) return;
+  const track=span('rar-track');
+  track.setAttribute('aria-hidden','true');
+  for(const item of group) {
+    const owned=Object.hasOwn(state.owned,item.id);
+    const cell=span(owned?'lit':'');
+    cell.style.setProperty('--cell',rarityColor(item.rar));
+    cell.title=rarities[item.rar]+' · '+(owned?'已拥有':'未拥有');
+    track.append(cell);
+  }
+  row.querySelector('.identity').append(track);
+}
+function rowOf(item,state,query,group) {
   const row = el('li','item');
   row.dataset.id = item.id;
   decorate(row,item,state);
@@ -110,12 +123,15 @@ function rowOf(item,state,query) {
   toggle.append(box,span('state-label'));
   row.append(open,toggle);
   updateOwned(row,item,state);
+  variants(row,group,state);
   return row;
 }
-function quick(item,state,query,actions) {
+function quick(item,state,query,actions,previous) {
   const unlocked = isDefault(item);
   const owned = !unlocked && Object.hasOwn(state.owned,item.id);
   const panel = el('div','quick' + (unlocked ? ' default-item' : owned ? ' owned' : ''));
+  panel.dataset.quick=item.id;
+  if(owned && previous?.dataset.quick===item.id && !previous.matches('.owned')) panel.classList.add('revealed');
   decorate(panel,item,state);
   const title = el('div','quick-status');
   if (unlocked) title.append(span('t-display','DEFAULT'),span('','默认解锁 · 无需方案'));
@@ -127,10 +143,15 @@ function quick(item,state,query,actions) {
   return panel;
 }
 
-export function groupTitle(cat,stats) {
-  const pos = String(Object.keys(categories).indexOf(cat)+1).padStart(2,'0');
+function bandCount(cat,stats) {
   const {owned,total} = stats.cat[cat];
-  return pos + ' — ' + categories[cat] + ' · 已拥有 ' + owned + '/' + total;
+  return '已拥有 ' + owned + '/' + total;
+}
+
+function band(h,cat,stats) {
+  const number=String(Object.keys(categories).indexOf(cat)+1).padStart(2,'0');
+  h.replaceChildren(span('band-no',number),categoryIcon(cat),span('band-name',categories[cat]),
+    span('band-stripes'),span('band-count',bandCount(cat,stats)));
 }
 
 function subgroupTitle(cat,sub,stats) {
@@ -139,8 +160,10 @@ function subgroupTitle(cat,sub,stats) {
 }
 
 // 保留原有行和按钮，避免改名、切换状态时丢失焦点与滚动锚点。
-export function updateRows(root,changed,state,query,stats) {
+export function updateRows(root,changed,state,query,stats,members) {
+  const affected=new Set();
   for (const item of changed) {
+    for(const other of members(item)) affected.add(other);
     const row = root.querySelector('[data-id="' + CSS.escape(item.id) + '"]');
     if (!row) continue;
     decorate(row,item,state);
@@ -149,20 +172,37 @@ export function updateRows(root,changed,state,query,stats) {
     open.title = nameOf(item,state) + ' · ' + item.en;
     updateOwned(row,item,state);
   }
-  for (const h of root.querySelectorAll('.group-title')) h.lastChild.textContent = groupTitle(h.dataset.cat,stats);
+  for(const item of affected) {
+    const row=root.querySelector('[data-id="'+CSS.escape(item.id)+'"]');
+    if(!row) continue;
+    row.querySelector('.rar-track')?.remove();
+    variants(row,members(item),state);
+  }
+  for (const h of root.querySelectorAll('.group-title')) h.querySelector('.band-count').textContent =
+    bandCount(h.dataset.cat,stats);
   for (const h of root.querySelectorAll('.subgroup-title')) {
     h.textContent = subgroupTitle(h.dataset.cat,h.dataset.sub,stats);
   }
 }
 
-let frame;
+let frame,observer;
 export function renderResults(root,result,state,query,stats,actions,filters,keepPosition = false,onComplete) {
   cancelAnimationFrame(frame);
+  observer?.disconnect();
+  if(typeof IntersectionObserver!=='undefined' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    observer=new IntersectionObserver((entries,watch)=>{
+      for(const entry of entries) if(entry.isIntersecting) {
+        entry.target.classList.add('sweep');
+        watch.unobserve(entry.target);
+      }
+    });
+  }
   const { items, hidden } = result;
   // 删除节点会使页面暂时变矮。先记录原渲染范围，确保首批覆盖之前的视口。
   const firstBatch = keepPosition ? Math.max(24,root.querySelectorAll('li').length) : 24;
+  const previous=items.length===1 && root.querySelector('.quick');
   root.replaceChildren();
-  if (items.length === 1) root.append(quick(items[0],state,query,actions));
+  if (items.length === 1) root.append(quick(items[0],state,query,actions,previous));
   if (!items.length) {
     const empty = el('div','empty');
     if (filters.status === 'owned' && !stats.all.owned && !query && !hidden) {
@@ -186,7 +226,8 @@ export function renderResults(root,result,state,query,stats,actions,filters,keep
         last = item.cat;
         group = el('section','group');
         const h = el('h3','group-title');
-        h.append(categoryIcon(last),span('',groupTitle(last,actions.stats())));
+        band(h,last,actions.stats());
+        observer?.observe(h);
         h.dataset.cat = last;
         group.append(h);
         root.append(group);
@@ -205,7 +246,7 @@ export function renderResults(root,result,state,query,stats,actions,filters,keep
           group.append(section);
         } else group.append(list);
       }
-      const row = rowOf(item,actions.state(),query);
+      const row = rowOf(item,actions.state(),query,actions.members(item));
       if (item.id === actions.selected()) row.classList.add('selected');
       list.append(row);
     }
@@ -225,6 +266,9 @@ export function detail(root,item,state,actions,close) {
   head.append(span('mono',code(item.no,item.tier)),tier(item));
   if (close) head.append(closeButton(close));
   const visual = el('div','visual');
+  visual.dataset.visual=item.id;
+  if(!isDefault(item) && !Object.hasOwn(state.owned,item.id)) visual.classList.add('unowned');
+  else if(root.querySelector('.unowned')?.dataset.visual===item.id) visual.classList.add('revealed');
   visual.append(art(item));
   const info = el('div','info');
   const title = el('h2','detail-title',nameOf(item,state));

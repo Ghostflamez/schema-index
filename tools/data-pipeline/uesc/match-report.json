@@ -1,14 +1,14 @@
 {
  "source": "uesc catalog.json + audit.html, build 27320986",
  "catalog": 449,
- "matchedSchemas": 429,
+ "matchedSchemas": 434,
  "howCounts": {
   "hash": 366,
-  "en+rarity": 63
+  "en+rarity": 68
  },
  "stat": {
-  "schema": 429,
-  "none": 469,
+  "schema": 434,
+  "none": 464,
   "unobtainable": 2
  },
  "byCat": {
@@ -38,8 +38,8 @@
    "unobtainable": 0
   },
   "key": {
-   "schema": 25,
-   "none": 7,
+   "schema": 30,
+   "none": 2,
    "unobtainable": 0
   },
   "shield": {
@@ -164,52 +164,12 @@
    "targetId": "A4ECEDA4"
   },
   {
-   "schema": "33F6B1EC",
-   "target": "低温监控\n[低温档案室04]",
-   "targetEn": "CRYO MONITORING\n[CRYO ARCHIVE 04]",
-   "tier": "尊享",
-   "group": "钥匙",
-   "targetId": "1B7CE8E4"
-  },
-  {
-   "schema": "1F1DAAD5",
-   "target": "低温维护室\n[低温档案室01]",
-   "targetEn": "CRYO MAINTENANCE\n[CRYO ARCHIVE 01]",
-   "tier": "卓越",
-   "group": "钥匙",
-   "targetId": "BE45C7CD"
-  },
-  {
-   "schema": "4F4EECE2",
-   "target": "发电机室\n[低温档案室02]",
-   "targetEn": "GENERATOR ROOM\n[CRYO ARCHIVE 02]",
-   "tier": "卓越",
-   "group": "钥匙",
-   "targetId": "DDD11A5A"
-  },
-  {
    "schema": "C596BDAC",
    "target": "处理站上层",
    "targetEn": "Processing Upper Level",
    "tier": "豪华",
    "group": "钥匙",
    "targetId": "217A53C9"
-  },
-  {
-   "schema": "D26D681F",
-   "target": "泵站\n[低温档案室03]",
-   "targetEn": "PUMP STATION\n[CRYO ARCHIVE 03]",
-   "tier": "尊享",
-   "group": "钥匙",
-   "targetId": "F522F5B7"
-  },
-  {
-   "schema": "79AD02B1",
-   "target": "秘密货舱\n[低温档案室05]",
-   "targetEn": "SECRET CARGO\n[CRYO ARCHIVE 05]",
-   "tier": "尊享",
-   "group": "钥匙",
-   "targetId": "E5AEDD09"
   },
   {
    "schema": "A2533472",
@@ -2350,54 +2310,9 @@
    "hash": null
   },
   {
-   "id": "key-cryo-monitoring-cryo-archive-04-key-prestige",
-   "zh": "",
-   "en": "Cryo Monitoring Cryo Archive 04 Key",
-   "rarity": "Prestige",
-   "cat": "key",
-   "sub": "Cryo Archive",
-   "hash": null
-  },
-  {
-   "id": "key-pump-station-cryo-archive-03-key-prestige",
-   "zh": "",
-   "en": "Pump Station Cryo Archive 03 Key",
-   "rarity": "Prestige",
-   "cat": "key",
-   "sub": "Cryo Archive",
-   "hash": null
-  },
-  {
-   "id": "key-secret-cargo-cryo-archive-05-key-prestige",
-   "zh": "",
-   "en": "Secret Cargo Cryo Archive 05 Key",
-   "rarity": "Prestige",
-   "cat": "key",
-   "sub": "Cryo Archive",
-   "hash": null
-  },
-  {
-   "id": "key-cryo-maintenance-cryo-archive-01-key-superior",
-   "zh": "",
-   "en": "Cryo Maintenance Cryo Archive 01 Key",
-   "rarity": "Superior",
-   "cat": "key",
-   "sub": "Cryo Archive",
-   "hash": null
-  },
-  {
    "id": "key-dna-access-card-superior",
    "zh": "",
    "en": "DNA Access Card",
-   "rarity": "Superior",
-   "cat": "key",
-   "sub": "Cryo Archive",
-   "hash": null
-  },
-  {
-   "id": "key-generator-room-cryo-archive-02-key-superior",
-   "zh": "",
-   "en": "Generator Room Cryo Archive 02 Key",
    "rarity": "Superior",
    "cat": "key",
    "sub": "Cryo Archive",
@@ -6741,22 +6656,37 @@
    "targetId": "E51A6E2D"
   },
   "key-cryo-monitoring-cryo-archive-04-key-prestige": {
-   "status": "none"
+   "status": "schema",
+   "schema": "33F6B1EC",
+   "how": "en+rarity",
+   "targetId": "1B7CE8E4"
   },
   "key-pump-station-cryo-archive-03-key-prestige": {
-   "status": "none"
+   "status": "schema",
+   "schema": "D26D681F",
+   "how": "en+rarity",
+   "targetId": "F522F5B7"
   },
   "key-secret-cargo-cryo-archive-05-key-prestige": {
-   "status": "none"
+   "status": "schema",
+   "schema": "79AD02B1",
+   "how": "en+rarity",
+   "targetId": "E5AEDD09"
   },
   "key-cryo-maintenance-cryo-archive-01-key-superior": {
-   "status": "none"
+   "status": "schema",
+   "schema": "1F1DAAD5",
+   "how": "en+rarity",
+   "targetId": "BE45C7CD"
   },
   "key-dna-access-card-superior": {
    "status": "none"
   },
   "key-generator-room-cryo-archive-02-key-superior": {
-   "status": "none"
+   "status": "schema",
+   "schema": "4F4EECE2",
+   "how": "en+rarity",
+   "targetId": "DDD11A5A"
   },
   "shield-reinforced-shields-v2-prestige": {
    "status": "schema",

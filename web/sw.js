@@ -1,9 +1,18 @@
 // <release>
-const version = "2.3.1";
-const build = "2026-12-25T14:31:53.544Z-281d0e14";
+const version = "2.4.0";
+const build = "2026-12-25T15:24:27.950Z-78a1aba8";
 const runtime = {
   "icons": "62d76562565f69fc",
   "vendor": "8ccecec63f3f13d0",
+  "fonts": "ec5d27d351064560",
+  "fontFiles": [
+    "assets/fonts/archivo/archivo.woff2",
+    "assets/fonts/departure-mono/DepartureMono.woff2",
+    "assets/fonts/inter/inter.woff2",
+    "assets/fonts/jetbrains-mono/jetbrains-mono.woff2",
+    "assets/fonts/maratype/Maratype.woff2",
+    "assets/fonts/noto-sans-sc/NotoSansSC-900.woff2"
+  ],
   "cdn": [
     "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.es2017.min.js",
     "https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js",
@@ -27,6 +36,12 @@ const files = [
   "assets/category-pixel/mod.svg",
   "assets/category-pixel/salvage.svg",
   "assets/category-pixel/weapon.svg",
+  "assets/fonts/archivo/OFL.txt",
+  "assets/fonts/departure-mono/OFL.txt",
+  "assets/fonts/inter/OFL.txt",
+  "assets/fonts/jetbrains-mono/OFL.txt",
+  "assets/fonts/maratype/READ_ME_BEFORE_USE.txt",
+  "assets/fonts/noto-sans-sc/OFL.txt",
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/maskable-512.png",
@@ -71,6 +86,8 @@ const base = new URL('./',self.location.href);
 const prefix = 'schema-index:' + base.pathname + ':';
 const shell=prefix+'shell-'+build, icons=prefix+'icons-'+runtime.icons, vendor=prefix+'vendor-'+runtime.vendor;
 const cdn=new Set(runtime.cdn);
+const fonts=prefix+'fonts-'+runtime.fonts;
+const fontURLs=new Set((runtime.fontFiles||[]).map(file=>new URL(file,base).href));
 const shellPaths = new Set(files.map(file => new URL(file,base).pathname));
 shellPaths.add(base.pathname);
 shellPaths.add(base.pathname+'version.json');
@@ -80,8 +97,8 @@ async function digest(response) {
   return Array.from(new Uint8Array(bytes,0,8),b=>b.toString(16).padStart(2,'0')).join('');
 }
 async function previousCaches() {
-  return (await caches.keys()).filter(name=>name.startsWith(prefix) && ![shell,icons,vendor].includes(name)
-    && /^(shell|icons|ocr|vendor)-/.test(name.slice(prefix.length)));
+  return (await caches.keys()).filter(name=>name.startsWith(prefix) && ![shell,icons,vendor,fonts].includes(name)
+    && /^(shell|icons|ocr|vendor|fonts)-/.test(name.slice(prefix.length)));
 }
 async function migrate(cache,old) {
   if (!old.length) return;
@@ -90,9 +107,10 @@ async function migrate(cache,old) {
   for(const name of old) {
     // v2.1–2.3.0 stored TF.js in shell and the other large files in ocr.
     const images=name.startsWith(prefix+'icons-');
-    const hashes=images?meta.icons:meta.vendor;
+    const font=name.startsWith(prefix+'fonts-');
+    const hashes=images?meta.icons:font?meta.fonts:meta.vendor;
     const source=await caches.open(name);
-    const target=await caches.open(images?icons:vendor);
+    const target=await caches.open(images?icons:font?fonts:vendor);
     const present=new Set((await target.keys()).map(req=>req.url));
     const requests=(await source.keys()).filter(req=>!present.has(req.url));
     async function copy(req) {
@@ -111,6 +129,12 @@ self.addEventListener('install',event => {
     const cache = await caches.open(shell);
     await cache.addAll(['./','version.json',...files].map(file => new Request(new URL(file,base),{cache:'reload'})));
     await migrate(cache,await previousCaches());
+    if(fontURLs.size) {
+      const store=await caches.open(fonts);
+      const present=new Set((await store.keys()).map(req=>req.url));
+      const missing=[...fontURLs].filter(url=>!present.has(url));
+      if(missing.length) await store.addAll(missing.map(url=>new Request(url,{cache:'reload'})));
+    }
     if(self.registration?.active) await notify({type:'UPDATE_READY',version,build});
   })());
 });
@@ -168,6 +192,10 @@ self.addEventListener('fetch',event => {
   const {request} = event;
   const url = new URL(request.url);
   if (request.method !== 'GET') return;
+  if(fontURLs.has(url.href)) {
+    event.respondWith(cachedResource(request,fonts));
+    return;
+  }
   if (cdn.has(url.href)) {
     event.respondWith(cachedResource(request,vendor));
     return;

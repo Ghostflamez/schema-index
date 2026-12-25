@@ -19,22 +19,25 @@ export function bump(version,kind) {
   return version.split('.').map((s,i)=>i<n?s:i===n?Number(s)+1:0).join('.');
 }
 
-function block({version,build,shell,iconsHash,vendorHash,vendor}) {
+function block({version,build,shell,iconsHash,vendorHash,vendor,fonts,fontsHash}) {
   const runtime={icons:iconsHash.slice(0,16),vendor:vendorHash.slice(0,16),
+    fonts:fontsHash.slice(0,16),fontFiles:Object.keys(fonts),
     cdn:Object.keys(vendor).filter(url=>url.startsWith('https://'))};
   return '// <release>\nconst version = '+JSON.stringify(version)+';\nconst build = '+JSON.stringify(build)+
     ';\nconst runtime = '+JSON.stringify(runtime,null,2)+
     ';\nconst files = '+JSON.stringify(Object.keys(shell),null,2)+';\n// </release>';
 }
 function scan(web) {
-  const shell={},icons={},vendor={...cdnHashes};
+  const shell={},icons={},fonts={},vendor={...cdnHashes};
   function visit(dir) {
     for(const entry of readdirSync(join(web,dir),{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:1)) {
       if(entry.name.startsWith('.')||entry.isSymbolicLink()) continue;
       const file=dir+entry.name;
       if(entry.isDirectory()) {visit(file+'/');continue;}
       if(file==='sw.js'||file==='version.json') continue;
-      if(/^(vendor|data\/icons)\//.test(file)) {
+      if(file.startsWith('assets/fonts/') && file.endsWith('.woff2')) {
+        fonts[file]=hash(readFileSync(join(web,file))).slice(0,16);
+      } else if(/^(vendor|data\/icons)\//.test(file)) {
         const group=file.startsWith('vendor/')?vendor:icons;
         group[file]=hash(readFileSync(join(web,file))).slice(0,16);
       } else if(!file.startsWith('data/') || file==='data/app-data.json') {
@@ -43,7 +46,7 @@ function scan(web) {
     }
   }
   visit('');
-  return {shell,iconsHash:hash(json(icons)),vendorHash:hash(json(vendor)),icons,vendor};
+  return {shell,iconsHash:hash(json(icons)),vendorHash:hash(json(vendor)),fontsHash:hash(json(fonts)),icons,vendor,fonts};
 }
 function manifest(web,version,time) {
   const data=JSON.parse(read(join(web,'data/app-data.json')));
@@ -61,7 +64,7 @@ export function verify(dir=root) {
   function check(file,url) {
     if(!url || /^(?:#|\/\/|[a-z]+:)/i.test(url)) return;
     const path=decodeURIComponent(new URL(url,'https://app.invalid/'+file).pathname.slice(1));
-    if(!/^(vendor|data\/icons)\//.test(path) && !Object.hasOwn(meta.shell,path))
+    if(!/^(vendor|data\/icons)\//.test(path) && !Object.hasOwn(meta.shell,path) && !Object.hasOwn(meta.fonts,path))
       throw Error('预缓存缺少 '+path+' (引用自 '+file+')');
   }
   for(const file of Object.keys(meta.shell)) {
@@ -136,6 +139,15 @@ export function release(kind,{dir=root,portable=false,skipML=false,runTests=test
     put('package.json',json(pkg));
     put('web/CHANGELOG.md',entry.replace(/<!-- head:.* -->\n/,''));
     const web=join(dir,'web'), worker=read(join(web,'sw.js'));
+    const script=join(dir,'tools/fonts/subset.py');
+    if(existsSync(script)) {
+      const temp=mkdtempSync(join(tmpdir(),'schema-font-'));
+      const output=join(temp,'subset.woff2');
+      try {
+        run(process.env.PYTHON||'python',['-B','-X','utf8',script,output],dir);
+        put('web/assets/fonts/noto-sans-sc/NotoSansSC-900.woff2',readFileSync(output));
+      } finally {rmSync(temp,{recursive:true,force:true});}
+    }
     if(!marker.test(worker)) throw Error('缺少 SW 发布标记');
     const meta=manifest(web,version,time);
     put('web/version.json',json(meta));
