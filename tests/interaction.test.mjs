@@ -5,7 +5,7 @@ import { applyOverrides } from '../tools/overrides.mjs';
 import { installDOM, Element } from './mock-dom.mjs';
 import { buildNameGroups } from '../src/data.js';
 import { defaults, key } from '../src/store.js';
-import { categories, categoryIcons } from '../src/config.js';
+import { categories, categoryIcons, rarities } from '../src/config.js';
 import {baseItems, liveData as data} from './catalog-fixture.mjs';
 
 const group = buildNameGroups(baseItems).get('implant-leg-adrenal-converter-standard');
@@ -139,7 +139,112 @@ test('模拟 DOM：类别筛选、分组、护盾详情和加载失败回退均�
   checkIcon($('#results').querySelector('.group-title'),'implant');
 });
 
+test('真实数据：同名组中每个成员的详情都列出整组，单件物品不显示稀有度切换行',async t=>{
+  installDOM(t);
+  const { detail } = await import('../src/ui/catalog.js');
+  const groups = buildNameGroups(data.items);
+  const members = item=>groups.get(item.id) ?? [item];
+  const root = document.createElement('div');
+  const state = defaults();
+  const order = Object.keys(rarities);
+  for (const item of data.items) {
+    detail(root,item,state,{members});
+    const links = root.querySelectorAll('.variant');
+    const hasTitle = root.querySelectorAll('.subhead').some(h=>h.text==='同名各稀有度');
+    if (!groups.has(item.id)) {
+      assert.equal(hasTitle,false,item.id);
+      assert.equal(root.querySelector('.variants'),null,item.id);
+      assert.equal(links.length,0,item.id);
+      continue;
+    }
+    assert.ok(hasTitle,item.id);
+    const sorted = [...members(item)].sort((a,b)=>order.indexOf(a.rar)-order.indexOf(b.rar));
+    assert.deepEqual(links.map(b=>b.text),sorted.map(m=>rarities[m.rar]+'未拥有'),item.id);
+    assert.equal(links.filter(b=>b['aria-current']==='true').length,1,item.id);
+    const current = links[sorted.indexOf(item)];
+    assert.equal(current['aria-current'],'true',item.id);
+    assert.ok(!current.disabled,item.id);
+    current.click(); // 未传入 switchDetail，当前项不应尝试触发切换。
+  }
+});
+
 for (const wide of [false,true]) {
+  test('模拟 DOM '+(wide?'桌面预览':'手机详情')+'：尊享按钮超出可视区 16px，首次切换不滚动',async t=>{
+    const {row,details,close} = await start(t,wide,true);
+    const initial = [667,667,719,719,771];
+    let root;
+    const buttons = ()=>root.querySelectorAll('.variant');
+    const positions = ()=>buttons().map(b=>b.getBoundingClientRect().top);
+    const focus = Element.prototype.focus;
+    t.mock.method(Element.prototype,'getBoundingClientRect',function() {
+      if (!this.matches('.variant')) return {top:0};
+      const top = initial[buttons().indexOf(this)] - root.scrollTop;
+      return {top,bottom:top+44};
+    });
+    // 390×800 抽屉下边框占 1px。模拟按下时默认聚焦，以及聚焦后仍被滚动的情况。
+    let ignorePreventScroll = false;
+    t.mock.method(Element.prototype,'focus',function(options) {
+      focus.call(this,options);
+      if (this.matches('.variant') && (!options?.preventScroll || ignorePreventScroll)) {
+        root.scrollTop += Math.max(0,this.getBoundingClientRect().bottom-799);
+      }
+    });
+    for (const en of ['Crouching Tiger','Escape Vector']) {
+      const item = data.items.find(i=>i.en===en && i.rar==='Standard');
+      row(item).querySelector('.open').click();
+      root = wide ? details() : details().querySelector('.sheet-body');
+      ignorePreventScroll = en==='Escape Vector';
+      assert.equal(root.scrollTop,0);
+      assert.deepEqual(positions(),initial);
+      buttons()[4].click();
+      const current = buttons()[4];
+      assert.ok(document.activeElement===current);
+      assert.equal(current['aria-current'],'true');
+      assert.equal(current.focusOptions.preventScroll,true);
+      assert.equal(root.scrollTop,0,en);
+      assert.deepEqual(positions(),initial);
+      close();
+    }
+  });
+
+  test('模拟 DOM '+(wide?'桌面预览':'手机详情')+'：切换稀有度保持按钮顺序、焦点与位置，当前项点击无操作',async t=>{
+    const {row,details,close} = await start(t,wide,true);
+    const trigger = row(group[2]).querySelector('.open');
+    const page = document.scrollingElement;
+    page.scrollTop = 16500;
+    trigger.click();
+    const root = wide ? details() : details().querySelector('.sheet-body');
+    root.scrollTop = 230;
+    const links = ()=>root.querySelectorAll('.variant');
+    const expected = ['标准未拥有','强化未拥有','豪华未拥有','卓越未拥有','尊享未拥有'];
+    assert.deepEqual(links().map(b=>b.text),expected);
+    assert.equal(links()[2]['aria-current'],'true');
+    for (const index of [4,0,3,1,2]) {
+      links()[index].click();
+      const buttons = links();
+      const current = buttons[index];
+      assert.deepEqual(buttons.map(b=>b.text),expected);
+      assert.equal(current['aria-current'],'true');
+      assert.ok(document.activeElement===current);
+      assert.equal(current.focusOptions.preventScroll,true);
+      assert.equal(root.scrollTop,230);
+      assert.equal(page.scrollTop,16500);
+      const panel = root.querySelector('.detail');
+      current.click();
+      assert.ok(root.querySelector('.detail')===panel);
+      assert.ok(document.activeElement===current);
+      assert.equal(root.scrollTop,230);
+    }
+    // 模拟切换后详情标题多占一行，按钮相对视口向下移了 24px。
+    links()[0].getBoundingClientRect = ()=>({top:-24});
+    links()[0].click();
+    assert.equal(root.scrollTop,254);
+    assert.ok(document.activeElement===links()[0]);
+    close();
+    assert.ok(document.activeElement===trigger);
+    assert.equal(page.scrollTop,16500);
+  });
+
   test('模拟 DOM '+(wide?'桌面缩进':'移动横滑')+'：类型、部位和外壳独立多选，跨刷新保留，取消和清除生效',async t=>{
     const { $,flush,reload } = await start(t,wide,true);
     const chip = key=>$('#filters').querySelector('[data-value="' + key + '"]');
@@ -223,12 +328,14 @@ for (const wide of [false,true]) {
     assert.ok(document.activeElement === trigger);
     trigger.click();
     const links = details().querySelectorAll('.variant');
-    assert.equal(links.length,4);
+    assert.equal(links.length,5);
+    assert.equal(links[2]['aria-current'],'true');
     assert.equal(links[0].text,'标准未拥有');
     links[0].click();
     assert.ok(details().text.includes('SCH-0406'));
     click(details(),'标记为已拥有');
     assert.deepEqual(Object.keys(saved().owned),[group[0].id]);
+    assert.equal(details().querySelector('[aria-current="true"]').text,'标准✓ 已拥有');
     assert.equal(page.scrollTop,top);
     click(details(),'编辑中文名');
     click(dialog(),'恢复默认');

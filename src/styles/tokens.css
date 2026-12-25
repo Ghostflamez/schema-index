@@ -15,6 +15,7 @@
   --text-disabled: #717171;
 
   --signal: #c0fe04;          /* 官网 --primary */
+  --accent: var(--signal);
   --signal-press: #a8e000;
   --signal-text: #c0fe04;
   --on-signal: #0d0d0d;

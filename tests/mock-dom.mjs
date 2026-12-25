@@ -49,6 +49,7 @@ export class Element {
   addEventListener(name,fn) { this['on'+name] = fn; }
   matches(s) {
     if (s==='dialog[open]') return this.tag==='dialog' && this.open;
+    if (s==='[aria-current="true"]') return this['aria-current']==='true';
     const attr = s.match(/^\[data-(\w+)="([^"]+)"\]$/);
     if (attr) return this.dataset[attr[1]]===attr[2];
     return s===this.tag || s==='#'+this.id || this.className.split(' ').some(cls=>s==='.'+cls);
@@ -67,10 +68,13 @@ export class Element {
     return null;
   }
   click() {
-    this.focus();
+    let prevented = false;
+    this.onmousedown?.({button:0,preventDefault(){prevented=true;}});
+    if (!prevented) this.focus();
     for (let p=this;p;p=p.parent) p.onclick?.({target:this,currentTarget:p});
   }
-  focus() { document.activeElement = this; }
+  getBoundingClientRect() { return {top:0}; }
+  focus(options) { document.activeElement = this; this.focusOptions = options; }
   select() {}
   showModal() { this.open = true; this.querySelector('button').focus(); }
   close() { this.open = false; }

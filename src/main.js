@@ -139,19 +139,22 @@ function start(data) {
       detail(sheet.content,item,state,actions);
     }
   }
-  function switchDetail(item) {
+  function switchDetail(item,trigger) {
     const inSheet = mobileDetail?.content.isConnected;
     const root = inSheet ? mobileDetail.content : preview;
+    const top = trigger.getBoundingClientRect().top;
     if (inSheet) mobileDetail.item = item;
     else {
       if (!restoreRowFocus) restoreRowFocus = rememberFocus(results.querySelector('.selected .open'));
       selected = item.id;
     }
     showPreview();
-    root.scrollTop = 0;
-    const title = root.querySelector('.detail-title');
-    title.tabIndex = -1;
-    title.focus({preventScroll:true});
+    // 聚焦前记下目标滚动位置，只补偿标题或标签换行造成的位移。
+    const current = root.querySelector('[aria-current="true"]');
+    const offset = current.getBoundingClientRect().top - top;
+    const targetScroll = root.scrollTop + offset;
+    current.focus({preventScroll:true});
+    if (root.scrollTop !== targetScroll) root.scrollTop = targetScroll;
   }
   function updateFlag(item,field,value) {
     const next = field === 'owned' ? setOwned(state,item,value) : setLegacy(state,item,value);

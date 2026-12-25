@@ -236,18 +236,22 @@ export function detail(root,item,state,actions,close) {
   edit.dataset.action = 'edit';
   tools.append(legacy,edit);
   info.append(tools);
-  const siblings = actions.members(item).filter(member => member.id !== item.id);
-  if (siblings.length) {
+  const members = actions.members(item);
+  if (members.length > 1) {
     const links = el('div','variants');
-    for (const member of siblings) {
+    for (const member of members) {
+      const current = member.id === item.id;
       const owned = Object.hasOwn(state.owned,member.id);
-      const link = button('','variant',()=>actions.switchDetail(member));
+      const link = button('','variant',current ? null : e=>actions.switchDetail(member,e.currentTarget));
+      // 鼠标按下（含触摸合成的鼠标事件）会先于 click 聚焦旧按钮，可能带动详情滚动。
+      link.onmousedown = e => { if (e.button === 0) e.preventDefault(); };
+      if (current) link.setAttribute('aria-current','true');
       const swatch = span('swatch');
       swatch.style.backgroundColor = rarityColor(member.rar);
       link.append(swatch,span('',rarities[member.rar]),span(owned ? 'signal' : 'muted',owned ? '✓ 已拥有' : '未拥有'));
       links.append(link);
     }
-    info.append(el('h3','subhead','同名其他稀有度'),links);
+    info.append(el('h3','subhead','同名各稀有度'),links);
   }
   if (item.eff_zh || item.eff_en) {
     info.append(el('h3','subhead','物品效果'));
