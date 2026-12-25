@@ -9,7 +9,8 @@ import { isDefault } from './config.js';
 import { defaultFilters, indexItems, readFilters, search, statistics, toggleFilter } from './search.js';
 import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setImplant, setLegacy, setOwned } from './store.js';
 import { $, el, span, button, toast, modal, rememberFocus, topDialog } from './ui/common.js';
-import { detail, nameOf, renderResults, updateRows } from './ui/catalog.js';
+import { detail, nameOf, renderResults, updateRows, retryIcons } from './ui/catalog.js';
+import {offlineIcons} from './offline.js';
 import { filtersPanel, meter, statsPanel, summary } from './ui/filters.js';
 import { settingsPanel, editName } from './ui/settings.js';
 import { editImplant } from './ui/implants.js';
@@ -54,6 +55,8 @@ async function boot() {
 }
 
 function start(data) {
+  const offline=offlineIcons(data.items,retryIcons);
+  window.addEventListener?.('online',()=>retryIcons());
   model.setCatalog(data.items);
   const index = indexItems(data.items);
   const nameGroups = buildNameGroups(data.items);
@@ -319,7 +322,7 @@ function start(data) {
     if (reset) actions.reset();
     else searchChanged();
     return true;
-  },account);
+  },account,offline);
   for (const b of $('#views').children) b.onclick = () => changeSetting('view',b.dataset.view);
   results.addEventListener('click',e=>{
     const row = e.target.closest('li');
@@ -352,6 +355,7 @@ function start(data) {
   if (state.settings.autofocus) query.focus({preventScroll:true});
   if(imported) warn(imported);
   updates({
+    offline,
     busy:()=>({recognition:recognizing(),sync:account.busy?.(),upload:writing,model:model.status().checking}),
     view:()=>({query:query.value,reveal,selected,scroll:window.scrollY,preview:preview.scrollTop}),
     notify:text=>toast(text),

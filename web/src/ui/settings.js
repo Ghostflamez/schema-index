@@ -93,11 +93,25 @@ export function modelPanel(root,provider=model) {
   return unsubscribe;
 }
 
-export function settingsPanel(data,lookup,defaultIds,getState,update,commit,account) {
+export function iconPanel(root,offline) {
+  const status=el('p','signal');
+  const fill=button('立即补全','secondary',()=>offline.complete());
+  root.append(el('h3','subhead','离线图标'),status,fill);
+  const stop=offline.subscribe(({available,count,total,manual,saveData})=>{
+    status.textContent=available?'已缓存 '+count+' / '+total+(saveData?' · 省流量模式':''):'离线缓存暂不可用';
+    fill.textContent=manual?'正在补全…':'立即补全';
+    fill.disabled=!available || saveData || manual || count===total;
+  });
+  root.closest('dialog')?.addEventListener('close',stop,{once:true});
+  return stop;
+}
+
+export function settingsPanel(data,lookup,defaultIds,getState,update,commit,account,offline) {
   const sheet = modal('设置','SYS-02');
   const root = sheet.content;
   account?.settings?.(root);
   modelPanel(root);
+  if(offline) iconPanel(root,offline);
   const privacy=el('p','muted');
   const stop=account?.watchPrivacy?.(text=>{privacy.textContent=text;});
   if (stop) root.closest('dialog').addEventListener('close',stop,{once:true});

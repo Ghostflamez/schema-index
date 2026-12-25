@@ -6,21 +6,37 @@ import { el, span, symbol, categoryIcon, button, closeButton } from './common.js
 import { appendImplant } from './implants.js';
 
 export const nameOf = (item,state) => state.names[item.id] || item.zh || item.en;
+const failed=new WeakMap();
+export function retryIcons(urls) {
+  for(const box of document.querySelectorAll('.fallback')) {
+    const entry=failed.get(box);
+    if(entry && (!urls || urls.has(new URL(entry.path,document.baseURI).href))) entry.retry();
+  }
+}
 export function art(item) {
   const box = span('art');
   const fallback = () => {
     box.classList.add('fallback');
+    box.title='图标暂不可用，联网后自动恢复';
     box.replaceChildren(categoryIcon(item.cat));
+    if(item.icon) failed.set(box,{path:item.icon,retry:load});
   };
-  if (!item.icon) fallback();
-  else {
+  function load() {
+    const retry=failed.delete(box);
     const img = el('img');
     img.alt = '';
-    img.loading = 'lazy';
+    if(!retry) img.loading = 'lazy';
     img.onerror = fallback;
+    if(retry) img.onload=()=>{
+      box.classList.remove('fallback');
+      box.title='';
+      box.replaceChildren(img);
+    };
     img.src = item.icon;
-    box.append(img);
+    if(!retry) box.append(img);
   }
+  if(item.icon) load();
+  else fallback();
   return box;
 }
 function mark(parent, text, query, english = false) {

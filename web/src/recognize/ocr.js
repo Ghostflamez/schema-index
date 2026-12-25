@@ -1,12 +1,7 @@
 import {resources} from '../api/index.js';
 import {titleScope} from './titles.js';
 
-const cdn='https://cdn.jsdelivr.net/';
-const js='npm/tesseract.js@6.0.1/dist/';
-const fast='gh/tesseract-ocr/tessdata_fast@4.1.0/';
-const files=[js+'tesseract.min.js',js+'worker.min.js',
-  'npm/tesseract.js-core@6.0.0/tesseract-core-lstm.wasm.js',
-  fast+'chi_sim.traineddata',fast+'eng.traineddata'];
+import {cdn,fast,ocrFiles as files} from './vendor.js';
 
 // Fetch in the controlled page so even blob workers can start offline.
 // Only these fixed URLs are requested. No crop is included in the requests.

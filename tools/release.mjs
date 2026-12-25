@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {transitionPage,transitionWorker} from '../server/src/transition.js';
 import {storageVersion} from '../web/src/migrations.js';
+import {cdnHashes} from '../web/src/recognize/vendor.js';
 
 const root=resolve(import.meta.dirname,'..');
 const read=file=>readFileSync(file,'utf8');
@@ -18,12 +19,15 @@ export function bump(version,kind) {
   return version.split('.').map((s,i)=>i<n?s:i===n?Number(s)+1:0).join('.');
 }
 
-function block({version,build,shell}) {
+function block({version,build,shell,iconsHash,vendorHash,vendor}) {
+  const runtime={icons:iconsHash.slice(0,16),vendor:vendorHash.slice(0,16),
+    cdn:Object.keys(vendor).filter(url=>url.startsWith('https://'))};
   return '// <release>\nconst version = '+JSON.stringify(version)+';\nconst build = '+JSON.stringify(build)+
+    ';\nconst runtime = '+JSON.stringify(runtime,null,2)+
     ';\nconst files = '+JSON.stringify(Object.keys(shell),null,2)+';\n// </release>';
 }
 function scan(web) {
-  const shell={}, runtime=createHash('sha256');
+  const shell={},icons={},vendor={...cdnHashes};
   function visit(dir) {
     for(const entry of readdirSync(join(web,dir),{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:1)) {
       if(entry.name.startsWith('.')||entry.isSymbolicLink()) continue;
@@ -31,14 +35,15 @@ function scan(web) {
       if(entry.isDirectory()) {visit(file+'/');continue;}
       if(file==='sw.js'||file==='version.json') continue;
       if(/^(vendor|data\/icons)\//.test(file)) {
-        runtime.update(file+'\0'+hash(readFileSync(join(web,file))));
+        const group=file.startsWith('vendor/')?vendor:icons;
+        group[file]=hash(readFileSync(join(web,file))).slice(0,16);
       } else if(!file.startsWith('data/') || file==='data/app-data.json') {
         shell[file]=hash(readFileSync(join(web,file))).slice(0,16);
       }
     }
   }
   visit('');
-  return {shell,iconsHash:runtime.digest('hex')};
+  return {shell,iconsHash:hash(json(icons)),vendorHash:hash(json(vendor)),icons,vendor};
 }
 function manifest(web,version,time) {
   const data=JSON.parse(read(join(web,'data/app-data.json')));

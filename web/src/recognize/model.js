@@ -1,4 +1,5 @@
 import {record} from '../api/cache.js';
+import {tfURL} from './vendor.js';
 import {inScope,itemScope} from './match.js';
 
 function requireTF() {
@@ -12,7 +13,7 @@ export async function loadTF(mode) {
     const script=document.createElement('script');
     // A CORS response lets the service worker cache a successful CDN load.
     if(mode==='cloud') script.crossOrigin='anonymous';
-    script.src=mode==='local'?'./vendor/tf.es2017.min.js':'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.es2017.min.js';
+    script.src=mode==='local'?'./vendor/tf.es2017.min.js':tfURL;
     const timer=setTimeout(()=>{ script.remove();reject(Error('TF.js 加载超时')); },30000);
     script.onload=()=>{clearTimeout(timer);resolve();};
     script.onerror=()=>{clearTimeout(timer);reject(Error('无法加载 TF.js · '+script.src));};

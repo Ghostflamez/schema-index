@@ -75,10 +75,11 @@ export async function checkUpdate(registration,build,request=fetch) {
   ]);
   return !!next?.build && next.build!==build;
 }
-export async function updates({busy,view,announce,notify}) {
+export async function updates({busy,view,announce,notify,offline}) {
   const sw=navigator.serviceWorker;
   if(!sw) return;
-  const reg=await sw.register('./sw.js',{updateViaCache:'none'});
+  const reg=await sw.register('./sw.js',{updateViaCache:'none'}).catch(()=>sw.getRegistration());
+  if(!reg) throw Error('无法注册离线缓存');
   document.addEventListener('input',e=>modified.add(e.target),true);
   let controlled=!!sw.controller, pending=false, timer;
   const ready=()=>idle({...busy(),dialog:document.querySelector('dialog[open]'),
@@ -112,6 +113,13 @@ export async function updates({busy,view,announce,notify}) {
   reg.addEventListener('updatefound',watch);
   watch();
   const current=await fetch('./version.json').then(r=>r.json()).catch(()=>null);
+  if(offline && current?.iconsHash) {
+    const scope=new URL(reg.scope);
+    const name='schema-index:'+scope.pathname+':icons-'+current.iconsHash.slice(0,16);
+    const start=()=>caches.open(name).then(store=>offline.start(store,scope,ready)).catch(()=>{});
+    if(sw.controller) start();
+    else sw.addEventListener('controllerchange',start,{once:true});
+  }
   if(current?.build) {
     try {
       const before=localStorage.getItem(lastBuild);

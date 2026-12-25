@@ -1,6 +1,18 @@
 // <release>
-const version = "2.3.0";
-const build = "2026-12-25T13:08:08.710Z-c1b3c31d";
+const version = "2.3.1";
+const build = "2026-12-25T14:31:53.544Z-281d0e14";
+const runtime = {
+  "icons": "62d76562565f69fc",
+  "vendor": "8ccecec63f3f13d0",
+  "cdn": [
+    "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.es2017.min.js",
+    "https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js",
+    "https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js",
+    "https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0/tesseract-core-lstm.wasm.js",
+    "https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@4.1.0/chi_sim.traineddata",
+    "https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@4.1.0/eng.traineddata"
+  ]
+};
 const files = [
   "CHANGELOG.md",
   "assets/category-pixel/all.svg",
@@ -30,6 +42,7 @@ const files = [
   "src/data.js",
   "src/main.js",
   "src/migrations.js",
+  "src/offline.js",
   "src/recognize/grid.js",
   "src/recognize/images.js",
   "src/recognize/match.js",
@@ -38,6 +51,7 @@ const files = [
   "src/recognize/review.js",
   "src/recognize/templates.js",
   "src/recognize/titles.js",
+  "src/recognize/vendor.js",
   "src/search.js",
   "src/store.js",
   "src/styles/app.css",
@@ -55,15 +69,48 @@ const files = [
 // </release>
 const base = new URL('./',self.location.href);
 const prefix = 'schema-index:' + base.pathname + ':';
-const shell=prefix+'shell-'+build, icons=prefix+'icons-'+build, ocr=prefix+'ocr-'+build;
+const shell=prefix+'shell-'+build, icons=prefix+'icons-'+runtime.icons, vendor=prefix+'vendor-'+runtime.vendor;
+const cdn=new Set(runtime.cdn);
 const shellPaths = new Set(files.map(file => new URL(file,base).pathname));
 shellPaths.add(base.pathname);
 shellPaths.add(base.pathname+'version.json');
 
+async function digest(response) {
+  const bytes=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());
+  return Array.from(new Uint8Array(bytes,0,8),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function previousCaches() {
+  return (await caches.keys()).filter(name=>name.startsWith(prefix) && ![shell,icons,vendor].includes(name)
+    && /^(shell|icons|ocr|vendor)-/.test(name.slice(prefix.length)));
+}
+async function migrate(cache,old) {
+  if (!old.length) return;
+  const meta=await (await cache.match(new Request(new URL('version.json',base)))).json();
+  if(meta.build!==build) throw Error('发布清单与 SW 版本不符');
+  for(const name of old) {
+    // v2.1–2.3.0 stored TF.js in shell and the other large files in ocr.
+    const images=name.startsWith(prefix+'icons-');
+    const hashes=images?meta.icons:meta.vendor;
+    const source=await caches.open(name);
+    const target=await caches.open(images?icons:vendor);
+    const present=new Set((await target.keys()).map(req=>req.url));
+    const requests=(await source.keys()).filter(req=>!present.has(req.url));
+    async function copy(req) {
+      const key=req.url.startsWith(base.href)?req.url.slice(base.href.length):req.url;
+      if(!Object.hasOwn(hashes,key)) return;
+      const response=await source.match(req);
+      if(response?.ok && await digest(response.clone())===hashes[key]) await target.put(req,response);
+    }
+    // Bound simultaneous reads, especially for the OCR language models.
+    const size=images?8:1;
+    for(let i=0;i<requests.length;i+=size) await Promise.all(requests.slice(i,i+size).map(copy));
+  }
+}
 self.addEventListener('install',event => {
   event.waitUntil((async () => {
     const cache = await caches.open(shell);
     await cache.addAll(['./','version.json',...files].map(file => new Request(new URL(file,base),{cache:'reload'})));
+    await migrate(cache,await previousCaches());
     if(self.registration?.active) await notify({type:'UPDATE_READY',version,build});
   })());
 });
@@ -77,19 +124,31 @@ self.addEventListener('message',event=>{
 });
 self.addEventListener('activate',event => {
   event.waitUntil((async () => {
-    const old = (await caches.keys()).filter(k => k.startsWith(prefix) && ![shell,icons,ocr].includes(k));
-    await Promise.all(old.map(k => caches.delete(k)));
+    const old=await previousCaches();
+    // The old worker can keep caching while a dialog holds this one waiting.
+    try {
+      await migrate(await caches.open(shell),old);
+      await Promise.all(old.map(k => caches.delete(k)));
+    } catch (error) {
+      // Installation already copied the snapshot. Retain late writes for the
+      // next upgrade if storage becomes unavailable during activation.
+      console.warn('离线缓存清理推迟',error);
+    }
     await self.clients.claim();
   })());
 });
 
 async function cachedResource(request,name) {
+  let cache;
   try {
-    const cache = await caches.open(name);
+    cache = await caches.open(name);
     const cached = await cache.match(request);
     if (cached) return cached;
-    const response = await fetch(request);
-    if (response.ok) await cache.put(request,response.clone()).catch(()=>{});
+  } catch { /* Storage failure must not block online use. */ }
+  try {
+    // On a content change an HTTP cache entry at the same URL can be stale.
+    const response = await fetch(request,{cache:'reload'});
+    if (cache && response.ok) await cache.put(request,response.clone()).catch(()=>{});
     return response;
   } catch { return Response.error(); }
 }
@@ -109,20 +168,14 @@ self.addEventListener('fetch',event => {
   const {request} = event;
   const url = new URL(request.url);
   if (request.method !== 'GET') return;
-  if (url.href==='https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.es2017.min.js' ||
-      url.href===new URL('vendor/tf.es2017.min.js',base).href) {
-    event.respondWith(cachedResource(request,shell));
-    return;
-  }
-  if (url.origin==='https://cdn.jsdelivr.net' &&
-      /^\/(?:npm\/tesseract\.js(?:-core)?@|gh\/tesseract-ocr\/tessdata_fast@)/.test(url.pathname)) {
-    event.respondWith(cachedResource(request,ocr));
+  if (cdn.has(url.href)) {
+    event.respondWith(cachedResource(request,vendor));
     return;
   }
   if (url.origin !== base.origin) return;
   if (url.pathname===base.pathname+'version.json' && request.cache==='no-cache') return;
   if (url.pathname.startsWith(base.pathname + 'vendor/')) {
-    event.respondWith(cachedResource(request,ocr));
+    event.respondWith(cachedResource(request,vendor));
   } else if (url.pathname.startsWith(base.pathname + 'data/icons/')) {
     event.respondWith(cachedResource(request,icons));
   } else if (url.pathname === base.pathname + 'data/app-data.json') {
