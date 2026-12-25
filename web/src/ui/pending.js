@@ -1,5 +1,5 @@
 import {rarities,rarityColor} from '../config.js';
-import {assign} from '../recognize/review.js';
+import {assign,ownershipLabel,retract} from '../recognize/review.js';
 import {art,nameOf} from './catalog.js';
 import {button,el,span} from './common.js';
 import {titles} from '../recognize/titles.js';
@@ -10,7 +10,10 @@ export function pendingRow(row,number,state,find,redraw) {
   const {rar,thumb,free}=row.cell;
   const level=span('scan-level',(free?'免费 · ':'')+(rarities[rar]||'未知'));
   level.style.setProperty('--level',rarityColor(rar));
-  left.append(thumb,level,button('忽略','ghost',()=>{
+  left.append(thumb,level,button('撤回','ghost',()=>{
+    retract(row);
+    redraw(true,row);
+  }),button('忽略','ghost',()=>{
     row.ignored=true;
     redraw(true,row);
   }));
@@ -73,6 +76,9 @@ export function pendingRow(row,number,state,find,redraw) {
       b.tabIndex=-1;
       const copy=span('');
       copy.append(span('',nameOf(item,state)),el('small','muted',item.en));
+      const exact=row.variants?item:rar && group.find(i=>i.rar===rar);
+      const status=ownershipLabel(group,exact,state.owned);
+      if (status) copy.append(el('small','signal',status));
       b.append(art(item),copy);
       if (row.variants) {
         b.style.setProperty('--level',rarityColor(item.rar));

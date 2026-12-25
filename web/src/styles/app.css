@@ -202,7 +202,9 @@ dialog .sheet:has(.scan) { width:min(100%,710px); max-height:94dvh }
 .scan select { appearance:auto; font-size:.875rem; padding:6px }
 .scan-section { margin-top:16px }
 .scan-result { padding-block:12px; border-top:1px solid var(--line) }
-.scan-main { display:grid; align-items:center; grid-template-columns:22px 22% 48px 1fr; gap:10px; cursor:pointer }
+.scan-main { display:grid; min-width:0; align-items:center; grid-template-columns:22px 22% 48px minmax(0,1fr); gap:10px; cursor:pointer }
+.scan-quick { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px }
+.scan-quick .scan-reselect { color:var(--text-1); text-decoration:underline; text-underline-offset:4px }
 .scan-main input { appearance:auto; width:20px; height:20px; accent-color:var(--signal) }
 .scan-main canvas { width:100%; height:72px; object-fit:contain; background:var(--bg-1) }
 .scan-main .badge { margin-inline-start:5px }
@@ -212,13 +214,15 @@ dialog .sheet:has(.scan) { width:min(100%,710px); max-height:94dvh }
 .scan-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:10px }
 .scan-choices .secondary { flex-direction:column; padding:6px; font-size:.8125rem; line-height:1.3; overflow-wrap:anywhere }
 .scan-choices [aria-pressed=true] { border-color:var(--signal-text); color:var(--signal-text) }
-.scan-correct { display:flex; justify-content:space-between; margin-top:8px }
+.scan-correct { display:flex; justify-content:space-between; gap:8px; margin-top:8px }
+.scan-correct select { min-width:0; flex:1 }
+.scan-correct button { flex:none }
 .scan-reselect { margin-left:auto }
 .scan-pending { display:grid; grid-template-columns:min(24%,112px) minmax(0,1fr); gap:12px;
   border-top:1px solid var(--line); padding-block:12px }
 .pending-preview { text-align:center; font-size:.8125rem }
 .pending-preview canvas { display:block; width:100%; height:76px; object-fit:contain; background:var(--bg-1); margin-bottom:6px }
-.pending-preview button { margin:auto }
+.pending-preview button { margin:auto; width:100%; padding-inline:2px }
 .pending-scope,.scan-ignored { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .pending-scope button { padding:0; flex:none }
 .pending-search .field { width:100%; scroll-margin-block:96px }
@@ -236,8 +240,15 @@ dialog .sheet:has(.scan) { width:min(100%,710px); max-height:94dvh }
 .scan-ignored button { margin-left:auto }
 .scan-footer { position:sticky; bottom:-16px; margin:0 -16px -16px; padding:12px 16px; background:var(--bg-3);
   border-top:1px solid var(--line-strong); z-index:3 }
+.scan-footer small { display:block; text-align:center; margin-top:6px }
+@media(max-width:540px) {
+  .scan-quick { grid-template-columns:minmax(0,1fr); gap:0 }
+  .scan-choices .secondary { padding-inline:3px }
+  .pending-option { gap:5px }
+  .pending-scope { flex-wrap:wrap }
+}
 @media(max-width:389px) {
-  .scan-main { grid-template-columns:20px 21% 36px 1fr; gap:6px }
+  .scan-main { grid-template-columns:20px 21% 36px minmax(0,1fr); gap:6px }
   .scan-main .art { width:36px; height:36px }
 }
 
@@ -337,6 +348,10 @@ select { appearance:auto }
 .toast.error .icon-btn { margin-left:auto; flex:none }
 .sheet > .toast { position:static; width:100%; margin:0; flex:none; animation:none; background:var(--bg-1) }
 .toast .ghost { margin-left:auto; flex:none; color:var(--signal-text) }
+@media(max-width:420px) {
+  .toast:has(.ghost) { height:auto; min-height:48px }
+  .toast:has(.ghost) .truncate { white-space:normal; overflow-wrap:anywhere; padding-block:6px }
+}
 .toast.leaving { opacity:0; transition:opacity var(--dur-fast) }
 .bottom .toast { bottom:calc(84px + env(safe-area-inset-bottom)) }
 @keyframes wipe { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }

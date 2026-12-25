@@ -1,6 +1,6 @@
 import {model} from '../recognize/model.js';
 import {resources} from '../api/index.js';
-import {rarities,rarityColor} from '../config.js';
+import {isDefault,rarities,rarityColor} from '../config.js';
 import {isLegacy} from '../store.js';
 import {button,el,modal,span,topDialog} from './common.js';
 import {art,nameOf} from './catalog.js';
@@ -8,7 +8,7 @@ import {titles} from '../recognize/titles.js';
 import {readTitles} from '../recognize/ocr.js';
 import {scanFile,libraryFor} from '../recognize/images.js';
 import {loadTemplates} from '../recognize/templates.js';
-import {available,choose,defer,reviewCell,summarize} from '../recognize/review.js';
+import {available,candidateFor,choose,defer,ownershipLabel,reviewCell,summarize} from '../recognize/review.js';
 import {pendingRow} from './pending.js';
 
 const privacy='图片只在本机处理，不会上传';
@@ -25,7 +25,8 @@ function select(label,options,value,onChange) {
 function resultRow(row,state,redraw,number,note) {
   const line=el('article','scan-result');
   const group=row.choices[row.choice];
-  const item=row.item || group.variants.find(i=>available(i,state.owned)) || group.variants[0];
+  const item=row.item || group.variants[0];
+  const owned=i=>state.owned[i.id]!==undefined;
   const label=el('label','scan-main');
   label.style.setProperty('--rarity',rarityColor(row.item?.rar));
   const check=el('input');
@@ -42,38 +43,44 @@ function resultRow(row,state,redraw,number,note) {
   const manual=row.source==='manual';
   if (manual) info.append(span('badge','手动'));
   const confidence=row.learned?'高置信度 · 本机模板':row.high?'高置信度':'低置信度 · 请核对';
-  info.append(el('div',row.high?'mono signal':'mono muted','第 '+number+' 行'+(manual?'':' · '+confidence)));
-  if (note) info.append(el('div','caution',note));
+  info.append(el('div',row.high?'mono signal':'mono muted','第 '+number+' 行'+(manual || owned(item)?'':' · '+confidence)));
+  if (note) info.append(el('div',owned(item)?'signal':'caution',note));
   label.append(check,row.cell.thumb,art(item),info);
   line.append(label);
   const correct=()=>{defer(row);redraw(true,row);};
-  if (manual) line.append(button('改选','ghost scan-reselect',correct));
-  else if (!row.high || !row.item) {
+  if (manual || row.high) {
+    line.classList.add('scan-quick');
+    line.append(button(manual?'改选':'报告错误','ghost scan-reselect',correct));
+  } else {
     const choices=el('div','scan-choices');
     row.choices.forEach((g,i)=>{
-      const candidate=g.variants.find(v=>v.rar===row.rar && available(v,state.owned))
-        || g.variants.find(v=>available(v,state.owned));
+      const exact=candidateFor(g.variants,row.rar);
+      const candidate=exact || g.variants.find(v=>!isDefault(v));
       const b=button('','secondary',()=>{
         choose(row,i,row.rar,state.owned);
         redraw();
       });
       b.disabled=!candidate;
-      b.setAttribute('aria-pressed',String(i===row.choice && (row.checked || !row.item)));
-      if (candidate) b.append(art(candidate),span('',nameOf(candidate,state)));
-      else b.textContent='无新增';
+      b.setAttribute('aria-pressed',String(i===row.choice && (row.checked || !row.item || owned(row.item))));
+      if (candidate) {
+        b.append(art(candidate),span('',nameOf(candidate,state)));
+        const status=ownershipLabel(g.variants,exact,state.owned);
+        if (status) b.append(el('small','signal',status));
+      } else b.textContent='默认解锁';
       choices.append(b);
     });
     line.append(choices);
     const actions=el('div','scan-correct');
-    const levels=group.variants.filter(i=>available(i,state.owned)).map(i=>[i.rar,rarities[i.rar]]);
-    const options=[['','选择稀有度'],...levels.filter(([key])=>key)];
-    if (levels.some(([key])=>!key)) options[0][1]='未知';
+    const options=group.variants.filter(i=>!isDefault(i)).map(i=>[
+      i.rar,(rarities[i.rar]||'未知')+(owned(i)?' · 已拥有':'')
+    ]);
+    if (!options.some(([key])=>!key)) options.unshift(['','选择稀有度']);
     actions.append(select('选择稀有度',options,row.item?.rar||'',rar=>{
       choose(row,row.choice,rar,state.owned);
       redraw();
     }),button('都不是','ghost',correct));
     if (!row.item && row.cell.rar) line.append(el('p','muted',
-      '截图为'+rarities[row.cell.rar]+'，当前候选没有可新增的对应方案。请核对候选或稀有度。'));
+      '截图为'+rarities[row.cell.rar]+'，当前候选没有对应稀有度。请核对候选或稀有度。'));
     line.append(actions);
   }
   return line;
@@ -113,21 +120,25 @@ export function showResults(root,blocks,state,apply,changeScope,find=()=>[]) {
   const list=el('div');
   const footer=el('div','scan-footer');
   const confirm=button('','primary',()=>{
-    const {selected}=summarize(blocks,state.owned);
-    if (selected.length) apply(selected.map(row=>row.item),selected);
+    const {selected,samples}=summarize(blocks,state.owned);
+    if (samples.length) apply(selected.map(row=>row.item),samples);
   });
-  footer.append(confirm);
+  const caption=el('small','muted');
+  footer.append(confirm,caption);
   root.append(summary,list,footer);
   function redraw(rebuild=true,target) {
     const result=summarize(blocks,state.owned);
-    const {total,existing,other,duplicates,selected,pending,ignored,notes}=result;
-    const hidden=[...notes.values()].includes('已拥有')?'':'（不显示）';
+    const {total,existing,other,duplicates,selected,pending,ignored,notes,correctedCount}=result;
+    const hidden=result.list.some(r=>r.item && state.owned[r.item.id]!==undefined)?'':'（不显示）';
     summary.textContent='共识别 '+total+' 格，其中已拥有 '+existing+' 件'+hidden+'，默认解锁或其他 '+other+
       ' 件，重复 '+duplicates+' 格；新增 '+result.added+' 件，待确认 '+pending.length+' 格'+
       (ignored.length?'，忽略 '+ignored.length+' 格':'');
     summary.append(el('span','scan-method',recognitionMethod(blocks)));
-    confirm.textContent='标记为已拥有（'+selected.length+'）';
-    confirm.disabled=!selected.length;
+    confirm.textContent=!selected.length && correctedCount
+      ? '提交校正（'+correctedCount+' 条样本）' : '标记为已拥有（'+selected.length+'）';
+    confirm.disabled=!result.samples.length;
+    caption.hidden=!selected.length || !correctedCount;
+    caption.textContent=caption.hidden?'':'并提交 '+correctedCount+' 条校正样本';
     if (!rebuild) return;
     const y=root.scrollTop;
     const visible=new Map(result.list.map((row,i)=>[row,i+1]));
@@ -150,7 +161,7 @@ export function showResults(root,blocks,state,apply,changeScope,find=()=>[]) {
       for (const row of block.rows) if (visible.has(row)) {
         const line=resultRow(row,state,redraw,visible.get(row),notes.get(row));
         section.append(line);
-        if (row===target) focus=line.querySelector('.scan-reselect');
+        if (row===target) focus=line.querySelector('.scan-reselect') || line.querySelector('.scan-correct button');
       }
       list.append(section);
     });
@@ -257,7 +268,7 @@ export function setupRecognition(trigger,items,getState,commit,find) {
             await new Promise(resolve=>setTimeout(resolve,0));
           }
           const prior=previous?.[i];
-          if (prior?.pending || prior?.source==='manual') {
+          if (prior?.pending || prior?.chosen || prior?.source==='manual') {
             prior.scope=scope;
             prior.variants=null;
             block.rows.push(prior);

@@ -1,12 +1,12 @@
 {
-  "version": "2.1.2",
+  "version": "2.2.0",
   "dataVersion": "1.3.0.1-2026-12-25",
   "storage": {
     "local": 1,
     "idb": 2
   },
   "shell": {
-    "CHANGELOG.md": "c0e1caf6538ffdb2",
+    "CHANGELOG.md": "189dd1ef0f0c5e04",
     "assets/category-pixel/all.svg": "bb511aa1e92e70d3",
     "assets/category-pixel/ammo.svg": "ce87843ee865434e",
     "assets/category-pixel/backpack.svg": "71ff4cdb53825d91",
@@ -32,30 +32,30 @@
     "src/api/sync.js": "4375b356fda87442",
     "src/config.js": "3761a67bac6fa728",
     "src/data.js": "cc2ad5ebbce049ea",
-    "src/main.js": "fea82aba8bef5fd7",
+    "src/main.js": "e5c8b39ce0862404",
     "src/migrations.js": "614c9a83c3cac807",
     "src/recognize/grid.js": "9393973e2ccb5675",
     "src/recognize/images.js": "67874426f55f11ac",
     "src/recognize/match.js": "e100d90614da7281",
     "src/recognize/model.js": "d658fdd3fc7f7e2f",
     "src/recognize/ocr.js": "e5bca8e877e6d798",
-    "src/recognize/review.js": "cfc84d538a174a43",
-    "src/recognize/templates.js": "625609bdd1a3fe8b",
+    "src/recognize/review.js": "532e1eb83d476428",
+    "src/recognize/templates.js": "3361f387f89bdf5f",
     "src/recognize/titles.js": "723f1da5b7e09b0a",
     "src/search.js": "f28738ac087357f4",
     "src/store.js": "bf89c80bb5a81441",
-    "src/styles/app.css": "0ab5d0d0ac7ad63b",
+    "src/styles/app.css": "02f4ec94dca800bd",
     "src/styles/tokens.css": "d44dfb797cd236f1",
     "src/transfer.js": "e920b9c3fab70451",
     "src/ui/catalog.js": "35cd152023424406",
     "src/ui/common.js": "4bfea72cb9fb50b4",
     "src/ui/filters.js": "7aaa780b094ddf73",
     "src/ui/implants.js": "3a82df7f77c9a675",
-    "src/ui/pending.js": "812619cb47948475",
-    "src/ui/recognition.js": "b8851e189c087c62",
+    "src/ui/pending.js": "d3e13746daa2e2f2",
+    "src/ui/recognition.js": "4521e47fa853f5ad",
     "src/ui/settings.js": "cfa21f26262f27a5",
     "src/updates.js": "fd221444377ebf21"
   },
   "iconsHash": "c24de45960789e36271987c95773150f055821b5423cd3352b8510e786482f58",
-  "build": "2026-12-25T11:50:42.908Z-c618ab33"
+  "build": "2026-12-25T12:16:15.060Z-fd839ebc"
 }

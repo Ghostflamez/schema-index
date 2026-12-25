@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<base href="../web/">
+<title>识别校正布局回归</title>
+<link rel="stylesheet" href="src/styles/tokens.css">
+<link rel="stylesheet" href="src/styles/app.css">
+<style>iframe {display:block;border:0} .sheet {animation:none}</style>
+<body>
+<output></output>
+<script type="module">
+import {modal} from './src/ui/common.js';
+import {showResults} from './src/ui/recognition.js';
+import {defaults} from './src/store.js';
+
+if (!location.search) {
+  const report=document.querySelector('output');
+  for(const width of [320,390,1440]) {
+    const frame=document.createElement('iframe');
+    frame.width=width;
+    frame.height=844;
+    frame.src=location.pathname+'?preview';
+    frame.onload=()=>{
+      const result=frame.contentDocument.body.dataset.result||'未完成';
+      report.textContent+=width+'px '+result+'\n';
+    };
+    document.body.append(frame);
+  }
+} else {
+  const {content}=modal('截图识别','SYS-06');
+  content.classList.add('scan');
+  const state=defaults();
+  const items=['a','b','c'].map(id=>({id,en:'LongUnbrokenName'.repeat(5),zh:'校正布局测试'.repeat(5),rar:'Enhanced'}));
+  state.owned.b=1;
+  const rows=items.map((item,i)=>({
+    item,choice:i,choices:items.map(v=>({variants:[v]})),
+    cell:{thumb:document.createElement('canvas'),rar:'Enhanced',free:true},
+    scope:'implant/Leg',rar:'Enhanced',checked:!i,high:!i,learned:!i,
+    source:i?'candidate':'auto',chosen:i===1,pending:i===2,query:'test'
+  }));
+  showResults(content,[{rows,cells:rows,scope:'implant/Leg'}],state,()=>{},()=>{},()=>items.map(i=>[i]));
+  const errors=[];
+  function check() {
+    for(const node of [content,...content.querySelectorAll('article,button,.scan-main,.scan-footer,.pending-options,.scan-correct')]) {
+      if(node.scrollWidth>node.clientWidth+1) errors.push(node.className||node.tagName);
+    }
+  }
+  check();
+  const first=content.querySelector('.scan-main input');
+  first.checked=false;
+  first.dispatchEvent(new Event('change'));
+  check();
+  document.body.dataset.result=errors.length?'溢出 '+errors.join(', '):'PASS';
+}
+</script></body></html>

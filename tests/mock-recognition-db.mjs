@@ -4,6 +4,7 @@ export const settle=()=>new Promise(resolve=>setImmediate(resolve));
 
 export function recognitionDB(t,oldTemplate) {
   const stores={};
+  const records=new Map();
   let version=oldTemplate?1:0;
   function createObjectStore(name) {
     assert.ok(!stores[name]);
@@ -46,6 +47,19 @@ export function recognitionDB(t,oldTemplate) {
     }
   };
   globalThis.indexedDB={open(name,next){
+    if (name==='schema-index-api') {
+      const request={result:{close(){},transaction(){
+        const store={
+          get:key=>({result:records.get(key)}),
+          put:(value,key)=>{records.set(key,structuredClone(value));return {result:key};}
+        };
+        const tx=store.transaction={objectStore:()=>store};
+        queueMicrotask(()=>tx.oncomplete());
+        return tx;
+      }}};
+      queueMicrotask(()=>request.onsuccess());
+      return request;
+    }
     assert.equal(name,'schema-index-recognition');
     assert.equal(next,2);
     const request={result:db,transaction:{objectStore:key=>stores[key]}};

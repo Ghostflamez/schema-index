@@ -52,8 +52,10 @@ export const countSamples=()=>transaction('samples','readonly',s=>s.count());
 // timestamp: 确认时的 Unix 毫秒时间戳。无需保存原图、文件名或 OCR 文本。
 export function saveSamples(rows,timestamp) {
   return transaction('samples','readwrite',store=>{
-    const inserted=rows.map(({item,cell,scope,source})=>store.add({
-      gray:cell.gray,id:item.id,en:item.en.trim(),scope,shape:cell.wide?'wide':'square',source,timestamp
+    const inserted=rows.map(({item,cell,scope,source,learned})=>store.add({
+      gray:cell.gray,id:item.id,en:item.en.trim(),scope,shape:cell.wide?'wide':'square',source,timestamp,
+      // Local template error statistics only. The upload schema stays unchanged.
+      ...(learned && source==='manual'?{corrected:true}:{})
     }));
     const keys=store.getAllKeys();
     keys.onsuccess=()=>{

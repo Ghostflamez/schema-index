@@ -282,27 +282,35 @@ function start(data) {
   $('#clear').onclick = resetFilters;
   const recognizing=setupRecognition($('#recognize'),data.items,()=>state,(items,rows)=>{
     const stamp=Date.now();
-    if (!persist(batchOwned(state,items,stamp))) return false;
+    const additions=items.filter(item=>state.owned[item.id]===undefined);
+    if (additions.length && !persist(batchOwned(state,additions,stamp))) return false;
     // An immediate undo may run before IndexedDB has allocated the batch keys.
     const saved=trackWrite(saveSamples(rows,stamp)).catch(()=>{
-      warn('训练样本保存失败，拥有记录已单独保存。');
+      if (additions.length) warn('训练样本保存失败，拥有记录已单独保存。');
+      else toast('校正样本保存失败，请检查浏览器的存储权限或剩余空间。',null,'',true);
       return [];
     });
-    const uploaded=account.upload && trackWrite(saved.then(keys=>keys.length?account.upload(rows,stamp):[])).catch(()=>{
+    const uploaded=account.upload && trackWrite(saved.then(keys=>
+      keys.length && !account.readOnly?.()?account.upload(rows,stamp):[])).catch(()=>{
       warn('样本上传排队失败，本机记录已保留。');
       return [];
     });
     trackWrite(learn(rows)).catch(()=>warn('无法保存识别模板。'));
-    refreshStats();
-    render(items);
-    toast('OK // 已标记 '+items.length+' 件方案',()=>{
-      const undo=items.filter(item=>state.owned[item.id]===stamp);
-      if (persist(batchOwned(state,undo))) {
+    if (additions.length) {
+      refreshStats();
+      render(additions);
+    }
+    const message=additions.length?'OK // 已标记 '+additions.length+' 件方案'
+      :'已提交 '+rows.length+' 条校正样本，未新增方案';
+    toast(message,()=>{
+      const undo=additions.filter(item=>state.owned[item.id]===stamp);
+      if (undo.length) {
+        if (!persist(batchOwned(state,undo))) return;
         refreshStats();
         render(undo);
-        if(uploaded) trackWrite(uploaded.then(ids=>account.undo(ids))).catch(()=>warn('上传撤销排队失败。'));
-        trackWrite(saved.then(keys=>keys.length && deleteSamples(keys))).catch(()=>warn('本次训练样本删除失败。'));
       }
+      if(uploaded) trackWrite(uploaded.then(ids=>ids.length && account.undo(ids))).catch(()=>warn('上传撤销排队失败。'));
+      trackWrite(saved.then(keys=>keys.length && deleteSamples(keys))).catch(()=>warn('本次训练样本删除失败。'));
     });
     return true;
   },(text,scope)=>searchGroups(index,members,state,text,scope));

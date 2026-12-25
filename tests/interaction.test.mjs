@@ -10,11 +10,15 @@ import {baseItems, liveData as data} from './catalog-fixture.mjs';
 import {png} from './png.mjs';
 import {recognitionDB,settle} from './mock-recognition-db.mjs';
 import {scrollRestorer} from '../web/src/updates.js';
+import {feature,quantize} from '../web/src/recognize/match.js';
+import {crop,sections} from '../web/src/recognize/grid.js';
+import {model} from '../web/src/recognize/model.js';
+import {setTimeout as delay} from 'node:timers/promises';
 
 const group = buildNameGroups(baseItems).get('implant-leg-adrenal-converter-standard');
 const corrected = baseItems.find(i=>!i.zh);
 
-async function start(t,wide,live = false) {
+async function start(t,wide,live = false,localServer) {
   const flush = installDOM(t);
   const $ = selector => document.querySelector(selector);
   const html = readFileSync(new URL('../web/index.html',import.meta.url),'utf8');
@@ -38,8 +42,23 @@ async function start(t,wide,live = false) {
     for (const k of ['matchMedia','ResizeObserver','Option','localStorage','sessionStorage']) delete globalThis[k];
   });
   const {items} = applyOverrides(baseItems,{names:{[corrected.id]:'人工名称'},legacy:[corrected.id]});
-  t.mock.method(globalThis,'fetch',async()=>({ok:true,json:async()=>live ? data : {...data,items}}));
-  t.mock.method(globalThis,'setTimeout',()=>0);
+  if (localServer) {
+    window.addEventListener=()=>{};
+    local.set('schema-index:notice','1');
+    t.mock.method(globalThis,'setInterval',()=>0);
+    t.mock.method(model,'start',()=>{});
+  }
+  const request=globalThis.fetch;
+  t.mock.method(globalThis,'fetch',async(url,opts)=>{
+    if(localServer && String(url).startsWith('/api/v1/')) {
+      localServer.requests.push({url,...opts});
+      return request(localServer.base+url,opts);
+    }
+    if(localServer && String(url).startsWith('http://127.0.0.1:')) return request(url,opts);
+    return {ok:true,json:async()=>live ? data : {...data,items}};
+  });
+  const timeout=globalThis.setTimeout;
+  t.mock.method(globalThis,'setTimeout',(fn,ms,...args)=>localServer && ms!==6000?timeout(fn,ms,...args):0);
   // 重新创建入口及控件，保留两个存储区，模拟同一标签页刷新。
   let revision = 0;
   async function reload() {
@@ -120,14 +139,7 @@ test('更新后列表变短时恢复到可达位置，用户主动滚动后停�
   assert.equal(window.history.scrollRestoration,'auto');
 });
 
-test('截图入口、多图去重、离线手选、批量保存及撤销均保留搜索和滚动',async t=>{
-  const db=recognitionDB(t);
-  const { $,dialog,flush,saved,search }=await start(t,true,true);
-  search('植入物');
-  document.scrollingElement.scrollTop=720;
-  $('#recognize').click();
-  assert.match(dialog().text,/图片只在本机处理，不会上传/);
-  const shot=png('ref/QQ_2026-12-25_15-16-50.png');
+function legScreenshot(t,shot=png('ref/QQ_2026-12-25_15-16-50.png')) {
   const valid=new Set(data.items.filter(i=>i.sub==='Leg').map(i=>i.icon));
   globalThis.createImageBitmap=async()=>({...shot,close(){}});
   globalThis.ImageData=class {};
@@ -146,6 +158,78 @@ test('截图入口、多图去重、离线手选、批量保存及撤销均保�
     });
     return node;
   };
+}
+
+test('手机零新增 · 模板误报改为已拥有，保存并上传、撤销删除两端样本，清单及时间戳不变',async t=>{
+  const {fixture}=await import('../server/test/helpers.mjs');
+  const {base,call,ml}=await fixture(t,{mode:'local'});
+  const requests=[];
+  const find=en=>data.items.find(i=>i.en===en && i.rar==='Enhanced');
+  const wrong=find('Parting Gift'),actual=find('Duck and Cover');
+  await call('/collection/ops',{baseRev:0,ops:[{path:'owned',key:actual.id,value:321,at:321}]});
+  const before=await call('/collection');
+  const shot=png('ref/QQ_2026-12-25_15-16-50.png');
+  const bytes=quantize(feature(crop(shot,sections(shot)[0].cells[1])));
+  const db=recognitionDB(t,{id:wrong.id,bytes,observed:'Enhanced'});
+  const {$,dialog,click,saved}=await start(t,false,true,{base,requests});
+  legScreenshot(t,shot);
+  async function until(check) {
+    for(let i=0;i<100;i++) {
+      if(await check()) return;
+      await delay(10);
+    }
+    assert.fail('同步超时');
+  }
+  await until(()=>saved()?.owned[actual.id]===321);
+  const original=localStorage.getItem(key);
+  $('#recognize').click();
+  const input=dialog().querySelector('input');
+  input.files=[{type:'image/png'}];
+  await input.onchange();
+  const line=dialog().querySelectorAll('.scan-result').find(row=>row.text.includes('本机模板'));
+  assert.ok(line);
+  click(line,'报告错误');
+  const manual=dialog().querySelector('.scan-pending input');
+  manual.value=actual.en;
+  manual.oninput();
+  assert.match(dialog().querySelector('.pending-option').text,/已拥有/);
+  dialog().querySelector('.pending-option').click();
+  assert.match(dialog().text,/已拥有 · 已校正/);
+  for(const box of dialog().querySelectorAll('.scan-main input')) if(box.checked) {
+    box.checked=false;
+    box.onchange();
+  }
+  click(dialog(),'提交校正（1 条样本）');
+  assert.equal(dialog(),undefined);
+  assert.equal($('.toast').title,'已提交 1 条校正样本，未新增方案');
+  await until(async()=>(await ml.stats()).samples.accepted===1);
+  assert.equal(db.samples.values.size,1);
+  const [sample]=db.samples.values.values();
+  assert.equal(sample.id,actual.id);
+  assert.equal(sample.source,'manual');
+  assert.equal(sample.corrected,true);
+  assert.equal(sample.gray.length,4096);
+  const batch=JSON.parse(requests.find(r=>r.url==='/api/v1/samples').body);
+  assert.equal(batch.samples.length,1);
+  assert.equal(batch.samples[0].id,actual.id);
+  assert.ok(!Object.hasOwn(batch.samples[0],'corrected'));
+  assert.equal(localStorage.getItem(key),original);
+  $('.toast button').click();
+  await until(async()=>(await ml.stats()).samples.accepted===0);
+  assert.equal(db.samples.values.size,0);
+  assert.equal(localStorage.getItem(key),original);
+  assert.deepEqual(await call('/collection'),before);
+  assert.ok(!requests.some(r=>r.url==='/api/v1/collection/ops'));
+});
+
+test('截图入口、多图去重、离线手选、批量保存及撤销均保留搜索和滚动',async t=>{
+  const db=recognitionDB(t);
+  const { $,dialog,flush,saved,search }=await start(t,true,true);
+  search('植入物');
+  document.scrollingElement.scrollTop=720;
+  $('#recognize').click();
+  assert.match(dialog().text,/图片只在本机处理，不会上传/);
+  legScreenshot(t);
   const requests=[];
   fetch.mock.mockImplementation(async url=>{ requests.push(url);throw Error('offline'); });
   setTimeout.mock.mockImplementation((fn,ms)=>{ if (!ms) queueMicrotask(fn);return 0; });

@@ -37,9 +37,9 @@ test('待确认搜索按区块或全库检索，中文、英文、全拼、首�
   assert.deepEqual(searchGroups(index,members,state,'测试本地名',scope),[members(duck)]);
 });
 
-async function panel(t,rar='Enhanced') {
+async function panel(t,rar='Enhanced',configure=()=>{}) {
   installDOM(t);
-  globalThis.Option=class extends Element {constructor(){super('option');}};
+  globalThis.Option=class extends Element {constructor(text,value){super('option');this.textContent=text;this.value=value;}};
   t.after(()=>delete globalThis.Option);
   const {showResults}=await import('../web/src/ui/recognition.js');
   const root=document.body;
@@ -49,6 +49,7 @@ async function panel(t,rar='Enhanced') {
     high:i!==1,source:i===1?'candidate':'auto',scope,item,rar:item.rar,checked:true,
     choices:[{variants:members(item)}],choice:0
   }));
+  configure(rows,state);
   const blocks=[{scope,rows,cells:rows}];
   const $=selector=>root.querySelector(selector);
   const click=label=>root.querySelectorAll('button').find(b=>b.text===label).click();
@@ -63,9 +64,134 @@ async function panel(t,rar='Enhanced') {
     node.onkeydown({key,preventDefault(){prevented=true;}});
     assert.ok(prevented);
   };
-  showResults(root,blocks,state,()=>false,()=>{},find);
-  return {root,rows,$,click,type,press,state,summary:()=>summarize(blocks,state.owned)};
+  const submissions=[];
+  showResults(root,blocks,state,(items,samples)=>submissions.push({items,samples}),()=>{},find);
+  return {root,rows,$,click,type,press,state,submissions,summary:()=>summarize(blocks,state.owned)};
 }
+
+test('高置信度及本机模板可报告错误，直接撤回恢复勾选，忽略或待确认不提交',async t=>{
+  const {root,rows,$,click,type,press,summary}=await panel(t,'Enhanced',rows=>{
+    rows[0].learned=true;
+    rows[1].checked=false;
+    rows[2].checked=false;
+  });
+  assert.equal(root.querySelectorAll('.scan-reselect').length,2);
+  assert.match($('.scan-result').text,/本机模板.*报告错误/);
+  click('报告错误');
+  assert.deepEqual(summary().pending,[rows[0]]);
+  assert.equal($('.primary').disabled,true);
+  assert.deepEqual(summary().samples,[]);
+  click('撤回');
+  assert.equal(rows[0].checked,true);
+  assert.equal(rows[0].source,'auto');
+  assert.equal(summary().correctedCount,0);
+  root.querySelectorAll('.scan-reselect')[1].click();
+  click('撤回');
+  assert.equal(rows[2].checked,false);
+  click('报告错误');
+  click('忽略');
+  assert.deepEqual(summary().samples,[]);
+  click('撤回');
+  press(type(gift.en),'Enter');
+  assert.equal($('.scan-reselect').text,'改选');
+  assert.equal(summary().correctedCount,1);
+  assert.deepEqual(summary().samples,[rows[0]]);
+  assert.equal($('.primary').text,'标记为已拥有（1）');
+  assert.equal($('.scan-footer small').text,'并提交 1 条校正样本');
+});
+
+test('候选与稀有度可以校正到已拥有，混合提交分别统计，零新增时仅提交校正',async t=>{
+  const {root,rows,$,summary,submissions}=await panel(t,'Enhanced',(rows,state)=>{
+    rows[1].choices.push({variants:members(duck)});
+    rows[1].checked=false;
+    for(const item of members(duck)) state.owned[item.id]=11;
+  });
+  // The original owned high-confidence hit stays hidden.
+  assert.equal(root.querySelectorAll('.scan-result').length,2);
+  const candidate=root.querySelectorAll('.scan-choices button')[1];
+  assert.equal(candidate.disabled,false);
+  assert.match(candidate.text,/已拥有/);
+  candidate.click();
+  assert.equal(rows[1].item,duck);
+  assert.equal(rows[1].checked,false);
+  assert.equal($('.scan-main input').disabled,true);
+  assert.match($('.scan-result').text,/已拥有 · 已校正/);
+  assert.equal(summary().existing,1);
+  assert.equal($('.primary').text,'标记为已拥有（1）');
+  assert.equal($('.scan-footer small').text,'并提交 1 条校正样本');
+  $('.primary').click();
+  assert.deepEqual(submissions[0].items,[drive]);
+  assert.deepEqual(submissions[0].samples,[rows[1],rows[2]]);
+  const selector=$('.scan-correct select');
+  assert.match(selector.text,/豪华 · 已拥有/);
+  selector.value='Deluxe';
+  selector.onchange();
+  assert.equal(rows[1].item.rar,'Deluxe');
+  assert.equal(rows[1].checked,false);
+  const last=root.querySelectorAll('.scan-main input').at(-1);
+  last.checked=false;
+  last.onchange();
+  assert.equal($('.primary').text,'提交校正（1 条样本）');
+  assert.equal($('.primary').disabled,false);
+  assert.equal($('.scan-footer small').hidden,true);
+  $('.primary').click();
+  assert.deepEqual(submissions[1],{items:[],samples:[rows[1]]});
+});
+
+test('待确认搜索和手选稀有度标注已拥有，同一物品的不同已确认格子分别写样本',async t=>{
+  const {root,rows,$,type,click,press,summary,submissions}=await panel(t,'',(rows,state)=>{
+    state.owned[gift.id]=12;
+    rows[1].item=undefined;
+    rows[1].checked=false;
+    rows[2].checked=false;
+  });
+  click('报告错误');
+  type(gift.en);
+  assert.match($('.pending-option').text,/已拥有/);
+  $('.pending-option').click();
+  click('都不是');
+  press(type(gift.en),'Enter');
+  const variant=root.querySelectorAll('.pending-option').find(n=>n.text.includes('强化'));
+  assert.match(variant.text,/已拥有/);
+  variant.click();
+  assert.equal(summary().existing,1);
+  assert.equal(summary().correctedCount,2);
+  assert.equal($('.primary').text,'提交校正（2 条样本）');
+  $('.primary').click();
+  assert.deepEqual(submissions[0],{items:[],samples:[rows[0],rows[1]]});
+  click('改选');
+  assert.equal(summary().correctedCount,1);
+  click('撤回');
+  assert.equal(summary().correctedCount,2);
+});
+
+test('低置信度未确认、仅取消勾选或撤回误报均不产生校正',async t=>{
+  const {$,click,summary,submissions}=await panel(t,'Enhanced',rows=>{
+    for(const row of rows) row.checked=false;
+  });
+  click('报告错误');
+  click('撤回');
+  assert.equal($('.primary').disabled,true);
+  assert.equal(summary().correctedCount,0);
+  $('.primary').click();
+  assert.deepEqual(submissions,[]);
+});
+
+test('候选改到已确认的同一物品时标记去重，两格都提交，未分级武器仍能选中',async t=>{
+  const weapon=items.find(item=>!item.rar && item.tier!=='default');
+  const {root,rows,$,submissions}=await panel(t,'Enhanced',(rows,state)=>{
+    rows[1].choices.push({variants:members(duck)},{variants:[weapon]});
+    state.owned[weapon.id]=100;
+    rows[2].checked=false;
+  });
+  root.querySelectorAll('.scan-choices button')[1].click();
+  $('.primary').click();
+  assert.deepEqual(submissions[0],{items:[duck],samples:[rows[0],rows[1]]});
+  root.querySelectorAll('.scan-choices button')[2].click();
+  assert.equal(rows[1].item,weapon);
+  assert.equal(rows[1].checked,false);
+  assert.match(root.text,/已拥有 · 已校正/);
+});
 test('都不是移到末尾并取消计数，忽略可撤回，键盘确认回原位并改选',async t=>{
   const {root,rows,$,click,type,press,summary}=await panel(t);
   assert.equal($('.scan-queue'),null);
