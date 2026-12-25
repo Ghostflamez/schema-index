@@ -41,6 +41,13 @@ export const categoryIcons = {
 export const rarities = {
   Standard: '标准', Enhanced: '强化', Deluxe: '豪华', Superior: '卓越', Prestige: '尊享', '': '未知'
 };
+export const implantStats = {
+  heat_capacity:'耐热性', agility:'敏捷', loot_speed:'掠夺速度', melee_damage:'近战伤害',
+  prime_recovery:'主要技能恢复', tactical_recovery:'战术技能恢复', self_repair_speed:'自我修复速度',
+  finisher_siphon:'终结虹吸', revive_speed:'复活速度', hardware:'硬件', firewall:'防火墙',
+  fall_resistance:'坠落抗性', ping_duration:'标记持续时间'
+};
+export const maxImplantStats = 6;
 export const rarityColor = key => key ? 'var(--rarity-' + key.toLowerCase() + ')' : 'var(--text-3)';
 export const tiers = { confirmed: '已确认', current: '当前物品', unverified: '未确认', default: '默认解锁' };
 export const descriptions = {

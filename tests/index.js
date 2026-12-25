@@ -7,3 +7,4 @@ import './revisions.test.mjs';
 import './interaction.test.mjs';
 import './categories.test.mjs';
 import './subcategories.test.mjs';
+import './implants.test.mjs';

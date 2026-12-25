@@ -133,7 +133,7 @@ export function modal(title, number, danger = false, opener = document.activeEle
   dialog.onclick = e => { if (e.target === dialog) close(); };
   dialog.onkeydown = e => {
     if (e.key !== 'Tab') return;
-    const targets = [...dialog.querySelectorAll('button:enabled, a[href], input:enabled, select, summary')]
+    const targets = [...dialog.querySelectorAll('button:enabled, a[href], input:enabled, textarea:enabled, select, summary')]
       .filter(t => t.getClientRects().length);
     const first = targets[0], last = targets.at(-1);
     if (e.shiftKey && document.activeElement === first || !e.shiftKey && document.activeElement === last) {

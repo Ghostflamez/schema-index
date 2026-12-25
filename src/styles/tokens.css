@@ -39,11 +39,17 @@
   --missing-text: var(--text-3);
 
   /* 稀有度 */
-  --rarity-standard: #a8aca9;
-  --rarity-enhanced: #3ddc84;
-  --rarity-deluxe: #4aa8ff;
-  --rarity-superior: #b88cff;
-  --rarity-prestige: #ffc23d;
+  /* 深色植入物卡共用这套色带。浅色主题只覆盖普通界面上的稀有度色。 */
+  --card-standard: #a8aca9;
+  --card-enhanced: #3ddc84;
+  --card-deluxe: #4aa8ff;
+  --card-superior: #b88cff;
+  --card-prestige: #ffc23d;
+  --rarity-standard: var(--card-standard);
+  --rarity-enhanced: var(--card-enhanced);
+  --rarity-deluxe: var(--card-deluxe);
+  --rarity-superior: var(--card-superior);
+  --rarity-prestige: var(--card-prestige);
 
   /* ---- 字体 ---- */
   --font-display: "Archivo", "Inter", system-ui, sans-serif;

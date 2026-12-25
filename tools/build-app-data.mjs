@@ -56,7 +56,7 @@ for (const series of [schemas, weapons]) {
 }
 const combined = [...schemas];
 combined.splice(schemas.findLastIndex(item => item.cat === 'weapon') + 1, 0, ...weapons);
-const { items, nameCount, legacyCount, unknown } = applyOverrides(combined,read('overrides.json'));
+const { items, nameCount, legacyCount, unknown } = applyOverrides(combined,read('overrides.json'),read('implant-stats.json'));
 for (const id of unknown) console.warn('人工校订包含未知 id：',id);
 const data = {
   version: '1.3.0.1-2026-12-25', generated_at: new Date().toISOString(),
@@ -69,3 +69,8 @@ for (const [field, labels] of [['tier', tiers], ['cat', categories]]) {
 }
 console.log('校订中文名',nameCount);
 console.log('默认旧物品',legacyCount);
+const implants = items.filter(i=>i.cat === 'implant');
+for (const src of ['uesc','mdb','override']) console.log('植入物来源',src,implants.filter(i=>i.stats_src === src).length);
+console.log('属性待核对',implants.filter(i=>i.stats_verify).length);
+console.log('无属性来源',implants.filter(i=>!i.stats_src).length);
+console.log('来源属性列表为空',implants.filter(i=>i.stats?.length === 0).length);

@@ -209,6 +209,41 @@ footer .t-label { margin-bottom:8px }
 .subhead { font-size:.9375rem; font-weight:600; border-top:1px solid var(--line-strong); margin:20px 0 8px; padding-top:16px }
 .info .subhead,.info details { border-color:var(--line) }
 .effect { white-space:pre-line; margin-top:6px }
+.implant-card { margin-top:20px; color:#ececec; background:#0a0a0a; line-height:1.4 }
+.implant-band {
+  display:flex; align-items:center; gap:10px; min-height:40px; padding-right:10px;
+  color:#0a0a0a; background:var(--implant-color); font-size:.9375rem; font-weight:700
+}
+.implant-symbol {
+  display:grid; place-items:center; align-self:stretch; flex:none; width:40px;
+  border-right:1px solid currentColor
+}
+.implant-custom {
+  margin-left:auto; flex:none; border:1px solid currentColor; padding:1px 4px;
+  font-size:.6875rem; font-weight:600
+}
+.implant-body { position:relative; isolation:isolate; padding:16px }
+.implant-body::before {
+  content:''; position:absolute; inset:0; z-index:-1; opacity:.12; pointer-events:none;
+  background:linear-gradient(115deg,var(--implant-color),transparent 88%)
+}
+.implant-title { color:#fff; font-size:1.5rem; font-weight:700; line-height:1.25 }
+.implant-effect,.implant-empty { margin-top:10px; color:#bcbdc3; font-size:1rem; line-height:1.55; white-space:pre-wrap }
+.implant-keyword { color:#5a8ff0 }
+.implant-stat { margin-top:12px; --delta:#00e7b9 }
+.implant-stat.negative { --delta:var(--danger) }
+.implant-title + .implant-stat,.implant-effect + .implant-stat { margin-top:22px }
+.implant-line { display:flex; gap:8px; justify-content:space-between; align-items:baseline; font-size:1rem }
+.implant-delta { color:var(--delta); font:600 1.5rem/1.15 var(--font-mono); font-variant-numeric:tabular-nums }
+.implant-track { height:4px; margin-top:6px; background:#30323a }
+.implant-fill { display:block; height:100%; background:var(--delta) }
+.implant-verify { margin-top:16px; padding-top:10px; border-top:1px solid #30323a; color:#ffc23d; font-size:.75rem }
+.implant-edit { margin-top:8px }
+.implant-fields { display:grid; gap:8px }
+.implant-field { display:grid; grid-template-columns:minmax(0,1fr) 5.5rem auto; gap:6px }
+.implant-field select,.implant-field .field { padding-inline:6px; width:100% }
+.implant-field .ghost { color:var(--danger-text); font-size:.875rem }
+textarea.field { font-family:inherit; line-height:1.5; width:100%; resize:vertical; color:inherit }
 .info details { border-top:1px solid var(--line); margin-top:16px; color:var(--text-2); font-size:.8125rem }
 summary { padding-top:12px }
 .info a { color:inherit; justify-content:space-between }

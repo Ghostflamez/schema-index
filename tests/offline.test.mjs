@@ -53,19 +53,19 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
     await Promise.all(work);
     return response;
   }
-  await caches.open('schema-index:/project/:shell-v1.5.0');
+  await caches.open('schema-index:/project/:shell-v1.5.1');
   await caches.open('another-app');
   await send('install');
   await send('activate');
   assert.ok(cachesByName.has('another-app'));
-  assert.ok(!cachesByName.has('schema-index:/project/:shell-v1.5.0'));
-  assert.ok(cachesByName.has('schema-index:/project/:shell-v1.5.1'));
+  assert.ok(!cachesByName.has('schema-index:/project/:shell-v1.5.1'));
+  assert.ok(cachesByName.has('schema-index:/project/:shell-v1.6.0'));
   assert.deepEqual(notices,['updated']);
   const icon = JSON.parse(read('data/app-data.json')).items[0].icon;
   await send('fetch',icon);
   online = false;
   const pixels = Object.values(categoryIcons).map(name=>'assets/category-pixel/' + name + '.svg');
-  for (const path of ['',icon,'src/main.js','assets/symbols.svg','src/styles/app.css',...pixels]) {
+  for (const path of ['',icon,'src/main.js','src/ui/implants.js','assets/symbols.svg','src/styles/app.css',...pixels]) {
     assert.equal(await (await send('fetch',path)).text(),path || 'index.html');
   }
   const data = async () => (await (await send('fetch','data/app-data.json')).json()).version;

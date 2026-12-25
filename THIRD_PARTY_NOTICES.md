@@ -8,10 +8,11 @@
 |---|---|---|
 | 《Marathon》游戏名称、物品名称、物品效果文本、游戏数据 | `data/items.json`、`data/default-unlocked.json`、`data/app-data.json` | Bungie, Inc. |
 | 像素分类图标（据游戏 UI 分类图标的截图描摹重绘） | `assets/category-pixel/` | 图形设计源自 Bungie, Inc. 的《Marathon》游戏界面 |
+| 游戏界面截图（仅作设计参考） | `ref/` | Bungie, Inc. |
 | 物品图标 | `data/icons/` | Bungie, Inc.；由 [Marathon Fandom Wiki](https://marathonthegame.fandom.com/) 社区整理上传 |
 | 方案清单、稀有度等社区整理信息 | `data/` 内 | Marathon Fandom Wiki 社区（Fandom 文本内容通常采用 CC BY-SA 许可） |
-| 中英文本对照、游戏数据解析 | `data/` 内 | [marathon.uesc.top](https://marathon.uesc.top/) 及其仓库 |
-| 补充英文效果文本 | `data/` 内 | [MarathonDB](https://marathondb.gg/) |
+| 中英文本对照、游戏数据解析、植入物属性 | `data/` 内（含 `data/implant-stats.json`） | [marathon.uesc.top](https://marathon.uesc.top/) 及其仓库 |
+| 补充英文效果文本、部分植入物属性（第 2 赛季旧数据，标“待核对”） | `data/` 内（含 `data/implant-stats.json`） | [MarathonDB](https://marathondb.gg/) |
 | 网页字体 Archivo、Inter、JetBrains Mono | 运行时从 Google Fonts 加载，未随项目分发 | 各字体作者，SIL Open Font License 1.1 |
 
 本项目是非官方粉丝工具，与 Bungie, Inc. 无关联。Marathon 是 Bungie, Inc. 的商标。

@@ -1,12 +1,49 @@
-import { isDefault } from './config.js';
+import { isDefault, implantStats, maxImplantStats } from './config.js';
 
 export const key = 'schema-index:v1';
 export const defaults = () => ({
-  schemaVersion: 1, owned: {}, legacy: {}, names: {},
+  schemaVersion: 1, owned: {}, legacy: {}, names: {}, implants: {},
   settings: { theme: 'system', autofocus: true, vibrate: true, showLegacy: false, searchAtBottom: false, view: 'list' }
 });
-const maps = ['owned', 'legacy', 'names'];
+const maps = ['owned', 'legacy', 'names', 'implants'];
 const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const statKeys = Object.keys(implantStats);
+
+export function validateImplant(value) {
+  if (!record(value) || Object.keys(value).some(k=>k!=='stats' && k!=='eff_zh')) throw Error('植入物记录格式错误');
+  if (Object.hasOwn(value,'eff_zh') && typeof value.eff_zh !== 'string') throw Error('中文效果应为文本');
+  if (!Object.hasOwn(value,'stats')) return;
+  if (!Array.isArray(value.stats) || value.stats.length > maxImplantStats) throw Error('属性应为最多 6 行的列表');
+  const seen = new Set();
+  for (const pair of value.stats) {
+    if (!Array.isArray(pair) || pair.length !== 2 || !statKeys.includes(pair[0])) throw Error('请选择有效的属性');
+    const [key,amount] = pair;
+    if (seen.has(key)) throw Error('不能重复选择属性');
+    if (!Number.isInteger(amount) || Math.abs(amount)>100) throw Error('属性增量必须是 -100 到 100 的整数');
+    seen.add(key);
+  }
+}
+
+const sortedStats = stats => [...stats].sort(([a],[b])=>statKeys.indexOf(a)-statKeys.indexOf(b));
+const sameValue = (a,b) => a===b || JSON.stringify(a)===JSON.stringify(b);
+
+// 空数组和空文字可以显式清空默认内容。缺少字段时继续跟随数据更新。
+function implantPatch(item,value) {
+  if (item?.cat !== 'implant' || !value) return undefined;
+  const patch = {};
+  if (value.stats) {
+    const stats = sortedStats(value.stats);
+    if (!sameValue(stats,sortedStats(item.stats ?? []))) patch.stats = stats;
+  }
+  if (value.eff_zh !== undefined && value.eff_zh !== (item.eff_zh ?? '')) patch.eff_zh = value.eff_zh;
+  return Object.keys(patch).length ? patch : undefined;
+}
+
+export function setImplant(state,item,value) {
+  if (item.cat !== 'implant') return state;
+  if (value !== undefined) validateImplant(value);
+  return change(state,'implants',item.id,implantPatch(item,value));
+}
 
 export function migrate(data) {
   if (data?.schemaVersion !== 1) throw Error('不支持的 schemaVersion，需为 1');
@@ -17,6 +54,7 @@ export function validate(input, defaultIds) {
   const data = migrate(input);
   const result = defaults();
   for (const field of maps) {
+    if (field === 'implants' && !Object.hasOwn(data,field)) continue;
     if (!record(data[field])) throw Error(field + ' 应为对象');
     const map = { ...data[field] };
     if (field === 'owned' && defaultIds) {
@@ -27,6 +65,7 @@ export function validate(input, defaultIds) {
       if (field === 'owned' && !(Number.isSafeInteger(value) && value >= 0)) throw Error('owned 应为毫秒时间戳');
       if (field === 'legacy' && typeof value !== 'boolean') throw Error('legacy 标记应为布尔值');
       if (field === 'names' && (typeof value !== 'string' || !value.trim())) throw Error('names 应为非空文本');
+      if (field === 'implants') validateImplant(value);
     }
     result[field] = map;
   }
@@ -87,7 +126,7 @@ export function unknownCount(state, ids) {
   return [...keys].filter(id => !ids.has(id)).length;
 }
 
-// 只清理已知物品的冗余覆盖。没有变更时保留原引用，避免每次启动都写入存储。
+// 没有变更时保留原引用，避免每次启动都写入存储。
 export function normalizeState(state, lookup) {
   if (!lookup) return state;
   let next = state;
@@ -101,6 +140,13 @@ export function normalizeState(state, lookup) {
       delete next[field][id];
     }
   }
+  for (const [id,value] of Object.entries(state.implants)) {
+    const patch = implantPatch(lookup.get(id),value);
+    if (sameValue(patch,value)) continue;
+    if (next.implants === state.implants) next = { ...next, implants:{...state.implants} };
+    if (patch) next.implants[id] = patch;
+    else delete next.implants[id];
+  }
   return next;
 }
 
@@ -109,13 +155,17 @@ export function applyImport(current, input, mode, lookup) {
   const combined = mode === 'replace' ? incoming : { ...current };
   if (mode === 'merge') {
     for (const field of maps) combined[field] = { ...current[field], ...incoming[field] };
+    // 同一 ID 的属性与效果独立合并，冲突字段以导入为准。
+    for (const [id,patch] of Object.entries(incoming.implants)) {
+      combined.implants[id] = { ...current.implants[id], ...patch };
+    }
   }
   // 导入的默认值也应覆盖本机旧值，故先合并再清理。
   const next = normalizeState(combined,lookup);
   const added = new Set(), overwritten = new Set();
   for (const field of maps) {
     for (const id of Object.keys(incoming[field])) {
-      if (current[field][id] === next[field][id]) continue;
+      if (sameValue(current[field][id],next[field][id])) continue;
       if (!Object.hasOwn(current[field], id)) added.add(id);
       else overwritten.add(id);
     }

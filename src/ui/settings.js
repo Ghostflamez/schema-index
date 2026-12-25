@@ -60,7 +60,7 @@ function confirmClear(reset,exportFile,commit) {
   const label = el('label','form-label','输入“清空”二字以确认');
   label.append(input);
   content.append(el('p','caution','此操作无法撤销，建议先导出备份。'),
-    el('p','',reset ? '拥有记录、旧物品标记、自定义名和设置都会被清空。' : '仅清空拥有记录。旧物品标记、自定义名和设置将保留。'),
+    el('p','',reset ? '拥有记录、旧物品标记、自定义名、植入物修改和设置都会被清空。' : '仅清空拥有记录。旧物品标记、自定义名、植入物修改和设置将保留。'),
     button('先导出','secondary',exportFile),label,confirm);
   input.focus();
 }
@@ -124,7 +124,7 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit) {
       const choices = el('div','pair');
       choices.append(button('合并','primary',()=>apply('merge')),button('替换','secondary',()=>apply('replace')));
       content.append(el('p','',selected.name + ' · 已拥有 ' + Object.keys(incoming.owned).length + ' 条'),
-        el('p','','合并会保留本机设置。同一物品的名称和标记时间以导入文件为准。'),
+        el('p','','合并会保留本机设置。同一物品的名称、标记时间和植入物修改如有冲突，以导入字段为准。'),
         el('p','','替换会覆盖当前清单和设置。导入前自动备份，保留最近 3 份。'),choices);
     } catch (error) { toast('导入失败 · ' + error.message,null,'',true); }
   };

@@ -53,7 +53,7 @@ async function start(t,wide,live = false) {
   const search = text => { $('#query').value=text; $('#query').oninput(); flush(); };
   const details = () => wide ? $('#preview') : dialog();
   const close = () => (dialog() || $('#preview')).querySelector('.icon-btn').click();
-  return { $, row, click, dialog, search, details, close, flush, reload, saved:()=>JSON.parse(local.get(key)) };
+  return { $, row, click, dialog, search, details, close, flush, reload, saved:()=>JSON.parse(local.get(key) ?? 'null') };
 }
 
 test('模拟 DOM：19 个子标题、详情中文名、拥有和旧物品引起的子类进度变化',async t=>{
@@ -168,7 +168,96 @@ test('真实数据：同名组中每个成员的详情都列出整组，单件�
   }
 });
 
+test('属性弹窗：新增与删除、重复选项禁用、六行上限、数值校验和取消',async t=>{
+  const {row,details,dialog,click,saved} = await start(t,true,true);
+  const missing = data.items.find(i=>i.cat==='implant' && !i.stats_src && !i.legacy);
+  row(missing).querySelector('.open').click();
+  click(details(),'添加属性');
+  const editor = dialog();
+  assert.equal(editor.querySelector('textarea').value,missing.eff_zh);
+  assert.doesNotMatch(editor.text,/恢复默认/);
+  const add = editor.querySelectorAll('button').find(b=>b.text==='添加一行');
+  for (let i=0;i<6;i++) add.click();
+  assert.equal(add.disabled,true);
+  const selects = editor.querySelectorAll('select');
+  assert.equal(selects.length,6);
+  assert.equal(new Set(selects.map(s=>s.value)).size,6);
+  assert.equal(selects[0].children.length,13);
+  const option = (s,key)=>s.children.find(o=>o.value===key);
+  assert.equal(option(selects[1],selects[0].value).disabled,true);
+  selects[0].value = 'hardware';
+  selects[0].onchange();
+  assert.equal(option(selects[1],'heat_capacity').disabled,false);
+  assert.equal(option(selects[1],'hardware').disabled,true);
+  click(editor,'删除');
+  assert.equal(add.disabled,false);
+  assert.equal(option(selects[1],'hardware').disabled,false);
+  for (let i=0;i<4;i++) click(editor,'删除');
+  const input = editor.querySelector('input');
+  for (const value of ['','-101','101','1.2']) {
+    input.value = value;
+    click(editor,'保存');
+    assert.ok(dialog()===editor);
+    assert.match(editor.querySelector('.caution').text,/整数/);
+    assert.equal(saved(),null);
+  }
+  input.value = '-100';
+  click(editor,'取消');
+  assert.equal(saved(),null);
+  click(details(),'添加属性');
+  click(dialog(),'添加一行');
+  dialog().querySelector('input').value = '-100';
+  click(dialog(),'保存');
+  assert.deepEqual(saved().implants[missing.id],{stats:[['heat_capacity',-100]]});
+  assert.equal(details().querySelector('.implant-fill').style.width,'100%');
+  assert.equal(details().querySelector('.implant-edit').text,'编辑属性');
+});
+
 for (const wide of [false,true]) {
+  test('模拟 DOM '+(wide?'桌面':'手机')+'：属性保存保留两处滚动位置，刷新和恢复默认后提示正确',async t=>{
+    const {row,details,dialog,click,saved,reload,close} = await start(t,wide,true);
+    const item = data.items.find(i=>i.id==='implant-head-clean-slate-standard');
+    const open = ()=>row(item).querySelector('.open').click();
+    open();
+    const panel = wide ? details() : details().querySelector('.sheet-body');
+    const page = document.scrollingElement;
+    page.scrollTop = 31000;
+    panel.scrollTop = 290;
+    const before = row(item);
+    assert.ok(details().querySelector('.implant-verify'));
+    click(details(),'编辑属性');
+    const editor = dialog();
+    assert.equal(editor.querySelector('select').value,'self_repair_speed');
+    assert.equal(editor.querySelector('input').value,'10');
+    editor.querySelector('input').value = '17';
+    click(editor,'添加一行');
+    editor.querySelectorAll('input')[1].value = '-20';
+    const effect = '敏捷提升\n持续 10 秒';
+    editor.querySelector('textarea').value = effect;
+    click(editor,'保存');
+    assert.equal(page.scrollTop,31000);
+    assert.equal(panel.scrollTop,290);
+    assert.ok(row(item)===before);
+    assert.ok(document.activeElement===details().querySelector('.implant-edit'));
+    assert.deepEqual(saved().implants,{[item.id]:{
+      stats:[['heat_capacity',-20],['self_repair_speed',17]],eff_zh:effect
+    }});
+    assert.ok(!details().querySelector('.implant-verify'));
+    assert.equal(details().querySelector('.implant-custom').text,'自定义');
+    close();
+    await reload();
+    open();
+    assert.deepEqual(details().querySelectorAll('.implant-line').map(n=>n.text),['耐热性-20','自我修复速度+17']);
+    assert.equal(details().querySelector('.implant-effect').text,effect);
+    click(details(),'编辑属性');
+    click(dialog(),'恢复默认');
+    assert.deepEqual(saved().implants,{});
+    assert.ok(details().querySelector('.implant-verify'));
+    assert.ok(!details().querySelector('.implant-custom'));
+    assert.equal(details().querySelector('.implant-delta').text,'+10');
+    close();
+  });
+
   test('模拟 DOM '+(wide?'桌面预览':'手机详情')+'：尊享按钮超出可视区 16px，首次切换不滚动',async t=>{
     const {row,details,close} = await start(t,wide,true);
     const initial = [667,667,719,719,771];

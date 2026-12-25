@@ -2,6 +2,7 @@ import { categories, subcategories, subcategoryKey, subcategoryLabels, code, des
 import { hasFilters, highlights, normalize } from '../search.js';
 import { isLegacy } from '../store.js';
 import { el, span, symbol, categoryIcon, button, closeButton } from './common.js';
+import { appendImplant } from './implants.js';
 
 export const nameOf = (item,state) => state.names[item.id] || item.zh || item.en;
 function art(item) {
@@ -253,7 +254,9 @@ export function detail(root,item,state,actions,close) {
     }
     info.append(el('h3','subhead','同名各稀有度'),links);
   }
-  if (item.eff_zh || item.eff_en) {
+  if (item.cat === 'implant') {
+    appendImplant(info,item,state,nameOf(item,state),actions);
+  } else if (item.eff_zh || item.eff_en) {
     info.append(el('h3','subhead','物品效果'));
     if (item.eff_zh) info.append(el('p','effect',item.eff_zh));
     if (item.eff_en) {

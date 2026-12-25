@@ -1,11 +1,12 @@
 import { buildNameGroups, loadData } from './data.js';
 import { isDefault } from './config.js';
 import { defaultFilters, indexItems, readFilters, search, statistics, toggleFilter } from './search.js';
-import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setLegacy, setOwned } from './store.js';
+import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setImplant, setLegacy, setOwned } from './store.js';
 import { $, el, span, button, toast, modal, rememberFocus, topDialog } from './ui/common.js';
 import { detail, nameOf, renderResults, updateRows } from './ui/catalog.js';
 import { filtersPanel, meter, statsPanel, summary } from './ui/filters.js';
 import { settingsPanel, editName } from './ui/settings.js';
+import { editImplant } from './ui/implants.js';
 
 const systemLight = matchMedia('(prefers-color-scheme: light)');
 const wide = matchMedia('(min-width: 1200px)');
@@ -179,6 +180,17 @@ function start(data) {
     open, toggle, state: () => state, stats: () => stats, selected: () => wide.matches ? selected : null,
     reset() { query.value = ''; resetFilters(); query.focus(); },
     reveal() { reveal = true; render(); },
+    editImplant(item,trigger) {
+      const root = trigger.closest('.sheet-body') || preview;
+      const top = root.scrollTop;
+      editImplant(item,state,trigger,value=>{
+        if (!persist(setImplant(state,item,value))) return false;
+        // 属性不参与列表搜索、分组或统计，无需重绘列表。
+        showPreview();
+        root.scrollTop = top;
+        return true;
+      });
+    },
     edit(item,trigger) {
       const group = members(item);
       editName(item,group,state,trigger,value => {
