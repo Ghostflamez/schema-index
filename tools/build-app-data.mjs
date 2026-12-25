@@ -83,7 +83,7 @@ for (const [field, labels] of [['tier', tiers], ['cat', categories]]) {
 console.log('校订中文名',nameCount);
 console.log('默认旧物品',legacyCount);
 const implants = items.filter(i=>i.cat === 'implant');
-for (const src of ['uesc','mdb','override']) console.log('植入物来源',src,implants.filter(i=>i.stats_src === src).length);
+for (const src of ['unpack','uesc','mdb','override']) console.log('植入物来源',src,implants.filter(i=>i.stats_src === src).length);
 console.log('属性待核对',implants.filter(i=>i.stats_verify).length);
 console.log('无属性来源',implants.filter(i=>!i.stats_src).length);
 console.log('来源属性列表为空',implants.filter(i=>i.stats?.length === 0).length);

@@ -584,7 +584,7 @@ test('属性弹窗：新增与删除、重复选项禁用、六行上限、数�
 for (const wide of [false,true]) {
   test('模拟 DOM '+(wide?'桌面':'手机')+'：属性保存保留两处滚动位置，刷新和恢复默认后提示正确',async t=>{
     const {row,details,dialog,click,saved,reload,close} = await startFull(t,wide,true);
-    const item = data.items.find(i=>i.id==='implant-head-clean-slate-standard');
+    const item = data.items.find(i=>i.id==='implant-torso-dr-killjoy-superior');
     const open = ()=>row(item).querySelector('.open').click();
     open();
     const panel = wide ? details() : details().querySelector('.sheet-body');
@@ -595,11 +595,11 @@ for (const wide of [false,true]) {
     assert.ok(details().querySelector('.implant-verify'));
     click(details(),'编辑属性');
     const editor = dialog();
-    assert.equal(editor.querySelector('select').value,'self_repair_speed');
-    assert.equal(editor.querySelector('input').value,'10');
+    assert.equal(editor.querySelector('select').value,'prime_recovery');
+    assert.equal(editor.querySelector('input').value,'15');
     editor.querySelector('input').value = '17';
     click(editor,'添加一行');
-    editor.querySelectorAll('input')[1].value = '-20';
+    [...editor.querySelectorAll('input')].at(-1).value = '-20';
     const effect = '敏捷提升\n持续 10 秒';
     editor.querySelector('textarea').value = effect;
     click(editor,'保存');
@@ -608,21 +608,21 @@ for (const wide of [false,true]) {
     assert.ok(row(item)===before);
     assert.ok(document.activeElement===details().querySelector('.implant-edit'));
     assert.deepEqual(saved().implants,{[item.id]:{
-      stats:[['heat_capacity',-20],['self_repair_speed',17]],eff_zh:effect
+      stats:[['heat_capacity',-20],['prime_recovery',17],['finisher_siphon',40],['firewall',20]],eff_zh:effect
     }});
     assert.ok(!details().querySelector('.implant-verify'));
     assert.equal(details().querySelector('.implant-custom').text,'自定义');
     close();
     await reload();
     open();
-    assert.deepEqual(details().querySelectorAll('.implant-line').map(n=>n.text),['耐热性-20','自我修复速度+17']);
+    assert.deepEqual(details().querySelectorAll('.implant-line').map(n=>n.text),['耐热性-20','主要技能恢复+17','终结虹吸+40','防火墙+20']);
     assert.equal(details().querySelector('.implant-effect').text,effect);
     click(details(),'编辑属性');
     click(dialog(),'恢复默认');
     assert.deepEqual(saved().implants,{});
     assert.ok(details().querySelector('.implant-verify'));
     assert.ok(!details().querySelector('.implant-custom'));
-    assert.equal(details().querySelector('.implant-delta').text,'+10');
+    assert.equal(details().querySelector('.implant-delta').text,'+15');
     close();
   });
 

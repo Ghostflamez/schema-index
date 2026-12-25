@@ -27,3 +27,17 @@
 这些需要社区数据和用户手动校对来补。
 
 游戏更新后，在 `F:\MarathonUnpack` 下重跑 `python -B adapter/checkpoint.py prepare`、`audit`、`obtain`、`verify`，然后重新生成本文件。
+
+## 效果描述与植入物属性（v2.5.1，2026-12-26）
+
+数据来自 `F:\MarathonUnpack\report\fill\`，用 `python -B adapter/checkpoint.py fill` 和 `verify-fill` 生成。对照组皮纳塔（强化）和溅射防护（卓越）完全吻合。
+
+- **效果描述**：以游戏本地化文本为准，写入 `web/data/items.json` 的 `effect_zh` / `effect_en`。
+  - 补齐中文 220 条、英文 101 条。
+  - 覆盖与游戏原文不一致的旧文本：中文 21 条、英文 59 条。
+  - 17 件在游戏数据中找不到（16 个核心、1 个模组），保留原文。
+- **植入物属性**：`web/data/implant-stats.json` 按 id 合并，共 329 条，`src` 为 `unpack`，属性按 `config.js` 的顺序排列。
+  - uesc 来源的 173 条与解包结果全部一致。
+  - MarathonDB 来源的 44 条里，2 条有误并已更正：标准能量库去掉"硬件 -10、防火墙 -10"；豪华利落收尾的敏捷改为 +15。
+  - 原本没有属性的条目新补 115 条。
+- **未处理**：9 个植入物的游戏分级表有异常（等级 4 重复、等级 5 缺失），没有猜测数值。其中 3 条保留 MarathonDB 的待核对值，6 条仍然没有属性。

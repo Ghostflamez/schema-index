@@ -1,6 +1,6 @@
 // <release>
-const version = "2.5.0";
-const build = "2026-12-25T23:22:01.486Z-92fd2809";
+const version = "2.5.1";
+const build = "2026-12-25T23:33:48.202Z-eb4918e7";
 const runtime = {
   "icons": "ee2a57373ffa8a81",
   "vendor": "8ccecec63f3f13d0",

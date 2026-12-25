@@ -13,14 +13,15 @@ const overrides = read('overrides.json').implants ?? {};
 const lookup = new Map(liveData.items.map(i=>[i.id,i]));
 const pinata = lookup.get('implant-head-pinata-enhanced');
 const splash = lookup.get('implant-torso-splash-guard-superior');
-const clean = lookup.get('implant-head-clean-slate-standard');
+// v2.5.1 起 Clean Slate 已由解包数据补齐，待核对示例改用仍为 MarathonDB 来源的 Dr. Killjoy。
+const clean = lookup.get('implant-torso-dr-killjoy-superior');
 const weapon = liveData.items.find(i=>i.cat==='weapon');
 const missing = liveData.items.find(i=>i.cat==='implant' && !i.stats_src);
 
 test('生成数据逐条匹配来源及校订，只有待核对时输出 stats_verify，其他类别无属性字段',()=>{
-  assert.equal(Object.keys(source).length,217);
-  assert.equal(Object.values(source).filter(i=>i.src==='uesc').length,173);
-  assert.equal(Object.values(source).filter(i=>i.src==='mdb' && i.verify).length,44);
+  assert.equal(Object.keys(source).length,332);
+  assert.equal(Object.values(source).filter(i=>i.src==='unpack').length,329);
+  assert.equal(Object.values(source).filter(i=>i.src==='mdb' && i.verify).length,3);
   assert.ok(Object.values(source).every(i=>i.stats.length > 0));
   for (const [id,item] of lookup) {
     const row = source[id], patch = overrides[id];
