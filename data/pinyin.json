@@ -359,6 +359,18 @@
 "full": "pairekongzhi",
 "initials": "prkz"
 },
+"equipment-bubble-shield-superior": {
+"full": "qipaohudun",
+"initials": "qphd"
+},
+"equipment-superior-medical-crate-superior": {
+"full": "zhuoyueyiliaoxiang",
+"initials": "zyylx"
+},
+"equipment-advanced-medical-crate-deluxe": {
+"full": "haohuayiliaoxiang",
+"initials": "hhylx"
+},
 "equipment-chem-grenade-deluxe": {
 "full": "huaxueshoulei",
 "initials": "hxsl"
@@ -366,6 +378,14 @@
 "equipment-emp-grenade-deluxe": {
 "full": "diancimaichongshoulei",
 "initials": "dcmcsl"
+},
+"equipment-medical-crate-enhanced": {
+"full": "yiliaoxiang",
+"initials": "ylx"
+},
+"equipment-proximity-sensor-enhanced": {
+"full": "jinjiechuanganqi",
+"initials": "jjcgq"
 },
 "equipment-trap-pack-enhanced": {
 "full": "xianjingbao",
@@ -1759,6 +1779,14 @@
 "full": "beizhongjizhancangkuyaoshi",
 "initials": "bzjzckys"
 },
+"key-station-security-key-deluxe": {
+"full": "stationsecuritykey",
+"initials": "stationsecuritykey"
+},
+"key-terrace-key-deluxe": {
+"full": "terracekey",
+"initials": "terracekey"
+},
 "key-tunnel-office-key-deluxe": {
 "full": "suidaobangongshiyaoshi",
 "initials": "sdbgsys"
@@ -1843,9 +1871,17 @@
 "full": "diwenmimihuocang05",
 "initials": "dwmmhc05"
 },
+"key-cryo-maintenance-cryo-archive-01-key-superior": {
+"full": "cryomaintenancecryoarchive01key",
+"initials": "cryomaintenancecryoarchive01key"
+},
 "key-dna-access-card-superior": {
 "full": "dnaquanxianka",
 "initials": "dnaqxk"
+},
+"key-generator-room-cryo-archive-02-key-superior": {
+"full": "generatorroomcryoarchive02key",
+"initials": "generatorroomcryoarchive02key"
 },
 "shield-reinforced-shields-v2-prestige": {
 "full": "jiaguhudunv2",

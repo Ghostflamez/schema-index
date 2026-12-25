@@ -1,8 +1,13 @@
 {
- "note": "人工校订层（主代理维护）。names: 覆盖/补充中文名（已按同名组补齐）；legacy: 默认标为旧物品的 id。由 tools/build-app-data.mjs 合并进 app-data.json。 2026-12-25 第二批：救世情节→救世情结（用户确认）。 第三批（15:04 导出）：补齐 116 条无中文名物品，Sympathetic Reflex 定为“交感反射”；导出中的“救世情节”是用户本地旧值，按用户此前确认保留“救世情结”。",
+ "note": "人工校订层（主代理维护）。names: 覆盖/补充中文名（已按同名组补齐）；legacy: 默认标为旧物品的 id。由 tools/build-app-data.mjs 合并进 app-data.json。 2026-12-25 第二批：救世情节→救世情结（用户确认）。 第三批（15:04 导出）：补齐 116 条无中文名物品，Sympathetic Reflex 定为“交感反射”；导出中的“救世情节”是用户本地旧值，按用户此前确认保留“救世情结”。 第四批：补 5 条装备译名；SP Scope III 标为旧物品；4 把钥匙暂以英文名占位（用户要求）。",
  "updated_at": "2026-12-25",
  "source": "用户导出 JSON/schema-index-20261225-0947.json、JSON/schema-index-20261225-1257.json、JSON/schema-index-20261225-1504.json",
  "names": {
+  "equipment-advanced-medical-crate-deluxe": "豪华医疗箱",
+  "equipment-bubble-shield-superior": "气泡护盾",
+  "equipment-medical-crate-enhanced": "医疗箱",
+  "equipment-proximity-sensor-enhanced": "近接传感器",
+  "equipment-superior-medical-crate-superior": "卓越医疗箱",
   "implant-head-augmented-capacitors-prestige": "增强电容",
   "implant-head-bedside-manner-deluxe": "护理礼仪",
   "implant-head-bedside-manner-enhanced": "护理礼仪",
@@ -140,6 +145,7 @@
   "key-bio-research-tank-key-superior": "生物研究所储罐钥匙",
   "key-command-facility-key-prestige": "指挥区设施钥匙",
   "key-complex-shed-key-deluxe": "综合设施小屋钥匙",
+  "key-cryo-maintenance-cryo-archive-01-key-superior": "Cryo Maintenance Cryo Archive 01 Key",
   "key-cryo-monitoring-cryo-archive-04-key-prestige": "低温监控04",
   "key-data-wall-upper-level-key-superior": "数据墙上层钥匙",
   "key-destroyed-wing-key-prestige": "损毁机翼钥匙",
@@ -147,6 +153,7 @@
   "key-dormitories-key-deluxe": "宿舍钥匙",
   "key-drone-wing-key-superior": "无人机区钥匙",
   "key-flight-control-key-superior": "飞控设施钥匙",
+  "key-generator-room-cryo-archive-02-key-superior": "Generator Room Cryo Archive 02 Key",
   "key-greenhouse-lab-key-deluxe": "温室实验室钥匙",
   "key-greenhouse-operations-key-prestige": "温室操作室钥匙",
   "key-hauler-observation-key-prestige": "拖运站观察室钥匙",
@@ -160,6 +167,8 @@
   "key-reservoir-storage-key-superior": "储水库仓库钥匙",
   "key-secret-cargo-cryo-archive-05-key-prestige": "低温秘密货仓05",
   "key-south-relay-observatory-key-prestige": "南中继站观察室钥匙",
+  "key-station-security-key-deluxe": "Station Security Key",
+  "key-terrace-key-deluxe": "Terrace Key",
   "key-tunnel-office-key-deluxe": "隧道办公室钥匙",
   "key-welcome-center-key-deluxe": "欢迎中心钥匙",
   "weapon_mod-impulse-break-deluxe": "脉冲制退器",
@@ -193,6 +202,7 @@
   "core-vandal-adrenaline-rush-enhanced",
   "core-vandal-extended-amp-deluxe",
   "equipment-blue-signal-flare-standard",
-  "weapon_mod-shortwave-optic-lens-superior"
+  "weapon_mod-shortwave-optic-lens-superior",
+  "weapon_mod-sp-scope-iii-superior"
  ]
 }
