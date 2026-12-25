@@ -1,10 +1,10 @@
 // <release>
-const version = "2.4.1";
-const build = "2026-12-25T15:35:14.251Z-24269f36";
+const version = "2.4.2";
+const build = "2026-12-25T15:55:24.597Z-0b4d61ab";
 const runtime = {
   "icons": "ee2a57373ffa8a81",
   "vendor": "8ccecec63f3f13d0",
-  "fonts": "53a2497d277e76ce",
+  "fonts": "99e1605b40d88565",
   "fontFiles": [
     "assets/fonts/archivo/archivo.woff2",
     "assets/fonts/departure-mono/DepartureMono.woff2",
