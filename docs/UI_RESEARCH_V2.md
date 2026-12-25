@@ -348,3 +348,11 @@
 | 8 | 未拥有灰度 | **未拥有的物品图标显示为灰度并稍暗，拥有后恢复彩色**；稀有度色条保留 |
 | 9 | 桌面左侧分类栏 | 已实现 |
 | 10 | 复用 uesc 代码 | **接受**：复用的文件单独保留 MPL-2.0 头部，并在 THIRD_PARTY_NOTICES 中列出 |
+
+## 12. 中文标题字体调研（2026-12-26，子代理）
+
+- 【已验证】官网中文页（`/zh-chs`）的展示、装饰、等宽变量全部替换为 **Monotype Arial Unicode MS**（400/700，woff2 约 12.4 MB），后备为 TT Interphases Pro；日文页使用 Monotype ShoraiSans。
+- 【未能确认】游戏内简体中文 UI 字体没有公开来源（Bungie 公告、字体厂商案例、B 站、NGA、贴吧、知乎、uesc 均未提及）。【推断】可能同属 Monotype 体系，不得对外宣称"与游戏内一致"。
+- Arial Unicode MS 为商业字体，网页授权按年、按浏览量计费，不能使用。
+- 可用替代：**Noto Sans SC 900**（OFL，可子集化与再分发，最接近）；**得意黑**（OFL，窄长斜体，有速度感；子集化后内部名不能再叫"得意黑"）。不推荐：MiSans（禁止改编和分发、强制署名）、阿里妈妈数黑体（禁止"拆分"）、HarmonyOS Sans（官方原文未核实）。
+- Maratype：Behance 发布页 https://www.behance.net/gallery/227048755/MARATYPE-custom-display-font （资源标注 Personal License）；随包 READ_ME_BEFORE_USE.txt 写"released freely / no commercial restrictions / redistribution is allowed / attribution is encouraged"。字体只有 166 个字符，不含中文。署名：页脚致谢与 THIRD_PARTY_NOTICES 中注明"Maratype 1.000，作者 Artyom Galinov（imago）"并附上来源链接；字体旁原样附带随包说明；注明该字体不受项目许可证覆盖。
