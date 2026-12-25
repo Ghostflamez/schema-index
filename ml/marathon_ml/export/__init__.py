@@ -1,6 +1,9 @@
 """Keras functional graph using only built-in TF.js Layers classes."""
 from datetime import datetime, timezone
 import json
+import shutil
+import tempfile
+from pathlib import Path
 
 import numpy as np
 from ..data import encode
@@ -59,7 +62,7 @@ def dump(folder, name, obj):
                                           separators=(",", ":")), encoding="utf8")
 
 
-def export(folder, net, refs, cat, version, metrics, data):
+def export(folder, net, refs, cat, version, metrics, data, *, user_groups=()):
     folder.mkdir(parents=True, exist_ok=True)
     net.save(folder / "weights.bin")
     with (folder / "weights.bin").open("ab") as stream:
@@ -76,9 +79,33 @@ def export(folder, net, refs, cat, version, metrics, data):
                     embeddingDim=64, files=FILES, fusion=FUSION,
                     metrics={k: metrics[k] for k in ("top1", "top3", "evalSize")},
                     catalogHash=cat.hash)
-    dump(folder, "training.json", dict(metrics=metrics, data=data))
+    # A one-sample centroid and an icon both have count=1 in the public index.
+    dump(folder, "training.json", dict(metrics=metrics, data=data, userGroups=sorted(set(user_groups))))
     dump(folder, "manifest.json", manifest)
     return manifest
+
+
+def export_refresh(source, dest, refs, cat, version, metrics, user_groups):
+    """Keep the inference files byte-identical. Publish the manifest last."""
+    manifest = read(source, "manifest.json")
+    manifest.update(version=version, createdAt=now(), catalogHash=cat.hash,
+                    metrics={k: metrics[k] for k in ("top1", "top3", "evalSize")})
+    info = read(source, "training.json")
+    info.update(metrics=metrics, userGroups=sorted(user_groups))
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        stage = Path(tmp)
+        dump(stage, "gallery.json", refs[0])
+        refs[1].astype("<f4").tofile(stage / "gallery.bin")
+        dump(stage, "training.json", info)
+        dump(stage, "manifest.json", manifest)
+        if source == dest:
+            for name in ("gallery.bin", "gallery.json", "training.json", "manifest.json"):
+                if (stage / name).read_bytes() != (dest / name).read_bytes():
+                    (stage / name).replace(dest / name)
+        else:
+            for name in ("weights.bin", "model.json", "golden-io.json"):
+                shutil.copyfile(source / name, stage / name)
+            stage.rename(dest)
 
 
 def read(folder, name):

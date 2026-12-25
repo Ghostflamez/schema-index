@@ -1,7 +1,7 @@
 // Bump this version whenever deploying a new application shell.
 const base = new URL('./',self.location.href);
 const prefix = 'schema-index:' + base.pathname + ':';
-const version = 'v2.0.0';
+const version = 'v2.0.1';
 const shell = prefix + 'shell-' + version + '-es2017';
 const icons = prefix + 'icons-' + version;
 const ocr = prefix + 'ocr-v1';

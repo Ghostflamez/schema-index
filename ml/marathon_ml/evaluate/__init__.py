@@ -19,17 +19,47 @@ def gallery(net, cat, users):
             counts[en] += 1
     rows, matrix = [], []
     for en, group in cat.groups.items():
-        label = cat.labels[group[0]]
-
-        def add(vec, count):
+        def add(vec, count, label):
             rows.append(dict(key=en, en=en, scope=label["scope"], shape=label["shape"], count=count))
             matrix.append(vec)
 
         for key in group[:3 if counts[en] else 4]:
-            add(refs[key], 1)
+            add(refs[key], 1, cat.labels[key])
         if counts[en]:
-            add(L2Normalize().forward(sums[en]), counts[en])
+            add(L2Normalize().forward(sums[en]), counts[en], cat.labels[group[0]])
     return rows, np.stack(matrix)
+
+
+def refresh_gallery(net, cat, previous, user_groups):
+    """Re-embed icons with frozen weights, carrying forward only published centroids."""
+    old = defaultdict(list)
+    for row, vec in zip(*previous):
+        old[row["en"]].append((row, vec))
+    icons, vectors = gallery(net, cat, [])
+    rows, matrix, retained = [], [], set()
+    offset = 0
+    for en, group in cat.groups.items():
+        end = offset + min(4, len(group))
+        prior = old.get(en)
+        centroid = False
+        if prior:
+            last, vec = prior[-1]
+            if user_groups is not None:
+                centroid = en in user_groups
+            else:
+                # Legacy exports put the user mean last, after at most three icons.
+                centroid = last["count"] > 1 or (
+                    len(prior) == min(3, len(group)) + 1 and
+                    not any(np.allclose(vec, v, atol=1e-6) for v in vectors[offset:end]))
+        stop = min(end, offset+3) if centroid else end
+        rows.extend(icons[offset:stop])
+        matrix.extend(vectors[offset:stop])
+        if centroid:
+            rows.append(dict(icons[offset], count=last["count"]))
+            matrix.append(vec)
+            retained.add(en)
+        offset = end
+    return (rows, np.stack(matrix)), retained
 
 
 def hand(gray, wide):

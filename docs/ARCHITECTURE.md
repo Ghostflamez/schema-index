@@ -154,7 +154,7 @@ docs/
       available(): Promise<boolean>
       version(): string | null
       embed(grays: Uint8Array[]): Promise<Float32Array[]>  // 每张 64×64 灰度图 → 嵌入向量（已 L2 归一化）
-      gallery(scope?: string): Promise<{ key: string, en: string, vec: Float32Array }[]>  // 参考嵌入
+      gallery(): Promise<{ key: string, en: string, vec: Float32Array }[]>  // 参考嵌入（按同名组 en）；区块范围由前端按当前物品目录筛选，模型不含分类信息（ML_API v1.1）
     }
     ```
 

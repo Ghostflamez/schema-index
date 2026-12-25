@@ -21,7 +21,7 @@ $('form').onsubmit=async e=>{
     status.textContent='用户 '+s.users+' · 今日 UTC 上传 '+s.uploaded+' · 接受 '+s.accepted+' · 隔离 '+s.quarantined+' · 拒绝 '+s.rejected;
     for(const r of runs) {
       const row=$('tbody').insertRow(), m=r.metrics?.candidate;
-      for(const value of [r.startedAt,r.trigger,r.status,r.data.new,percent(m?.top1),percent(m?.top3),percent(m?.highPrecision),percent(m?.highCoverage),seconds(r.durationSec),r.publishedVersion,r.error||r.reason])
+      for(const value of [r.startedAt,r.trigger,r.status,r.data?.new,percent(m?.top1),percent(m?.top3),percent(m?.highPrecision),percent(m?.highCoverage),seconds(r.durationSec),r.publishedVersion,r.error||r.reason])
         row.insertCell().textContent=value??'—';
     }
     const metrics=runs.reverse().map(r=>r.metrics?.candidate).filter(Boolean);

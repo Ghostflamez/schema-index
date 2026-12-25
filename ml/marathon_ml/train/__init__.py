@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 
 from ..config import INITIAL
 from ..data import Catalog
-from ..evaluate import descriptors, evaluate, exam, gallery, publishable
-from ..export import export, load, read, now
+from ..evaluate import descriptors, evaluate, exam, gallery, publishable, refresh_gallery
+from ..export import export, export_refresh, load, read, now
 from ..filter import promote
 from ..nn import Network
 from .fit import fit, split
@@ -15,6 +15,13 @@ from .fit import fit, split
 
 def identifier():
     return datetime.now(timezone.utc).strftime("%Y.%m.%d-%H%M")
+
+
+def next_version(store, base):
+    version = identifier()
+    if version == base or (store.models / version).exists():
+        version += "-" + uuid.uuid4().hex[:8]
+    return version
 
 
 def record(trigger, base=None):
@@ -87,31 +94,85 @@ def full_retrain(publications):
     return publications > 0 and publications % 10 == 0
 
 
+def catalog_changed(store, cat):
+    base = store.current()
+    return bool(base and read(store.models / base, "manifest.json")["catalogHash"] != cat.hash)
+
+
+def catalog_reason(current, candidate):
+    drops = [name for name in ("top1", "top3", "highPrecision")
+             if current[name] - candidate[name] > .01 + 1e-12]
+    return "catalog_refresh" + ("_drop_" + "_".join(drops) if drops else "")
+
+
+def refresh_catalog(store, cat, *, initial=False, entry=None):
+    """Caller owns train.lock. Do not promote, train on, or consume pending rows."""
+    start = time.monotonic()
+    entry = entry or record("catalog")
+    entry["trigger"] = "catalog"
+    try:
+        source = INITIAL if initial else store.models / store.current()
+        manifest = read(source, "manifest.json")
+        base = entry["baseVersion"] = manifest["version"]
+        if manifest["catalogHash"] == cat.hash:
+            entry.update(status="skipped", reason="catalog_unchanged")
+        else:
+            version = entry["candidateVersion"] = next_version(store, base)
+            net, previous, _ = load(source)
+            groups = [] if initial else read(source, "training.json").get("userGroups")
+            refs, retained = refresh_gallery(net, cat, previous, groups)
+            holdout = []
+            if not initial:
+                rows, _ = snapshot(store, False, entry)
+                _, holdout = split(cat, rows)
+            test, manual = exam(holdout, cat=cat), descriptors(cat)
+            current = evaluate(net, previous, test, manual, manifest["fusion"])
+            candidate = evaluate(net, refs, test, manual, manifest["fusion"])
+            entry["metrics"] = dict(current=current, candidate=candidate)
+            reason = catalog_reason(current, candidate)
+            dest = INITIAL if initial else store.models / version
+            export_refresh(source, dest, refs, cat, version, candidate, retained)
+            entry.update(status="published", publishedVersion=version, reason=reason)
+    except Exception as exc:
+        entry.update(status="failed", error=f"{type(exc).__name__}: {exc}")
+    entry.update(finishedAt=now(), durationSec=round(time.monotonic()-start, 3))
+    store.log(entry, install=not initial)
+    return entry
+
+
+def ensure_catalog(store, cat):
+    if catalog_changed(store, cat):
+        result = refresh_catalog(store, cat)
+        if result["status"] == "failed":
+            raise RuntimeError(result["error"])
+
+
 def run(config, store, entry, refresh=None):
     start = time.monotonic()
     through = 0
     try:
         cat = refresh() if refresh else Catalog(config.catalog)
-        versions = store.versions()
-        base = entry["baseVersion"] = store.current()
+        if entry["trigger"] == "catalog":
+            return refresh_catalog(store, cat, entry=entry)
+        entry["baseVersion"] = store.current()
         rows, watermark = snapshot(store, config.mode == "cloud", entry)
-        folder = store.models / base if base else None
-        changed = not base or read(folder, "manifest.json")["catalogHash"] != cat.hash
-        if entry["trigger"] == "schedule" and not entry["data"]["new"] and not changed:
+        if entry["trigger"] == "schedule" and not entry["data"]["new"] and entry["baseVersion"]:
+            if catalog_changed(store, cat):
+                return refresh_catalog(store, cat, entry=entry)
             entry.update(status="skipped", reason="no_new_samples")
         else:
-            version = identifier()
-            if (store.models / version).exists():
-                version += "-" + uuid.uuid4().hex[:8]
+            ensure_catalog(store, cat)
+            base = entry["baseVersion"] = store.current()
+            version = next_version(store, base)
             entry["candidateVersion"] = version
             users, holdout = split(cat, rows)
             test = exam(holdout, cat=cat)
             manual = descriptors(cat)
             current = None
             if base:
-                net, refs, manifest = load(folder)
+                net, refs, manifest = load(store.models / base)
                 current = evaluate(net, refs, test, manual, manifest["fusion"])
-            reset = full_retrain(len(versions))
+            reset = full_retrain(store.training_publications())
             if not base or reset:
                 net = Network.load(INITIAL / "weights.bin") if INITIAL.exists() else Network()
             seed = int(entry["runId"][-8:], 16)
@@ -121,14 +182,21 @@ def run(config, store, entry, refresh=None):
             candidate = evaluate(net, refs, test, manual)
             entry["metrics"] = dict(candidate=candidate, current=current)
             if publishable(candidate, current):
-                export(store.models / version, net, refs, cat, version, candidate, data)
+                export(store.models / version, net, refs, cat, version, candidate, data,
+                       user_groups=(en for _, en, _ in users))
                 entry.update(status="published", publishedVersion=version)
             else:
                 entry.update(status="rejected", reason="worse_than_current")
             through = watermark
     except Exception as exc:
         entry.update(status="failed", error=f"{type(exc).__name__}: {exc}", publishedVersion=None)
-    return finish(store, entry, start, through)
+    finish(store, entry, start, through)
+    if entry["status"] in ("published", "rejected"):
+        # A catalog can be replaced while the optimizer is running. Refresh the
+        # winning version, never the rejected candidate, under the same lock.
+        latest = refresh() if refresh else Catalog(config.catalog)
+        ensure_catalog(store, latest)
+    return entry
 
 
 def evaluate_current(store, cat):

@@ -90,10 +90,19 @@ export function recognitionMethod(blocks) {
     methods.push('模型 '+versions+' · 融合打分 '+fused.length+' 格');
   }
   if(templates) methods.push('本机模板 '+templates+' 格');
-  const other=rows.length-fused.length-templates;
-  if(other) {
-    const reason=blocks.find(b=>b.modelReason)?.modelReason || '缺少匹配的参考向量';
-    methods.push('模型不可用（'+reason+'），已使用图标比对 '+other+' 格');
+  const incomplete=rows.filter(r=>r.missingGroups?.length);
+  if(incomplete.length) {
+    const count=new Set(incomplete.flatMap(r=>r.missingGroups)).size;
+    methods.push('模型缺少 '+count+' 组参考，已使用图标比对 '+incomplete.length+' 格');
+  }
+  const reasons=new Map();
+  for(const block of blocks) {
+    const other=block.rows.filter(r=>!r.modelVersion && !r.learned && !r.missingGroups?.length).length;
+    const reason=block.modelReason || '缺少匹配的参考向量';
+    if(other) reasons.set(reason,(reasons.get(reason)??0)+other);
+  }
+  for(const [reason,count] of reasons) {
+    methods.push('模型不可用（'+reason+'），已使用图标比对 '+count+' 格');
   }
   return methods.join(' · ');
 }

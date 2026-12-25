@@ -47,6 +47,7 @@ if(api.mode==='cloud') {
 }
 
 function start(data) {
+  model.setCatalog(data.items);
   const index = indexItems(data.items);
   const nameGroups = buildNameGroups(data.items);
   const members = item => nameGroups.get(item.id) ?? [item];

@@ -1,4 +1,6 @@
-# 机器学习模块接口契约（ML_API v1）
+# 机器学习模块接口契约（ML_API v1.1）
+
+> v1.1（2026-12-25）：模型与分类解耦：gallery 去掉 scope；catalogHash 只计算外观相关内容；新增目录刷新和 trigger `catalog`；过滤规则不再依赖分类。
 
 > 主代理编写，2026-12-25。这是主程序（server/）与机器学习模块（ml/）之间**唯一**的耦合点。任何一方要改动本文件，都必须先经过主代理同意。示例 JSON 放在 `contracts/examples/`，两条轨道都必须通过这些示例的契约测试。
 
@@ -84,7 +86,7 @@
 ```json
 {
   "runId": "r-20261225-0730",
-  "trigger": "schedule|manual|local_threshold|pretrain",
+  "trigger": "schedule|manual|local_threshold|pretrain|catalog",
   "startedAt": "…", "finishedAt": "…", "durationSec": 84.2,
   "status": "published|rejected|skipped|failed",
   "reason": "no_new_samples | worse_than_current | …",
@@ -133,11 +135,11 @@
 
 按顺序判定，任何一条命中都返回对应的 reason：
 
-1. **格式**：`gray` 必须正好是 4096 字节；`label.id` 必须存在于物品目录中；`label.en`、`scope`、`shape` 必须与该 id 的类别、子类和形状一致（植入物为 wide，模组为 square，其余按目录）。不满足时 `rejected`，reason 为 `bad_format`、`unknown_id` 或 `label_mismatch`。
+1. **格式**：`gray` 必须正好是 4096 字节；`label.id` 必须存在于物品目录中；`label.en`、`shape` 必须与该 id 的英文名和格子形状一致（植入物为 wide，模组为 square，其余按目录）。`label.scope` 只作为参考信息记录，不做校验（分类由前端决定，ML 不依赖分类，见第 4 节"职责边界"）。不满足时 `rejected`，reason 为 `bad_format`、`unknown_id` 或 `label_mismatch`。
 2. **图像质量**：标准差 < 6（空白图）、95% 以上像素饱和、或者均值超出 [8, 240] 时 `rejected`，reason 为 `blank_image` 或 `bad_exposure`。
 3. **去重**：用 64 位感知哈希 dHash。同一用户的同一标签下已经有汉明距离 ≤ 3 的样本时 `rejected`，reason 为 `duplicate`。
 4. **配额**：同一 `userHash` 每天超过 3000 条时 `rejected`，reason 为 `rate_limited`。
-5. **标签可信度**：用当前模型（没有模型时用手工特征）计算样本与标签参考图的相似度 s_label，以及与同区块内其他同名组的最高相似度 s_other。如果 `s_other - s_label > 0.15`，判为 `quarantined`，reason 为 `label_doubt`。
+5. **标签可信度**：用当前模型（没有模型时用手工特征）计算样本与标签参考图的相似度 s_label，以及与全部其他同名组的最高相似度 s_other（不按分类限定范围）。如果 `s_other - s_label > 0.15`，判为 `quarantined`，reason 为 `label_doubt`。
 6. **用户信誉**：某个用户最近 200 条样本中，rejected 加 quarantined 的比例超过 30% 时，该用户的新样本一律 `quarantined`，reason 为 `low_trust`。
 7. 其余样本 `accepted`。
 
@@ -148,6 +150,9 @@
 ## 4. 模型与训练（机器学习轨道的实现要求）
 
 - **任务**：度量学习，只负责判断物品种类（同名组，按英文名 en 区分）。稀有度和区块由前端规则判断。
+- **职责边界（用户 2026-12-25 确认）**：模型只根据外观判断"像哪一组同名物品"，**不记录、也不使用物品的类别和子类**。区块范围内有哪些候选，完全由前端按当前物品目录决定。因此调整物品分类不需要改动模型，也不会产生新版本。
+- **catalogHash**：只对与外观相关的目录内容计算哈希，即全部物品的 id、英文名和图标文件内容，**不包含** cat、sub 等分类字段。
+- **目录刷新**：catalogHash 变化（新增或删除物品、图标变化）时，不重训，用当前权重为新增的参考图标计算嵌入，删除已不存在的组，然后以新版本号发布，trigger 记为 `catalog`。这类发布不受考试门槛限制，但日志中要记录新旧成绩；如果成绩下降超过 0.01，要在 reason 中注明。服务启动时和每次调度检查时都要检测 catalogHash。目录刷新日志的 reason 取值：`catalog_refresh`（正常刷新）、`catalog_unchanged`（手动刷新时目录没有变化）、`catalog_refresh_drop_<指标名>`（top1、top3 或 highPrecision 下降超过 0.01，但仍然发布）。目录刷新不计入新增样本，也不计入"每 10 次发布做一次完整重训"的周期。CLI：`python -m marathon_ml refresh-catalog [--initial]`。
 - **网络**（纯 NumPy 手写，包括前向、反向传播和优化器）：
   - 输入 64×64×1。
   - 三个卷积块，通道数 16 → 32 → 64，3×3 卷积，每块后接 ReLU 和 2×2 最大池化。
@@ -167,14 +172,14 @@
   - 指标包括：top1、top3、按类别的 top1、高置信度精确率、高置信度覆盖率。高置信度按清单中的 fusion 参数计算。
 - **发布规则**：候选版本的 top1 ≥ 当前版本，并且高置信度精确率 ≥ 当前版本 - 0.002，才发布；否则 `rejected`。首次发布（没有当前版本）时直接发布。
 - **调度**：
-  - 云端：每 `TRAIN_INTERVAL_MIN` 分钟检查一次。有新的已接受样本，或者物品目录的 catalogHash 变化时，从当前权重开始微调；否则记一条 `skipped`。
+  - 云端：每 `TRAIN_INTERVAL_MIN` 分钟检查一次。有新的已接受样本，从当前权重开始微调；否则记一条 `skipped`。catalogHash 变化时，先按下文"目录刷新"处理。
   - 本地：新增已接受样本达到 `LOCAL_TRAIN_MIN_NEW` 条时触发，也可以手动触发。
   - 每 10 次发布做一次完整重训（从初始权重开始），防止漂移。
   - 同一时间只能有一个训练在运行。
 - **导出**：
   - TF.js layers 格式（`model.json` 加 `weights.bin`），由 Python 直接写出，不依赖 TensorFlow。
   - `gallery.bin`：float32 的 N×D 矩阵，存放每个同名组的参考嵌入，包括参考图标的嵌入，以及该组用户样本嵌入的均值（如果有）。每组最多 4 个原型。
-  - `gallery.json`：`[{key, en, scope, shape, count}]`，与 gallery.bin 的行一一对应。
+  - `gallery.json`：`[{key, en, shape, count}]`，与 gallery.bin 的行一一对应。**不含分类字段**（v1.1 起移除 `scope`；前端如果读到旧文件中的 scope，一律忽略）。
   - **一致性测试**：导出时附带 `golden-io.json`（5 个输入及对应的 NumPy 输出嵌入），前端测试用 TF.js 加载后比较，误差 < 1e-4。
 - **初始模型**：
   - `python -m marathon_ml pretrain` 只用合成数据加 golden 训练，产物提交到 `ml/models/initial/`。

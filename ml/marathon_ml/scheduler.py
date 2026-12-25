@@ -4,7 +4,7 @@ import threading
 
 from .data import Catalog
 from .store import Store
-from .train import bootstrap, record, run
+from .train import bootstrap, catalog_changed, ensure_catalog, record, run
 
 
 class Busy(Exception):
@@ -32,9 +32,10 @@ class Scheduler:
         self.config = config
         self.store = Store(config.data)
         self.cat = Catalog(config.catalog)
-        if not self.store.current():
+        if not self.store.current() or catalog_changed(self.store, self.cat):
             with acquire(config.data):
                 bootstrap(self.store)
+                ensure_catalog(self.store, self.cat)
         self.stopped = threading.Event()
         self.wake = threading.Event()
         self.guard = threading.Lock()
@@ -76,7 +77,16 @@ class Scheduler:
         elif self.store.pending() >= self.config.threshold:
             trigger = "local_threshold"
         else:
-            return
+            # No sample threshold applies to metadata-only updates.
+            if self.training:
+                return
+            try:
+                if not catalog_changed(self.store, self.refresh()):
+                    return
+            except (OSError, ValueError, KeyError):
+                # Have the worker retry and log a failed check if still invalid.
+                pass
+            trigger = "catalog"
         try:
             return self.start(trigger)
         except Busy:

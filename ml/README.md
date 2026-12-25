@@ -32,6 +32,8 @@ python -m marathon_ml serve
 
 ```powershell
 python -m marathon_ml eval
+python -m marathon_ml refresh-catalog
+python -m marathon_ml refresh-catalog --initial
 python -m marathon_ml train
 python -m unittest discover -s tests -v
 python tools/fixtures.py
@@ -40,6 +42,7 @@ python tools/benchmark.py
 ```
 
 - `eval` 读取已发布模型，无发布记录时使用随附初始模型。训练、考试、服务按相同方式解析目录。
+- `refresh-catalog` 检查运行目录的当前版本。加 `--initial` 时只更新随附的 models/initial，考试不读本机用户数据，也不切换运行版本。两种命令都记录日志。哈希相同时返回 skipped 和 catalog_unchanged。
 - `train` 发起一次同步手动训练。HTTP 的 `POST /v1/train` 返回 runId 后在后台训练。日志在检查完成后才可查询，运行中用 health.training 判断。另一个训练请求会返回 409 busy。
 - 单元测试需要仓库中的契约、前端源码、tests/png.mjs 和三张原图，使用 Node 22 计算前端裁剪对照，HTTP 服务只绑定随机端口。测试数据和基准使用模块内自动清理的临时目录。
 - `tools/fixtures.py --write` 重新生成 eval/golden.jsonl，会覆盖人工维护的文件。当前只包含 PRD §4.11 的腿部植入物第 1–22 格。格子由原版 sections 和 rarity 定位，训练图由 Python 裁剪。额外校对数据应先妥善保留。
@@ -54,7 +57,15 @@ python tools/benchmark.py
 - `nn/` 采用 NHWC 和 float32。首层步幅 2，之后两层步幅 1。三个 3×3 SAME 卷积块的输出通道为 16、32、64，各接 ReLU 和 2×2 最大池化。将 4×4×64 保留位置的特征与全局均值拼接，映射到 64 维，去均值后 L2 归一化。卷积用滑动窗口展开和矩阵乘法。归一化代理 softmax 使用缩放 24、间隔 0.1，Adam 更新，批量 32。代理仅在训练期间存在，每次微调从当前图标中心初始化。来源权重为 manual 1、candidate 0.8、auto 0.3。
 - `filter/` 先按 sampleId 幂等，再按顺序校验格式和标签、图像质量、同一用户同一 id 的 64 位 dHash 距离 ≤3。云端继续检查当日 3000 条限额、同区块标签相似度差和最近 200 条低信誉比率。服务端 UTC 收件日计数，历史不足 200 条时用全部已有记录。灰度饱和按 0 或 255 计。模型相似度采用 (1+cos)/2，差值严格大于 0.15 时隔离，无模型时用非负手工特征余弦。训练前对同 id、不同用户、距离 ≤6 的样本晋升。封禁隔离不参与共识。驳回行只保留判定所需信息。幂等重放返回当前判定，晋升或封禁后会反映更新。
 - `store.py` 为每个事务打开 SQLite 连接，WAL 允许训练时并发读。训练使用已接受样本快照，完成后仅清除快照内样本的新增标志，期间到达的样本留到下一轮。删除与隔离影响之后的快照，已训练权重无法逐条撤回。
-- `scheduler.py` 使用后台线程、进程内互斥和数据目录文件锁。云端每个周期重新读取目录，有新增或哈希变化才训练，否则记录 skipped。本地上传时唤醒检查，另有 10 秒轮询。手动触发始终运行。发布累计到 10 的倍数后下一轮从随附初始权重用全部非留出数据重训 3 轮，初始发布计入累计。微调为 1 轮。日志触发类型与状态按契约记录。
+- `scheduler.py` 使用后台线程、进程内互斥和数据目录文件锁。云端每个周期检查新增样本，本地上传时唤醒检查，另有 10 秒轮询。手动触发始终运行。训练发布累计到 10 的倍数后下一轮从随附初始权重用全部非留出数据重训 3 轮，初始发布计入累计，目录刷新不计入。微调为 1 轮。
+
+## 目录刷新
+
+云端和本地在启动、每次调度检查及训练前比较 catalogHash。若不同，先用当前权重重新计算目录图标的嵌入，按新目录生成英文名、区块和形状，移除已删除组。保留仍存在的同名组已发布的用户原型，禁止混入尚未通过考试的新样本。训练结束后再次检查，期间若目录有变，以最终保留的权重刷新。刷新与训练共用互斥锁，不清除待训练计数。
+
+刷新时，旧版与新版共用新目录生成的同一份考试集。无需通过训练门槛，直接发布不同版本号以刷新浏览器缓存。权重、网络结构和 golden-io.json 原样保留。运行目录的旧版继续可用。训练日志使用 trigger 为 `catalog`、status 为 `published`、reason 为 `catalog_refresh`。Top‑1、Top‑3 或高置信精确率下降超过 0.01 时，reason 追加 `_drop_` 和相应指标名，例如 `catalog_refresh_drop_top1`。各项实测值见 metrics.current 和 metrics.candidate。
+
+新导出的私有 training.json 以 userGroups 标明哪些同名组的最后一行是用户原型。旧版没有该字段，刷新时依据原型数量、顺序和向量与参考图的相似性推断。若旧版只有一个用户样本且该组参考图数量也有变化，可能无法准确区分这行和参考图。
 - `service.py` 用标准库 ThreadingHTTPServer。样本批次至多 500 条。500 张 base64 图像超过通用 1 MiB 请求上限，所以仅内部 POST samples 允许 4 MiB，其余 JSON 请求体限 1 MiB。模型文件必须同时匹配已发布版本和清单文件名。
 
 ## 考试与发布

@@ -25,7 +25,7 @@ export const subcategoryAliases = {
     magazine: ['弹匣','弹膛','mag'],
     muzzle: ['枪口','枪管','barrel'],
     grip: ['握把','前握把'],
-    special: ['专用','库存模组','枪托','护盾模组','精密枪管','stock']
+    special: ['专用','库存模组','枪托','护盾模组','狙击枪管','stock']
   },
   implant: { Shield: ['Shields'] }
 };

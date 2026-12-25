@@ -42,6 +42,15 @@ class Store:
         versions = self.versions()
         return versions[0] if versions else None
 
+    def training_publications(self):
+        with self.db() as db:
+            # A packaged --initial refresh and its later bootstrap can log the
+            # same version. Count it once when installed as the baseline.
+            return db.execute("""SELECT count(*) FROM versions WHERE version IN (
+                SELECT json_extract(entry,'$.publishedVersion') FROM runs
+                WHERE json_extract(entry,'$.trigger')!='catalog'
+                AND json_extract(entry,'$.publishedVersion') IS NOT NULL)""").fetchone()[0]
+
     def log(self, entry, through=0, *, install=True):
         raw = json.dumps(entry, allow_nan=False, separators=(",", ":"))
         with self.db(True) as db:

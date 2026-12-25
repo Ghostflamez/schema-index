@@ -56,6 +56,9 @@ class Data(unittest.TestCase):
         self.assertEqual((INITIAL/"weights.bin").stat().st_size, 4*sum(sizes))
         self.assertEqual(vectors.shape, (len(rows), 64))
         self.assertEqual(set(row["en"] for row in rows), set(self.cat.groups))
+        expected = [(en, self.cat.labels[key]["scope"], self.cat.labels[key]["shape"])
+                    for en, group in self.cat.groups.items() for key in group[:4]]
+        self.assertEqual([(r["en"], r["scope"], r["shape"]) for r in rows], expected)
         self.assertLessEqual(max(Counter(r["en"] for r in rows).values()), 4)
         np.testing.assert_allclose(np.linalg.norm(vectors, axis=1), 1, atol=1e-6)
         fixtures = read(INITIAL, "golden-io.json")

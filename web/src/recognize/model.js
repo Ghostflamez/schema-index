@@ -1,4 +1,5 @@
 import {record} from '../api/cache.js';
+import {inScope,itemScope} from './match.js';
 
 function requireTF() {
   if(typeof globalThis.tf?.loadLayersModel!=='function')
@@ -63,6 +64,31 @@ export async function buildModel(tf,{m,model,weights,galleryIndex,gallery}) {
 
 export function provider({store=record,fetchBundle=download,runtime=loadTF,build=buildModel}={}) {
   let active,timer,updating,source,manifest,checkedAt;
+  let catalog;
+  function setCatalog(items) {
+    const groups=new Map(),byId=new Map();
+    for(const item of items) {
+      const name=item.en.trim();
+      if(!groups.has(name)) groups.set(name,[]);
+      groups.get(name).push(item);
+      if(item.id) byId.set(item.id,groups.get(name));
+    }
+    catalog={groups,byId};
+  }
+  // Resolve at lookup time so even an unchanged cached model follows a new catalog.
+  async function gallery(scope) {
+    if(!active) return [];
+    if(!catalog) return active.rows.filter(r=>!scope || r.scope===scope || r.scope?.startsWith(scope+'/'));
+    const {groups,byId}=catalog;
+    const rows=[];
+    for(const row of active.rows) {
+      const key=row.key?.trim();
+      const members=groups.get(row.en?.trim()) ?? groups.get(key) ?? byId.get(key);
+      const item=members?.find(item=>inScope(item,scope));
+      if(item) rows.push({...row,en:item.en.trim(),scope:itemScope(item)});
+    }
+    return rows;
+  }
   let reason='';
   const listeners=new Set();
   const status=()=>({
@@ -134,7 +160,7 @@ export function provider({store=record,fetchBundle=download,runtime=loadTF,build
     available:async()=>!!active,
     version:()=>active?.version??null,
     embed:async grays=>active?.embed(grays)??[],
-    gallery:async scope=>active?.rows.filter(r=>!scope||r.scope===scope||r.scope.startsWith(scope+'/'))??[],
+    setCatalog,gallery,
     async prepare(cells,scope) {
       for(const cell of cells) delete cell.model;
       if(!active) return reason || (updating?'模型加载中':source?.mode==='static'?'静态模式':'尚未加载模型');
@@ -143,7 +169,6 @@ export function provider({store=record,fetchBundle=download,runtime=loadTF,build
         const vectors=await this.embed(cells.map(c=>c.gray));
         const gallery=await this.gallery(scope);
         if(active!==snapshot) return '模型版本切换中';
-        if(!gallery.length) return '当前区块缺少参考向量';
         cells.forEach((cell,i)=>{
           if(vectors[i]?.some(Boolean)) cell.model={vec:vectors[i],gallery,fusion:snapshot.fusion,version:snapshot.version};
         });

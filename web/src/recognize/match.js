@@ -101,8 +101,13 @@ export function quantize(vector) {
 }
 export const unpack=bytes=>unit(Float32Array.from(bytes));
 
+export function itemScope(item) {
+  const sub=subcategoryKey(item);
+  return sub ? item.cat+'/'+sub : item.cat;
+}
+
 export function inScope(item,scope) {
-  return !scope || scope===item.cat || scope===item.cat+'/'+subcategoryKey(item);
+  return !scope || scope===item.cat || scope===itemScope(item);
 }
 
 // Each candidate is one kind, even if several rarity variants have icons.
@@ -132,25 +137,29 @@ export function match(cell,library,scope,templates=[]) {
   for (const g of ranked) {
     g.item=g.variants.find(i=>i.rar===cell.rar) || g.variants.find(isDefault);
   }
-  let thresholds=limits,agree=true,modelVersion;
+  let thresholds=limits,agree=true,modelVersion,missingGroups;
   if(cell.model) {
     const {vec,gallery,fusion}=cell.model;
     const scores=new Map();
     for(const ref of gallery) {
-      if(!scope && (ref.shape==='wide')!==cell.wide) continue;
+      // The manual candidates already account for scope, slot shape and decoded icons.
       const name=ref.en.trim();
+      const group=kinds.get(name);
+      if(!group || group.score<0) continue;
       scores.set(name,Math.max(scores.get(name)??-Infinity,similarity(vec,ref.vec)));
     }
-    const covered=ranked.filter(g=>scores.has(g.variants[0].en.trim()));
-    if(covered.length) {
+    // Never rank raw icon scores alongside fused scores for a subset of the groups.
+    if(scores.size!==ranked.length) {
+      missingGroups=ranked.map(g=>g.variants[0].en.trim()).filter(name=>!scores.has(name));
+    } else if(ranked.length) {
       modelVersion=cell.model.version;
       const manual=ranked[0];
       const w=fusion.weight??.5;
       let best=-Infinity,winner;
       for(const group of ranked) {
         const cosine=scores.get(group.variants[0].en.trim());
-        if(cosine!==undefined && cosine>best) { best=cosine;winner=group; }
-        if(cosine!==undefined) group.score=w*cosine+(1-w)*group.score;
+        if(cosine>best) { best=cosine;winner=group; }
+        group.score=w*cosine+(1-w)*group.score;
       }
       ranked.sort((a,b)=>b.score-a.score);
       agree=manual===winner && winner===ranked[0];
@@ -159,5 +168,6 @@ export function match(cell,library,scope,templates=[]) {
   }
   const top=ranked[0], score=top?.score??0, margin=score-(ranked[1]?.score??0);
   const high=!!top?.item && agree && score>=thresholds.score && margin>=thresholds.margin;
-  return {choices:ranked.slice(0,3),item:top?.item,score,margin,high,learned:false,...(modelVersion?{modelVersion}:{})};
+  return {choices:ranked.slice(0,3),item:top?.item,score,margin,high,learned:false,
+    ...(modelVersion?{modelVersion}:{}),...(missingGroups?{missingGroups}:{})};
 }

@@ -10,7 +10,7 @@ const { items } = liveData;
 const index = indexItems(items);
 const expected = {
   weapon_mod: [['chip','武器芯片',58],['optic','武器瞄准镜',66],['generator','武器发电机',13],
-    ['magazine','武器弹匣',121],['muzzle','武器枪口',47],['grip','武器前握把',25],['special','专用武器模组',45]],
+    ['magazine','武器弹匣',121],['muzzle','武器枪口',58],['grip','武器前握把',25],['special','专用武器模组',34]],
   implant: [['Head','头部',113],['Torso','躯干',108],['Leg','腿部',112],['Shield','护盾',5]],
   core: [['Assassin','刺客',11],['Bishop','毕肖',8],['Destroyer','毁灭者',13],['Recon','侦察',11],
     ['Sentinel','哨兵',9],['Thief','盗贼',11],['Triage','救援',13],['Vandal','暴徒',11]]
@@ -58,7 +58,7 @@ test('中英文模组简称检索覆盖各自整组，名称匹配先于类型�
   const terms = {
     chip:['芯片','chip'], optic:['瞄准镜','瞄具','optic','scope'], generator:['发电机','generator'],
     magazine:['弹匣','弹膛','magazine','mag'], muzzle:['枪口','枪管','muzzle','barrel'],
-    grip:['握把','前握把','grip'], special:['专用','库存模组','枪托','护盾模组','精密枪管','special','stock']
+    grip:['握把','前握把','grip'], special:['专用','库存模组','枪托','护盾模组','狙击枪管','special','stock']
   };
   const state = defaults();
   state.settings.showLegacy = true;
@@ -74,14 +74,14 @@ test('中英文模组简称检索覆盖各自整组，名称匹配先于类型�
   assert.deepEqual(search(indexItems([alias,named]),'MAG',state).items,[named,alias]);
 });
 
-test('搜索“专用”覆盖 14 条护盾、10 条库存模组及 21 条精密枪管', () => {
+test('搜索“专用”覆盖 14 条护盾、10 条库存模组及 10 条狙击枪管', () => {
   const raw = JSON.parse(readFileSync(new URL('../web/data/items.json',import.meta.url)));
   const source = new Map(raw.map(i=>[i.id,i.subcategory]));
   const state = defaults();
   state.settings.showLegacy = true;
   const special = search(index,'专用',state).items.filter(i=>i.cat==='weapon_mod' && i.sub==='special');
-  assert.equal(special.length,45);
-  for (const [key,count] of [['Shield Mods',14],['Stock Mods',10],['Barrel Mods',21]]) {
+  assert.equal(special.length,34);
+  for (const [key,count] of [['Shield Mods',14],['Stock Mods',10],['Barrel Mods',10]]) {
     assert.equal(special.filter(i=>source.get(i.id)===key).length,count,key);
   }
 });

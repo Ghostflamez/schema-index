@@ -12,6 +12,7 @@ import {provider,buildModel,loadTF} from '../web/src/recognize/model.js';
 import {smallModel} from '../server/mock-ml/model.js';
 import {example} from '../server/test/helpers.mjs';
 import {installDOM} from './mock-dom.mjs';
+import {liveData} from './catalog-fixture.mjs';
 
 test('前端 · config 检测三种适配器、静态回退与本地资源',async()=>{
   for(const mode of ['local','cloud']) {
@@ -121,7 +122,9 @@ test('前端 · 融合权重、双首选一致、阈值与本机模板优先',()
   assert.ok(!disagree.high);
   assert.ok(match(cell,library,null,[{id:'A',vector:cell.vector}]).learned);
   cell.model.gallery=[];
-  assert.deepEqual(match(cell,library),old);
+  const {missingGroups,...fallback}=match(cell,library);
+  assert.deepEqual(missingGroups,['A','B']);
+  assert.deepEqual(fallback,old);
 });
 test('前端 · 模型缓存、更新失败、版本切换、静态回退',async t=>{
   const warn=t.mock.method(console,'warn',()=>{});
@@ -342,11 +345,12 @@ test('弹窗 · 错误提示单独占行，支持手动关闭且聚焦不阻止 
   assert.ok(!alert.isConnected && submit.isConnected);
 });
 
-test('管理页 · 评估指标一位百分比、耗时一位小数，缺失值不变为零',async()=>{
+test('管理页 · 评估指标及耗时格式，支持无考试指标的 catalog 日志',async()=>{
   const rows=[];
   const page={input:{value:'admin'},form:{},p:{},canvas:{getContext:()=>({clearRect(){},beginPath(){},lineTo(){},fillRect(){},stroke(){}})},
     tbody:{replaceChildren(){},insertRow(){const cells=[];rows.push(cells);return {insertCell(){const cell={};cells.push(cell);return cell;}};}}};
   const data=example('runs.response');
+  data.runs.push({trigger:'catalog',status:'published',publishedVersion:'refreshed',metrics:null});
   data.runs[0].metrics.candidate.top1=.630678077682686;
   data.runs[0].durationSec=45.678;
   runInNewContext(readFileSync(new URL('../server/admin/admin.js',import.meta.url),'utf8'),{
@@ -354,4 +358,80 @@ test('管理页 · 评估指标一位百分比、耗时一位小数，缺失值�
   await page.form.onsubmit({preventDefault(){}});
   assert.deepEqual(rows[0].slice(4,9).map(c=>c.textContent),['63.1%','98.0%','99.5%','62.0%','45.7']);
   assert.equal(rows[1][4].textContent,'—');
+  assert.deepEqual(rows[2].slice(1,5).map(c=>c.textContent),['catalog','published','—','—']);
+  assert.equal(rows[2][9].textContent,'refreshed');
+});
+
+test('模型 · 缓存中的 special 参考随目录迁入 muzzle，11 件物品均能参与融合',async()=>{
+  const muzzle='weapon_mod/muzzle',special='weapon_mod/special';
+  const moved=new Set(['Accu-Point Barrel','Quickfire Barrel','Rocksteady Barrel','Lockout Muzzle Brake','Sonar Shot']);
+  const items=liveData.items.filter(i=>i.cat==='weapon_mod' && ['special','muzzle'].includes(i.sub));
+  const affected=items.filter(i=>moved.has(i.en));
+  assert.equal(affected.length,11);
+  const oldCatalog=items.map(i=>moved.has(i.en)?{...i,sub:'special'}:i);
+  const rows=oldCatalog.map(i=>({en:i.en,key:i.en,scope:'weapon_mod/'+i.sub,shape:'square',vec:[0,1]}));
+  // Include a second prototype per group. Exercise name, group key and item ID resolution.
+  for(const en of moved) rows.push({key:en,scope:special,shape:'square',vec:[1,0]});
+  rows.push({key:affected[0].id,en:'Renamed',scope:special,vec:[1,0]});
+  rows.push({key:'obsolete',en:'Removed',scope:muzzle,vec:[1,0]});
+  const m={version:'cached',fusion:{weight:.6,high:.82,margin:.12}};
+  const cache=new Map([['model:local:cached',{m,rows}],['model:local:version',m.version]]);
+  const p=provider({
+    store:async(k,v)=>v===undefined?cache.get(k):cache.set(k,v),
+    fetchBundle:async()=>assert.fail('不应重新下载同一版本'),
+    runtime:async()=>({}),
+    build:async(_,bundle)=>({...bundle.m,rows:bundle.rows,embed:grays=>grays.map(()=>[1,0])})
+  });
+  await p.check({mode:'local',call:async()=>m});
+  assert.ok((await p.gallery(special)).some(r=>moved.has(r.en)));
+  p.setCatalog(oldCatalog);
+  assert.ok(!(await p.gallery(muzzle)).some(r=>moved.has(r.en)));
+  p.setCatalog(liveData.items);
+  const refs=await p.gallery(muzzle);
+  assert.equal(refs.length,58+moved.size+1);
+  assert.ok(refs.every(r=>r.scope===muzzle));
+  assert.deepEqual(new Set(refs.map(r=>r.en)),new Set(items.filter(i=>i.sub==='muzzle').map(i=>i.en)));
+  assert.equal((await p.gallery(special)).length,34);
+  assert.ok(!(await p.gallery(special)).some(r=>moved.has(r.en)));
+  for(const scope of [undefined,'weapon_mod',muzzle]) {
+    assert.ok(!(await p.gallery(scope)).some(r=>r.en==='Removed'));
+  }
+  assert.ok(rows.filter(r=>moved.has(r.en)).every(r=>r.scope===special));
+  for(const target of affected) {
+    const cell={rar:target.rar,wide:false,vector:[1,0],gray:new Uint8Array(4096)};
+    const library=items.map(item=>({item,wide:false,vector:item.en===target.en?[.8,.6]:[.6,.8]}));
+    await p.prepare([cell],muzzle);
+    const hit=match(cell,library,muzzle);
+    assert.equal(hit.item.id,target.id);
+    assert.equal(hit.modelVersion,'cached');
+    assert.ok(Math.abs(hit.score-.92)<1e-6);
+  }
+});
+
+test('模型 · 自动区块与手工候选同形同组，缺参考时整格回退并按同名组去重汇总',async t=>{
+  installDOM(t);
+  const {recognitionMethod}=await import('../web/src/ui/recognition.js');
+  const entry=(id,en,wide,vector)=>({item:{id,en,rar:'Deluxe'},wide,vector});
+  const library=[entry('a','A',false,[1,0]),entry('b','B',false,[0,1]),entry('b2','B',false,[0,1]),
+    entry('c','C',true,[1,0]),entry('d','D',false,undefined)];
+  const cell={wide:false,rar:'Deluxe',vector:[1,0]};
+  const manual=match(cell,library);
+  const gallery=[{en:'A',vec:[0,1]},{en:'C',vec:[1,0]},{en:'D',vec:[1,0]}];
+  cell.model={version:'v',vec:[1,0],gallery,fusion:{weight:.75}};
+  const partial=match(cell,library);
+  const {missingGroups,...fallback}=partial;
+  assert.deepEqual(missingGroups,['B']);
+  assert.deepEqual(fallback,manual);
+  const learned=match(cell,library,'',[{id:'a',vector:[1,0]}]);
+  assert.ok(learned.learned && !learned.missingGroups);
+  gallery.push({en:'B',vec:[1,0]});
+  const fused=match(cell,library);
+  assert.equal(fused.modelVersion,'v');
+  assert.equal(fused.item.id,'b');
+  assert.equal(fused.choices.length,2);
+  const summary=recognitionMethod([{rows:[partial,partial,learned,fused]},{rows:[{}],modelReason:'加载失败'}]);
+  assert.match(summary,/模型缺少 1 组参考，已使用图标比对 2 格/);
+  assert.match(summary,/模型 v · 融合打分 1 格/);
+  assert.match(summary,/本机模板 1 格/);
+  assert.match(summary,/模型不可用（加载失败），已使用图标比对 1 格/);
 });
