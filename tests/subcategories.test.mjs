@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { subcategories, subcategoryKey, subcategoryLabels } from '../src/config.js';
 import { defaultFilters, hasFilters, indexItems, readFilters, search, statistics, toggleFilter } from '../src/search.js';
 import { defaults } from '../src/store.js';
@@ -8,13 +9,15 @@ import { liveData } from './catalog-fixture.mjs';
 const { items } = liveData;
 const index = indexItems(items);
 const expected = {
+  weapon_mod: [['chip','武器芯片',58],['optic','武器瞄准镜',66],['generator','武器发电机',13],
+    ['magazine','武器弹匣',121],['muzzle','武器枪口',47],['grip','武器前握把',25],['special','专用武器模组',45]],
   implant: [['Head','头部',113],['Torso','躯干',108],['Leg','腿部',112],['Shield','护盾',5]],
   core: [['Assassin','刺客',11],['Bishop','毕肖',8],['Destroyer','毁灭者',13],['Recon','侦察',11],
     ['Sentinel','哨兵',9],['Thief','盗贼',11],['Triage','救援',13],['Vandal','暴徒',11]]
 };
 
-test('425 条植入物和核心完整映射，列表按部位或外壳顺序分组，组内按编号升序', () => {
-  assert.deepEqual(subcategoryLabels,{implant:'部位',core:'外壳'});
+test('800 条模组、植入物和核心按类型、部位和外壳分组，组内按编号升序', () => {
+  assert.deepEqual(subcategoryLabels,{weapon_mod:'类型',implant:'部位',core:'外壳'});
   const state = defaults();
   state.settings.showLegacy = true;
   for (const [cat,rows] of Object.entries(expected)) {
@@ -27,6 +30,59 @@ test('425 条植入物和核心完整映射，列表按部位或外壳顺序分�
       assert.ok(slice.every((item,i)=>subcategoryKey(item)===key && (!i || slice[i-1].no<item.no)),key);
       offset += count;
     }
+  }
+});
+
+test('375 条模组的 sub 逐项匹配只读 slot 表，类型合法，旧物品排除在进度外', () => {
+  const slots = JSON.parse(readFileSync(new URL('../data/mod-slots.json',import.meta.url)));
+  const mods = items.filter(i=>i.cat==='weapon_mod');
+  assert.equal(mods.length,375);
+  assert.equal(Object.keys(slots).length,mods.length);
+  for (const item of mods) {
+    assert.ok(Object.hasOwn(subcategories.weapon_mod,item.sub),item.id);
+    assert.equal(item.sub,slots[item.id],item.id);
+  }
+  const lens = mods.find(i=>i.id==='weapon_mod-shortwave-optic-lens-superior');
+  assert.equal(lens.sub,'optic');
+  const state = defaults();
+  for (const mod of mods) state.legacy[mod.id] = mod === lens;
+  state.owned[lens.id] = 1;
+  const filters = readFilters({cat:['weapon_mod'],sub:{weapon_mod:['optic']}});
+  assert.equal(search(index,'',state,filters).items.length,65);
+  assert.deepEqual(statistics(items,state).sub.weapon_mod.optic,{owned:0,total:65});
+  state.legacy[lens.id] = false;
+  assert.deepEqual(statistics(items,state).sub.weapon_mod.optic,{owned:1,total:66});
+});
+
+test('中英文模组简称检索覆盖各自整组，名称匹配先于类型别名', () => {
+  const terms = {
+    chip:['芯片','chip'], optic:['瞄准镜','瞄具','optic','scope'], generator:['发电机','generator'],
+    magazine:['弹匣','弹膛','magazine','mag'], muzzle:['枪口','枪管','muzzle','barrel'],
+    grip:['握把','前握把','grip'], special:['专用','库存模组','枪托','护盾模组','精密枪管','special','stock']
+  };
+  const state = defaults();
+  state.settings.showLegacy = true;
+  for (const [sub,,count] of expected.weapon_mod) {
+    for (const q of terms[sub]) {
+      const matches = search(index,q,state).items.filter(i=>i.cat==='weapon_mod' && i.sub===sub);
+      assert.equal(matches.length,count,q);
+    }
+  }
+  const sample = items.find(i=>i.cat==='weapon_mod' && i.sub==='magazine');
+  const alias = {...sample,en:'Loader',zh:'装填器',py:'',pyi:''};
+  const named = {...alias,id:'named',sub:'chip',no:999,en:'Supermag'};
+  assert.deepEqual(search(indexItems([alias,named]),'MAG',state).items,[named,alias]);
+});
+
+test('搜索“专用”覆盖 14 条护盾、10 条库存模组及 21 条精密枪管', () => {
+  const raw = JSON.parse(readFileSync(new URL('../data/items.json',import.meta.url)));
+  const source = new Map(raw.map(i=>[i.id,i.subcategory]));
+  const state = defaults();
+  state.settings.showLegacy = true;
+  const special = search(index,'专用',state).items.filter(i=>i.cat==='weapon_mod' && i.sub==='special');
+  assert.equal(special.length,45);
+  for (const [key,count] of [['Shield Mods',14],['Stock Mods',10],['Barrel Mods',21]]) {
+    assert.equal(special.filter(i=>source.get(i.id)===key).length,count,key);
   }
 });
 
@@ -64,7 +120,7 @@ test('部位与外壳分别多选，不影响武器，取消父类别只清理�
   filters = toggleFilter(filters,'sub','Thief','core');
   assert.equal(count(),32+113+112+8+11);
   filters = toggleFilter(filters,'cat','implant');
-  assert.deepEqual(filters.sub,{implant:[],core:['Bishop','Thief']});
+  assert.deepEqual(filters.sub,{weapon_mod:[],implant:[],core:['Bishop','Thief']});
   assert.equal(count(),32+8+11);
   filters = toggleFilter(filters,'cat','implant');
   assert.equal(count(),32+338+8+11);
@@ -75,9 +131,11 @@ test('部位与外壳分别多选，不影响武器，取消父类别只清理�
 
 test('读取筛选兼容旧格式，丢弃未选父类别、跨类别和无效子类值', () => {
   const old = readFilters({cat:['implant']});
-  assert.deepEqual(old.sub,{implant:[],core:[]});
+  assert.deepEqual(old.sub,{weapon_mod:[],implant:[],core:[]});
+  const previous = readFilters({cat:['weapon_mod','implant'],sub:{implant:['Head'],core:[]}});
+  assert.deepEqual(previous.sub,{weapon_mod:[],implant:['Head'],core:[]});
   const saved = {cat:['implant'],sub:{implant:['Head','Head','Bishop','unknown'],core:['Recon']}};
-  assert.deepEqual(readFilters(saved).sub,{implant:['Head'],core:[]});
+  assert.deepEqual(readFilters(saved).sub,{weapon_mod:[],implant:['Head'],core:[]});
   assert.deepEqual(readFilters({cat:['core'],sub:{core:'Thief'}}).sub,old.sub);
 });
 

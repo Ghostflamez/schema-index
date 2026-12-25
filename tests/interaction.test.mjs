@@ -56,10 +56,11 @@ async function start(t,wide,live = false) {
   return { $, row, click, dialog, search, details, close, flush, reload, saved:()=>JSON.parse(local.get(key)) };
 }
 
-test('模拟 DOM：12 个子标题、详情中文名、拥有和旧物品引起的子类进度变化',async t=>{
+test('模拟 DOM：19 个子标题、详情中文名、拥有和旧物品引起的子类进度变化',async t=>{
   const { $,details,click,dialog,flush,close,search } = await start(t,true,true);
   const headings = ()=>$('#results').querySelectorAll('.subgroup-title');
-  const labels = ['头部','躯干','腿部','护盾','刺客','毕肖','毁灭者','侦察','哨兵','盗贼','救援','暴徒'];
+  const labels = ['武器芯片','武器瞄准镜','武器发电机','武器弹匣','武器枪口','武器前握把','专用武器模组',
+    '头部','躯干','腿部','护盾','刺客','毕肖','毁灭者','侦察','哨兵','盗贼','救援','暴徒'];
   assert.deepEqual(headings().map(h=>h.text.split(' · ')[0]),labels);
   for (const h of headings()) {
     const rows = h.closest('.subgroup').querySelectorAll('li');
@@ -75,7 +76,7 @@ test('模拟 DOM：12 个子标题、详情中文名、拥有和旧物品引起�
   $('#stats').click();
   const progress = dialog().querySelectorAll('.sub-stat');
   assert.deepEqual(progress.map(p=>p.querySelector('.stat-label').text),labels);
-  assert.equal(progress[0].querySelector('.mono').text,'1/'+total);
+  assert.equal(progress[labels.indexOf('头部')].querySelector('.mono').text,'1/'+total);
   close();
   click(details(),'标记为旧物品');
   flush();
@@ -85,6 +86,24 @@ test('模拟 DOM：12 个子标题、详情中文名、拥有和旧物品引起�
   search('刺客');
   $('#results').querySelector('[data-sub="Assassin"]').closest('.subgroup').querySelector('.open').click();
   assert.equal(details().querySelector('.type-category').text,'核心 · 刺客外壳');
+});
+
+test('模拟 DOM：模组详情显示类型全称，专用模组拥有进度同步到子标题和统计',async t=>{
+  const { $,details,click,dialog,flush,search } = await start(t,true,true);
+  $('#filters').querySelector('[data-value="weapon_mod"]').click();
+  flush();
+  assert.equal($('#results').querySelectorAll('.subgroup-title').length,7);
+  assert.equal(details().querySelector('.type-category').text,'模组 · 武器芯片');
+  search('专用');
+  const special = $('#results').querySelector('[data-sub="special"]');
+  special.closest('.subgroup').querySelector('.open').click();
+  assert.equal(details().querySelector('.type-category').text,'模组 · 专用武器模组');
+  const total = data.items.filter(i=>i.cat==='weapon_mod' && i.sub==='special' && !i.legacy).length;
+  click(details(),'标记为已拥有');
+  assert.equal(special.text,'专用武器模组 · 已拥有 1/'+total);
+  $('#stats').click();
+  const progress = dialog().querySelectorAll('.sub-stat').find(p=>p.querySelector('.stat-label').text==='专用武器模组');
+  assert.equal(progress.querySelector('.mono').text,'1/'+total);
 });
 
 test('模拟 DOM：类别筛选、分组、护盾详情和加载失败回退均使用像素图标',async t=>{
@@ -121,15 +140,16 @@ test('模拟 DOM：类别筛选、分组、护盾详情和加载失败回退均�
 });
 
 for (const wide of [false,true]) {
-  test('模拟 DOM '+(wide?'桌面缩进':'移动横滑')+'：部位和外壳按类别展开，跨刷新保留，取消和清除生效',async t=>{
+  test('模拟 DOM '+(wide?'桌面缩进':'移动横滑')+'：类型、部位和外壳独立多选，跨刷新保留，取消和清除生效',async t=>{
     const { $,flush,reload } = await start(t,wide,true);
     const chip = key=>$('#filters').querySelector('[data-value="' + key + '"]');
     const select = key=>{chip(key).click();flush();};
     const count = ()=>$('#results').querySelectorAll('li').length;
     const visible = (cat,sub)=>data.items.filter(i=>!i.legacy && i.cat===cat && (!sub || i.sub===sub)).length;
     const head = visible('implant','Head'), weapons = visible('weapon'), assassin = visible('core','Assassin');
+    const mods = visible('weapon_mod','optic') + visible('weapon_mod','special');
     const session = ()=>JSON.parse(sessionStorage.getItem('schema-index:filters'));
-    assert.ok(!chip('Head') && !chip('Assassin'));
+    assert.ok(!chip('optic') && !chip('Head') && !chip('Assassin'));
     select('implant');
     assert.equal(chip('Head').text,'头部['+head+']');
     assert.equal($('#subfilters-implant').querySelector('.filter-title').text,'部位');
@@ -140,32 +160,47 @@ for (const wide of [false,true]) {
     assert.equal(count(),head+weapons);
     select('core');
     assert.equal($('#subfilters-core').querySelector('.filter-title').text,'外壳');
+    select('weapon_mod');
+    assert.equal($('#subfilters-weapon_mod').querySelector('.filter-title').text,'类型');
+    assert.equal(chip('optic').text,'武器瞄准镜['+visible('weapon_mod','optic')+']');
+    assert.equal($('#subfilters-weapon_mod').querySelectorAll('.chip').length,7);
+    select('optic');
+    select('special');
     if (wide) {
-      for (const key of ['implant','core']) {
+      for (const key of ['weapon_mod','implant','core']) {
         const siblings = chip(key).parent.children;
         assert.ok(siblings[siblings.indexOf(chip(key))+1] === $('#subfilters-'+key));
       }
     } else {
-      assert.equal(document.documentElement.style.getPropertyValue('--sub-rows'),'2');
+      assert.equal(document.documentElement.style.getPropertyValue('--sub-rows'),'3');
+      assert.ok($('#subfilters-weapon_mod').parent === $('#filters'));
       assert.ok($('#subfilters-core').parent === $('#filters'));
     }
     select('Assassin');
-    assert.equal(count(),head+weapons+assassin);
-    assert.deepEqual(session().sub,{implant:['Head'],core:['Assassin']});
+    assert.equal(count(),mods+head+weapons+assassin);
+    assert.deepEqual(session().sub,{weapon_mod:['optic','special'],implant:['Head'],core:['Assassin']});
     await reload();
-    assert.equal(count(),head+weapons+assassin);
+    assert.equal(count(),mods+head+weapons+assassin);
+    assert.equal(chip('optic')['aria-pressed'],'true');
+    assert.equal(chip('special')['aria-pressed'],'true');
     assert.equal(chip('Head')['aria-pressed'],'true');
     assert.equal(chip('Assassin')['aria-pressed'],'true');
+    select('weapon_mod');
+    assert.ok(!chip('optic') && !chip('special'));
+    assert.equal(count(),head+weapons+assassin);
+    assert.deepEqual(session().sub,{weapon_mod:[],implant:['Head'],core:['Assassin']});
     select('implant');
     assert.ok(!chip('Head'));
     assert.equal(count(),weapons+assassin);
-    assert.deepEqual(session().sub,{implant:[],core:['Assassin']});
+    assert.deepEqual(session().sub,{weapon_mod:[],implant:[],core:['Assassin']});
     select('implant');
     assert.equal(count(),visible('implant')+weapons+assassin);
+    select('weapon_mod');
+    select('chip');
     $('#clear').click();
     flush();
-    assert.deepEqual(session().sub,{implant:[],core:[]});
-    assert.ok(!chip('Head') && !chip('Assassin') && $('#clear').hidden);
+    assert.deepEqual(session().sub,{weapon_mod:[],implant:[],core:[]});
+    assert.ok(!chip('chip') && !chip('Head') && !chip('Assassin') && $('#clear').hidden);
     assert.equal(count(),data.items.filter(i=>!i.legacy).length);
   });
 

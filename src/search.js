@@ -1,4 +1,4 @@
-import { categories, categoryAliases, groups, isDefault, subcategories, subcategoryKey } from './config.js';
+import { categories, categoryAliases, groups, isDefault, subcategories, subcategoryAliases, subcategoryKey } from './config.js';
 import { isLegacy } from './store.js';
 
 export const normalize = text => text.toLowerCase().replace(/[\s·'’\-]/gu, '');
@@ -6,13 +6,15 @@ const categoryTerms = new Map();
 for (const [cat,label] of Object.entries(categories)) {
   for (const term of [label,...(categoryAliases[cat] ?? [])]) categoryTerms.set(normalize(term),{cat});
   for (const [sub,zh] of Object.entries(subcategories[cat] ?? {})) {
-    const terms = [sub,zh];
-    if (sub === 'Shield') terms.push('Shields');
+    const terms = [sub,zh,...(subcategoryAliases[cat]?.[sub] ?? [])];
     if (cat === 'core') terms.push(zh + '外壳');
     for (const term of terms) categoryTerms.set(normalize(term),{cat,sub});
   }
 }
-export const defaultFilters = () => ({ status: 'all', cat: [], rar: [], tier: [], sub: { implant: [], core: [] } });
+export const defaultFilters = () => ({
+  status: 'all', cat: [], rar: [], tier: [],
+  sub: Object.fromEntries(Object.keys(subcategories).map(cat=>[cat,[]]))
+});
 export const hasFilters = filters => filters.status !== 'all' || Object.keys(groups).some(key => filters[key].length > 0);
 export function readFilters(raw) {
   const clean = defaultFilters();

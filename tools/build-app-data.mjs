@@ -1,10 +1,11 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { categories, rarities, tiers } from '../src/config.js';
+import { categories, rarities, subcategories, tiers } from '../src/config.js';
 import { applyOverrides } from './overrides.mjs';
 
 const path = file => new URL('../' + file, import.meta.url);
 const read = file => JSON.parse(readFileSync(path('data/' + file), 'utf8'));
 const pinyin = read('pinyin.json');
+const modSlots = read('mod-slots.json');
 const ids = new Set();
 const order = labels => Object.keys(labels);
 // 编号沿用 v1.2 原始类别顺序，护盾的编号段仍在植入物之前。
@@ -26,8 +27,14 @@ function convert(row) {
   if (!sourceCats.includes(cat) || !ranks.includes(rar)) throw Error('未知分类或稀有度：' + id);
   const icon = row.icon ? 'data/' + row.icon : '';
   if (!icon || !existsSync(path(icon))) console.warn('缺少图标：', id, icon);
+  let sub = row.subcategory;
+  if (cat === 'weapon_mod') {
+    const slot = modSlots[id];
+    if (Object.hasOwn(subcategories.weapon_mod,slot)) sub = slot;
+    else console.warn('模组类型缺失或无效，保留原子类别：',id,sub);
+  }
   return {
-    id, no: 0, en: row.name_en, zh: row.name_zh, cat, sub: row.subcategory, rar,
+    id, no: 0, en: row.name_en, zh: row.name_zh, cat, sub, rar,
     eff_en: row.effect_en, eff_zh: row.effect_zh, icon, tier: tierFor(row),
     ...(row.default_unlocked ? { type_zh: row.type_zh } : { conf: row.match_confidence }),
     py: pinyin[id]?.full ?? '', pyi: pinyin[id]?.initials ?? '', src: row.sources

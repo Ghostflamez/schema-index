@@ -4,13 +4,30 @@ export const categories = {
   core: '核心', backpack: '背包', consumable: '消耗品', equipment: '装备', key: '钥匙'
 };
 // 对象键顺序决定子标题、筛选和统计的顺序，不参与方案编号。
-export const subcategoryLabels = { implant: '部位', core: '外壳' };
+export const subcategoryLabels = { weapon_mod: '类型', implant: '部位', core: '外壳' };
 export const subcategories = {
+  weapon_mod: {
+    chip: '武器芯片', optic: '武器瞄准镜', generator: '武器发电机', magazine: '武器弹匣',
+    muzzle: '武器枪口', grip: '武器前握把', special: '专用武器模组'
+  },
   implant: { Head: '头部', Torso: '躯干', Leg: '腿部', Shield: '护盾' },
   core: {
     Assassin: '刺客', Bishop: '毕肖', Destroyer: '毁灭者', Recon: '侦察',
     Sentinel: '哨兵', Thief: '盗贼', Triage: '救援', Vandal: '暴徒'
   }
+};
+// 子类键和中文全称自动参与搜索，此处仅列额外别名。
+export const subcategoryAliases = {
+  weapon_mod: {
+    chip: ['芯片'],
+    optic: ['瞄准镜','瞄具','scope'],
+    generator: ['发电机'],
+    magazine: ['弹匣','弹膛','mag'],
+    muzzle: ['枪口','枪管','barrel'],
+    grip: ['握把','前握把'],
+    special: ['专用','库存模组','枪托','护盾模组','精密枪管','stock']
+  },
+  implant: { Shield: ['Shields'] }
 };
 export function subcategoryKey({cat,sub}) {
   const key = sub === 'Shields' ? 'Shield' : sub;

@@ -110,7 +110,7 @@ kbd { display:none; border:1px solid var(--line-strong); color:var(--text-2); pa
 .values { display:flex; align-items:baseline; font-size:var(--fs-display); line-height:1; margin:10px 0 16px }
 .values .denominator { color:var(--text-3); font-size:.55em; margin-left:4px }
 .values .percent { margin-left:auto; color:var(--signal-text); font-size:.875rem }
-.stat { display:grid; align-items:center; grid-template-columns:72px 1fr 64px; gap:8px; min-height:32px; font-size:.875rem }
+.stat { display:grid; align-items:center; grid-template-columns:min(45%,calc(24px + 5rem)) 1fr 64px; gap:8px; min-height:32px; font-size:.875rem }
 .stat .mono { text-align:right }
 .sub-stat { color:var(--text-2); font-size:.8125rem; min-height:28px }
 .sub-stat .stat-label { padding-left:24px }
