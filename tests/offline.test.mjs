@@ -12,6 +12,7 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
   let online = true, version = '1';
   async function fetch(request) {
     if (!online) throw Error('offline');
+    if (request.url.startsWith('https://cdn.jsdelivr.net/')) return new Response('ocr');
     assert.ok(request.url.startsWith(base));
     const path = request.url.slice(base.length) || 'index.html';
     assert.ok(existsSync(new URL('../' + path,import.meta.url)),path);
@@ -53,17 +54,21 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
     await Promise.all(work);
     return response;
   }
-  await caches.open('schema-index:/project/:shell-v1.5.1');
+  await caches.open('schema-index:/project/:shell-v1.6.0');
   await caches.open('another-app');
   await send('install');
   await send('activate');
   assert.ok(cachesByName.has('another-app'));
-  assert.ok(!cachesByName.has('schema-index:/project/:shell-v1.5.1'));
-  assert.ok(cachesByName.has('schema-index:/project/:shell-v1.6.0'));
+  assert.ok(!cachesByName.has('schema-index:/project/:shell-v1.6.0'));
+  assert.ok(cachesByName.has('schema-index:/project/:shell-v1.7.0'));
   assert.deepEqual(notices,['updated']);
   const icon = JSON.parse(read('data/app-data.json')).items[0].icon;
   await send('fetch',icon);
+  const model='https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@4.1.0/eng.traineddata';
+  await send('fetch',model);
   online = false;
+  assert.equal(await (await send('fetch',model)).text(),'ocr');
+  assert.equal(await (await send('fetch','src/ui/recognition.js')).text(),'src/ui/recognition.js');
   const pixels = Object.values(categoryIcons).map(name=>'assets/category-pixel/' + name + '.svg');
   for (const path of ['',icon,'src/main.js','src/ui/implants.js','assets/symbols.svg','src/styles/app.css',...pixels]) {
     assert.equal(await (await send('fetch',path)).text(),path || 'index.html');

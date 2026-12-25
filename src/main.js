@@ -7,6 +7,8 @@ import { detail, nameOf, renderResults, updateRows } from './ui/catalog.js';
 import { filtersPanel, meter, statsPanel, summary } from './ui/filters.js';
 import { settingsPanel, editName } from './ui/settings.js';
 import { editImplant } from './ui/implants.js';
+import { setupRecognition } from './ui/recognition.js';
+import { batchOwned } from './recognize/review.js';
 
 const systemLight = matchMedia('(prefers-color-scheme: light)');
 const wide = matchMedia('(min-width: 1200px)');
@@ -233,6 +235,20 @@ function start(data) {
   $('.barcode').textContent = data.version;
   $('#erase').onclick = clearSearch;
   $('#clear').onclick = resetFilters;
+  setupRecognition($('#recognize'),data.items,()=>state,items=>{
+    const stamp=Date.now();
+    if (!persist(batchOwned(state,items,stamp))) return false;
+    refreshStats();
+    render(items);
+    toast('OK // 已标记 '+items.length+' 件方案',()=>{
+      const undo=items.filter(item=>state.owned[item.id]===stamp);
+      if (persist(batchOwned(state,undo))) {
+        refreshStats();
+        render(undo);
+      }
+    });
+    return true;
+  });
   $('#stats').onclick = $('#summary').onclick = () => statsPanel(modal('拥有统计','SYS-00').content,stats);
   $('#settings').onclick = () => settingsPanel(data,lookup,defaultIds,()=>state,changeSetting,(next,backup,reset)=>{
     if (!persist(next,backup)) return false;

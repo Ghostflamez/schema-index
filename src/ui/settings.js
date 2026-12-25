@@ -2,6 +2,7 @@ import { defaults, makeExport, parseState, applyImport, unknownCount } from '../
 import { button, el, modal, span, toast } from './common.js';
 import { nameOf } from './catalog.js';
 import { rarities } from '../config.js';
+import { clearTemplates } from '../recognize/templates.js';
 
 export function editName(item,members,state,trigger,commit) {
   const {content,close} = modal('编辑中文名','SYS-03',false,trigger);
@@ -131,6 +132,10 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit) {
   const pair = el('div','pair');
   pair.append(button('导出 JSON','secondary',exportFile),button('导入 JSON','secondary',()=>file.click()));
   root.append(el('h3','subhead','本地数据'),unknown,pair,file,
+    button('清除识别模板','secondary',async()=>{
+      try { await clearTemplates(); toast('已清除本机识别模板'); }
+      catch { toast('无法访问本机识别模板',null,'',true); }
+    }),
     button('清空拥有记录','danger',()=>confirmClear(false,exportFile,()=>replace({...getState(),owned:{}}))),
     button('重置全部数据','danger',()=>confirmClear(true,exportFile,()=>replace(defaults(),null,true))),
     el('h3','subhead','关于 SCHEMA//INDEX'),

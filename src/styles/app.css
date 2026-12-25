@@ -180,6 +180,42 @@ mark { background:none; color:inherit; text-decoration:underline 2px var(--signa
 footer { font-size:var(--fs-micro); color:var(--text-3); line-height:1.8; padding:24px 0 40px }
 footer .t-label { margin-bottom:8px }
 
+/* Local screenshot review */
+#recognize { flex:none; min-width:44px; color:var(--signal-text) }
+@media (max-width:539px) {
+  #recognize span { display:none }
+  .bar h1 { font-size:clamp(.75rem,4vw,1.05rem) }
+}
+@media (max-width:389px) { .bar h1 img { display:none } }
+dialog .sheet:has(.scan) { width:min(100%,710px); max-height:94dvh }
+.scan { font-size:.875rem }
+.scan-intro { display:grid; gap:12px; margin-top:16px }
+.scan-summary { line-height:1.6; margin:12px 0; padding:12px; background:var(--bg-1) }
+.scan-section-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,55%); gap:4px 12px;
+  align-items:center; padding:12px 0; border-top:1px solid var(--line-strong) }
+.scan-section-head select { grid-column:2; grid-row:1 / span 2; width:100% }
+.scan-section-head canvas { max-width:100%; height:auto; max-height:34px; object-fit:contain }
+.scan select { appearance:auto; font-size:.875rem; padding:6px }
+.scan-section { margin-top:16px }
+.scan-result { padding-block:12px; border-top:1px solid var(--line) }
+.scan-main { display:grid; align-items:center; grid-template-columns:22px 22% 48px 1fr; gap:10px; cursor:pointer }
+.scan-main input { appearance:auto; width:20px; height:20px; accent-color:var(--signal) }
+.scan-main canvas { width:100%; height:72px; object-fit:contain; background:var(--bg-1) }
+.scan-main .badge { margin-inline-start:5px }
+.scan-main .mono { margin-top:3px }
+.scan-level { display:inline-flex; align-items:center; gap:5px; font-size:.8125rem }
+.scan-level::before { content:""; width:10px; height:10px; background:var(--level) }
+.scan-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:10px }
+.scan-choices .secondary { flex-direction:column; padding:6px; font-size:.8125rem; line-height:1.3; overflow-wrap:anywhere }
+.scan-choices [aria-pressed=true] { border-color:var(--signal-text); color:var(--signal-text) }
+.scan-correct { display:flex; justify-content:space-between; margin-top:8px }
+.scan-footer { position:sticky; bottom:-16px; margin:0 -16px -16px; padding:12px 16px; background:var(--bg-3);
+  border-top:1px solid var(--line-strong); z-index:3 }
+@media(max-width:389px) {
+  .scan-main { grid-template-columns:20px 21% 36px 1fr; gap:6px }
+  .scan-main .art { width:36px; height:36px }
+}
+
 /* Detail and sheets */
 .detail { overflow-wrap:anywhere; background:var(--bg-2) }
 .detail-head,.sheet-head { display:flex; align-items:center; padding-left:16px; min-height:44px; gap:12px }

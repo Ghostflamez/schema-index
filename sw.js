@@ -1,9 +1,10 @@
 // Bump this version whenever deploying a new application shell.
 const base = new URL('./',self.location.href);
 const prefix = 'schema-index:' + base.pathname + ':';
-const version = 'v1.6.0';
+const version = 'v1.7.0';
 const shell = prefix + 'shell-' + version;
 const icons = prefix + 'icons-' + version;
+const ocr = prefix + 'ocr-v1';
 const files = [
   './', 'index.html', 'manifest.webmanifest', 'data/app-data.json',
   'assets/icon-192.png', 'assets/icon-512.png', 'assets/maskable-512.png', 'assets/symbols.svg',
@@ -11,6 +12,8 @@ const files = [
     .map(name => 'assets/category-pixel/' + name + '.svg'),
   'src/styles/tokens.css', 'src/styles/app.css',
   'src/main.js', 'src/config.js', 'src/data.js', 'src/store.js', 'src/search.js',
+  'src/ui/recognition.js',
+  ...['grid','match','images','ocr','review','templates','titles'].map(name=>'src/recognize/'+name+'.js'),
   'src/ui/common.js', 'src/ui/catalog.js', 'src/ui/filters.js', 'src/ui/settings.js', 'src/ui/implants.js'
 ];
 const shellPaths = new Set(files.map(file => new URL(file,base).pathname));
@@ -27,16 +30,16 @@ async function notify() {
 }
 self.addEventListener('activate',event => {
   event.waitUntil((async () => {
-    const old = (await caches.keys()).filter(k => k.startsWith(prefix) && k !== shell && k !== icons);
+    const old = (await caches.keys()).filter(k => k.startsWith(prefix) && ![shell,icons,ocr].includes(k));
     await Promise.all(old.map(k => caches.delete(k)));
     await self.clients.claim();
     if (old.length) await notify();
   })());
 });
 
-async function image(request) {
+async function cachedResource(request,name) {
   try {
-    const cache = await caches.open(icons);
+    const cache = await caches.open(name);
     const cached = await cache.match(request);
     if (cached) return cached;
     const response = await fetch(request);
@@ -59,9 +62,15 @@ async function refresh(request,previous) {
 self.addEventListener('fetch',event => {
   const {request} = event;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== base.origin) return;
+  if (request.method !== 'GET') return;
+  if (url.origin==='https://cdn.jsdelivr.net' &&
+      /^\/(?:npm\/tesseract\.js(?:-core)?@|gh\/tesseract-ocr\/tessdata_fast@)/.test(url.pathname)) {
+    event.respondWith(cachedResource(request,ocr));
+    return;
+  }
+  if (url.origin !== base.origin) return;
   if (url.pathname.startsWith(base.pathname + 'data/icons/')) {
-    event.respondWith(image(request));
+    event.respondWith(cachedResource(request,icons));
   } else if (url.pathname === base.pathname + 'data/app-data.json') {
     const cached = caches.match(request,{cacheName:shell});
     const update = cached.then(r=>refresh(request,r?.clone()));

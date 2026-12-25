@@ -7,6 +7,7 @@ import { buildNameGroups } from '../src/data.js';
 import { defaults, key } from '../src/store.js';
 import { categories, categoryIcons, rarities } from '../src/config.js';
 import {baseItems, liveData as data} from './catalog-fixture.mjs';
+import {png} from './png.mjs';
 
 const group = buildNameGroups(baseItems).get('implant-leg-adrenal-converter-standard');
 const corrected = baseItems.find(i=>!i.zh);
@@ -55,6 +56,59 @@ async function start(t,wide,live = false) {
   const close = () => (dialog() || $('#preview')).querySelector('.icon-btn').click();
   return { $, row, click, dialog, search, details, close, flush, reload, saved:()=>JSON.parse(local.get(key) ?? 'null') };
 }
+
+test('截图入口、多图去重、离线手选、批量保存及撤销均保留搜索和滚动',async t=>{
+  const { $,dialog,flush,saved,search }=await start(t,true,true);
+  search('植入物');
+  document.scrollingElement.scrollTop=720;
+  $('#recognize').click();
+  assert.match(dialog().text,/图片只在本机处理，不会上传/);
+  const shot=png('ref/QQ_2026-12-25_15-16-50.png');
+  const valid=new Set(data.items.filter(i=>i.sub==='Leg').map(i=>i.icon));
+  globalThis.createImageBitmap=async()=>({...shot,close(){}});
+  globalThis.ImageData=class {};
+  globalThis.Image=class {
+    async decode(){
+      if (!valid.has(this.src)) throw Error('not cached');
+      Object.assign(this,png(this.src));
+    }
+  };
+  t.after(()=>{delete globalThis.createImageBitmap;delete globalThis.ImageData;delete globalThis.Image;});
+  const original=document.createElement;
+  document.createElement=tag=>{
+    const node=original(tag);
+    if (tag==='canvas') node.getContext=()=>({
+      drawImage(source){this.source=source;},getImageData(){return this.source;},putImageData(){}
+    });
+    return node;
+  };
+  const requests=[];
+  fetch.mock.mockImplementation(async url=>{ requests.push(url);throw Error('offline'); });
+  setTimeout.mock.mockImplementation((fn,ms)=>{ if (!ms) queueMicrotask(fn);return 0; });
+  const input=dialog().querySelector('input');
+  input.files=[{type:'image/png'},{type:'image/png'}];
+  await input.onchange();
+  assert.ok(requests.length && requests.every(url=>url.startsWith('https://cdn.jsdelivr.net/')));
+  assert.ok(dialog().text.includes('共识别 50 格'));
+  assert.equal(dialog().querySelectorAll('.scan-result').length,25);
+  for (let index=0;index<2;index++) {
+    const picker=dialog().querySelectorAll('.scan-section-head select')[index];
+    picker.value='implant/Leg';
+    await picker.onchange();
+  }
+  const count=dialog().querySelectorAll('.scan-main input').filter(n=>n.checked).length;
+  assert.ok(count>10 && count<25);
+  assert.equal(saved(),null);
+  dialog().querySelector('.primary').click();
+  flush();
+  assert.equal(Object.keys(saved().owned).length,count);
+  assert.equal(document.scrollTop,720);
+  assert.equal($('#query').value,'植入物');
+  $('.toast button').click();
+  flush();
+  assert.deepEqual(saved().owned,{});
+  assert.equal(document.scrollTop,720);
+});
 
 test('模拟 DOM：19 个子标题、详情中文名、拥有和旧物品引起的子类进度变化',async t=>{
   const { $,details,click,dialog,flush,close,search } = await start(t,true,true);

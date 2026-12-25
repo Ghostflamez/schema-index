@@ -14,6 +14,7 @@
 | 中英文本对照、游戏数据解析、植入物属性 | `data/` 内（含 `data/implant-stats.json`） | [marathon.uesc.top](https://marathon.uesc.top/) 及其仓库 |
 | 补充英文效果文本、部分植入物属性（第 2 赛季旧数据，标“待核对”） | `data/` 内（含 `data/implant-stats.json`） | [MarathonDB](https://marathondb.gg/) |
 | 网页字体 Archivo、Inter、JetBrains Mono | 运行时从 Google Fonts 加载，未随项目分发 | 各字体作者，SIL Open Font License 1.1 |
+| 截图识别 OCR：Tesseract.js 及 tessdata_fast 中文模型（chi_sim） | 首次使用截图识别时从 jsDelivr 按需加载，未随项目分发 | Tesseract.js 贡献者，Apache License 2.0；tessdata 模型为 Google/Tesseract OCR 项目，Apache License 2.0 |
 
 本项目是非官方粉丝工具，与 Bungie, Inc. 无关联。Marathon 是 Bungie, Inc. 的商标。
 

@@ -5,7 +5,7 @@ import { el, span, symbol, categoryIcon, button, closeButton } from './common.js
 import { appendImplant } from './implants.js';
 
 export const nameOf = (item,state) => state.names[item.id] || item.zh || item.en;
-function art(item) {
+export function art(item) {
   const box = span('art');
   const fallback = () => {
     box.classList.add('fallback');
