@@ -42,12 +42,21 @@ function convert(row) {
 }
 
 // 两个编号系列独立排序和编号，合并时不改变已有方案序号。
-const schemas = read('items.json').map(convert);
+// 带 added 字段的条目是 v1.2 之后补录的物品：不参与排序，按 added 日期、英文名接在方案编号末尾，
+// 这样补录不会让已有物品的 SCH 编号移位。
+const sourceRows = read('items.json');
+const addedRows = sourceRows.filter(row => row.added);
+const schemas = sourceRows.filter(row => !row.added).map(convert);
 const weapons = read('default-unlocked.json').map(convert);
 schemas.sort((a, b) => sourceCats.indexOf(a.cat) - sourceCats.indexOf(b.cat)
   || ranks.indexOf(a.rar) - ranks.indexOf(b.rar)
   || alpha.compare(a.en, b.en) || alpha.compare(a.id, b.id));
 weapons.sort((a,b) => alpha.compare(a.en,b.en) || alpha.compare(a.id,b.id));
+const added = addedRows.map(convert).sort((a,b) => {
+  const da = addedRows.find(r => r.id === a.id).added, db = addedRows.find(r => r.id === b.id).added;
+  return da.localeCompare(db) || alpha.compare(a.en,b.en) || alpha.compare(a.id,b.id);
+});
+schemas.push(...added);
 for (const series of [schemas, weapons]) {
   series.forEach((item, index) => {
     item.no = index + 1;

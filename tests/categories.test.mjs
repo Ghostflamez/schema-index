@@ -10,11 +10,16 @@ const read = path => readFileSync(new URL(path,import.meta.url),'utf8');
 const { items } = liveData;
 const index = indexItems(items);
 
-test('全部 906 个 id 的编号与升级前保存的 v1.2 快照完全一致', () => {
+test('v1.2 快照中的 906 个 id 编号完全不变，补录物品接在方案编号末尾', () => {
   const before = JSON.parse(read('./v1.2-numbers.json'));
   assert.equal(Object.keys(before).length,906);
-  assert.equal(items.length,906);
-  for (const {id,no} of items) assert.equal(no,before[id],id);
+  assert.equal(items.length,907);
+  const source = new Map(JSON.parse(read('../web/data/items.json')).map(i=>[i.id,i]));
+  for (const {id,no} of items) {
+    if (Object.hasOwn(before,id)) assert.equal(no,before[id],id);
+    else { assert.ok(source.get(id)?.added,id+' 应带 added'); assert.ok(no>899,id); }
+  }
+  assert.equal(items.find(i=>i.id==='core-recon-hot-pursuit-enhanced').no,900);
 });
 
 test('原 5 条护盾保留子类别和编号，按 v1.4 部位顺序排在植入物末尾', () => {

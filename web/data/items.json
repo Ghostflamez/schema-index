@@ -19725,5 +19725,26 @@
     "schema_confirmed_symbiosis": false,
     "schema_seen_in_game_data": true,
     "in_current_game_data": null
+  },
+  {
+    "id": "core-recon-hot-pursuit-enhanced",
+    "name_en": "Hot Pursuit",
+    "name_zh": "火热追击",
+    "category": "core",
+    "rarity": "Enhanced",
+    "effect_en": "Your Tracker Drone travels faster and further before automatically detonating.",
+    "effect_zh": "你的追踪无人机在自动引爆前的飞行速度和距离提升。",
+    "icon": "icons/core-recon-hot-pursuit-enhanced.png",
+    "icon_source_url": "https://static.wikia.nocookie.net/marathonthegame/images/b/b8/Green_Recon_Core.png/revision/latest?cb=20261209084323&format=original",
+    "sources": [
+      "https://marathondb.gg/cores (api_cores id 36, slug hot-pursuit)"
+    ],
+    "match_confidence": "high",
+    "match_note": "用户 2026-12-25 指出侦察缺少强化核心“火热追击”并给出中文名与效果；英文名与效果来自 marathondb api_cores；uesc 游戏数据未收录。图标与同为强化侦察核心的 Bad Cop 相同（Green_Recon_Core）",
+    "subcategory": "Recon",
+    "schema_confirmed_symbiosis": false,
+    "schema_seen_in_game_data": false,
+    "in_current_game_data": true,
+    "added": "2026-12-25"
   }
 ]

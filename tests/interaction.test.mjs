@@ -678,7 +678,7 @@ test('模拟 DOM：合并和替换导入都写回规范化状态，刷新后不�
 
 test('模拟 DOM：校订名无标签、默认旧物品可取消、重新标记删除本地键',async t=>{
   const { $,click,dialog,details,search,close,reload,saved } = await start(t,true);
-  assert.equal($('#count').text,'0/898');
+  assert.equal($('#count').text,'0/899');
   search('人工名称');
   assert.match($('#results').text,/另有 1 个旧物品匹配/);
   $('#settings').click();
@@ -690,7 +690,7 @@ test('模拟 DOM：校订名无标签、默认旧物品可取消、重新标记�
   list.querySelector('li .open').click();
   click(details(),'取消旧物品标记');
   assert.equal(saved().legacy[corrected.id],false);
-  assert.equal($('#count').text,'0/899');
+  assert.equal($('#count').text,'0/900');
   assert.ok(!list.querySelector('.badge'));
   $('#settings').click();
   click(dialog(),'显示旧物品');
@@ -698,7 +698,7 @@ test('模拟 DOM：校订名无标签、默认旧物品可取消、重新标记�
   await reload();
   search('人工名称');
   assert.equal(saved().legacy[corrected.id],false);
-  assert.equal($('#count').text,'0/899');
+  assert.equal($('#count').text,'0/900');
   assert.equal(list.querySelectorAll('li').length,1);
   assert.doesNotMatch(list.text,/无译名|自定义|旧物品匹配/);
   click(details(),'标记为旧物品');

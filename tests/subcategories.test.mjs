@@ -12,7 +12,7 @@ const expected = {
   weapon_mod: [['chip','武器芯片',58],['optic','武器瞄准镜',66],['generator','武器发电机',13],
     ['magazine','武器弹匣',121],['muzzle','武器枪口',58],['grip','武器前握把',25],['special','专用武器模组',34]],
   implant: [['Head','头部',113],['Torso','躯干',108],['Leg','腿部',112],['Shield','护盾',5]],
-  core: [['Assassin','刺客',11],['Bishop','毕肖',8],['Destroyer','毁灭者',13],['Recon','侦察',11],
+  core: [['Assassin','刺客',11],['Bishop','毕肖',8],['Destroyer','毁灭者',13],['Recon','侦察',12],
     ['Sentinel','哨兵',9],['Thief','盗贼',11],['Triage','救援',13],['Vandal','暴徒',11]]
 };
 
@@ -112,9 +112,9 @@ test('部位与外壳分别多选，不影响武器，取消父类别只清理�
   state.settings.showLegacy = true;
   let filters = readFilters({cat:['weapon','implant','core']});
   const count = () => search(index,'',state,filters).items.length;
-  assert.equal(count(),32+338+87);
+  assert.equal(count(),32+338+88);
   filters = toggleFilter(filters,'sub','Head','implant');
-  assert.equal(count(),32+113+87);
+  assert.equal(count(),32+113+88);
   filters = toggleFilter(filters,'sub','Leg','implant');
   filters = toggleFilter(filters,'sub','Bishop','core');
   filters = toggleFilter(filters,'sub','Thief','core');
@@ -126,7 +126,7 @@ test('部位与外壳分别多选，不影响武器，取消父类别只清理�
   assert.equal(count(),32+338+8+11);
   filters = defaultFilters();
   assert.ok(!hasFilters(filters));
-  assert.equal(count(),906);
+  assert.equal(count(),907);
 });
 
 test('读取筛选兼容旧格式，丢弃未选父类别、跨类别和无效子类值', () => {

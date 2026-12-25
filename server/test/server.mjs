@@ -226,7 +226,7 @@ test('静态 HTTP · web 独立发布，配置返回 404 时加载原目录、�
     const html=await (await fetch(base)).text();
     assert.ok(html.includes('src="./src/main.js"'));
     const data=await (await fetch(base+'/data/app-data.json')).json();
-    assert.equal(data.items.length,906);
+    assert.equal(data.items.length,907);
     for(const path of [data.items[0].icon,'src/main.js','src/api/index.js','manifest.webmanifest','sw.js']) {
       assert.equal((await fetch(base+'/'+path)).status,200);
     }

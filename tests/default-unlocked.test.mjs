@@ -47,7 +47,7 @@ test('默认武器只在全部状态中显示，所有进度均排除它们', ()
   for (const item of weapons) state.owned[item.id] = 2;
   const stats = statistics(items,state);
   assert.deepEqual(stats,baseline);
-  assert.deepEqual(stats.all,{owned:1,total:899});
+  assert.deepEqual(stats.all,{owned:1,total:900});
   assert.deepEqual(stats.cat.weapon,{owned:1,total:25});
   assert.deepEqual(find('',state,{tier:['default']}),weapons);
   for (const status of ['owned','missing']) {
