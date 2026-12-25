@@ -11,7 +11,7 @@ import {baseItems, liveData as data} from './catalog-fixture.mjs';
 const group = buildNameGroups(baseItems).get('implant-leg-adrenal-converter-standard');
 const corrected = baseItems.find(i=>!i.zh);
 
-async function start(t,wide) {
+async function start(t,wide,live = false) {
   const flush = installDOM(t);
   const $ = selector => document.querySelector(selector);
   const html = readFileSync(new URL('../index.html',import.meta.url),'utf8');
@@ -26,7 +26,7 @@ async function start(t,wide) {
   const local = new Map(), session = new Map();
   const storage = map => ({getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)});
   Object.assign(globalThis,{
-    matchMedia:query=>({matches:query.includes('reduce') || (wide && query.includes('1200px')),addEventListener(){}}),
+    matchMedia:query=>({matches:query.includes('reduce') || (wide && query.includes('min-width')),addEventListener(){}}),
     ResizeObserver:class { observe(){} },
     Option:class extends Element { constructor(){super('option');} },
     localStorage:storage(local), sessionStorage:storage(session)
@@ -35,7 +35,7 @@ async function start(t,wide) {
     for (const k of ['matchMedia','ResizeObserver','Option','localStorage','sessionStorage']) delete globalThis[k];
   });
   const {items} = applyOverrides(baseItems,{names:{[corrected.id]:'人工名称'},legacy:[corrected.id]});
-  t.mock.method(globalThis,'fetch',async()=>({ok:true,json:async()=>({...data,items})}));
+  t.mock.method(globalThis,'fetch',async()=>({ok:true,json:async()=>live ? data : {...data,items}}));
   t.mock.method(globalThis,'setTimeout',()=>0);
   // 重新创建入口及控件，保留两个存储区，模拟同一标签页刷新。
   let revision = 0;
@@ -55,6 +55,37 @@ async function start(t,wide) {
   const close = () => (dialog() || $('#preview')).querySelector('.icon-btn').click();
   return { $, row, click, dialog, search, details, close, flush, reload, saved:()=>JSON.parse(local.get(key)) };
 }
+
+test('模拟 DOM：12 个子标题、详情中文名、拥有和旧物品引起的子类进度变化',async t=>{
+  const { $,details,click,dialog,flush,close,search } = await start(t,true,true);
+  const headings = ()=>$('#results').querySelectorAll('.subgroup-title');
+  const labels = ['头部','躯干','腿部','护盾','刺客','毕肖','毁灭者','侦察','哨兵','盗贼','救援','暴徒'];
+  assert.deepEqual(headings().map(h=>h.text.split(' · ')[0]),labels);
+  for (const h of headings()) {
+    const rows = h.closest('.subgroup').querySelectorAll('li');
+    assert.ok(h.text.endsWith('已拥有 0/'+rows.length));
+  }
+  const chip = $('#filters').querySelector('[data-value="implant"]');
+  chip.click();
+  flush();
+  assert.equal(details().querySelector('.type-category').text,'植入物 · 头部');
+  const total = $('#results').querySelector('.subgroup').querySelectorAll('li').length;
+  click(details(),'标记为已拥有');
+  assert.equal(headings()[0].text,'头部 · 已拥有 1/'+total);
+  $('#stats').click();
+  const progress = dialog().querySelectorAll('.sub-stat');
+  assert.deepEqual(progress.map(p=>p.querySelector('.stat-label').text),labels);
+  assert.equal(progress[0].querySelector('.mono').text,'1/'+total);
+  close();
+  click(details(),'标记为旧物品');
+  flush();
+  assert.equal(headings()[0].text,'头部 · 已拥有 0/'+(total-1));
+  assert.equal($('#filters').querySelector('[data-value="Head"]').text,'头部['+(total-1)+']');
+  $('#clear').click();
+  search('刺客');
+  $('#results').querySelector('[data-sub="Assassin"]').closest('.subgroup').querySelector('.open').click();
+  assert.equal(details().querySelector('.type-category').text,'核心 · 刺客外壳');
+});
 
 test('模拟 DOM：类别筛选、分组、护盾详情和加载失败回退均使用像素图标',async t=>{
   const { $, row, details, flush } = await start(t,true);
@@ -77,7 +108,7 @@ test('模拟 DOM：类别筛选、分组、护盾详情和加载失败回退均�
   checkIcon(heading,'implant');
   const shield = baseItems.find(i=>i.no===401);
   const first = row(shield);
-  assert.equal($('#results').querySelector('li').dataset.id,shield.id);
+  assert.equal($('#results').querySelector('[data-sub="Shield"]').closest('.subgroup').querySelector('li').dataset.id,shield.id);
   first.querySelector('img').onerror();
   checkIcon(first.querySelector('.art'),'implant');
   first.querySelector('.open').click();
@@ -90,6 +121,54 @@ test('模拟 DOM：类别筛选、分组、护盾详情和加载失败回退均�
 });
 
 for (const wide of [false,true]) {
+  test('模拟 DOM '+(wide?'桌面缩进':'移动横滑')+'：部位和外壳按类别展开，跨刷新保留，取消和清除生效',async t=>{
+    const { $,flush,reload } = await start(t,wide,true);
+    const chip = key=>$('#filters').querySelector('[data-value="' + key + '"]');
+    const select = key=>{chip(key).click();flush();};
+    const count = ()=>$('#results').querySelectorAll('li').length;
+    const visible = (cat,sub)=>data.items.filter(i=>!i.legacy && i.cat===cat && (!sub || i.sub===sub)).length;
+    const head = visible('implant','Head'), weapons = visible('weapon'), assassin = visible('core','Assassin');
+    const session = ()=>JSON.parse(sessionStorage.getItem('schema-index:filters'));
+    assert.ok(!chip('Head') && !chip('Assassin'));
+    select('implant');
+    assert.equal(chip('Head').text,'头部['+head+']');
+    assert.equal($('#subfilters-implant').querySelector('.filter-title').text,'部位');
+    assert.ok(!chip('Assassin'));
+    select('Head');
+    assert.equal(count(),head);
+    select('weapon');
+    assert.equal(count(),head+weapons);
+    select('core');
+    assert.equal($('#subfilters-core').querySelector('.filter-title').text,'外壳');
+    if (wide) {
+      for (const key of ['implant','core']) {
+        const siblings = chip(key).parent.children;
+        assert.ok(siblings[siblings.indexOf(chip(key))+1] === $('#subfilters-'+key));
+      }
+    } else {
+      assert.equal(document.documentElement.style.getPropertyValue('--sub-rows'),'2');
+      assert.ok($('#subfilters-core').parent === $('#filters'));
+    }
+    select('Assassin');
+    assert.equal(count(),head+weapons+assassin);
+    assert.deepEqual(session().sub,{implant:['Head'],core:['Assassin']});
+    await reload();
+    assert.equal(count(),head+weapons+assassin);
+    assert.equal(chip('Head')['aria-pressed'],'true');
+    assert.equal(chip('Assassin')['aria-pressed'],'true');
+    select('implant');
+    assert.ok(!chip('Head'));
+    assert.equal(count(),weapons+assassin);
+    assert.deepEqual(session().sub,{implant:[],core:['Assassin']});
+    select('implant');
+    assert.equal(count(),visible('implant')+weapons+assassin);
+    $('#clear').click();
+    flush();
+    assert.deepEqual(session().sub,{implant:[],core:[]});
+    assert.ok(!chip('Head') && !chip('Assassin') && $('#clear').hidden);
+    assert.equal(count(),data.items.filter(i=>!i.legacy).length);
+  });
+
   test('模拟 DOM '+(wide?'桌面侧栏':'移动抽屉')+'：中部改名、跳转、恢复、切换拥有与旧标记保持位置和焦点',async t=>{
     const { $, row, click, dialog, search, details, close, flush, saved } = await start(t,wide);
     const page = document.scrollingElement;

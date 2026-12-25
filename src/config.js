@@ -3,7 +3,19 @@ export const categories = {
   weapon: '武器', weapon_mod: '模组', implant: '植入物',
   core: '核心', backpack: '背包', consumable: '消耗品', equipment: '装备', key: '钥匙'
 };
-export const subcategories = { Shield: '护盾', Shields: '护盾' };
+// 对象键顺序决定子标题、筛选和统计的顺序，不参与方案编号。
+export const subcategoryLabels = { implant: '部位', core: '外壳' };
+export const subcategories = {
+  implant: { Head: '头部', Torso: '躯干', Leg: '腿部', Shield: '护盾' },
+  core: {
+    Assassin: '刺客', Bishop: '毕肖', Destroyer: '毁灭者', Recon: '侦察',
+    Sentinel: '哨兵', Thief: '盗贼', Triage: '救援', Vandal: '暴徒'
+  }
+};
+export function subcategoryKey({cat,sub}) {
+  const key = sub === 'Shields' ? 'Shield' : sub;
+  return subcategories[cat] && Object.hasOwn(subcategories[cat],key) ? key : undefined;
+}
 export const categoryAliases = { weapon_mod: ['武器配件','配件','mod'] };
 export const categoryIcons = {
   all: 'all', weapon: 'weapon', weapon_mod: 'mod', implant: 'implant', core: 'core',

@@ -42,7 +42,7 @@ test('真实校订数据的可见行、搜索和进度按当前默认旧物品�
   const visible = data.items.filter(item=>!item.legacy);
   const state = defaults();
   const liveIndex = indexItems(data.items);
-  assert.deepEqual(search(liveIndex,'',state).items.map(i=>i.id),visible.map(i=>i.id));
+  assert.deepEqual(search(liveIndex,'',state).items.map(i=>i.id).sort(),visible.map(i=>i.id).sort());
   assert.deepEqual(statistics(data.items,state).all,{owned:0,total:visible.filter(i=>!isDefault(i)).length});
   state.settings.showLegacy = true;
   for (const item of data.items.filter(i=>i.zh_src === 'override')) {

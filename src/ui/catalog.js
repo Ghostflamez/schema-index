@@ -1,4 +1,4 @@
-import { categories, subcategories, code, descriptions, isDefault, rarities, rarityColor, tiers } from '../config.js';
+import { categories, subcategories, subcategoryKey, subcategoryLabels, code, descriptions, isDefault, rarities, rarityColor, tiers } from '../config.js';
 import { hasFilters, highlights, normalize } from '../search.js';
 import { isLegacy } from '../store.js';
 import { el, span, symbol, categoryIcon, button, closeButton } from './common.js';
@@ -115,6 +115,11 @@ export function groupTitle(cat,stats) {
   return pos + ' — ' + categories[cat] + ' · 已拥有 ' + owned + '/' + total;
 }
 
+function subgroupTitle(cat,sub,stats) {
+  const {owned,total} = stats.sub[cat][sub];
+  return subcategories[cat][sub] + ' · 已拥有 ' + owned + '/' + total;
+}
+
 // 保留原有行和按钮，避免改名、切换状态时丢失焦点与滚动锚点。
 export function updateRows(root,changed,state,query,stats) {
   for (const item of changed) {
@@ -127,6 +132,9 @@ export function updateRows(root,changed,state,query,stats) {
     updateOwned(row,item,state);
   }
   for (const h of root.querySelectorAll('.group-title')) h.lastChild.textContent = groupTitle(h.dataset.cat,stats);
+  for (const h of root.querySelectorAll('.subgroup-title')) {
+    h.textContent = subgroupTitle(h.dataset.cat,h.dataset.sub,stats);
+  }
 }
 
 let frame;
@@ -151,20 +159,33 @@ export function renderResults(root,result,state,query,stats,actions,filters,keep
     root.append(empty);
   }
   // Build the visible portion immediately. A new keystroke cancels unfinished batches.
-  let i = 0, last, list;
+  let i = 0, last, lastSub, group, list;
   function batch() {
     const end = Math.min(items.length,i + (i ? 60 : firstBatch));
     for (; i < end; i++) {
       const item = items[i];
       if (last !== item.cat) {
         last = item.cat;
-        const group = el('section','group');
+        group = el('section','group');
         const h = el('h3','group-title');
         h.append(categoryIcon(last),span('',groupTitle(last,actions.stats())));
         h.dataset.cat = last;
-        list = el('ul');
-        group.append(h,list);
+        group.append(h);
         root.append(group);
+        list = null;
+      }
+      const sub = subcategoryKey(item);
+      if (!list || sub !== lastSub) {
+        lastSub = sub;
+        list = el('ul');
+        if (sub) {
+          const section = el('section','subgroup');
+          const heading = el('h4','subgroup-title',subgroupTitle(last,sub,actions.stats()));
+          heading.dataset.cat = last;
+          heading.dataset.sub = sub;
+          section.append(heading,list);
+          group.append(section);
+        } else group.append(list);
       }
       const row = rowOf(item,actions.state(),query);
       if (item.id === actions.selected()) row.classList.add('selected');
@@ -191,7 +212,9 @@ export function detail(root,item,state,actions,close) {
   const en = span('english',item.en);
   en.lang = 'en';
   const type = el('div','type');
-  const sub = item.type_zh || subcategories[item.sub] || item.sub;
+  const key = subcategoryKey(item);
+  const sub = key ? subcategories[item.cat][key] + (item.cat === 'core' ? subcategoryLabels.core : '')
+    : item.type_zh || item.sub;
   const category = span('type-category',categories[item.cat] + (sub ? ' · ' + sub : ''));
   category.prepend(categoryIcon(item.cat));
   type.append(span('rarity',rarities[item.rar]),category);

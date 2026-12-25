@@ -1,6 +1,6 @@
 import { buildNameGroups, loadData } from './data.js';
 import { isDefault } from './config.js';
-import { defaultFilters, indexItems, readFilters, search, statistics } from './search.js';
+import { defaultFilters, indexItems, readFilters, search, statistics, toggleFilter } from './search.js';
 import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setLegacy, setOwned } from './store.js';
 import { $, el, span, button, toast, modal, rememberFocus, topDialog } from './ui/common.js';
 import { detail, nameOf, renderResults, updateRows } from './ui/catalog.js';
@@ -45,10 +45,8 @@ function start(data) {
   if (storage.warning) warn(storage.warning);
   let reveal = false, selected, restoreRowFocus, mobileDetail, result, stats;
   let initial = true;
-  const refreshFilters = filtersPanel((key,value)=>{
-    if (key === 'status') filters.status = value;
-    else if (filters[key].includes(value)) filters[key] = filters[key].filter(v => v !== value);
-    else filters[key].push(value);
+  const refreshFilters = filtersPanel((key,value,cat)=>{
+    filters = toggleFilter(filters,key,value,cat);
     filterChanged();
   }, defaultItems);
 

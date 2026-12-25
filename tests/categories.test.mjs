@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { categories, categoryIcons, subcategories } from '../src/config.js';
+import { categories, categoryIcons, subcategories, subcategoryKey } from '../src/config.js';
 import { indexItems, readFilters, search, statistics } from '../src/search.js';
 import { defaults } from '../src/store.js';
 import { liveData } from './catalog-fixture.mjs';
@@ -17,27 +17,27 @@ test('全部 906 个 id 的编号与升级前保存的 v1.2 快照完全一致',
   for (const {id,no} of items) assert.equal(no,before[id],id);
 });
 
-test('原 5 条护盾保留子类别并排在植入物最前，筛选和统计合并', () => {
+test('原 5 条护盾保留子类别和编号，按 v1.4 部位顺序排在植入物末尾', () => {
   const source = JSON.parse(read('../data/items.json'));
   const shields = source.filter(i=>i.category === 'shield');
   const implants = source.filter(i=>['shield','implant'].includes(i.category));
   const byId = new Map(items.map(i=>[i.id,i]));
   assert.equal(shields.length,5);
   assert.ok(!items.some(i=>i.cat === 'shield'));
-  assert.equal(subcategories.Shields,'护盾');
+  assert.equal(subcategoryKey({cat:'implant',sub:'Shields'}),'Shield');
   for (const row of shields) {
     const item = byId.get(row.id);
     assert.equal(item.cat,'implant');
     assert.equal(item.sub,row.subcategory);
-    assert.equal(subcategories[item.sub],'护盾');
+    assert.equal(subcategories.implant[subcategoryKey(item)],'护盾');
   }
   const state = defaults();
   state.settings.showLegacy = true;
   const filters = readFilters({cat:['shield','implant']});
   assert.deepEqual(filters.cat,['implant']);
   const results = search(index,'',state,filters).items;
-  assert.deepEqual(results,implants.map(i=>byId.get(i.id)).sort((a,b)=>a.no-b.no));
-  assert.deepEqual(new Set(results.slice(0,5).map(i=>i.id)),new Set(shields.map(i=>i.id)));
+  assert.deepEqual(new Set(results),new Set(implants.map(i=>byId.get(i.id))));
+  assert.deepEqual(new Set(results.slice(-5).map(i=>i.id)),new Set(shields.map(i=>i.id)));
   for (const row of shields) state.owned[row.id] = 1;
   const stats = statistics(items,state).cat;
   assert.ok(!Object.hasOwn(stats,'shield'));

@@ -25,6 +25,11 @@ export class Element {
     }
   }
   prepend(child) { this.children.unshift(child); child.parent = this; }
+  after(node) {
+    node.remove();
+    node.parent = this.parent;
+    this.parent.children.splice(this.parent.children.indexOf(this)+1,0,node);
+  }
   replaceChildren(...nodes) {
     if (this.id==='results' && !nodes.length) document.scrollingElement.scrollTop = 0;
     for (const child of this.children) child.parent = null;

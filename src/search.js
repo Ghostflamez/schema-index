@@ -1,12 +1,18 @@
-import { categories, categoryAliases, groups, isDefault } from './config.js';
+import { categories, categoryAliases, groups, isDefault, subcategories, subcategoryKey } from './config.js';
 import { isLegacy } from './store.js';
 
 export const normalize = text => text.toLowerCase().replace(/[\s·'’\-]/gu, '');
 const categoryTerms = new Map();
 for (const [cat,label] of Object.entries(categories)) {
-  for (const term of [label,...(categoryAliases[cat] ?? [])]) categoryTerms.set(normalize(term),cat);
+  for (const term of [label,...(categoryAliases[cat] ?? [])]) categoryTerms.set(normalize(term),{cat});
+  for (const [sub,zh] of Object.entries(subcategories[cat] ?? {})) {
+    const terms = [sub,zh];
+    if (sub === 'Shield') terms.push('Shields');
+    if (cat === 'core') terms.push(zh + '外壳');
+    for (const term of terms) categoryTerms.set(normalize(term),{cat,sub});
+  }
 }
-export const defaultFilters = () => ({ status: 'all', cat: [], rar: [], tier: [] });
+export const defaultFilters = () => ({ status: 'all', cat: [], rar: [], tier: [], sub: { implant: [], core: [] } });
 export const hasFilters = filters => filters.status !== 'all' || Object.keys(groups).some(key => filters[key].length > 0);
 export function readFilters(raw) {
   const clean = defaultFilters();
@@ -14,16 +20,41 @@ export function readFilters(raw) {
   for (const [key, labels] of Object.entries(groups)) {
     clean[key] = Object.keys(labels).filter(v => Array.isArray(raw?.[key]) && raw[key].includes(v));
   }
+  for (const cat of clean.cat) {
+    const values = raw.sub?.[cat];
+    if (subcategories[cat] && Array.isArray(values)) {
+      clean.sub[cat] = Object.keys(subcategories[cat]).filter(key=>values.includes(key));
+    }
+  }
   return clean;
+}
+
+export function toggleFilter(filters,field,value,cat) {
+  if (field === 'status') return { ...filters, status:value };
+  const selected = field === 'sub' ? filters.sub[cat] : filters[field];
+  const next = selected.includes(value) ? selected.filter(v=>v!==value) : [...selected,value];
+  if (field === 'sub') {
+    if (!filters.cat.includes(cat)) return filters;
+    return { ...filters, sub:{ ...filters.sub, [cat]:next } };
+  }
+  const result = { ...filters, [field]:next };
+  if (field === 'cat' && subcategories[value] && !next.includes(value)) {
+    result.sub = { ...filters.sub, [value]:[] };
+  }
+  return result;
 }
 
 export function indexItems(items) {
   const order = Object.keys(categories);
-  return items.map(item => ({
-    item, categoryOrder: order.indexOf(item.cat),
-    fields: [item.zh, item.en, item.py, item.pyi].map(normalize),
-    starts: item.en.split(/[\s·'’\-]+/u).map(normalize)
-  }));
+  const subOrder = Object.fromEntries(Object.entries(subcategories).map(([cat,labels])=>[cat,Object.keys(labels)]));
+  return items.map(item => {
+    const sub = subcategoryKey(item);
+    return {
+      item, categoryOrder: order.indexOf(item.cat), sub, subOrder: sub ? subOrder[item.cat].indexOf(sub) : 0,
+      fields: [item.zh, item.en, item.py, item.pyi].map(normalize),
+      starts: item.en.split(/[\s·'’\-]+/u).map(normalize)
+    };
+  });
 }
 
 function score({item, fields, starts}, name, query, words, number, prefix) {
@@ -44,7 +75,7 @@ function score({item, fields, starts}, name, query, words, number, prefix) {
 
 export function search(index, text, state, filters = defaultFilters(), reveal = false) {
   const query = normalize(text);
-  const category = categoryTerms.get(query);
+  const alias = categoryTerms.get(query);
   const words = text.split(/\s+/u).map(normalize).filter(Boolean);
   const [, prefix, digits] = query.match(/^(sch|def)?(\d+)$/) || [];
   const number = Number(digits);
@@ -56,14 +87,17 @@ export function search(index, text, state, filters = defaultFilters(), reveal = 
     const { id } = item;
     if (filters.status !== 'all' && (isDefault(item) || Object.hasOwn(state.owned, id) !== (filters.status === 'owned'))) continue;
     if (active.some(key => !filters[key].includes(item[key]))) continue;
+    const selected = filters.sub?.[item.cat];
+    if (selected?.length && !selected.includes(entry.sub)) continue;
     let rank = query ? score(entry, state.names[id], query, words, number, prefix) : 0;
-    if (rank < 0 && category && item.cat === category) rank = 4;
+    if (rank < 0 && alias && item.cat === alias.cat && (!alias.sub || alias.sub === entry.sub)) rank = 4;
     if (rank < 0) continue;
     if (isLegacy(state,item) && !state.settings.showLegacy && !(query && reveal)) {
       if (query) hidden++;
-    } else matches.push({ item, rank, categoryOrder: entry.categoryOrder });
+    } else matches.push({ item, rank, categoryOrder: entry.categoryOrder, subOrder:entry.subOrder });
   }
-  matches.sort((a,b) => a.rank - b.rank || a.categoryOrder - b.categoryOrder
+  // 搜索先保证名称优先。同一匹配级别内和无搜索词时按类别、子类和原编号排列。
+  matches.sort((a,b) => a.rank - b.rank || a.categoryOrder - b.categoryOrder || a.subOrder - b.subOrder
     || isDefault(a.item) - isDefault(b.item) || a.item.no - b.item.no);
   return { items: matches.map(m => m.item), hidden };
 }
@@ -88,13 +122,19 @@ export function highlights(label, text, english = false) {
 
 export function statistics(items, state) {
   const pair = () => ({ owned: 0, total: 0 });
-  const result = { all: pair() };
+  const result = { all: pair(), sub:{} };
+  for (const [cat,labels] of Object.entries(subcategories)) {
+    result.sub[cat] = Object.fromEntries(Object.keys(labels).map(key=>[key,pair()]));
+  }
   for (const [key, labels] of Object.entries(groups)) {
     result[key] = Object.fromEntries(Object.keys(labels).map(v => [v, pair()]));
   }
   for (const item of items) {
     if (isDefault(item) || isLegacy(state,item)) continue;
-    for (const bucket of [result.all, result.cat[item.cat], result.rar[item.rar], result.tier[item.tier]]) {
+    const buckets = [result.all, result.cat[item.cat], result.rar[item.rar], result.tier[item.tier]];
+    const sub = subcategoryKey(item);
+    if (sub) buckets.push(result.sub[item.cat][sub]);
+    for (const bucket of buckets) {
       bucket.total++;
       if (Object.hasOwn(state.owned, item.id)) bucket.owned++;
     }
