@@ -1,6 +1,6 @@
 // <release>
-const version = "2.1.1";
-const build = "2026-12-25T10:22:32.900Z-e8f6037c";
+const version = "2.1.2";
+const build = "2026-12-25T11:50:42.908Z-c618ab33";
 const files = [
   "CHANGELOG.md",
   "assets/category-pixel/all.svg",
