@@ -403,9 +403,17 @@
 "full": "lvsexinhaodan",
 "initials": "lsxhd"
 },
+"implant-head-augmented-capacitors-prestige": {
+"full": "zengqiangdianrong",
+"initials": "zqdr"
+},
 "implant-head-backdraft-prestige": {
 "full": "fanchong",
 "initials": "fc"
+},
+"implant-head-bedside-manner-prestige": {
+"full": "huliliyi",
+"initials": "hlly"
 },
 "implant-head-blindside-prestige": {
 "full": "zhizaomangdian",
@@ -414,6 +422,10 @@
 "implant-head-checkmate-prestige": {
 "full": "jiangsha",
 "initials": "js"
+},
+"implant-head-clean-slate-prestige": {
+"full": "conglingkaishi",
+"initials": "clks"
 },
 "implant-head-counter-intel-prestige": {
 "full": "fanzhencha",
@@ -431,6 +443,10 @@
 "full": "gaoxiaozhiliao",
 "initials": "gxzl"
 },
+"implant-head-emergency-intel-prestige": {
+"full": "jinjiqingbao",
+"initials": "jjqb"
+},
 "implant-head-energy-harvester-prestige": {
 "full": "nengliangcaiji",
 "initials": "nlcj"
@@ -439,6 +455,10 @@
 "full": "nengliangku",
 "initials": "nlk"
 },
+"implant-head-group-therapy-prestige": {
+"full": "tuantizhiliao",
+"initials": "ttzl"
+},
 "implant-head-hack-n-slash-prestige": {
 "full": "jinshenhairu",
 "initials": "jshr"
@@ -446,6 +466,10 @@
 "implant-head-immune-response-prestige": {
 "full": "mianyifanying",
 "initials": "myfy"
+},
+"implant-head-in-plain-sight-prestige": {
+"full": "mingmuzhangdan",
+"initials": "mmzd"
 },
 "implant-head-last-train-out-prestige": {
 "full": "mobanwaixun",
@@ -463,6 +487,10 @@
 "full": "congweicunzai",
 "initials": "cwcz"
 },
+"implant-head-no-stone-unturned-prestige": {
+"full": "tapotiexie",
+"initials": "tptx"
+},
 "implant-head-ordnance-report-prestige": {
 "full": "junxiebaogao",
 "initials": "jxbg"
@@ -475,9 +503,21 @@
 "full": "pinata",
 "initials": "pnt"
 },
+"implant-head-ping-plus-prestige": {
+"full": "biaoji+",
+"initials": "bj+"
+},
 "implant-head-regen-matrix-prestige": {
 "full": "liaoyujuzhen",
 "initials": "lyjz"
+},
+"implant-head-sprint-kit-prestige": {
+"full": "chongcitaozu",
+"initials": "cctz"
+},
+"implant-head-targeting-brace-prestige": {
+"full": "miaozhunzhijia",
+"initials": "mzzj"
 },
 "implant-head-thick-skull-prestige": {
 "full": "houlu",
@@ -491,9 +531,17 @@
 "full": "futekangxing",
 "initials": "ftkx"
 },
+"implant-head-walk-it-off-prestige": {
+"full": "huodongjingu",
+"initials": "hdjg"
+},
 "implant-head-backdraft-superior": {
 "full": "fanchong",
 "initials": "fc"
+},
+"implant-head-bedside-manner-superior": {
+"full": "huliliyi",
+"initials": "hlly"
 },
 "implant-head-blindside-superior": {
 "full": "zhizaomangdian",
@@ -502,6 +550,10 @@
 "implant-head-checkmate-superior": {
 "full": "jiangsha",
 "initials": "js"
+},
+"implant-head-clean-slate-superior": {
+"full": "conglingkaishi",
+"initials": "clks"
 },
 "implant-head-counter-intel-superior": {
 "full": "fanzhencha",
@@ -519,9 +571,17 @@
 "full": "gaoxiaozhiliao",
 "initials": "gxzl"
 },
+"implant-head-emergency-intel-superior": {
+"full": "jinjiqingbao",
+"initials": "jjqb"
+},
 "implant-head-energy-reservoir-superior": {
 "full": "nengliangku",
 "initials": "nlk"
+},
+"implant-head-group-therapy-superior": {
+"full": "tuantizhiliao",
+"initials": "ttzl"
 },
 "implant-head-hack-n-slash-superior": {
 "full": "jinshenhairu",
@@ -530,6 +590,10 @@
 "implant-head-immune-response-superior": {
 "full": "mianyifanying",
 "initials": "myfy"
+},
+"implant-head-in-plain-sight-superior": {
+"full": "mingmuzhangdan",
+"initials": "mmzd"
 },
 "implant-head-last-train-out-superior": {
 "full": "mobanwaixun",
@@ -547,6 +611,10 @@
 "full": "congweicunzai",
 "initials": "cwcz"
 },
+"implant-head-no-stone-unturned-superior": {
+"full": "tapotiexie",
+"initials": "tptx"
+},
 "implant-head-ordnance-report-superior": {
 "full": "junxiebaogao",
 "initials": "jxbg"
@@ -558,6 +626,14 @@
 "implant-head-pinata-superior": {
 "full": "pinata",
 "initials": "pnt"
+},
+"implant-head-sprint-kit-superior": {
+"full": "chongcitaozu",
+"initials": "cctz"
+},
+"implant-head-targeting-brace-superior": {
+"full": "miaozhunzhijia",
+"initials": "mzzj"
 },
 "implant-head-thick-skull-superior": {
 "full": "houlu",
@@ -571,6 +647,14 @@
 "full": "futekangxing",
 "initials": "ftkx"
 },
+"implant-head-walk-it-off-superior": {
+"full": "huodongjingu",
+"initials": "hdjg"
+},
+"implant-head-bedside-manner-deluxe": {
+"full": "huliliyi",
+"initials": "hlly"
+},
 "implant-head-blindside-deluxe": {
 "full": "zhizaomangdian",
 "initials": "zzmd"
@@ -578,6 +662,10 @@
 "implant-head-checkmate-deluxe": {
 "full": "jiangsha",
 "initials": "js"
+},
+"implant-head-clean-slate-deluxe": {
+"full": "conglingkaishi",
+"initials": "clks"
 },
 "implant-head-counter-intel-deluxe": {
 "full": "fanzhencha",
@@ -591,9 +679,17 @@
 "full": "gaoxiaozhiliao",
 "initials": "gxzl"
 },
+"implant-head-emergency-intel-deluxe": {
+"full": "jinjiqingbao",
+"initials": "jjqb"
+},
 "implant-head-energy-reservoir-deluxe": {
 "full": "nengliangku",
 "initials": "nlk"
+},
+"implant-head-group-therapy-deluxe": {
+"full": "tuantizhiliao",
+"initials": "ttzl"
 },
 "implant-head-hack-n-slash-deluxe": {
 "full": "jinshenhairu",
@@ -602,6 +698,10 @@
 "implant-head-immune-response-deluxe": {
 "full": "mianyifanying",
 "initials": "myfy"
+},
+"implant-head-in-plain-sight-deluxe": {
+"full": "mingmuzhangdan",
+"initials": "mmzd"
 },
 "implant-head-last-train-out-deluxe": {
 "full": "mobanwaixun",
@@ -615,6 +715,10 @@
 "full": "congweicunzai",
 "initials": "cwcz"
 },
+"implant-head-no-stone-unturned-deluxe": {
+"full": "tapotiexie",
+"initials": "tptx"
+},
 "implant-head-ordnance-report-deluxe": {
 "full": "junxiebaogao",
 "initials": "jxbg"
@@ -627,6 +731,10 @@
 "full": "pinata",
 "initials": "pnt"
 },
+"implant-head-targeting-brace-deluxe": {
+"full": "miaozhunzhijia",
+"initials": "mzzj"
+},
 "implant-head-tox-injectors-deluxe": {
 "full": "dusuzhushe",
 "initials": "dszs"
@@ -634,6 +742,14 @@
 "implant-head-volt-resistance-deluxe": {
 "full": "futekangxing",
 "initials": "ftkx"
+},
+"implant-head-walk-it-off-deluxe": {
+"full": "huodongjingu",
+"initials": "hdjg"
+},
+"implant-head-bedside-manner-enhanced": {
+"full": "huliliyi",
+"initials": "hlly"
 },
 "implant-head-blindside-enhanced": {
 "full": "zhizaomangdian",
@@ -643,13 +759,25 @@
 "full": "jiangsha",
 "initials": "js"
 },
+"implant-head-clean-slate-enhanced": {
+"full": "conglingkaishi",
+"initials": "clks"
+},
 "implant-head-covert-recovery-enhanced": {
 "full": "yinmihuifu",
 "initials": "ymhf"
 },
+"implant-head-emergency-intel-enhanced": {
+"full": "jinjiqingbao",
+"initials": "jjqb"
+},
 "implant-head-energy-reservoir-enhanced": {
 "full": "nengliangku",
 "initials": "nlk"
+},
+"implant-head-group-therapy-enhanced": {
+"full": "tuantizhiliao",
+"initials": "ttzl"
 },
 "implant-head-immune-response-enhanced": {
 "full": "mianyifanying",
@@ -691,6 +819,10 @@
 "full": "zhizaomangdian",
 "initials": "zzmd"
 },
+"implant-head-clean-slate-standard": {
+"full": "conglingkaishi",
+"initials": "clks"
+},
 "implant-head-energy-reservoir-standard": {
 "full": "nengliangku",
 "initials": "nlk"
@@ -723,6 +855,10 @@
 "full": "futekangxing",
 "initials": "ftkx"
 },
+"implant-torso-amped-up-prestige": {
+"full": "zengfuwancheng",
+"initials": "zfwc"
+},
 "implant-torso-autonomous-emergency-kit-prestige": {
 "full": "zizhuyingjibao",
 "initials": "zzyjb"
@@ -739,9 +875,17 @@
 "full": "liansuofanying",
 "initials": "lsfy"
 },
+"implant-torso-cold-cuts-prestige": {
+"full": "binglengqieduan",
+"initials": "blqd"
+},
 "implant-torso-crowd-control-prestige": {
 "full": "quntikongzhi",
 "initials": "qtkz"
+},
+"implant-torso-dr-killjoy-prestige": {
+"full": "shayizhuxing",
+"initials": "syzx"
 },
 "implant-torso-edge-runner-prestige": {
 "full": "fengli//jixingzhe",
@@ -767,6 +911,10 @@
 "full": "baiyiyexing",
 "initials": "byyx"
 },
+"implant-torso-haptic-feedback-prestige": {
+"full": "chujuefankui",
+"initials": "cjfk"
+},
 "implant-torso-helping-hands-prestige": {
 "full": "yuanzhuzhishou",
 "initials": "yzzs"
@@ -774,6 +922,10 @@
 "implant-torso-herd-immunity-prestige": {
 "full": "quntimianyi",
 "initials": "qtmy"
+},
+"implant-torso-hurting-hands-prestige": {
+"full": "duomingzhishou",
+"initials": "dmzs"
 },
 "implant-torso-impact-ping-prestige": {
 "full": "chongjibiaoji",
@@ -787,6 +939,10 @@
 "full": "daofengduijue",
 "initials": "dfdj"
 },
+"implant-torso-nimble-fingers-prestige": {
+"full": "shizhirufeng",
+"initials": "szrf"
+},
 "implant-torso-petty-theft-prestige": {
 "full": "shunshouqianyang",
 "initials": "ssqy"
@@ -798,6 +954,10 @@
 "implant-torso-sleight-of-hand-prestige": {
 "full": "chushourudian",
 "initials": "csrd"
+},
+"implant-torso-snapshot-rifling-prestige": {
+"full": "sushebuqiang",
+"initials": "ssbq"
 },
 "implant-torso-spectre-protocol-prestige": {
 "full": "youlingxieyi",
@@ -811,9 +971,21 @@
 "full": "shiqieqingbao",
 "initials": "sqqb"
 },
+"implant-torso-survival-kit-prestige": {
+"full": "shengcuntaozu",
+"initials": "sctz"
+},
+"implant-torso-sympathetic-reflex-prestige": {
+"full": "jiaoganfanshe",
+"initials": "jgfs"
+},
 "implant-torso-triage-cloak-prestige": {
 "full": "jiuyuandoupeng",
 "initials": "jydp"
+},
+"implant-torso-amped-up-superior": {
+"full": "zengfuwancheng",
+"initials": "zfwc"
 },
 "implant-torso-autonomous-emergency-kit-superior": {
 "full": "zizhuyingjibao",
@@ -831,9 +1003,17 @@
 "full": "liansuofanying",
 "initials": "lsfy"
 },
+"implant-torso-cold-cuts-superior": {
+"full": "binglengqieduan",
+"initials": "blqd"
+},
 "implant-torso-crowd-control-superior": {
 "full": "quntikongzhi",
 "initials": "qtkz"
+},
+"implant-torso-dr-killjoy-superior": {
+"full": "shayizhuxing",
+"initials": "syzx"
 },
 "implant-torso-edge-runner-superior": {
 "full": "fengli//jixingzhe",
@@ -859,6 +1039,10 @@
 "full": "baiyiyexing",
 "initials": "byyx"
 },
+"implant-torso-haptic-feedback-superior": {
+"full": "chujuefankui",
+"initials": "cjfk"
+},
 "implant-torso-helping-hands-superior": {
 "full": "yuanzhuzhishou",
 "initials": "yzzs"
@@ -875,6 +1059,10 @@
 "full": "jiezhongtaozu",
 "initials": "jztz"
 },
+"implant-torso-nimble-fingers-superior": {
+"full": "shizhirufeng",
+"initials": "szrf"
+},
 "implant-torso-petty-theft-superior": {
 "full": "shunshouqianyang",
 "initials": "ssqy"
@@ -886,6 +1074,10 @@
 "implant-torso-sleight-of-hand-superior": {
 "full": "chushourudian",
 "initials": "csrd"
+},
+"implant-torso-snapshot-rifling-superior": {
+"full": "sushebuqiang",
+"initials": "ssbq"
 },
 "implant-torso-spectre-protocol-superior": {
 "full": "youlingxieyi",
@@ -899,9 +1091,17 @@
 "full": "shiqieqingbao",
 "initials": "sqqb"
 },
+"implant-torso-sympathetic-reflex-superior": {
+"full": "jiaoganfanshe",
+"initials": "jgfs"
+},
 "implant-torso-triage-cloak-superior": {
 "full": "jiuyuandoupeng",
 "initials": "jydp"
+},
+"implant-torso-amped-up-deluxe": {
+"full": "zengfuwancheng",
+"initials": "zfwc"
 },
 "implant-torso-back-in-action-deluxe": {
 "full": "zairushazhen",
@@ -911,9 +1111,17 @@
 "full": "dandaokangxing",
 "initials": "ddkx"
 },
+"implant-torso-cold-cuts-deluxe": {
+"full": "binglengqieduan",
+"initials": "blqd"
+},
 "implant-torso-crowd-control-deluxe": {
 "full": "quntikongzhi",
 "initials": "qtkz"
+},
+"implant-torso-dr-killjoy-deluxe": {
+"full": "shayizhuxing",
+"initials": "syzx"
 },
 "implant-torso-edge-runner-deluxe": {
 "full": "fengli//jixingzhe",
@@ -935,6 +1143,10 @@
 "full": "nengliangzhuanyi",
 "initials": "nlzy"
 },
+"implant-torso-haptic-feedback-deluxe": {
+"full": "chujuefankui",
+"initials": "cjfk"
+},
 "implant-torso-herd-immunity-deluxe": {
 "full": "quntimianyi",
 "initials": "qtmy"
@@ -955,6 +1167,10 @@
 "full": "chushourudian",
 "initials": "csrd"
 },
+"implant-torso-snapshot-rifling-deluxe": {
+"full": "sushebuqiang",
+"initials": "ssbq"
+},
 "implant-torso-splash-guard-deluxe": {
 "full": "jianshefanghu",
 "initials": "jsfh"
@@ -962,6 +1178,10 @@
 "implant-torso-stolen-intel-deluxe": {
 "full": "shiqieqingbao",
 "initials": "sqqb"
+},
+"implant-torso-sympathetic-reflex-deluxe": {
+"full": "jiaoganfanshe",
+"initials": "jgfs"
 },
 "implant-torso-back-in-action-enhanced": {
 "full": "zairushazhen",
@@ -971,9 +1191,17 @@
 "full": "dandaokangxing",
 "initials": "ddkx"
 },
+"implant-torso-cold-cuts-enhanced": {
+"full": "binglengqieduan",
+"initials": "blqd"
+},
 "implant-torso-crowd-control-enhanced": {
 "full": "quntikongzhi",
 "initials": "qtkz"
+},
+"implant-torso-dr-killjoy-enhanced": {
+"full": "shayizhuxing",
+"initials": "syzx"
 },
 "implant-torso-edge-runner-enhanced": {
 "full": "fengli//jixingzhe",
@@ -994,6 +1222,10 @@
 "implant-torso-freeloader-enhanced": {
 "full": "nengliangzhuanyi",
 "initials": "nlzy"
+},
+"implant-torso-haptic-feedback-enhanced": {
+"full": "chujuefankui",
+"initials": "cjfk"
 },
 "implant-torso-herd-immunity-enhanced": {
 "full": "quntimianyi",
@@ -1019,9 +1251,17 @@
 "full": "shiqieqingbao",
 "initials": "sqqb"
 },
+"implant-torso-sympathetic-reflex-enhanced": {
+"full": "jiaoganfanshe",
+"initials": "jgfs"
+},
 "implant-torso-back-in-action-standard": {
 "full": "zairushazhen",
 "initials": "zrsz"
+},
+"implant-torso-haptic-feedback-standard": {
+"full": "chujuefankui",
+"initials": "cjfk"
 },
 "implant-torso-herd-immunity-standard": {
 "full": "quntimianyi",
@@ -1055,6 +1295,10 @@
 "full": "quanhengzhidao",
 "initials": "qhzd"
 },
+"implant-leg-bionic-legs-prestige": {
+"full": "fangshengyizu",
+"initials": "fsyz"
+},
 "implant-leg-carnage-cartridge-prestige": {
 "full": "shaludanyaotong",
 "initials": "sldyt"
@@ -1062,6 +1306,10 @@
 "implant-leg-crouching-tiger-prestige": {
 "full": "wohu",
 "initials": "wh"
+},
+"implant-leg-distance-runner-prestige": {
+"full": "naijiuxingjixingzhe",
+"initials": "njxjxz"
 },
 "implant-leg-divebomb-prestige": {
 "full": "fuchonghongzha",
@@ -1087,13 +1335,29 @@
 "full": "kuaijixianwei",
 "initials": "kjxw"
 },
+"implant-leg-finish-the-job-prestige": {
+"full": "liluoshouwei",
+"initials": "llsw"
+},
 "implant-leg-frenzy-matrix-prestige": {
 "full": "kuangrejuzhen",
 "initials": "krjz"
 },
+"implant-leg-graceful-landings-prestige": {
+"full": "youyazhuolu",
+"initials": "yyzl"
+},
+"implant-leg-heat-siphon-prestige": {
+"full": "relianghongxi",
+"initials": "rlhx"
+},
 "implant-leg-lucky-looter-prestige": {
 "full": "xingyunlveduozhe",
 "initials": "xyldz"
+},
+"implant-leg-muscular-augments-prestige": {
+"full": "jirouzengqiang",
+"initials": "jrzq"
 },
 "implant-leg-overdrive-prestige": {
 "full": "chaosu",
@@ -1107,9 +1371,17 @@
 "full": "libiezengli",
 "initials": "lbzl"
 },
+"implant-leg-rat-pack-prestige": {
+"full": "shudang",
+"initials": "sd"
+},
 "implant-leg-reactive-holster-prestige": {
 "full": "fanyingqiangtao",
 "initials": "fyqt"
+},
+"implant-leg-recycler-prestige": {
+"full": "huishouzhe",
+"initials": "hsz"
 },
 "implant-leg-risk-reward-prestige": {
 "full": "fengxianyuhuibao",
@@ -1118,6 +1390,10 @@
 "implant-leg-second-wind-prestige": {
 "full": "zhongzhenfengfan",
 "initials": "zzff"
+},
+"implant-leg-solid-stance-prestige": {
+"full": "wenguzitai",
+"initials": "wgzt"
 },
 "implant-leg-stealth-servos-prestige": {
 "full": "qianxingcifuqi",
@@ -1146,6 +1422,10 @@
 "implant-leg-balancing-act-superior": {
 "full": "quanhengzhidao",
 "initials": "qhzd"
+},
+"implant-leg-bionic-legs-superior": {
+"full": "fangshengyizu",
+"initials": "fsyz"
 },
 "implant-leg-carnage-cartridge-superior": {
 "full": "shaludanyaotong",
@@ -1179,13 +1459,25 @@
 "full": "kuaijixianwei",
 "initials": "kjxw"
 },
+"implant-leg-finish-the-job-superior": {
+"full": "liluoshouwei",
+"initials": "llsw"
+},
 "implant-leg-frenzy-matrix-superior": {
 "full": "kuangrejuzhen",
 "initials": "krjz"
 },
+"implant-leg-heat-siphon-superior": {
+"full": "relianghongxi",
+"initials": "rlhx"
+},
 "implant-leg-lucky-looter-superior": {
 "full": "xingyunlveduozhe",
 "initials": "xyldz"
+},
+"implant-leg-muscular-augments-superior": {
+"full": "jirouzengqiang",
+"initials": "jrzq"
 },
 "implant-leg-overdrive-superior": {
 "full": "chaosu",
@@ -1199,9 +1491,17 @@
 "full": "libiezengli",
 "initials": "lbzl"
 },
+"implant-leg-rat-pack-superior": {
+"full": "shudang",
+"initials": "sd"
+},
 "implant-leg-reactive-holster-superior": {
 "full": "fanyingqiangtao",
 "initials": "fyqt"
+},
+"implant-leg-recycler-superior": {
+"full": "huishouzhe",
+"initials": "hsz"
 },
 "implant-leg-risk-reward-superior": {
 "full": "fengxianyuhuibao",
@@ -1210,6 +1510,10 @@
 "implant-leg-second-wind-superior": {
 "full": "zhongzhenfengfan",
 "initials": "zzff"
+},
+"implant-leg-solid-stance-superior": {
+"full": "wenguzitai",
+"initials": "wgzt"
 },
 "implant-leg-stealth-servos-superior": {
 "full": "qianxingcifuqi",
@@ -1263,13 +1567,25 @@
 "full": "kuaijixianwei",
 "initials": "kjxw"
 },
+"implant-leg-finish-the-job-deluxe": {
+"full": "liluoshouwei",
+"initials": "llsw"
+},
 "implant-leg-frenzy-matrix-deluxe": {
 "full": "kuangrejuzhen",
 "initials": "krjz"
 },
+"implant-leg-heat-siphon-deluxe": {
+"full": "relianghongxi",
+"initials": "rlhx"
+},
 "implant-leg-lucky-looter-deluxe": {
 "full": "xingyunlveduozhe",
 "initials": "xyldz"
+},
+"implant-leg-muscular-augments-deluxe": {
+"full": "jirouzengqiang",
+"initials": "jrzq"
 },
 "implant-leg-overdrive-deluxe": {
 "full": "chaosu",
@@ -1282,6 +1598,14 @@
 "implant-leg-parting-gift-deluxe": {
 "full": "libiezengli",
 "initials": "lbzl"
+},
+"implant-leg-rat-pack-deluxe": {
+"full": "shudang",
+"initials": "sd"
+},
+"implant-leg-recycler-deluxe": {
+"full": "huishouzhe",
+"initials": "hsz"
 },
 "implant-leg-risk-reward-deluxe": {
 "full": "fengxianyuhuibao",
@@ -1339,6 +1663,14 @@
 "full": "kuaijixianwei",
 "initials": "kjxw"
 },
+"implant-leg-finish-the-job-enhanced": {
+"full": "liluoshouwei",
+"initials": "llsw"
+},
+"implant-leg-muscular-augments-enhanced": {
+"full": "jirouzengqiang",
+"initials": "jrzq"
+},
 "implant-leg-panic-response-enhanced": {
 "full": "konghuangfanying",
 "initials": "khfy"
@@ -1346,6 +1678,14 @@
 "implant-leg-parting-gift-enhanced": {
 "full": "libiezengli",
 "initials": "lbzl"
+},
+"implant-leg-rat-pack-enhanced": {
+"full": "shudang",
+"initials": "sd"
+},
+"implant-leg-recycler-enhanced": {
+"full": "huishouzhe",
+"initials": "hsz"
 },
 "implant-leg-risk-reward-enhanced": {
 "full": "fengxianyuhuibao",
@@ -1379,9 +1719,133 @@
 "full": "kuaijixianwei",
 "initials": "kjxw"
 },
+"implant-leg-muscular-augments-standard": {
+"full": "jirouzengqiang",
+"initials": "jrzq"
+},
 "implant-leg-panic-response-standard": {
 "full": "konghuangfanying",
 "initials": "khfy"
+},
+"implant-leg-rat-pack-standard": {
+"full": "shudang",
+"initials": "sd"
+},
+"implant-leg-recycler-standard": {
+"full": "huishouzhe",
+"initials": "hsz"
+},
+"key-hauler-observation-key-prestige": {
+"full": "tuoyunzhanguanchashiyaoshi",
+"initials": "tyzgcsys"
+},
+"key-south-relay-observatory-key-prestige": {
+"full": "nanzhongjizhanguanchashiyaoshi",
+"initials": "nzjzgcsys"
+},
+"key-data-wall-upper-level-key-superior": {
+"full": "shujuqiangshangcengyaoshi",
+"initials": "sjqscys"
+},
+"key-overflow-laboratory-key-superior": {
+"full": "shuiyuandanhuachangshiyanshiyaoshi",
+"initials": "sydhcsysys"
+},
+"key-reservoir-storage-key-superior": {
+"full": "chushuikucangkuyaoshi",
+"initials": "cskckys"
+},
+"key-north-relay-storage-key-deluxe": {
+"full": "beizhongjizhancangkuyaoshi",
+"initials": "bzjzckys"
+},
+"key-tunnel-office-key-deluxe": {
+"full": "suidaobangongshiyaoshi",
+"initials": "sdbgsys"
+},
+"key-ai-uplink-servers-key-prestige": {
+"full": "aishanghangfuwuyaoshi",
+"initials": "aishfwys"
+},
+"key-greenhouse-operations-key-prestige": {
+"full": "wenshicaozuoshiyaoshi",
+"initials": "wsczsys"
+},
+"key-bio-research-tank-key-superior": {
+"full": "shengwuyanjiusuochuguanyaoshi",
+"initials": "swyjscgys"
+},
+"key-maintenance-canal-key-superior": {
+"full": "weihubuchoushuijiyaoshi",
+"initials": "whbcsjys"
+},
+"key-quarantine-morgue-key-superior": {
+"full": "geliqutaipingjianyaoshi",
+"initials": "glqtpjys"
+},
+"key-algae-ponds-office-key-deluxe": {
+"full": "zaochibangongshiyaoshi",
+"initials": "zcbgsys"
+},
+"key-complex-shed-key-deluxe": {
+"full": "zonghesheshixiaowuyaoshi",
+"initials": "zhssxwys"
+},
+"key-greenhouse-lab-key-deluxe": {
+"full": "wenshishiyanshiyaoshi",
+"initials": "wssysys"
+},
+"key-maintenance-key-deluxe": {
+"full": "weihubuyaoshi",
+"initials": "whbys"
+},
+"key-command-facility-key-prestige": {
+"full": "zhihuiqusheshiyaoshi",
+"initials": "zhqssys"
+},
+"key-destroyed-wing-key-prestige": {
+"full": "sunhuijiyiyaoshi",
+"initials": "shjyys"
+},
+"key-flight-control-key-superior": {
+"full": "feikongsheshiyaoshi",
+"initials": "fkssys"
+},
+"key-processing-basement-key-superior": {
+"full": "chulizhandixiashiyaoshi",
+"initials": "clzdxsys"
+},
+"key-drone-wing-key-superior": {
+"full": "wurenjiquyaoshi",
+"initials": "wrjqys"
+},
+"key-airfield-building-key-deluxe": {
+"full": "jichangjianzhuyaoshi",
+"initials": "jcjzys"
+},
+"key-dormitories-key-deluxe": {
+"full": "susheyaoshi",
+"initials": "ssys"
+},
+"key-welcome-center-key-deluxe": {
+"full": "huanyingzhongxinyaoshi",
+"initials": "hyzxys"
+},
+"key-cryo-monitoring-cryo-archive-04-key-prestige": {
+"full": "diwenjiankong04",
+"initials": "dwjk04"
+},
+"key-pump-station-cryo-archive-03-key-prestige": {
+"full": "diwenbengzhan03",
+"initials": "dwbz03"
+},
+"key-secret-cargo-cryo-archive-05-key-prestige": {
+"full": "diwenmimihuocang05",
+"initials": "dwmmhc05"
+},
+"key-dna-access-card-superior": {
+"full": "dnaquanxianka",
+"initials": "dnaqxk"
 },
 "shield-reinforced-shields-v2-prestige": {
 "full": "jiaguhudunv2",
