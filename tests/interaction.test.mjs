@@ -166,7 +166,7 @@ test('手机零新增 · 模板误报改为已拥有，保存并上传、撤销�
   const requests=[];
   const find=en=>data.items.find(i=>i.en===en && i.rar==='Enhanced');
   const wrong=find('Parting Gift'),actual=find('Duck and Cover');
-  await call('/collection/ops',{baseRev:0,ops:[{path:'owned',key:actual.id,value:321,at:321}]});
+  await call('/collection/ops',{baseRev:0,ops:[actual,wrong].map(item=>({path:'owned',key:item.id,value:321,at:321}))});
   const before=await call('/collection');
   const shot=png('ref/QQ_2026-12-25_15-16-50.png');
   const bytes=quantize(feature(crop(shot,sections(shot)[0].cells[1])));
@@ -181,13 +181,20 @@ test('手机零新增 · 模板误报改为已拥有，保存并上传、撤销�
     assert.fail('同步超时');
   }
   await until(()=>saved()?.owned[actual.id]===321);
-  const original=localStorage.getItem(key);
   $('#recognize').click();
+  assert.match(dialog().text,/截图只在本机处理；确认后的格子小图只用于本机模型训练/);
   const input=dialog().querySelector('input');
   input.files=[{type:'image/png'}];
   await input.onchange();
+  const toggle=dialog().querySelector('.scan-visibility button');
+  assert.equal(toggle['aria-checked'],'false');
+  toggle.click();
+  assert.equal(saved().settings.showOwnedCells,true);
+  const original=localStorage.getItem(key);
   const line=dialog().querySelectorAll('.scan-result').find(row=>row.text.includes('本机模板'));
   assert.ok(line);
+  assert.equal(line.querySelector('input'),null);
+  assert.match(line.text,/已拥有/);
   click(line,'报告错误');
   const manual=dialog().querySelector('.scan-pending input');
   manual.value=actual.en;
@@ -228,7 +235,7 @@ test('截图入口、多图去重、离线手选、批量保存及撤销均保�
   search('植入物');
   document.scrollingElement.scrollTop=720;
   $('#recognize').click();
-  assert.match(dialog().text,/图片只在本机处理，不会上传/);
+  assert.match(dialog().text,/截图只在本机处理，不会上传/);
   legScreenshot(t);
   const requests=[];
   fetch.mock.mockImplementation(async url=>{ requests.push(url);throw Error('offline'); });

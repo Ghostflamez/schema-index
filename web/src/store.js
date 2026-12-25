@@ -3,7 +3,8 @@ import { isDefault, implantStats, maxImplantStats } from './config.js';
 export const key = 'schema-index:v1';
 export const defaults = () => ({
   schemaVersion: 1, owned: {}, legacy: {}, names: {}, implants: {},
-  settings: { theme: 'system', autofocus: true, vibrate: true, showLegacy: false, searchAtBottom: false, view: 'list' }
+  settings: { theme: 'system', autofocus: true, vibrate: true, showLegacy: false, searchAtBottom: false,
+    showOwnedCells: false, view: 'list' }
 });
 const maps = ['owned', 'legacy', 'names', 'implants'];
 const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -72,7 +73,7 @@ export function validate(input, defaultIds) {
   if (!record(data.settings)) throw Error('缺少 settings 对象');
   for (const field of Object.keys(result.settings)) {
     const value = data.settings[field];
-    if (field === 'view' && value === undefined) continue;
+    if ((field === 'view' || field === 'showOwnedCells') && value === undefined) continue;
     const allowed = { theme: ['system','dark','light'], view: ['list','grid'] }[field];
     if (allowed ? !allowed.includes(value) : typeof value !== 'boolean') throw Error('设置值无效：' + field);
     result.settings[field] = value;

@@ -98,6 +98,9 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit,acco
   const root = sheet.content;
   account?.settings?.(root);
   modelPanel(root);
+  const privacy=el('p','muted');
+  const stop=account?.watchPrivacy?.(text=>{privacy.textContent=text;});
+  if (stop) root.closest('dialog').addEventListener('close',stop,{once:true});
   const exportFile = () => download(getState(),data.version);
   const theme = el('select');
   for (const [value,label] of Object.entries({system:'跟随系统',dark:'深色',light:'浅色'})) {
@@ -181,7 +184,7 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit,acco
     refresh();
     return control;
   }
-  root.append(el('h3','subhead','本地数据'),unknown,pair,file,
+  root.append(el('h3','subhead','本地数据'),privacy,unknown,pair,file,
     storageButton('识别模板',countTemplates,clearTemplates),
     storageButton('训练样本',countSamples,clearSamples),
     button('清空拥有记录','danger',()=>confirmClear(false,exportFile,()=>replace({...getState(),owned:{}}))),

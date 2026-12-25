@@ -38,13 +38,22 @@ if (!location.search) {
     scope:'implant/Leg',rar:'Enhanced',checked:!i,high:!i,learned:!i,
     source:i?'candidate':'auto',chosen:i===1,pending:i===2,query:'test'
   }));
+  const starter={...items[0],id:'starter',tier:'default',rar:''};
+  const owned={...items[1],id:'owned'};
+  state.owned.owned=1;
+  rows.push({...rows[0],item:starter,cell:{thumb:document.createElement('canvas')},choices:[{variants:[starter]}]},
+    {...rows[1],item:owned,cell:{thumb:document.createElement('canvas')},chosen:false,
+      choices:[{variants:[starter]},{variants:[owned]},{variants:[items[0]]}]});
   showResults(content,[{rows,cells:rows,scope:'implant/Leg'}],state,()=>{},()=>{},()=>items.map(i=>[i]));
   const errors=[];
   function check() {
-    for(const node of [content,...content.querySelectorAll('article,button,.scan-main,.scan-footer,.pending-options,.scan-correct')]) {
+    for(const node of [content,...content.querySelectorAll('article,button,.scan-visibility,.scan-main,.scan-footer,.pending-options,.scan-correct')]) {
       if(node.scrollWidth>node.clientWidth+1) errors.push(node.className||node.tagName);
     }
   }
+  check();
+  content.querySelector('.scan-visibility button').click();
+  if(content.querySelectorAll('.scan-main').length!==4) errors.push('未展开');
   check();
   const first=content.querySelector('.scan-main input');
   first.checked=false;

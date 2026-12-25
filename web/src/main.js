@@ -52,11 +52,6 @@ async function boot() {
   useResources(api.mode,$('#fonts'));
   model.start(api);
 }
-if(api.mode==='cloud') {
-  const note='原始截图不会上传，确认后上传灰度格子与标签';
-  $('#recognize').title=note;
-  $('#recognize').setAttribute('aria-label','截图识别，'+note);
-}
 
 function start(data) {
   model.setCatalog(data.items);
@@ -151,9 +146,10 @@ function start(data) {
     return true;
   }
   function changeSetting(key,value) {
-    if (!persist(change(state,'settings',key,value))) return;
+    if (!persist(change(state,'settings',key,value))) return false;
     applySettings();
     if (key === 'showLegacy') searchChanged();
+    return true;
   }
   function showPreview() {
     if (mobileDetail?.content.isConnected) {
@@ -290,7 +286,7 @@ function start(data) {
       else toast('校正样本保存失败，请检查浏览器的存储权限或剩余空间。',null,'',true);
       return [];
     });
-    const uploaded=account.upload && trackWrite(saved.then(keys=>
+    const uploaded=account.upload && !account.readOnly() && trackWrite(saved.then(keys=>
       keys.length && !account.readOnly?.()?account.upload(rows,stamp):[])).catch(()=>{
       warn('样本上传排队失败，本机记录已保留。');
       return [];
@@ -313,7 +309,8 @@ function start(data) {
       trackWrite(saved.then(keys=>keys.length && deleteSamples(keys))).catch(()=>warn('本次训练样本删除失败。'));
     });
     return true;
-  },(text,scope)=>searchGroups(index,members,state,text,scope));
+  },(text,scope)=>searchGroups(index,members,state,text,scope),account.watchPrivacy,
+  value=>changeSetting('showOwnedCells',value));
   $('#stats').onclick = $('#summary').onclick = () => statsPanel(modal('拥有统计','SYS-00').content,stats);
   $('#settings').onclick = () => settingsPanel(data,lookup,defaultIds,()=>state,changeSetting,(next,backup,reset)=>{
     if (!persist(next,backup)) return false;

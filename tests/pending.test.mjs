@@ -49,8 +49,8 @@ async function panel(t,rar='Enhanced',configure=()=>{}) {
     high:i!==1,source:i===1?'candidate':'auto',scope,item,rar:item.rar,checked:true,
     choices:[{variants:members(item)}],choice:0
   }));
-  configure(rows,state);
   const blocks=[{scope,rows,cells:rows}];
+  configure(rows,state,blocks);
   const $=selector=>root.querySelector(selector);
   const click=label=>root.querySelectorAll('button').find(b=>b.text===label).click();
   const type=text=>{
@@ -68,6 +68,126 @@ async function panel(t,rar='Enhanced',configure=()=>{}) {
   showResults(root,blocks,state,(items,samples)=>submissions.push({items,samples}),()=>{},find);
   return {root,rows,$,click,type,press,state,submissions,summary:()=>summarize(blocks,state.owned)};
 }
+
+test('已拥有开关按物品去重并优先提醒低置信度，展开后原区块原位展示，无新增勾选或自动样本',async t=>{
+  const starter=items.find(i=>i.tier==='default');
+  const {root,$,rows}=await panel(t,'Enhanced',(rows,state,blocks)=>{
+    state.owned[gift.id]=3;
+    const a={...rows[2],item:starter,choices:[{variants:[starter]}],rar:'',cell:{thumb:new Element('canvas')}};
+    const duplicate={...rows[1],high:true,cell:{thumb:new Element('canvas')}};
+    const second=[a,{...a,cell:{thumb:new Element('canvas')}},duplicate];
+    blocks.push({scope:'weapon',rows:second,cells:second});
+  });
+  const toggle=$('.scan-visibility button');
+  assert.equal(toggle['aria-checked'],'false');
+  assert.equal(toggle.text,'显示已拥有的格子（2）');
+  assert.equal($('.scan-visibility .caution').text,'其中 1 格置信度低，建议核对');
+  assert.match($('.scan-summary').text,/已拥有 1 件，默认解锁或其他 1 件（不显示），重复 2 格/);
+  assert.equal(root.querySelectorAll('.scan-result').length,2);
+  toggle.click();
+  assert.equal(toggle['aria-checked'],'true');
+  assert.doesNotMatch($('.scan-summary').text,/不显示/);
+  const [first,second]=root.querySelectorAll('.scan-section');
+  assert.deepEqual(first.querySelectorAll('canvas'),rows.map(r=>r.cell.thumb));
+  const low=first.querySelectorAll('.scan-result')[1];
+  assert.match(low.text,/低置信度.*已拥有.*都不是/);
+  assert.ok(low.querySelector('.scan-correct select'));
+  assert.equal(low.querySelector('input'),null);
+  assert.equal(second.querySelectorAll('.scan-result').length,1);
+  assert.match(second.text,/默认解锁.*报告错误/);
+  assert.equal(second.querySelector('input'),null);
+  assert.equal($('.primary').text,'标记为已拥有（2）');
+  assert.equal($('.scan-footer small').hidden,true);
+  toggle.click();
+  assert.equal(root.querySelectorAll('.scan-result').length,2);
+});
+
+test('沿用已保存的开关，已拥有行报告错误可撤回，手动确认后收起仍可单独提交校正',async t=>{
+  const {rows,$,click,type,press,submissions}=await panel(t,'Enhanced',(rows,state)=>{
+    state.settings.showOwnedCells=true;
+    state.owned[duck.id]=state.owned[gift.id]=42;
+    rows.splice(1);
+  });
+  assert.equal($('.scan-visibility button')['aria-checked'],'true');
+  assert.equal($('.scan-visibility .caution').hidden,true);
+  assert.equal($('.primary').disabled,true);
+  click('报告错误');
+  click('撤回');
+  assert.match($('.scan-result').text,/已拥有.*报告错误/);
+  click('报告错误');
+  press(type(gift.en),'Enter');
+  $('.scan-visibility button').click();
+  assert.match($('.scan-result').text,/已拥有 · 已校正/);
+  assert.equal($('.primary').text,'提交校正（1 条样本）');
+  $('.primary').click();
+  assert.deepEqual(submissions,[{items:[],samples:[rows[0]]}]);
+});
+
+test('低置信度已拥有行改选候选、稀有度可单独提交校正，改选到未拥有后可勾选新增',async t=>{
+  const {root,rows,$,submissions}=await panel(t,'Enhanced',(rows,state)=>{
+    rows.splice(2);rows.shift();
+    rows[0].choices.push({variants:members(duck)});
+    state.owned[gift.id]=state.owned[duck.id]=42;
+    state.owned[members(duck).find(i=>i.rar==='Deluxe').id]=42;
+  });
+  $('.scan-visibility button').click();
+  root.querySelectorAll('.scan-choices button')[1].click();
+  assert.equal(rows[0].item,duck);
+  assert.equal($('.primary').text,'提交校正（1 条样本）');
+  assert.equal($('.scan-visibility .caution').hidden,true);
+  const select=rar=>{
+    const picker=$('.scan-correct select');
+    picker.value=rar;
+    picker.onchange();
+  };
+  select('Deluxe');
+  assert.match($('.scan-main').text,/豪华.*已拥有 · 已校正/);
+  $('.primary').click();
+  assert.deepEqual(submissions[0],{items:[],samples:rows});
+  select('Superior');
+  assert.equal($('.primary').text,'标记为已拥有（1）');
+  const box=$('.scan-main input');
+  assert.ok(box.checked);
+  box.checked=false;box.onchange();
+  assert.equal($('.primary').disabled,true);
+  box.checked=true;box.onchange();
+  $('.primary').click();
+  assert.deepEqual(submissions[1],{items:[rows[0].item],samples:rows});
+});
+
+test('默认解锁高置信度行报告错误并手动改为未拥有，收起开关后仍可新增',async t=>{
+  const starter=items.find(i=>i.tier==='default');
+  const {rows,$,click,type,press,submissions}=await panel(t,'Enhanced',(rows,state)=>{
+    rows.splice(1);
+    Object.assign(rows[0],{item:starter,rar:'',scope:'weapon',choices:[{variants:[starter]}]});
+    state.settings.showOwnedCells=true;
+  });
+  click('报告错误');
+  click('全库');
+  press(type(duck.en),'Enter');
+  $('.scan-visibility button').click();
+  assert.equal(rows[0].item,duck);
+  assert.ok($('.scan-main input').checked);
+  assert.equal($('.scan-footer small').text,'并提交 1 条校正样本');
+  $('.primary').click();
+  assert.deepEqual(submissions,[{items:[duck],samples:rows}]);
+});
+
+test('默认解锁低置信度行也可改选默认武器，只提交校正样本',async t=>{
+  const starters=items.filter(i=>i.tier==='default');
+  const {root,rows,$,submissions}=await panel(t,'Enhanced',(rows,state)=>{
+    rows.splice(2);rows.shift();
+    Object.assign(rows[0],{item:starters[0],rar:'',choices:starters.slice(0,2).map(i=>({variants:[i]}))});
+    state.settings.showOwnedCells=true;
+  });
+  assert.match($('.scan-main').text,/默认解锁/);
+  assert.equal($('.primary').disabled,true);
+  root.querySelectorAll('.scan-choices button')[1].click();
+  assert.equal(rows[0].item,starters[1]);
+  assert.match($('.scan-main').text,/默认解锁 · 已校正/);
+  $('.primary').click();
+  assert.deepEqual(submissions,[{items:[],samples:rows}]);
+});
 
 test('高置信度及本机模板可报告错误，直接撤回恢复勾选，忽略或待确认不提交',async t=>{
   const {root,rows,$,click,type,press,summary}=await panel(t,'Enhanced',rows=>{
@@ -109,12 +229,12 @@ test('候选与稀有度可以校正到已拥有，混合提交分别统计，�
   // The original owned high-confidence hit stays hidden.
   assert.equal(root.querySelectorAll('.scan-result').length,2);
   const candidate=root.querySelectorAll('.scan-choices button')[1];
-  assert.equal(candidate.disabled,false);
+  assert.ok(!candidate.disabled);
   assert.match(candidate.text,/已拥有/);
   candidate.click();
   assert.equal(rows[1].item,duck);
   assert.equal(rows[1].checked,false);
-  assert.equal($('.scan-main input').disabled,true);
+  assert.equal($('.scan-result').querySelector('input'),null);
   assert.match($('.scan-result').text,/已拥有 · 已校正/);
   assert.equal(summary().existing,1);
   assert.equal($('.primary').text,'标记为已拥有（1）');

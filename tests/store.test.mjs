@@ -19,6 +19,18 @@ test('导出、仅清空拥有、替换完整还原、兼容无 view 的 v1', ()
   delete state.settings.view;
   assert.equal(validate(state).settings.view,'list');
 });
+test('显示已拥有的格子默认关闭，旧设置兼容，新偏好可持久化并校验',()=>{
+  const state=defaults(),storage=memory();
+  assert.equal(state.settings.showOwnedCells,false);
+  delete state.settings.showOwnedCells;
+  assert.equal(validate(state).settings.showOwnedCells,false);
+  state.settings.showOwnedCells=true;
+  assert.ok(save(state,null,()=>storage));
+  assert.equal(load(()=>storage).state.settings.showOwnedCells,true);
+  assert.equal(parseState(makeExport(state,'1').json).settings.showOwnedCells,true);
+  state.settings.showOwnedCells=1;
+  assert.throws(()=>validate(state),/设置值无效/);
+});
 test('拒绝损坏的 JSON、错误版本、字段类型和无效设置', () => {
   assert.throws(() => parseState('{'),/JSON/);
   for (const patch of [{schemaVersion:2},{owned:[]},{owned:{a:-1}},{owned:{a:'1'}},{legacy:{a:'false'}},

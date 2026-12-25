@@ -240,6 +240,49 @@ test('界面 · 注册实际提交受许可控制，显示完整 ID，拒签时�
   assert.ok(old.readOnly());
   assert.equal(sent.length,1);
 });
+test('云端隐私提示随签署、许可更新、重新签署切换，已打开的识别页与入口保持一致',async t=>{
+  installDOM(t);
+  const {connect}=await import('../web/src/api/account.js');
+  const {setupRecognition}=await import('../web/src/ui/recognition.js');
+  const memory=new Map([['schema-index:session',JSON.stringify({token:'token'})]]);
+  globalThis.localStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
+  t.after(()=>{delete globalThis.localStorage;});
+  window.addEventListener=()=>{};
+  let retry,expired=false;
+  t.mock.method(globalThis,'setInterval',fn=>{retry=fn;return 0;});
+  const api={mode:'cloud',call:async path=>{
+    if(path==='/me') return {id:'玩家#2345',license:{signedVersion:'1',current:'1'}};
+    if(path==='/license') return {version:'2',title:'许可',body:'正文'};
+    if(path==='/license/sign') {expired=false;return;}
+    if(expired) throw Object.assign(Error(),{code:'license_required'});
+    return {rev:0,state:defaults()};
+  }};
+  const account=connect(api,defaults,()=>{},()=>{});
+  const trigger=document.createElement('button');
+  document.body.append(trigger);
+  setupRecognition(trigger,[],defaults,()=>{},()=>[],account.watchPrivacy);
+  trigger.click();
+  const scan=document.querySelector('.scan');
+  const check=pattern=>{
+    assert.match(trigger.title,pattern);
+    assert.equal(trigger['aria-label'],'截图识别，'+trigger.title);
+    assert.equal(scan.querySelector('.signal').text,trigger.title);
+  };
+  check(/^截图只在本机处理，不会上传$/);
+  await new Promise(r=>setImmediate(r));
+  const signed=/截图只在本机处理；确认后的格子小图会用于训练模型.*上传 64×64 灰度小图和物品标签/;
+  check(signed);
+  expired=true;
+  await retry();
+  check(/^截图只在本机处理，不会上传$/);
+  const area=document.querySelector('.terms');
+  Object.assign(area,{clientHeight:100,scrollHeight:500,scrollTop:400});
+  area.onscroll();
+  const box=document.querySelector('.consent input');
+  box.checked=true;box.onchange();
+  await document.querySelectorAll('button').find(b=>b.text==='签署并同步').onclick();
+  check(signed);
+});
 test('样本 · 请求在途撤销先记录删除任务，上传完成后只发一次删除',async()=>{
   let release,started;
   const barrier=new Promise(r=>{started=r;});

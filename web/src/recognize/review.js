@@ -5,10 +5,11 @@ import {search} from '../search.js';
 export const available=(item,owned)=>item && !isDefault(item) && owned[item.id]===undefined;
 // Some weapons have a single ungraded entry, regardless of the detected badge.
 export function candidateFor(variants,rar) {
-  return variants.find(i=>!isDefault(i) && (i.rar===rar || (!i.rar && variants.length===1)));
+  return variants.find(i=>i.rar===rar || (!i.rar && variants.length===1));
 }
 export function ownershipLabel(variants,exact,owned) {
   const has=item=>owned[item.id]!==undefined;
+  if (exact ? isDefault(exact) : variants.every(isDefault)) return '默认解锁';
   if (exact) return has(exact)?'已拥有':'';
   if (variants.every(has)) return '已拥有';
   return variants.some(has)?'部分稀有度已拥有':'';
@@ -67,9 +68,9 @@ export function assign(row,item,owned) {
   row.variants=null;
 }
 
-export function summarize(blocks,owned) {
+export function summarize(blocks,owned,showOwned=false) {
   const rows=blocks.flatMap(b=>b.rows);
-  const unique=new Map(), existing=new Set();
+  const unique=new Map(), existing=new Set(), unlocked=new Set(), hidden=new Map();
   const pending=[], ignored=[], corrections=[], notes=new Map();
   let other=0;
   for (const row of rows) {
@@ -77,8 +78,13 @@ export function summarize(blocks,owned) {
     if (row.ignored) { ignored.push(row);continue; }
     if (row.pending) { pending.push(row);continue; }
     if (row.source==='manual' || row.chosen) { corrections.push(row);continue; }
-    if (item && isDefault(item)) { other++; continue; }
-    if (item && !available(item,owned)) { existing.add(item.id); continue; }
+    if (item && !available(item,owned)) {
+      (isDefault(item)?unlocked:existing).add(item.id);
+      // Keep one crop per id, preferring a doubtful hit that needs review.
+      const prev=hidden.get(item.id);
+      if (!prev || (prev.high && !row.high)) hidden.set(item.id,row);
+      continue;
+    }
     if (!item && !choices.some(g=>g.variants.some(i=>!isDefault(i)))) { other++; continue; }
     const key=item?.id ?? row;
     const prev=unique.get(key);
@@ -86,17 +92,26 @@ export function summarize(blocks,owned) {
   }
   // A candidate choice supersedes duplicate suggestions, never confirmed crops.
   for (const row of corrections) {
+    hidden.delete(row.item.id);
     if (row.chosen && available(row.item,owned) && !unique.get(row.item.id)?.checked) unique.set(row.item.id,row);
   }
   // Keep explicit corrections visible in their original slots, even on conflicts.
   const visible=new Set([...unique.values(),...corrections]);
+  let lowCount=0;
+  for (const row of hidden.values()) {
+    if (!row.high) lowCount++;
+    if (showOwned) {
+      visible.add(row);
+      notes.set(row,isDefault(row.item)?'默认解锁':'已拥有');
+    }
+  }
   const list=rows.filter(row=>visible.delete(row));
   for (const row of corrections) {
     const {item}=row;
     const otherRow=unique.get(item.id);
     if (isDefault(item)) {
-      notes.set(row,'默认解锁');
-      other++;
+      notes.set(row,'默认解锁 · 已校正');
+      unlocked.add(item.id);
     } else if (!available(item,owned)) {
       notes.set(row,'已拥有 · 已校正');
       existing.add(item.id);
@@ -107,7 +122,7 @@ export function summarize(blocks,owned) {
   const checked=new Map(), samples=[];
   let correctedCount=0;
   for (const row of list) {
-    if (!row.item || isDefault(row.item)) continue;
+    if (!row.item) continue;
     const correcting=row.source==='manual' || row.chosen;
     if (available(row.item,owned)) {
       if (!row.checked) continue;
@@ -116,7 +131,9 @@ export function summarize(blocks,owned) {
     samples.push(row);
     if (correcting) correctedCount++;
   }
+  other+=unlocked.size;
   return {total:rows.length,existing:existing.size,other,list,selected:[...checked.values()],samples,correctedCount,
+    hiddenCount:hidden.size,lowCount,
     pending,ignored,notes,added:unique.size,
     duplicates:rows.length-existing.size-other-unique.size-pending.length-ignored.length};
 }

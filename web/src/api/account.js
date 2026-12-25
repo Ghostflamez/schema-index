@@ -43,19 +43,32 @@ async function terms(api,root,text,fn) {
   box.type='checkbox';
   agree.append(box,el('span','','我已阅读并同意（滚动到底部后可勾选）'));
   const submit=action(text,()=>{ if(box.checked&&!box.disabled) return fn(license.version); },'primary');
-  root.append(el('p','signal','你的确认结果（格子小图和物品标签）会被用于训练公共识别模型。'),
+  root.append(el('p','signal','原始截图只在本机处理。签署许可后，你确认的 64×64 灰度格子小图和物品标签会上传，用于训练公共识别模型。'),
     el('h3','subhead',license.title+' · '+license.version),area,agree,submit);
   licenseGate(area,box,submit);
 }
 
+const noUpload='截图只在本机处理，不会上传';
 export function connect(api,getState,apply,warn) {
-  if(api.mode==='static') return {};
+  if(api.mode==='static') return {watchPrivacy(notify){notify(noUpload);}};
   const cloud=api.mode==='cloud';
   let user,queue,uploads,statusNode,working,changed,ready=false,stopped=false;
+  const listeners=new Set();
+  const readOnly=()=>!ready || !current();
+  function privacy() {
+    if(!cloud) return '截图只在本机处理；确认后的格子小图只用于本机模型训练';
+    return readOnly()?noUpload:'截图只在本机处理；确认后的格子小图会用于训练模型。提交时会上传 64×64 灰度小图和物品标签。';
+  }
+  function watchPrivacy(notify) {
+    notify(privacy());
+    listeners.add(notify);
+    return ()=>listeners.delete(notify);
+  }
   let status=cloud?'请登录':'同步中';
   const setStatus=text=>{
     status=text;
     if(statusNode) statusNode.textContent=text;
+    for(const notify of listeners) notify(privacy());
   };
   const session=()=>JSON.parse(localStorage.getItem(loginKey)||'null');
   const current=()=>!stopped && (!cloud || session()?.token===api.token);
@@ -227,7 +240,7 @@ export function connect(api,getState,apply,warn) {
   setInterval(retry,15000);
   starting=true;
   start().catch(updateStatus).finally(()=>{starting=false;});
-  return {settings,busy:()=>!!(starting||working),readOnly:()=>!ready||!current(),track(next){
+  return {settings,watchPrivacy,busy:()=>!!(starting||working),readOnly,track(next){
     try {queue.track(next);sync();} catch {warn('本机已保存，同步队列写入失败');}
   },async upload(rows,stamp){const ids=await uploads.enqueue(rows,stamp);sync();return ids;},
   async undo(ids){await uploads.undo(ids);sync();}};
