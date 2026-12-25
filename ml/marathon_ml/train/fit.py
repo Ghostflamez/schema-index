@@ -11,7 +11,7 @@ def split(cat, rows):
         label = cat.labels[key]
         gray = np.frombuffer(pixels, "u1").reshape(64, 64)
         if held_out(sid, source):
-            test.append((gray, label["en"], label["scope"]))
+            test.append((gray, label["en"], key))
         else:
             train.append((gray, label["en"], WEIGHTS[source]))
     return train, test

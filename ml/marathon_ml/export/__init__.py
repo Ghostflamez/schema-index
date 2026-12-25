@@ -113,6 +113,8 @@ def read(folder, name):
 
 
 def load(folder):
-    rows = read(folder, "gallery.json")
+    # Discard legacy v1 scope and any other non-appearance metadata at the boundary.
+    rows = [{k: row[k] for k in ("key", "en", "shape", "count")}
+            for row in read(folder, "gallery.json")]
     vectors = np.fromfile(folder / "gallery.bin", "<f4").reshape(len(rows), 64)
     return Network.load(folder / "weights.bin"), (rows, vectors), read(folder, "manifest.json")

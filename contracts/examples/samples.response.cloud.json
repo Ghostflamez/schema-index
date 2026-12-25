@@ -1,0 +1,6 @@
+{
+  "results": [
+    {"sampleId": "srv-0001", "status": "quarantined", "reasons": ["label_doubt"]},
+    {"sampleId": "srv-0002", "status": "rejected", "reasons": ["blank_image"]}
+  ]
+}

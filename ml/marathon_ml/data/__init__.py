@@ -3,6 +3,7 @@ import hashlib
 import json
 from collections import defaultdict
 from functools import lru_cache, cached_property
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
@@ -57,8 +58,9 @@ def held_out(sid, source):
 class Catalog:
     def __init__(self, path):
         raw = (path / "app-data.json").read_bytes()
-        digest = hashlib.sha256(raw)
+        appearance = []
         self.labels = {}
+        self.scopes = {}  # Evaluation metadata only, never a model label.
         self.groups = defaultdict(list)
         self.icons = {}
         for item in json.loads(raw)["items"]:
@@ -68,13 +70,19 @@ class Catalog:
             scope = cat + "/" + sub if cat in ("weapon_mod", "implant", "core") and sub else cat
             key, en = item["id"], item["en"].strip()
             icon = path / "icons" / Path(item["icon"]).name
-            digest.update(hashlib.sha256(icon.read_bytes()).digest())
-            with Image.open(icon) as image:
-                wide = cat == "implant" or (cat != "weapon_mod" and image.width > 1.5*image.height)
-            self.labels[key] = dict(id=key, en=en, scope=scope, shape="wide" if wide else "square")
+            content = icon.read_bytes()
+            with Image.open(BytesIO(content)) as image:
+                shape = item.get("shape") or ("wide" if image.width > 1.5*image.height else "square")
+            if shape not in ("square", "wide"):
+                raise ValueError(f"Invalid shape for {key}")
+            appearance.append((key, en, shape, hashlib.sha256(content).hexdigest()))
+            self.labels[key] = dict(id=key, en=en, shape=shape)
+            self.scopes[key] = scope
             self.groups[en].append(key)
             self.icons[key] = icon
-        self.hash = "sha256:" + digest.hexdigest()
+        # Sorting makes reordering by category and JSON formatting immaterial.
+        canonical = json.dumps(sorted(appearance), ensure_ascii=False, separators=(",", ":"))
+        self.hash = "sha256:" + hashlib.sha256(canonical.encode("utf8")).hexdigest()
         self.names = list(self.groups)
         self.indices = {en: i for i, en in enumerate(self.names)}
 
@@ -115,4 +123,4 @@ def synthetic(cat, rng, exam=False):
         for i in range(3 if exam else len(keys)):
             key = keys[i % len(keys)]
             label = cat.labels[key]
-            yield augment(cat.references[key], label["shape"] == "wide", rng), en, label["scope"]
+            yield augment(cat.references[key], label["shape"] == "wide", rng), en, key

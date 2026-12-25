@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 
 from ..data import decode, encode, WEIGHTS
-from ..evaluate import hand, descriptors, scores
+from ..evaluate import hand, descriptors, GroupIndex
 from ..export import now, load
 
 
@@ -27,7 +27,7 @@ def string(value, length=256):
 def validate(s, cat):
     label = s.get("label")
     if not (all(string(s.get(k)) for k in ("sampleId", "userHash", "batchId", "source")) and
-            isinstance(label, dict) and all(string(label.get(k)) for k in ("id", "en", "shape", "scope")) and
+            isinstance(label, dict) and all(string(label.get(k)) for k in ("id", "en", "shape")) and
             s["source"] in WEIGHTS and isinstance(s.get("free"), bool) and
             string(s.get("rarity"), 32) and string(s.get("ts"), 40) and
             string(s.get("gray"), 5464) and len(s["gray"]) == 5464):
@@ -54,7 +54,20 @@ def validate(s, cat):
     return gray, None
 
 
-def decide(db, owner, item, dh, day, cloud, similarities, label):
+def similarity_gap(index, vector, en, *, learned):
+    """Best competing group minus label score. Never mask by shape or scope."""
+    if en not in index.indices or len(index.indices) < 2:
+        return 0.
+    values = index.maxima(vector)
+    pos = index.indices[en]
+    label = float(values[pos])
+    values[pos] = -np.inf
+    gap = float(values.max()) - label
+    # Model cosine maps to [0,1]; hand descriptors are already nonnegative.
+    return gap / 2 if learned else gap
+
+
+def decide(db, owner, item, dh, day, cloud, gap):
     hashes = db.execute("""SELECT dh FROM samples WHERE owner=? AND item=?
                            AND status!='rejected' AND dh IS NOT NULL""", (owner, item))
     if any(distance(dh, prev) <= 3 for prev, in hashes):
@@ -63,8 +76,7 @@ def decide(db, owner, item, dh, day, cloud, similarities, label):
         n = db.execute("SELECT count(*) FROM samples WHERE owner=? AND day=?", (owner, day)).fetchone()[0]
         if n >= 3000:
             return "rejected", "rate_limited"
-        values = similarities()
-        if label in values and max(values.values()) - values[label] > .15:
+        if gap() > .15:
             return "quarantined", "label_doubt"
         history = db.execute("SELECT status FROM samples WHERE owner=? ORDER BY seq DESC LIMIT 200", (owner,))
         flags = [status != "accepted" for status, in history]
@@ -77,7 +89,7 @@ def ingest(store, cat, samples, cloud):
     results = []
     # Serialize decisions with the insert so concurrent retries cannot pass dedup.
     with store.db(True) as db:
-        net = refs = None
+        net = index = None
         for s in samples:
             sid = s["sampleId"]
             prev = db.execute("SELECT status,reason FROM samples WHERE sid=?", (sid,)).fetchone()
@@ -92,24 +104,25 @@ def ingest(store, cat, samples, cloud):
                     label = s["label"]
                     item, dh = label["id"], dhash(gray)
 
-                    def similarities():
-                        nonlocal net, refs
-                        if refs is None:
+                    def gap():
+                        nonlocal net, index
+                        if index is None:
                             version = store.current()
                             if version:
                                 net, refs, _ = load(store.models / version)
                             else:
                                 refs = descriptors(cat)
+                            index = GroupIndex(*refs)
                         vector = net.forward([gray])[0] if net else hand(gray, label["shape"] == "wide")
-                        raw = scores(refs, label["scope"], vector)
-                        # Map the cosine range to [0,1] for the trust test.
-                        return {name: (1+v)/2 for name, v in raw.items()} if net else raw
+                        return similarity_gap(index, vector, label["en"], learned=net is not None)
 
-                    status, reason = decide(db, owner, item, dh, day, cloud, similarities, label["en"])
+                    status, reason = decide(db, owner, item, dh, day, cloud, gap)
                 pixels = gray.tobytes() if status != "rejected" else None
-                db.execute("""INSERT INTO samples(sid,owner,batch,day,item,source,gray,dh,status,reason)
-                              VALUES(?,?,?,?,?,?,?,?,?,?)""",
-                           (sid, owner, batch, day, item, source, pixels, dh, status, reason))
+                scope = s["label"].get("scope") if isinstance(s.get("label"), dict) else None
+                note = scope if string(scope) else None
+                db.execute("""INSERT INTO samples(sid,owner,batch,day,item,source,gray,dh,status,reason,scope)
+                              VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                           (sid, owner, batch, day, item, source, pixels, dh, status, reason, note))
             results.append(dict(sampleId=sid, status=status, reasons=[reason] if reason else []))
     return results
 

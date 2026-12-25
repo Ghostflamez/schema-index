@@ -9,7 +9,7 @@ import numpy as np
 
 from marathon_ml.config import ROOT, INITIAL, Config, catalog_dir
 from marathon_ml.data import Catalog
-from marathon_ml.evaluate import gallery, refresh_gallery
+from marathon_ml.evaluate import gallery, refresh_gallery, evaluation_index, GroupIndex
 from marathon_ml.export import load, read
 from marathon_ml.scheduler import Scheduler
 from marathon_ml.store import Store
@@ -65,6 +65,69 @@ class CatalogRefresh(unittest.TestCase):
         self.assertEqual(refresh_catalog(store, app.cat)["reason"], "catalog_unchanged")
         self.assertEqual(store.current(), latest)
 
+    def test_classification_only_never_publishes(self):
+        app = self.start()
+        before, digest = app.store.current(), app.cat.hash
+        net, refs, _ = load(app.store.models / before)
+        vector = net.embed([app.cat.references[self.items[0]["id"]]])[0]
+        index = GroupIndex(*refs)
+        def names(scope):
+            return set(index.scores(vector, evaluation_index(app.cat)[scope][1]))
+        self.assertEqual(names("weapon_mod/special"), {"Sonar Shot"})
+        self.write(self.items[:2])
+        self.assertIsNone(app.check())
+        self.assertEqual(app.cat.hash, digest)
+        self.assertEqual(names("weapon_mod/muzzle"), {"Sonar Shot", "Lockout Muzzle Brake"})
+        self.write([self.items[1], dict(self.items[0], cat="implant", sub="Leg", zh="new title")])
+        self.assertIsNone(app.check())
+        self.assertEqual(app.cat.hash, digest)
+        self.assertEqual(names("implant/Leg"), {"Sonar Shot"})
+        cloud = self.start("cloud")
+        self.assertEqual(self.check(cloud)["status"], "skipped")
+        self.assertEqual(app.store.current(), before)
+
+    def test_appearance_hash_add_delete_icon_name_shape(self):
+        app = self.start()
+        def changed():
+            base = app.store.current()
+            old_hash = app.cat.hash
+            entry = self.check(app)
+            self.assertEqual(entry["status"], "published", entry)
+            self.assertEqual(entry["trigger"], "catalog")
+            self.assertNotEqual(app.cat.hash, old_hash)
+            self.assertNotEqual(base, app.store.current())
+        self.write(self.items)
+        changed()
+        self.write(self.items[:2])
+        changed()
+        target = app.cat.icons[self.items[0]["id"]]
+        shutil.copyfile(self.catalog / "icons" / Path(self.items[2]["icon"]).name, target)
+        changed()
+        self.write([dict(self.items[0], en="Renamed"), self.items[1]])
+        changed()
+        self.write([dict(self.items[0], en="Renamed", shape="wide"), self.items[1]])
+        changed()
+        self.write([dict(self.items[0], en="Renamed", shape="wide", id="new-id"), self.items[1]])
+        changed()
+
+    def test_legacy_scope_ignored_then_migrated_once(self):
+        app = self.start()
+        store = app.store
+        old = store.models / store.current()
+        rows = read(old, "gallery.json")
+        legacy = [dict(row, scope="wrong/stale") for row in rows]
+        (old / "gallery.json").write_text(json.dumps(legacy), encoding="utf8")
+        manifest = dict(read(old, "manifest.json"), catalogHash="sha256:"+"0"*64)
+        (old / "manifest.json").write_text(json.dumps(manifest), encoding="utf8")
+        self.assertEqual(load(old)[1][0], rows)
+        count = len(store.versions())
+        self.start("cloud")
+        self.start()
+        self.assertEqual(len(store.versions()), count+1)
+        self.assertEqual(read(store.models/store.current(), "gallery.json"), rows)
+        self.assertEqual(read(old, "gallery.json"), legacy)
+        self.assertEqual(store.runs(1)[0]["trigger"], "catalog")
+
     def test_local_move_add_delete_and_logs(self):
         app = self.start()
         store = app.store
@@ -96,8 +159,7 @@ class CatalogRefresh(unittest.TestCase):
         net, (rows, vectors), manifest = load(after)
         self.assertEqual(manifest["catalogHash"], Catalog(self.catalog).hash)
         self.assertEqual([r["en"] for r in rows], ["Sonar Shot", "Ironhold Barrel"])
-        self.assertEqual(read(before, "gallery.json")[0]["scope"], "weapon_mod/special")
-        self.assertEqual(rows[0]["scope"], "weapon_mod/muzzle")
+        self.assertTrue(all("scope" not in row for row in rows))
         self.assertEqual((before / "gallery.json").read_bytes(), original)
         np.testing.assert_allclose(vectors, net.embed(list(app.cat.references.values())), atol=1e-6)
         for name in ("model.json", "weights.bin", "golden-io.json"):
@@ -117,7 +179,7 @@ class CatalogRefresh(unittest.TestCase):
         self.assertEqual(entry["reason"], "catalog_refresh_drop_top1")
         self.assertEqual(catalog_reason(old, dict(old, top1=.89)), "catalog_refresh")
         row, = read(app.store.models / app.store.current(), "gallery.json")
-        self.assertEqual(row, dict(key="Renamed", en="Renamed", shape="wide", scope="implant/Leg", count=1))
+        self.assertEqual(row, dict(key="Renamed", en="Renamed", shape="square", count=1))
 
     def test_rejected_training_refreshes_winner(self):
         app = self.start()

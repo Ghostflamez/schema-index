@@ -20,7 +20,7 @@ def gallery(net, cat, users):
     rows, matrix = [], []
     for en, group in cat.groups.items():
         def add(vec, count, label):
-            rows.append(dict(key=en, en=en, scope=label["scope"], shape=label["shape"], count=count))
+            rows.append(dict(key=en, en=en, shape=label["shape"], count=count))
             matrix.append(vec)
 
         for key in group[:3 if counts[en] else 4]:
@@ -75,41 +75,70 @@ def hand(gray, wide):
     return unit.forward(np.concatenate([unit.forward(a.ravel()), unit.forward(np.hypot(dx, dy).ravel())]))
 
 
+class GroupIndex:
+    """Cosine maxima over all prototypes of each English name, in catalog order."""
+    def __init__(self, rows, matrix):
+        self.indices = {}
+        self.groups = np.array([self.indices.setdefault(row["en"], len(self.indices))
+                                for row in rows], dtype=np.intp)
+        self.matrix = np.ascontiguousarray(matrix, dtype="f")
+
+    def maxima(self, vector):
+        out = np.full(len(self.indices), -np.inf, dtype="f")
+        # Batched row dots keep the same rounding as the old per-icon dot
+        # products, which matters on nearly identical core/key prototypes.
+        dots = (self.matrix[:, None, :] @ vector).ravel()
+        np.maximum.at(out, self.groups, dots)
+        return out
+
+    def scores(self, vector, candidates):
+        values = self.maxima(vector)
+        return {en: float(values[self.indices[en]]) for en in candidates if en in self.indices}
+
+
 def descriptors(cat):
-    return (list(cat.labels.values()), [hand(gray, cat.labels[k]["shape"] == "wide")
-                                        for k, gray in cat.references.items()])
+    return (list(cat.labels.values()), np.stack([hand(gray, cat.labels[k]["shape"] == "wide")
+                                                for k, gray in cat.references.items()]))
 
 
-def scores(refs, scope, vector):
-    labels, vecs = refs
-    result = {}
+def evaluation_index(cat):
+    """Mirror the front-end item filter before joining model scores by en."""
+    labels, vectors = descriptors(cat)
+    blocks = defaultdict(list)
     for i, row in enumerate(labels):
-        if row["scope"] == scope:
-            name = row["en"]
-            result[name] = max(result.get(name, -1.), float(vecs[i] @ vector))
-    return result
+        scope = cat.scopes[row["id"]]
+        blocks[scope].append(i)
+        if "/" in scope:
+            blocks[scope.split("/")[0]].append(i)
+    return {scope: (GroupIndex([labels[i] for i in ids], vectors[ids]),
+                    {labels[i]["en"]: labels[i]["shape"] for i in ids})
+            for scope, ids in blocks.items()}
 
 
 def exam(extra=(), *, cat):
-    return [*golden(), *extra, *synthetic(cat, np.random.default_rng(1061), exam=True)]
+    # Golden screenshots carry the observed section title. For user and
+    # synthetic cases, use the item's current catalog entry, not upload scope.
+    cases = [*extra, *synthetic(cat, np.random.default_rng(1061), exam=True)]
+    return [*golden(), *((gray, en, cat.scopes[key]) for gray, en, key in cases)]
 
 
 def evaluate(net, refs, samples, manual, fusion=FUSION):
+    index = GroupIndex(*refs)
     vectors = net.embed([row[0] for row in samples])
     categories = defaultdict(list)
     high = []
     top3 = top1 = 0
     for (gray, truth, scope), vector in zip(samples, vectors):
-        model = scores(refs, scope, vector)
+        block, candidates = manual.get(scope, (None, {}))
+        model = index.scores(vector, candidates)
         ranked = sorted(model, key=model.get, reverse=True)
         hit = bool(ranked) and truth == ranked[0]
         categories[scope.split("/")[0]].append(hit)
         top1 += hit
         top3 += truth in ranked[:3]
-        if not ranked:
+        if not ranked or len(model) != len(candidates):
             continue
-        wide = scope.split("/")[0] in ("implant", "core", "equipment", "weapon")
-        base = scores(manual, scope, hand(gray, wide))
+        base = block.scores(hand(gray, candidates.get(truth) == "wide"), candidates)
         if base and ranked[0] == max(base, key=base.get):
             weight = fusion["weight"]
             values = sorted((weight*v+(1-weight)*base.get(en, 0)

@@ -60,10 +60,28 @@ class Contract(unittest.TestCase):
                                  ("GET","models/current"), ("GET","runs")):
                 self.assertEqual(self.call(path, method, key=key, code=401), example("error.unauthorized"))
 
+    def test_local_sample_example(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+            with Server(Config("local", "test-key", Path(tmp), catalog_dir(), port=0)) as server:
+                self.server = server
+                thread = threading.Thread(target=server.serve_forever, args=(.05,))
+                thread.start()
+                try:
+                    self.assertEqual(self.call("samples", "POST", example("samples.request")),
+                                     example("samples.response"))
+                finally:
+                    server.shutdown()
+                    thread.join()
+
     def test_samples(self):
         request = example("samples.request")
+        expected = example("samples.response")
+        # v1.1 global comparison flags the example's synthetic ramp in cloud mode.
         for _ in range(2):
-            self.assertEqual(self.call("samples","POST",request), example("samples.response"))
+            result = self.call("samples","POST",request)
+            self.assertEqual(result["results"][0], dict(sampleId=request["samples"][0]["sampleId"],
+                                                         status="quarantined", reasons=["label_doubt"]))
+            self.assertEqual(result["results"][1], expected["results"][1])
         self.assertEqual(self.call("stats")["samples"]["rejected"], 1)
         self.assertEqual(self.call("samples","DELETE",{"sampleIds":["srv-0002"]}), {"deleted":1})
         self.assertEqual(self.call("users/u-3b7a1c/quarantine","POST",{}), {"quarantined":1})
@@ -92,6 +110,8 @@ class Contract(unittest.TestCase):
         prefix = "models/"+manifest["version"]+"/"
         for name in manifest["files"].values():
             self.assertTrue(self.call(prefix+name))
+        self.assertTrue(all(set(r) == {"key","en","shape","count"}
+                            for r in self.call(prefix+"gallery.json")))
         for name in ("manifest.json", "golden-io.json", "..%2Fml.db", "train.lock"):
             self.call(prefix+name, code=404)
         self.call("models/unknown/weights.bin",code=404)

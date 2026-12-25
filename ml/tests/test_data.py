@@ -1,11 +1,13 @@
+import json
+import subprocess
 import unittest
 from collections import Counter
 
-from marathon_ml.config import catalog_dir, INITIAL
+from marathon_ml.config import catalog_dir, INITIAL, ROOT
 from marathon_ml.data import Catalog, decode, golden, synthetic, held_out
 from marathon_ml.export import graph, read, load
 from marathon_ml.train.fit import split
-from marathon_ml.evaluate import gallery
+from marathon_ml.evaluate import evaluation_index, gallery
 from tools.fixtures import cells, LABELS
 import numpy as np
 
@@ -25,6 +27,24 @@ class Data(unittest.TestCase):
         for i, (gray, _, scope) in enumerate(cases):
             self.assertEqual(scope, "implant/Leg")
             np.testing.assert_array_equal(gray, rows[65+i][1])
+
+    def test_current_candidates_match_frontend(self):
+        match = next(p / "src/recognize/match.js" for p in (ROOT.parent / "web", ROOT.parent)
+                     if (p / "src/recognize/match.js").is_file())
+        script = """
+            import {readFileSync} from 'node:fs';
+            const {inScope,itemScope} = await import(process.argv[1]);
+            const {items} = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+            const scopes = new Set(items.flatMap(i => [i.cat,itemScope(i)]));
+            const entries = [...scopes].map(s => [s, [...new Set(
+                items.filter(i => inScope(i,s)).map(i => i.en.trim()))]]);
+            console.log(JSON.stringify(Object.fromEntries(entries)));
+        """
+        expected = json.loads(subprocess.check_output([
+            "node", "--no-warnings", "--input-type=module", "-e", script,
+            match.as_uri(), catalog_dir() / "app-data.json"]))
+        actual = {scope: list(names) for scope, (_, names) in evaluation_index(self.cat).items()}
+        self.assertEqual(actual, expected)
 
     def test_held_out(self):
         key = next(iter(self.cat.labels))
@@ -56,9 +76,11 @@ class Data(unittest.TestCase):
         self.assertEqual((INITIAL/"weights.bin").stat().st_size, 4*sum(sizes))
         self.assertEqual(vectors.shape, (len(rows), 64))
         self.assertEqual(set(row["en"] for row in rows), set(self.cat.groups))
-        expected = [(en, self.cat.labels[key]["scope"], self.cat.labels[key]["shape"])
+        self.assertTrue(all(set(r) == {"key", "en", "shape", "count"} for r in rows))
+        self.assertEqual(read(INITIAL, "gallery.json"), rows)
+        expected = [(en, self.cat.labels[key]["shape"])
                     for en, group in self.cat.groups.items() for key in group[:4]]
-        self.assertEqual([(r["en"], r["scope"], r["shape"]) for r in rows], expected)
+        self.assertCountEqual([(r["en"], r["shape"]) for r in rows], expected)
         self.assertLessEqual(max(Counter(r["en"] for r in rows).values()), 4)
         np.testing.assert_allclose(np.linalg.norm(vectors, axis=1), 1, atol=1e-6)
         fixtures = read(INITIAL, "golden-io.json")

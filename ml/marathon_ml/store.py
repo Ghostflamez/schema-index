@@ -15,13 +15,16 @@ class Store:
             CREATE TABLE IF NOT EXISTS samples(
                 seq INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT UNIQUE, owner TEXT,
                 batch TEXT, day TEXT, item TEXT, source TEXT, gray BLOB, dh INTEGER,
-                status TEXT, reason TEXT, fresh INTEGER DEFAULT 1);
+                status TEXT, reason TEXT, fresh INTEGER DEFAULT 1, scope TEXT);
             CREATE INDEX IF NOT EXISTS recent ON samples(owner, seq);
             CREATE INDEX IF NOT EXISTS quota ON samples(owner, day);
             CREATE INDEX IF NOT EXISTS peers ON samples(item, owner);
             CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, entry TEXT);
             CREATE TABLE IF NOT EXISTS versions(version TEXT PRIMARY KEY);
             """)
+            db.execute("BEGIN IMMEDIATE")
+            if "scope" not in {row[1] for row in db.execute("PRAGMA table_info(samples)")}:
+                db.execute("ALTER TABLE samples ADD COLUMN scope TEXT")
 
     @contextmanager
     def db(self, write=False):

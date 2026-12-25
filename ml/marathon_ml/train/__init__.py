@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 from ..config import INITIAL
 from ..data import Catalog
-from ..evaluate import descriptors, evaluate, exam, gallery, publishable, refresh_gallery
+from ..evaluate import evaluation_index, evaluate, exam, gallery, publishable, refresh_gallery
 from ..export import export, export_refresh, load, read, now
 from ..filter import promote
 from ..nn import Network
@@ -44,7 +44,7 @@ def pretrain(cat, store):
         net = Network()
         data = fit(net, cat, [], pretrain=True)
         refs = gallery(net, cat, [])
-        metrics = evaluate(net, refs, exam(cat=cat), descriptors(cat))
+        metrics = evaluate(net, refs, exam(cat=cat), evaluation_index(cat))
         version = identifier()
         export(INITIAL, net, refs, cat, version, metrics, data)
         entry["data"].update(data)
@@ -125,7 +125,7 @@ def refresh_catalog(store, cat, *, initial=False, entry=None):
             if not initial:
                 rows, _ = snapshot(store, False, entry)
                 _, holdout = split(cat, rows)
-            test, manual = exam(holdout, cat=cat), descriptors(cat)
+            test, manual = exam(holdout, cat=cat), evaluation_index(cat)
             current = evaluate(net, previous, test, manual, manifest["fusion"])
             candidate = evaluate(net, refs, test, manual, manifest["fusion"])
             entry["metrics"] = dict(current=current, candidate=candidate)
@@ -167,7 +167,7 @@ def run(config, store, entry, refresh=None):
             entry["candidateVersion"] = version
             users, holdout = split(cat, rows)
             test = exam(holdout, cat=cat)
-            manual = descriptors(cat)
+            manual = evaluation_index(cat)
             current = None
             if base:
                 net, refs, manifest = load(store.models / base)
@@ -205,4 +205,4 @@ def evaluate_current(store, cat):
     with store.db() as db:
         rows = db.execute("SELECT sid,item,source,gray FROM samples WHERE status='accepted' ORDER BY seq")
         _, holdout = split(cat, rows)
-    return evaluate(net, refs, exam(holdout, cat=cat), descriptors(cat), manifest["fusion"])
+    return evaluate(net, refs, exam(holdout, cat=cat), evaluation_index(cat), manifest["fusion"])

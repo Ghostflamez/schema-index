@@ -6,7 +6,8 @@ from pathlib import Path
 from marathon_ml.config import ROOT, catalog_dir
 from marathon_ml.data import Catalog, encode, golden
 from marathon_ml.export import now
-from marathon_ml.filter import decide, distance, ingest, promote, validate
+from marathon_ml.filter import decide, distance, ingest, promote, validate, similarity_gap
+from marathon_ml.evaluate import GroupIndex
 from marathon_ml.train import bootstrap
 from marathon_ml.store import Store
 import numpy as np
@@ -31,10 +32,46 @@ class Filter(unittest.TestCase):
         for field, value in (("ts", "bad"), ("source", "legacy"), ("free", 1), ("gray", ""),
                              ("userHash", []), ("label", {}), ("batchId", None)):
             self.assertEqual(validate(dict(self.sample, **{field: value}), self.cat)[1], "bad_format")
-        for field in ("id", "en", "scope", "shape"):
+        for field in ("id", "en", "shape"):
             label = dict(self.sample["label"], **{field: "other"})
             expected = "unknown_id" if field == "id" else "label_mismatch"
             self.assertEqual(self.send(field, label=label)["reasons"], [expected])
+
+    def test_scope_only_recorded(self):
+        bootstrap(self.store)
+        label = self.sample["label"].copy()
+        label.pop("scope")
+        gray = encode(self.cat.references[label["id"]])
+        for i, submitted in enumerate((label, dict(label, scope=""), dict(label, scope="old/category"))):
+            result = self.send(str(i), str(i), gray=gray, label=submitted)
+            self.assertEqual(result["status"], "accepted")
+        with self.store.db() as db:
+            self.assertEqual(db.execute("SELECT scope FROM samples WHERE sid='2'").fetchone(), ("old/category",))
+
+    def test_migrate_legacy_samples_table(self):
+        import sqlite3
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+            root = Path(tmp)
+            db = sqlite3.connect(root / "ml.db")
+            try:
+                db.executescript("""
+                    CREATE TABLE samples(seq INTEGER PRIMARY KEY, sid TEXT, owner TEXT,
+                                         item TEXT, day TEXT, status TEXT);
+                    INSERT INTO samples(sid,status) VALUES('old','accepted');
+                """)
+            finally:
+                db.close()
+            with Store(root).db() as db:
+                self.assertEqual(db.execute("SELECT sid,status,scope FROM samples").fetchone(),
+                                 ("old", "accepted", None))
+
+    def test_global_other_and_multiple_prototypes(self):
+        rows = [dict(en="same", shape="wide"), dict(en="other", shape="square"),
+                dict(en="same", shape="wide")]
+        index = GroupIndex(rows, [[-1, 0], [1, 0], [.6, .8]])
+        for learned, expected in ((True, .2), (False, .4)):
+            self.assertAlmostEqual(similarity_gap(index, np.array([1., 0.], "f"), "same",
+                                                 learned=learned), expected)
 
     def test_quality(self):
         for i, (values, reason) in enumerate([([128], "blank_image"), ([0, 255], "bad_exposure"),
@@ -53,7 +90,7 @@ class Filter(unittest.TestCase):
     def test_exact_similarity_threshold(self):
         with self.store.db() as db:
             def decision(delta):
-                return decide(db, "u", "key", 3, "day", True, lambda: {"x": 0., "y": delta}, "x")
+                return decide(db, "u", "key", 3, "day", True, lambda: delta)
             self.assertEqual(decision(.15), ("accepted", None))
             self.assertEqual(decision(.15001), ("quarantined", "label_doubt"))
 
@@ -62,11 +99,11 @@ class Filter(unittest.TestCase):
         with self.store.db(True) as db:
             db.executemany("INSERT INTO samples(sid,owner,day,status) VALUES(?,'u',?,'accepted')",
                            [(str(i), day) for i in range(2999)])
-            self.assertEqual(decide(db, "u", "key", 1, day, True, lambda: {}, "x")[0], "accepted")
+            self.assertEqual(decide(db, "u", "key", 1, day, True, lambda: 0)[0], "accepted")
             db.execute("INSERT INTO samples(owner,day,status,item,dh) VALUES('u',?,'accepted','key',0)", (day,))
-            self.assertEqual(decide(db, "u", "key", 7, day, True, lambda: {}, "x")[1], "duplicate")
-            self.assertEqual(decide(db, "u", "key", 15, day, True, lambda: {}, "x")[1], "rate_limited")
-            self.assertEqual(decide(db, "u", "key", 15, day, False, lambda: {}, "x")[0], "accepted")
+            self.assertEqual(decide(db, "u", "key", 7, day, True, lambda: 0)[1], "duplicate")
+            self.assertEqual(decide(db, "u", "key", 15, day, True, lambda: 0)[1], "rate_limited")
+            self.assertEqual(decide(db, "u", "key", 15, day, False, lambda: 0)[0], "accepted")
             self.assertEqual(distance(-1, 0), 64)
 
     def test_low_trust_window_and_threshold(self):
@@ -75,7 +112,7 @@ class Filter(unittest.TestCase):
                            [(s,) for s in ["rejected"]*200+["accepted"]*140+
                             ["quarantined"]*30+["rejected"]*30])
             def reason():
-                return decide(db, "u", "x", 1, "day", True, lambda: {}, "x")[1]
+                return decide(db, "u", "x", 1, "day", True, lambda: 0)[1]
             self.assertIsNone(reason())
             db.execute("INSERT INTO samples(owner,status) VALUES('u','rejected')")
             self.assertEqual(reason(), "low_trust")
