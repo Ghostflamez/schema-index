@@ -1,48 +1,23 @@
 # 方案对照报告（uesc build 27320986）
 
-数据来源：uesc 方案清单 cloud/schema-save/catalog.json（449 个方案）与方案核对页 /schemas/audit/（13 条不可获取），https://github.com/Captain-Bridge/Captain-Bridge.github.io ，原创内容 CC BY-NC-SA 4.0。生成脚本：tools/data-pipeline/match_uesc_schemas.mjs
+数据来源：uesc 方案清单 cloud/schema-save/catalog.json（449 个方案）与方案核对页 /schemas/audit/（13 条不可获取），https://github.com/Captain-Bridge/Captain-Bridge.github.io ，原创内容 CC BY-NC-SA 4.0。生成脚本：tools/data-pipeline/match_uesc_schemas.mjs。更新于 2026-12-26（v2.4.2，补录 12 件后）。
 
 ## 汇总
 
 | 分类 | 有方案 | 无方案 | 暂不可获取 |
 |---|---|---|---|
 | 背包 | 14 | 0 | 0 |
-| 消耗品 | 10 | 0 | 0 |
-| 核心 | 72 | 16 | 0 |
-| 装备 | 13 | 5 | 0 |
+| 消耗品 | 11 | 0 | 0 |
+| 核心 | 80 | 16 | 0 |
+| 装备 | 14 | 5 | 0 |
 | 植入物 | 128 | 205 | 0 |
-| 钥匙 | 25 | 7 | 0 |
+| 钥匙 | 32 | 1 | 0 |
 | 护盾 | 5 | 0 | 0 |
-| 模组 | 138 | 236 | 1 |
+| 模组 | 141 | 234 | 1 |
 | 武器 | 24 | 0 | 1 |
-| **合计** | **429** | **469** | **2** |
+| **合计** | **449** | **461** | **2** |
 
-匹配方式：游戏哈希 366 条，英文名加稀有度 63 条。
-
-## uesc 有方案、但我们库里没有这件物品（20 条）
-
-| 分类 | 稀有度 | 中文名 | 英文名 | 物品哈希 |
-|---|---|---|---|---|
-| 武器配件 | 豪华 | 脉冲制退器 | Impulse Brake | 3CD90530 |
-| 武器配件 | 卓越 | 脉冲制退器 | Impulse Brake | 3CD90533 |
-| 武器配件 | 强化 | 赏金猎人 | Bounty Hunter | 9CE89B4B |
-| 核心 | 强化 | 卸盾散热 | Out of Dodge | EDA157C6 |
-| 核心 | 强化 | 发射控制 | Launch Control | 05B25964 |
-| 核心 | 强化 | 喘息空间 | Breathing Space | D6A9D379 |
-| 核心 | 豪华 | 安全漏洞 | Security Exploit | 06B25ADF |
-| 核心 | 强化 | 战损保障 | Hurt Locker | 1AE20D57 |
-| 核心 | 强化 | 贪婪无罪 | Greed Is Good | 3F84FCAE |
-| 核心 | 强化 | 重型军火 | Heavy Ordnance | 882EDE8C |
-| 核心 | 强化 | 高压电 | High Voltage | B9591233 |
-| 消耗品 | 强化 | 仁心包 | Mercy Kit | A89E6D23 |
-| 装备 | 强化 | 强化弹药箱 | Enhanced Ammo Crate | A4ECEDA4 |
-| 钥匙 | 尊享 | 低温监控 [低温档案室04] | CRYO MONITORING [CRYO ARCHIVE 04] | 1B7CE8E4 |
-| 钥匙 | 卓越 | 低温维护室 [低温档案室01] | CRYO MAINTENANCE [CRYO ARCHIVE 01] | BE45C7CD |
-| 钥匙 | 卓越 | 发电机室 [低温档案室02] | GENERATOR ROOM [CRYO ARCHIVE 02] | DDD11A5A |
-| 钥匙 | 豪华 | 处理站上层 | Processing Upper Level | 217A53C9 |
-| 钥匙 | 尊享 | 泵站 [低温档案室03] | PUMP STATION [CRYO ARCHIVE 03] | F522F5B7 |
-| 钥匙 | 尊享 | 秘密货舱 [低温档案室05] | SECRET CARGO [CRYO ARCHIVE 05] | E5AEDD09 |
-| 钥匙 | 豪华 | 维护部抽水机 | Maintenance Pump | 4C5D8DF6 |
+匹配方式：游戏哈希 381 条，英文名加稀有度 68 条；uesc 方案未匹配 0 条。
 
 ## 暂不可获取（uesc 核对页 13 条，我们库里有 2 条）
 
@@ -62,7 +37,7 @@
 | 卓越圣约 | 只在早期版本生效 | weapon_mod-testament-superior |
 | 豪华超速启动 | 只在早期版本生效 | — |
 
-## 无方案（469 件）
+## 无方案（461 件）
 
 | 分类 | 子类 | 稀有度 | 中文名 | 英文名 | id |
 |---|---|---|---|---|---|
@@ -292,13 +267,7 @@
 | 植入物 | Torso | 强化 |  | Sympathetic Reflex | implant-torso-sympathetic-reflex-enhanced |
 | 植入物 | Torso | 尊享 | 救援斗篷 | Triage Cloak | implant-torso-triage-cloak-prestige |
 | 植入物 | Torso | 卓越 | 救援斗篷 | Triage Cloak | implant-torso-triage-cloak-superior |
-| 钥匙 | Cryo Archive | 卓越 |  | Cryo Maintenance Cryo Archive 01 Key | key-cryo-maintenance-cryo-archive-01-key-superior |
-| 钥匙 | Cryo Archive | 尊享 |  | Cryo Monitoring Cryo Archive 04 Key | key-cryo-monitoring-cryo-archive-04-key-prestige |
 | 钥匙 | Cryo Archive | 卓越 |  | DNA Access Card | key-dna-access-card-superior |
-| 钥匙 | Cryo Archive | 卓越 |  | Generator Room Cryo Archive 02 Key | key-generator-room-cryo-archive-02-key-superior |
-| 钥匙 | Cryo Archive | 尊享 |  | Pump Station Cryo Archive 03 Key | key-pump-station-cryo-archive-03-key-prestige |
-| 钥匙 | Cryo Archive | 尊享 |  | Secret Cargo Cryo Archive 05 Key | key-secret-cargo-cryo-archive-05-key-prestige |
-| 钥匙 | Dire Marsh | 豪华 |  | Maintenance Key | key-maintenance-key-deluxe |
 | 模组 | Barrel Mods | 卓越 | 精瞄枪管 | Accu-Point Barrel | weapon_mod-accu-point-barrel-superior |
 | 模组 | Barrel Mods | 豪华 | 精瞄枪管 | Accu-Point Barrel | weapon_mod-accu-point-barrel-deluxe |
 | 模组 | Barrel Mods | 强化 | 精瞄枪管 | Accu-Point Barrel | weapon_mod-accu-point-barrel-enhanced |
@@ -310,9 +279,7 @@
 | 模组 | Barrel Mods | 豪华 | 高精聚焦阻尼器 | Hi-Focus Dampener | weapon_mod-hi-focus-dampener-deluxe |
 | 模组 | Barrel Mods | 强化 | 高精聚焦阻尼器 | Hi-Focus Dampener | weapon_mod-hi-focus-dampener-enhanced |
 | 模组 | Barrel Mods | 豪华 | 腰射阻尼器 | Hipshot Dampener | weapon_mod-hipshot-dampener-deluxe |
-| 模组 | Barrel Mods | 卓越 |  | Impulse Break | weapon_mod-impulse-break-superior |
-| 模组 | Barrel Mods | 豪华 |  | Impulse Break | weapon_mod-impulse-break-deluxe |
-| 模组 | Barrel Mods | 强化 |  | Impulse Break | weapon_mod-impulse-break-enhanced |
+| 模组 | Barrel Mods | 强化 | 脉冲制退器 | Impulse Brake | weapon_mod-impulse-break-enhanced |
 | 模组 | Barrel Mods | 强化 | 铁固枪管 | Ironhold Barrel | weapon_mod-ironhold-barrel-enhanced |
 | 模组 | Barrel Mods | 卓越 | 铁固收束器 | Ironhold Choke | weapon_mod-ironhold-choke-superior |
 | 模组 | Barrel Mods | 豪华 | 铁固收束器 | Ironhold Choke | weapon_mod-ironhold-choke-deluxe |
