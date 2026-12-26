@@ -2,6 +2,7 @@ import { t, english } from '../i18n.js';
 import { groupTitle, categories, subcategories, subcategoryKey, subcategoryLabels, code, descriptions,
   isDefault, rarities, rarityColor, tiers } from '../config.js';
 import { originalLabel, chineseEffect, el, span, symbol, categoryIcon, button, closeButton } from './common.js';
+import { prefersReducedMotion } from '../motion.js';
 import { resources } from '../api/index.js';
 import { hasFilters, highlights, normalize, schemaGroup, schemaLabels, unavailable } from '../search.js';
 import { isLegacy, isGone, manualReview, manualSchema } from '../store.js';
@@ -200,7 +201,7 @@ let frame,observer;
 export function renderResults(root,result,state,query,stats,actions,filters,keepPosition = false,onComplete) {
   cancelAnimationFrame(frame);
   observer?.disconnect();
-  if(typeof IntersectionObserver!=='undefined' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if(typeof IntersectionObserver!=='undefined' && !prefersReducedMotion()) {
     observer=new IntersectionObserver((entries,watch)=>{
       for(const entry of entries) if(entry.isIntersecting) {
         entry.target.classList.add('sweep');
@@ -291,9 +292,10 @@ export function detail(root,item,state,actions,close) {
   else if(root.querySelector('.unowned')?.dataset.visual===item.id) visual.classList.add('revealed');
   visual.append(art(item));
   const info = el('div','info');
-  const title = el('h2','detail-title',nameOf(item,state));
-  if (title.textContent === item.en) title.lang = 'en';
-  title.append(...labels(item,state));
+  const title = el('h2','detail-title');
+  const name=nameOf(item,state);
+  if (name === item.en) title.lang = 'en';
+  title.append(span('detail-name',name),...labels(item,state));
   const subtitle = span('english',english() ? state.names[item.id] || item.zh : item.en);
   subtitle.lang = english() ? 'zh-CN' : 'en';
   if (english() && state.names[item.id]) subtitle.append(originalLabel());

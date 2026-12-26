@@ -5,7 +5,8 @@ export class Element {
     this.value = this.className = this.textContent = '';
     this.dataset = {};
     this.children = [];
-    this.style = {setProperty(key,value){this[key]=value;},getPropertyValue(key){return this[key] ?? '';}};
+    this.style = {setProperty(key,value){this[key]=value;},getPropertyValue(key){return this[key] ?? '';},
+      removeProperty(key){delete this[key];}};
     this.scrollTop = 0;
     this.classList = {
       add: cls => this.className += ' ' + cls,
@@ -13,7 +14,12 @@ export class Element {
       toggle: (cls,on) => on ? this.classList.add(cls) : this.classList.remove(cls)
     };
   }
-  get text() { return this.textContent + this.children.map(c=>c.text).join(''); }
+  set textContent(value) {
+    if (this.children?.length) this.replaceChildren();
+    this.ownText=String(value??'');
+  }
+  get textContent() { return this.ownText + this.children.map(c=>c.textContent).join(''); }
+  get text() { return this.textContent; }
   get nodes() { return [this,...this.children.flatMap(c=>c.nodes)]; }
   get lastChild() { return this.children.at(-1); }
   get isConnected() { return this===document || !!this.parent?.isConnected; }
@@ -46,6 +52,13 @@ export class Element {
     this.parent = null;
   }
   setAttribute(key,value) { this[key] = value; }
+  removeAttribute(key) { delete this[key]; }
+  compareDocumentPosition(other) {
+    const path=node=>node.parent?[...path(node.parent),node.parent.children.indexOf(node)]:[];
+    const a=path(this),b=path(other);
+    for (let i=0;i<Math.min(a.length,b.length);i++) if(a[i]!==b[i]) return a[i]>b[i]?2:4;
+    return a.length>b.length?2:4;
+  }
   addEventListener(name,fn) { this['on'+name] = fn; }
   matches(s) {
     if (s.includes(',')) return s.split(',').some(part=>this.matches(part.trim()));
@@ -61,6 +74,10 @@ export class Element {
   closest(s) { return this.matches(s) ? this : this.parent?.closest(s); }
   *walk() { for (const child of this.children) { yield child; yield* child.walk(); } }
   querySelectorAll(s) {
+    if (s.includes(',') && s.includes(' ')) {
+      const found=new Set(s.split(',').flatMap(part=>this.querySelectorAll(part.trim())));
+      return [...this.walk()].filter(node=>found.has(node));
+    }
     const [head,...tail] = s.split(' ');
     const matches = [...this.walk()].filter(n=>n.matches(head));
     return tail.length ? matches.flatMap(n=>n.querySelectorAll(tail.join(' '))) : matches;

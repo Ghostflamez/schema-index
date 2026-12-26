@@ -4,7 +4,7 @@ import { isDefault, implantStats, maxImplantStats } from './config.js';
 export const key = 'schema-index:v1';
 export const defaults = () => ({
   schemaVersion: 1, owned: {}, legacy: {}, gone: {}, hasSchema: {}, unobtainable: {}, names: {}, implants: {},
-  settings: { lang: 'auto', theme: 'system', autofocus: true, vibrate: true, showLegacy: false, searchAtBottom: false,
+  settings: { lang: 'auto', reduceMotion: 'system', theme: 'system', autofocus: true, vibrate: true, showLegacy: false, searchAtBottom: false,
     showOwnedCells: false, showUnavailable: false, showGone: false, view: 'list' }
 });
 const reviewFields = ['gone','hasSchema','unobtainable'];
@@ -77,8 +77,8 @@ export function validate(input, defaultIds, {keepRemovals=false}={}) {
   if (!record(data.settings)) throw Error(t('store.settings'));
   for (const field of Object.keys(result.settings)) {
     const value = data.settings[field];
-    if (['lang','view','showOwnedCells','showUnavailable','showGone'].includes(field) && value === undefined) continue;
-    const allowed = { lang: ['auto','zh','en'], theme: ['system','dark','light'], view: ['list','grid'] }[field];
+    if (['lang','reduceMotion','view','showOwnedCells','showUnavailable','showGone'].includes(field) && value === undefined) continue;
+    const allowed = { lang: ['auto','zh','en'], reduceMotion:['system','always'], theme: ['system','dark','light'], view: ['list','grid'] }[field];
     if (allowed ? !allowed.includes(value) : typeof value !== 'boolean') throw Error(t('store.value') + field);
     result.settings[field] = value;
   }

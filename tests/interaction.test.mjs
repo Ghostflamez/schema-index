@@ -69,7 +69,7 @@ async function start(t,wide,live = false,localServer,browser) {
     return {ok:true,json:async()=>live ? data : {...data,items}};
   });
   const timeout=globalThis.setTimeout;
-  t.mock.method(globalThis,'setTimeout',(fn,ms,...args)=>localServer && ms!==6000?timeout(fn,ms,...args):0);
+  if (!browser?.useClock) t.mock.method(globalThis,'setTimeout',(fn,ms,...args)=>localServer && ms!==6000?timeout(fn,ms,...args):0);
   // 重新创建入口及控件，保留两个存储区，模拟同一标签页刷新。
   let revision = 0;
   async function reload() {
@@ -244,6 +244,30 @@ for (const width of [320,390,1440]) for(const theme of ['dark','light']) {
     assert.equal(row(item).querySelector('.name').text,item.zh);
   });
 }
+
+test('减少动效 · 设置立即生效、随刷新保留，可恢复跟随系统',async t=>{
+  const {$,dialog,reload,saved}=await start(t,false,true);
+  $('#settings').click();
+  const motion=dialog().querySelector('.motion-select');
+  assert.equal(motion.value,'system');
+  motion.value='always';
+  motion.onchange();
+  assert.equal(saved().settings.reduceMotion,'always');
+  assert.equal(document.documentElement.dataset.reduceMotion,'');
+  dialog().querySelector('.lang-flip').click();
+  assert.equal(dialog().querySelector('.lang-status').text,'Switched to English');
+  assert.equal(motion.text,'Follow systemAlways');
+  assert.equal(document.querySelector('.lx'),null);
+  delete document.documentElement.dataset.reduceMotion;
+  await reload();
+  assert.equal(document.documentElement.dataset.reduceMotion,'');
+  $('#settings').click();
+  const restored=dialog().querySelector('.motion-select');
+  assert.equal(restored.value,'always');
+  restored.value='system';
+  restored.onchange();
+  assert.equal(document.documentElement.dataset.reduceMotion,undefined);
+});
 
 test('模拟 DOM · 设置、校对、统计与扫描弹窗就地切换，刷新记住语言',async t=>{
   const {$,dialog,search,click,close,reload,saved,flush}=await start(t,true,true);
@@ -602,6 +626,51 @@ test('绿纸统计 · 分类计数筛选、条码、稀有度占比、同名全�
   assert.equal(track(items[0]).querySelectorAll('.lit').length,items.length-1);
   $('#summary').click();
   assert.match(dialog().text,/拥有统计/);
+});
+
+test('语言锚点 · 正常动效在换字前留住按下时的物品，160ms 对齐后再点击可立即反向切换',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  const browser=new EventTarget();
+  browser.useClock=true;
+  const {$,flush,saved}=await start(t,true,true,null,browser);
+  t.mock.method(performance,'now',()=>0);
+  t.mock.method(globalThis,'matchMedia',()=>({matches:false}));
+  $('#found').animate=()=>{};
+  const page=document.scrollingElement;
+  Object.assign(window,{innerHeight:900,innerWidth:1440});
+  const id='weapon_mod-mega-belt-deluxe';
+  const rows=()=>$('#results').querySelectorAll('.item');
+  const order=new Map(rows().map((row,i)=>[row.dataset.id,i]));
+  t.mock.method(Element.prototype,'getBoundingClientRect',function(){
+    const row=this.closest('.item');
+    if (!row) return {top:0,width:0,height:0};
+    const top=6295+(order.get(row.dataset.id)-order.get(id))*75+(page.lang==='en'?470:0)-page.scrollTop;
+    return {top,bottom:top+70,height:70,width:150,left:100,right:250};
+  });
+  const first=()=>rows().find(n=>n.getBoundingClientRect().top>=120);
+  page.scrollTop=6118;
+  const choices=$('#language').querySelectorAll('.lang-choice');
+  choices[1].onpointerdown();
+  page.scrollTop=5634;
+  choices[1].onclick({detail:1});
+  assert.equal(saved().settings.lang,'en');
+  t.mock.timers.tick(159);
+  assert.equal(page.lang,'zh-CN');
+  assert.ok(document.querySelector('.lx'));
+  t.mock.timers.tick(1);
+  flush();
+  assert.equal(page.lang,'en');
+  assert.equal(first().dataset.id,id);
+  assert.equal(first().getBoundingClientRect().top,177);
+  assert.ok(first().querySelector('.name').matches('.lx'));
+  choices[0].click();
+  t.mock.timers.tick(160);
+  flush();
+  t.mock.timers.tick(240);
+  assert.equal(page.lang,'zh-CN');
+  assert.equal(first().dataset.id,id);
+  assert.equal(page.scrollTop,6118);
+  assert.equal(document.querySelector('.lx'),null);
 });
 
 test('语言锚点 · 先注册的翻译监听器改变滚动位置，顶栏、设置和系统语言各往返四次仍对齐',async t=>{

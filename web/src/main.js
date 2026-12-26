@@ -16,6 +16,8 @@ import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setI
 import { detail, nameOf, renderResults, updateRows, retryIcons } from './ui/catalog.js';
 import { offlineIcons } from './offline.js';
 import { languageScroll, languageSnapshot } from './ui/scroll-anchor.js';
+import { switchLang, finishLangSwitch } from './ui/lang-glitch.js';
+import { applyMotionSetting, motionQuery, prefersReducedMotion } from './motion.js';
 import { barcode, filtersPanel, meter, statsPanel, paper } from './ui/filters.js';
 import { settingsPanel, editName } from './ui/settings.js';
 import { editImplant } from './ui/implants.js';
@@ -26,7 +28,6 @@ import { learn, saveSamples, deleteSamples } from './recognize/templates.js';
 
 const systemLight = matchMedia('(prefers-color-scheme: light)');
 const wide = matchMedia('(min-width: 1200px)');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const query = $('#query'), results = $('#results'), preview = $('#preview');
 const savedView=restoreView();
 const restoreScroll=scrollRestorer(savedView,preview);
@@ -50,13 +51,20 @@ function translateShell() {
   query.placeholder=t('app.placeholder');
 }
 function applySettings() {
+  applyMotionSetting(state.settings.reduceMotion);
+  if (prefersReducedMotion()) finishLangSwitch();
   const {theme,searchAtBottom,view} = state.settings;
   document.documentElement.dataset.theme = theme === 'system' ? systemLight.matches ? 'light' : 'dark' : theme;
   document.body.classList.toggle('bottom',searchAtBottom);
   results.classList.toggle('grid',view === 'grid');
   for (const button of $('#views').children) button.setAttribute('aria-pressed',String(button.dataset.view === view));
 }
-try { state.settings.lang=JSON.parse(localStorage.getItem(storageKey))?.settings?.lang ?? 'auto'; } catch {}
+try {
+  const settings=JSON.parse(localStorage.getItem(storageKey))?.settings;
+  state.settings.lang=settings?.lang ?? 'auto';
+  state.settings.reduceMotion=settings?.reduceMotion ?? 'system';
+} catch {}
+applyMotionSetting(state.settings.reduceMotion);
 setLang(state.settings.lang);
 translateShell();
 const api=await detect();
@@ -69,6 +77,7 @@ async function boot() {
   applySettings();
   translateShell();
   systemLight.addEventListener('change',applySettings);
+  matchMedia(motionQuery).addEventListener('change',applySettings);
   useResources(api.mode);
   model.start(api);
 }
@@ -108,7 +117,7 @@ function start(data) {
     filterChanged();
   }
   const refreshFilters = filtersPanel(changeFilter, defaultItems);
-  const dashboard=paper(api.mode,changeFilter,reduced);
+  const dashboard=paper(api.mode,changeFilter);
 
   function saveFilters() {
     try { sessionStorage.setItem(filterKey,JSON.stringify(filters)); }
@@ -319,7 +328,7 @@ function start(data) {
     $('#erase').hidden = !query.value;
     $('kbd').hidden = !!query.value;
     $('#found').textContent = t('app.found',{size:result.items.length,items:result.items.some(i=>isDefault(i)||unavailable(i,state))});
-    if (!reduced.matches) $('#found').animate([{opacity:.55},{opacity:1}],{duration:150,easing:'steps(4)'});
+    if (!prefersReducedMotion()) $('#found').animate([{opacity:.55},{opacity:1}],{duration:150,easing:'steps(4)'});
     refreshFilters(filters,stats,state);
     dashboard.render(stats,statistics(result.items,state),progressOwned,filters);
     if (changed && !restoreRowFocus && selected && !result.items.includes(lookup.get(selected))) selected = undefined;
@@ -371,8 +380,8 @@ function start(data) {
   $('#stats').onclick = $('#summary').onclick = () => statsPanel(modal(msg('app.progress'),'SYS-00').content,stats);
   $('#settings').onclick = () => settingsPanel(data,lookup,defaultIds,()=>state,changeSetting,(next,backup,reset)=>{
     if (!persist(next,backup)) return false;
-    changeLanguage(next.settings.lang);
     applySettings();
+    changeLanguage(next.settings.lang);
     refreshStats();
     if (reset) actions.reset();
     else searchChanged();
@@ -412,6 +421,7 @@ function start(data) {
   });
   wide.addEventListener('change',showPreview);
   function changeLanguage(value,saveChoice=false,snapshot) {
+    finishLangSwitch();
     const savePreference=()=>!saveChoice || persist(change(state,'settings','lang',value));
     // Auto and an explicit choice can resolve to the same language.
     if (resolveLang(value)===getLang()) {
@@ -422,17 +432,23 @@ function start(data) {
     }
     // Snapshot before saving or notifying any translation listeners. Both may
     // move the list or an open pane before the main redraw even starts.
-    let saved;
-    preservePosition(()=>{
-      const focus=document.activeElement;
-      const restore=results.contains(focus)?rememberFocus(focus):null;
-      saved=savePreference();
-      if (!saved) return;
-      setLang(value);
-      redrawLanguage();
-      restore?.();
-    },snapshot);
-    return saved;
+    snapshot ??= languageSnapshot(results,preview);
+    if (!savePreference()) return false;
+    switchLang(value,{
+      commit:apply=>preservePosition(()=>{
+        const focus=document.activeElement;
+        const restore=results.contains(focus)?rememberFocus(focus):null;
+        apply();
+        redrawLanguage();
+        restore?.();
+      },snapshot),
+      announce(text) {
+        const status=topDialog()?.querySelector('.lang-status');
+        if (status) status.textContent=text;
+        else $('#found').append(span('sr',text));
+      }
+    });
+    return true;
   }
   function redrawLanguage() {
     translateShell();

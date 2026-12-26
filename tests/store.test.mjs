@@ -22,7 +22,7 @@ function v262() {
 
 test('v2.6.2 无 lang：校验、加载、合并和替换导入、导出完整保留数据且不生成损坏备份',()=>{
   const db=memory(), old=v262(), raw=JSON.stringify(old);
-  const expected={...old,settings:{...old.settings,lang:'auto'}};
+  const expected={...old,settings:{...old.settings,lang:'auto',reduceMotion:'system'}};
   db.setItem(key,raw);
   assert.deepEqual(validate(old),expected);
   assert.deepEqual(load(()=>db),{state:expected});
@@ -39,6 +39,19 @@ test('v2.6.2 无 lang：校验、加载、合并和替换导入、导出完整�
   assert.ok(save(replaced,current,()=>db));
   assert.ok(![...db.map.keys()].some(k=>k.startsWith(key+':corrupt-')));
   for(const lang of [null,false,'fr']) assert.throws(()=>validate({...old,settings:{...old.settings,lang}}),/lang/);
+});
+
+test('v2.7.2 无 reduceMotion：加载及导入保留原语言和全部记录，不产生损坏备份',()=>{
+  const old=v262(),db=memory();
+  old.settings.lang='en';
+  const expected={...old,settings:{...old.settings,reduceMotion:'system'}};
+  const raw=JSON.stringify(old);
+  db.setItem(key,raw);
+  assert.deepEqual(load(()=>db),{state:expected});
+  assert.deepEqual(applyImport(defaults(),parseState(raw),'replace').next,expected);
+  assert.deepEqual([...db.map],[[key,raw]]);
+  for (const reduceMotion of [null,false,'never'])
+    assert.throws(()=>validate({...old,settings:{...old.settings,reduceMotion}}),/reduceMotion/);
 });
 
 test('v2.6.2 无 lang：迁移包、旧同步队列及云端合并保留全部映射，语言仅本机生效',async()=>{

@@ -1,5 +1,6 @@
 import {t, msg, english, getLang, localizeStatus} from '../i18n.js';
 import {categoryIcons} from '../config.js';
+import {finishLangSwitch} from './lang-glitch.js';
 
 // Keep form controls, uploaded images and modal instances alive while changing language.
 const bindings = new WeakMap();
@@ -26,13 +27,17 @@ export function languageControls(root,change,capture) {
   function languageButton(label,style,choice) {
     let pressed;
     const control=button(label,style,event=>{
+      finishLangSwitch();
       // Keyboard and programmatic activation always take a fresh snapshot.
       const snapshot=event.detail ? pressed : undefined;
       pressed=undefined;
       changeLanguage(choice(),snapshot);
     });
     // Capture before browser focus/active styling or click handlers can move the page.
-    control.onpointerdown=()=>{ pressed=captureLanguageView?.(); };
+    control.onpointerdown=()=>{
+      finishLangSwitch();
+      pressed=captureLanguageView?.();
+    };
     control.onpointercancel=()=>{ pressed=undefined; };
     control.onmousedown=e=>e.preventDefault();
     return control;
@@ -214,7 +219,9 @@ export function modal(title, number, danger = false, opener = document.activeEle
   header.append(span('mono',number),heading);
   if (changeLanguage) header.append(languageControls(span('')));
   header.append(closeButton(close));
-  sheet.append(header,content);
+  const status=span('sr lang-status');
+  status.setAttribute('aria-live','polite');
+  sheet.append(header,content,status);
   dialog.append(sheet);
   document.body.append(dialog);
   dialog.oncancel = event => { event.preventDefault(); close(); };

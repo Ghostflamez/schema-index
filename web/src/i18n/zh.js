@@ -251,6 +251,10 @@ export default {
   'implantStats.tactical_recovery': "战术技能恢复",
 
   'lang.auto': "自动（跟随浏览器）",
+  'lang.changed': "已切换到中文",
+  'settings.motion': "减少动效",
+  'settings.motionSystem': "跟随系统",
+  'settings.motionAlways': "始终减少",
   'lang.en': "English",
   'lang.chinese': "中文 / Chinese",
   'lang.label': "界面语言 / Language",

@@ -3,6 +3,7 @@ import { shortCategory, groups, groupLabels, rarityColor, subcategories, subcate
 import { live, translateTree, el, span, categoryIcon, button, $ } from './common.js';
 import { hasFilters, schemaLabels } from '../search.js';
 import { isLegacy } from '../store.js';
+import { prefersReducedMotion } from '../motion.js';
 
 export function filtersPanel(change, defaultItems) {
   const root = $('#filters');
@@ -27,7 +28,7 @@ export function filtersPanel(change, defaultItems) {
         swatch.style.backgroundColor = rarityColor(value);
         inner.append(swatch);
       }
-      inner.append(span('',()=>field==='cat'?shortCategory(value):labels[value]));
+      inner.append(span('chip-label',()=>field==='cat'?shortCategory(value):labels[value]));
       if (field === 'cat' || field === 'sub') inner.append(span('qty mono'));
       b.append(inner);
       section.append(b);
@@ -128,7 +129,7 @@ export function barcode(owned) {
 }
 
 const codes={weapon:'WPN',weapon_mod:'MOD',implant:'IMP',core:'CORE',backpack:'PACK',consumable:'CON',equipment:'EQP',key:'KEY'};
-export function paper(mode,change,reduced) {
+export function paper(mode,change) {
   const card=$('#summary'),machine=$('#machine');
   const status=span('record-state',mode==='static'?'LOCAL':'ON FILE');
   const title=span('paper-label',msg('filters.label'));
@@ -163,7 +164,7 @@ export function paper(mode,change,reduced) {
         last=pair.owned;
         const start=performance.now();
         function decode(now) {
-          const step=reduced.matches?7:Math.min(7,Math.floor(Math.max(0,now-start)/40));
+          const step=prefersReducedMotion()?7:Math.min(7,Math.floor(Math.max(0,now-start)/40));
           number.classList.toggle('decoding',step<7);
           number.textContent=step===7?last:Math.round(previous+(last-previous)*step/7);
           if(step<7) frame=requestAnimationFrame(decode);

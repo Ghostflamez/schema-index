@@ -146,16 +146,26 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit,acco
     theme.append(option);
   }
   theme.onchange = () => { update('theme',theme.value); sync(); };
-  const row = el('label','setting',msg('settings.theme'));
-  row.append(theme);
+  const row = el('label','setting');
+  row.append(span('setting-label',msg('settings.theme')),theme);
   root.append(row);
+  const motion=el('select','motion-select');
+  const motionRow=el('label','setting');
+  for (const [value,key] of [['system','settings.motionSystem'],['always','settings.motionAlways']]) {
+    const option=el('option','',msg(key));
+    option.value=value;
+    motion.append(option);
+  }
+  motion.onchange=()=>{ update('reduceMotion',motion.value); sync(); };
+  motionRow.append(span('setting-label',msg('settings.motion')),motion);
+  root.append(motionRow);
   const switches = {};
   for (const [key,label] of Object.entries({ autofocus:msg('settings.auto'),vibrate:msg('settings.vibrate'),
     showLegacy:msg('settings.legacy'),showUnavailable:msg('settings.unavailableItems'),
     showGone:msg('settings.gone'),searchAtBottom:msg('settings.bottom') })) {
-    const control = button(label,'setting',() => { update(key,!getState().settings[key]); sync(); });
+    const control = button('','setting',() => { update(key,!getState().settings[key]); sync(); });
     control.setAttribute('role','switch');
-    control.append(span('switch'));
+    control.append(span('setting-label',label),span('switch'));
     switches[key] = control;
     root.append(control);
   }
@@ -165,6 +175,7 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit,acco
     const state = getState();
     language.value = state.settings.lang;
     theme.value = state.settings.theme;
+    motion.value = state.settings.reduceMotion;
     for (const [key,b] of Object.entries(switches)) b.setAttribute('aria-checked',String(state.settings[key]));
     const count = unknownCount(state,lookup);
     unknown.hidden = !count;

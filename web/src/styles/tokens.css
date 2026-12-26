@@ -160,6 +160,7 @@
 }
 
 /* ---- 减少动效 ---- */
+:root[data-reduce-motion] { --dur-instant:.01ms; --dur-fast:.01ms; --dur-base:.01ms; --dur-slow:.01ms }
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-instant: 0.01ms; --dur-fast: 0.01ms; --dur-base: 0.01ms; --dur-slow: 0.01ms; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible { position:relative; z-index:2 }
 h1 { display:flex; align-items:center; font-size:clamp(.85rem,4.7vw,1.125rem); line-height:1; margin-right:auto; white-space:nowrap }
 h1.t-display { font-size:clamp(24px,7vw,32px); min-width:0; line-height:36px }
 h1 img { margin-right:10px }
-h1 span { color:var(--signal-text); padding:0 1px }
+.wordmark span { color:var(--signal-text); padding:0 1px }
 .bar .icon { width:21px; height:21px }
 #settings { border-left:1px solid var(--line); margin-right:-8px }
 #stats { color:var(--text-2); padding-inline:6px }
@@ -665,8 +665,70 @@ select { appearance:auto }
   .title:lang(en) .name { width:100% }
   .title:lang(en) .number { margin-left:0 }
 }
+/* lang glitch */
+:root {
+  --lx-block:var(--band); --lx-line:var(--signal);
+  --lx-a:var(--band); --lx-b:var(--signal)
+}
+:root[data-theme="light"] { --lx-block:var(--signal); --lx-line:var(--band) }
+.detail-name { display:inline-block; max-width:100%; vertical-align:top }
+.info>.english,.scan-main strong { display:block; max-width:100% }
+.lx {
+  position:relative; overflow:clip; isolation:isolate; transition:none;
+  --lx-scan:none;
+  background-image:var(--lx-scan),linear-gradient(var(--lx-block) 0%,var(--lx-block) 100%);
+  background-repeat:no-repeat; background-position:0 0,var(--lx-block-pos,50%) var(--lx-block-pos,50%);
+  background-size:100% 100%,var(--lx-width) 40%;
+  animation:lx-block 320ms steps(1) var(--lx-delay) both
+}
+.lx:is(.appbar *,.paper-label,.detail *) {
+  --lx-scan:repeating-linear-gradient(transparent 0 2px,color-mix(in srgb,var(--lx-line) 6%,transparent) 2px 4px);
+  animation-name:lx-block,lx-split;
+  animation-timing-function:steps(1),steps(3)
+}
+.lx:not(.filter-title)::before,.lx:not(.filter-title)::after {
+  content:attr(data-lx) / ""; position:absolute; inset:0; pointer-events:none;
+  color:var(--lx-a); -webkit-text-fill-color:currentColor;
+  clip-path:inset(var(--lx-top) 0 calc(100% - var(--lx-top) - var(--lx-strip)) 0);
+  animation:lx-tear 320ms steps(3) var(--lx-delay) both
+}
+.lx:not(.filter-title)::after {
+  --lx-top:var(--lx-lower); --lx-dir:-1; color:var(--lx-b)
+}
+.lx.filter-title {
+  animation-name:lx-block,lx-split,lx-jump;
+  animation-timing-function:steps(1),steps(3),steps(3)
+}
+@keyframes lx-jump {
+  0%,100% { transform:translateX(0) }
+  37.5%,75% { transform:translateX(var(--lx-shift)) }
+}
+.lx-decoding { -webkit-text-fill-color:transparent }
+.lx-decoding .lx-code {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none;
+  -webkit-text-fill-color:currentColor; white-space:pre-wrap; overflow-wrap:anywhere
+}
+.lx-code::before { content:attr(data-clear) }
+.lx-code::after { content:attr(data-noise); font-family:"Departure Mono"; font-weight:400 }
+@keyframes lx-block {
+  0%,100% { background-size:0 0,0 0 }
+  1%,75% { background-size:100% 100%,var(--lx-width) 40% }
+}
+@keyframes lx-tear {
+  0%,100% { transform:translateX(0) }
+  37.5%,75% { transform:translateX(calc(var(--lx-shift) * var(--lx-dir,1))) }
+}
+@keyframes lx-split {
+  0%,100% { text-shadow:0 0 transparent,0 0 transparent }
+  20% { text-shadow:-2px 0 var(--lx-a),2px 0 var(--lx-b) }
+  37.5%,75% { text-shadow:-3px 0 var(--lx-a),3px 0 var(--lx-b) }
+}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important }
+}
+[data-reduce-motion],[data-reduce-motion]::before,[data-reduce-motion]::after,
+[data-reduce-motion] *,[data-reduce-motion] *::before,[data-reduce-motion] *::after {
+  animation:none!important; transition:none!important
 }
 
 .account-form { display:grid; gap:14px; min-width:0; }

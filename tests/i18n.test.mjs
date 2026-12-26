@@ -89,9 +89,13 @@ test('i18n · export, replace and merge, language never syncs in either directio
   const local=defaults(),incoming=defaults();
   assert.equal(local.settings.lang,'auto');
   incoming.settings.lang='en';
-  const parsed=parseState(makeExport(incoming,'test').json);
-  assert.equal(parsed.settings.lang,'en');
+  incoming.settings.reduceMotion='always';
   const lookup=new Map();
+  const parsed=parseState(makeExport(incoming,'test').json);
+  assert.equal(parsed.settings.reduceMotion,'always');
+  assert.equal(applyImport(local,parsed,'merge',lookup).next.settings.reduceMotion,'system');
+  assert.equal(applyImport(local,parsed,'replace',lookup).next.settings.reduceMotion,'always');
+  assert.equal(parsed.settings.lang,'en');
   assert.equal(applyImport(local,parsed,'merge',lookup).next.settings.lang,'auto');
   assert.equal(applyImport(local,parsed,'replace',lookup).next.settings.lang,'en');
   assert.throws(()=>parseState(JSON.stringify({ ...incoming,settings:{lang:'fr'} })));
@@ -99,12 +103,13 @@ test('i18n · export, replace and merge, language never syncs in either directio
   const storage={getItem:()=>null,setItem(){}};
   const queue=collectionQueue({async call(path){
     assert.equal(path,'/collection');
-    return {rev:1,state:{settings:{lang:{value:'zh',at:10},showGone:{value:true,at:20}}}};
+    return {rev:1,state:{settings:{lang:{value:'zh',at:10},reduceMotion:{value:'system',at:11},showGone:{value:true,at:20}}}};
   }},'test',()=>next,state=>next=state,storage);
   queue.initialize(true);
   assert.equal(queue.pending(),0);
   await queue.flush();
   assert.equal(next.settings.lang,'en');
+  assert.equal(next.settings.reduceMotion,'always');
   assert.equal(next.settings.showGone,true);
 });
 

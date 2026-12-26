@@ -82,8 +82,8 @@ test('UI v2 · 同步状态和七帧统计数字，减弱动效时直接显示�
   }
   const {paper}=await import('../web/src/ui/filters.js');
   const {statistics,defaultFilters}=await import('../web/src/search.js');
-  const state={owned:{}},stats=statistics([],state),reduced={matches:false};
-  const head=paper('cloud',()=>{},reduced);
+  const state={owned:{}},stats=statistics([],state);
+  const head=paper('cloud',()=>{});
   const change=n=>{stats.all={owned:n,total:100};head.render(stats,stats,state.owned,defaultFilters());};
   change(0);
   const label=document.querySelector('.record-state');
@@ -100,6 +100,6 @@ test('UI v2 · 同步状态和七帧统计数字，减弱动效时直接显示�
     assert.equal(Number(number.text),10*i);
   }
   assert.ok(!number.matches('.decoding'));
-  reduced.matches=true;change(80);
+  document.documentElement.dataset.reduceMotion='';change(80);
   assert.equal(Number(number.text),80);
 });

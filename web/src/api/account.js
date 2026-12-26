@@ -208,7 +208,12 @@ export function connect(api,getState,apply,warn,onPending=()=>{}) {
     localStorage.removeItem(loginKey);
     if(ownData) {
       localStorage.removeItem(stateKey);
-      if(settings.lang && settings.lang!=='auto') localStorage.setItem(stateKey,JSON.stringify({...defaults(),settings:{...defaults().settings,lang:settings.lang}}));
+      if(settings.lang!=='auto' || settings.reduceMotion==='always') {
+        const empty=defaults();
+        empty.settings.lang=settings.lang;
+        empty.settings.reduceMotion=settings.reduceMotion;
+        localStorage.setItem(stateKey,JSON.stringify(empty));
+      }
     }
     localStorage.removeItem('schema-index:owner');
     if(pin!==undefined) {

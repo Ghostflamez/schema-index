@@ -252,6 +252,10 @@ export default {
   'implantStats.tactical_recovery': "Tactical Recovery",
 
   'lang.auto': "Auto (browser language)",
+  'lang.changed': "Switched to English",
+  'settings.motion': "Reduce motion",
+  'settings.motionSystem': "Follow system",
+  'settings.motionAlways': "Always",
   'lang.en': "English",
   'lang.chinese': "中文 / Chinese",
   'lang.label': "界面语言 / Language",
