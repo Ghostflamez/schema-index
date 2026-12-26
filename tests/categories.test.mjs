@@ -70,12 +70,12 @@ test('模组及中英文别名覆盖整类，仍遵循旧物品与类别筛选',
   }
 });
 
-test('仅按类别命中的模组排在名称子串之后，同级按编号排列', () => {
+test('仅按类别命中的模组排在名称子串之后，同级按英文名排列', () => {
   const make = (no,cat,en) => ({no,id:String(no),cat,en,zh:'',py:'',pyi:''});
-  const sample = [make(2,'weapon_mod','Scope'),make(1,'weapon_mod','Rail'),
+  const sample = [make(2,'weapon_mod','Rail'),make(1,'weapon_mod','Scope'),
     make(4,'implant','Unmodified'),make(3,'weapon_mod','Modem')];
   const find = q => search(indexItems(sample),q,defaults()).items.map(i=>i.no);
-  assert.deepEqual(find('mod'),[3,4,1,2]);
+  assert.deepEqual(find('mod'),[3,4,2,1]);
   assert.deepEqual(find('mo'),[3,4]);
 });
 

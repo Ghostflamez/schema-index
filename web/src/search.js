@@ -1,4 +1,4 @@
-import { categories, categoryAliases, groups, isDefault, subcategories, subcategoryAliases, subcategoryKey } from './config.js';
+import { categories, categoryAliases, groups, isDefault, rarities, subcategories, subcategoryAliases, subcategoryKey } from './config.js';
 import { isLegacy, isGone, isUnobtainable, manualReview, hasSchema } from './store.js';
 
 export const schemaLabels = {schema:'有方案', none:'无方案', blocked:'暂不可获取'};
@@ -55,17 +55,26 @@ export function toggleFilter(filters,field,value,cat) {
   return result;
 }
 
+const alpha = new Intl.Collator('en');
+function compareGroup(a,b) {
+  return a.categoryOrder - b.categoryOrder || a.subOrder - b.subOrder || isDefault(a.item) - isDefault(b.item);
+}
+
+// 补录编号只追加。建立索引时单独排好展示顺序，不改变原目录或识别库。
 export function indexItems(items) {
   const order = Object.keys(categories);
+  const ranks = Object.keys(rarities);
   const subOrder = Object.fromEntries(Object.entries(subcategories).map(([cat,labels])=>[cat,Object.keys(labels)]));
   return items.map(item => {
     const sub = subcategoryKey(item);
     return {
       item, categoryOrder: order.indexOf(item.cat), sub, subOrder: sub ? subOrder[item.cat].indexOf(sub) : 0,
+      rarityOrder: ranks.indexOf(item.rar),
       fields: [item.zh, item.en, item.py, item.pyi].map(normalize),
       starts: item.en.split(/[\s·'’\-]+/u).map(normalize)
     };
-  });
+  }).sort((a,b) => compareGroup(a,b) || a.rarityOrder - b.rarityOrder ||
+    alpha.compare(a.item.en,b.item.en) || alpha.compare(a.item.id,b.item.id) || a.item.no - b.item.no);
 }
 
 function score({item, fields, starts}, name, query, words, number, prefix) {
@@ -111,12 +120,12 @@ export function search(index, text, state, filters = defaultFilters(), reveal = 
     if (query && hideOld) hidden++;
     if (query && hideUnavailable) hiddenUnavailable++;
     if (query && hideGone) hiddenGone++;
-    if (!hideOld && !hideUnavailable && !hideGone) matches.push({ item, rank, categoryOrder: entry.categoryOrder, subOrder:entry.subOrder });
+    if (!hideOld && !hideUnavailable && !hideGone) matches.push({ entry, rank });
   }
-  // 搜索先保证名称优先。同一匹配级别内和无搜索词时按类别、子类和原编号排列。
-  matches.sort((a,b) => a.rank - b.rank || a.categoryOrder - b.categoryOrder || a.subOrder - b.subOrder
-    || isDefault(a.item) - isDefault(b.item) || a.item.no - b.item.no);
-  return { items: matches.map(m => m.item), hidden, hiddenUnavailable, hiddenGone };
+  // 普通搜索稳定排序，同分沿用索引顺序。编号搜索保留原来的组内编号顺序。
+  if (digits) matches.sort((a,b) => a.rank - b.rank || compareGroup(a.entry,b.entry) || a.entry.item.no - b.entry.item.no);
+  else if (query) matches.sort((a,b) => a.rank - b.rank);
+  return { items: matches.map(m => m.entry.item), hidden, hiddenUnavailable, hiddenGone };
 }
 
 // Map normalized matches back to offsets in the original label, keeping punctuation intact.

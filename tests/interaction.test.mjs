@@ -27,6 +27,11 @@ async function start(t,wide,live = false,localServer) {
     node.id = id;
     document.body.append(node);
   }
+  for(const [,view] of html.matchAll(/data-view="([^"]+)"/g)) {
+    const control=new Element('button');
+    control.dataset.view=view;
+    $('#views').append(control);
+  }
   const barcode = new Element('div');
   barcode.className = 'barcode';
   document.body.append(barcode,new Element('kbd'));
@@ -329,6 +334,29 @@ test('手动有方案 · 校对清单快速切换、跨范围移动、取消与�
   assert.deepEqual(saved().hasSchema,{});
   scope('item');
   assert.equal(list.querySelector('[data-group="present"]').text,'有证据存在 1');
+});
+
+test('补录物品 · 列表、网格、类别搜索及校对清单中的卸盾散热都位于低调行事与标记！之间',async t=>{
+  const {$,click,dialog,search,saved}=await start(t,true,true);
+  const numbers=new Map(data.items.map(i=>[i.id,i.no]));
+  function check(rows) {
+    const ids=rows.map(row=>numbers.get(row.dataset.id));
+    const at=ids.indexOf(910);
+    assert.deepEqual(ids.slice(at-1,at+2),[751,910,756]);
+  }
+  check($('#results').querySelectorAll('li'));
+  $('#views [data-view="grid"]').click();
+  assert.equal(saved().settings.view,'grid');
+  assert.ok($('#results').matches('.grid'));
+  search('暴徒');
+  check($('#results').querySelectorAll('li'));
+  search('');
+  check($('#results').querySelectorAll('li'));
+  $('#settings').click();
+  click(dialog(),'校对清单');
+  await settle();
+  dialog().querySelector('[data-scope="schema"]').click();
+  check(dialog().querySelectorAll('.review-row'));
 });
 
 test('绿纸统计 · 分类计数筛选、条码、稀有度占比、同名全亮及撤销保持一致',async t=>{

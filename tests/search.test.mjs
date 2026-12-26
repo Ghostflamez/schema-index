@@ -5,7 +5,7 @@ import { baseItems, liveData as data } from './catalog-fixture.mjs';
 import { createHash } from 'node:crypto';
 import { indexItems, search, statistics, highlights, defaultFilters, hasFilters, readFilters } from '../web/src/search.js';
 import { defaults } from '../web/src/store.js';
-import { categories, code, isDefault, rarities } from '../web/src/config.js';
+import { categories, code, isDefault, rarities, subcategoryKey } from '../web/src/config.js';
 
 const index = indexItems(baseItems);
 const id = 'weapon-m77-assault-rifle';
@@ -41,6 +41,54 @@ test('全部 899 个原有 SCH 编号与 v1.0 的 ID 序列完全一致，补录
       ranks.indexOf(a.rar)-ranks.indexOf(b.rar) || a.en.localeCompare(b.en,'en')) <= 0);
   });
 });
+test('默认展示 · 906 件非补录物品相对顺序不变，早期补录的火热追击归入强化档',()=>{
+  const state=defaults();
+  state.settings.showLegacy=state.settings.showUnavailable=state.settings.showGone=true;
+  const source=JSON.parse(readFileSync(new URL('../web/data/items.json',import.meta.url)));
+  const added=new Set(source.filter(i=>i.added).map(i=>i.id));
+  const catalog=data.items.slice();
+  const entries=indexItems(catalog);
+  assert.deepEqual(catalog,data.items);
+  const old=entries.slice().sort((a,b)=>a.categoryOrder-b.categoryOrder || a.subOrder-b.subOrder ||
+    isDefault(a.item)-isDefault(b.item) || a.item.no-b.item.no).map(e=>e.item);
+  const current=search(entries,'',state).items;
+  const original=list=>list.filter(i=>!added.has(i.id)).map(i=>i.id);
+  assert.equal(current.length,919);
+  assert.equal(original(current).length,906);
+  assert.deepEqual(original(current),original(old));
+  assert.deepEqual(current.slice(25,32).map(i=>code(i.no,i.tier)),['DEF-01','DEF-02','DEF-03','DEF-04','DEF-05','DEF-06','DEF-07']);
+  // v2.4.1 之前的 907 件中也有一件带 added 的物品，只有它需要移动。
+  const baseline=old.filter(i=>i.no<=900);
+  assert.equal(baseline.length,907);
+  const [hot]=baseline.splice(baseline.findIndex(i=>i.no===900),1);
+  assert.equal(hot.id,'core-recon-hot-pursuit-enhanced');
+  baseline.splice(baseline.findIndex(i=>i.no===769),0,hot);
+  assert.deepEqual(current.filter(i=>i.no<=900).map(i=>i.id),baseline.map(i=>i.id));
+});
+
+test('补录物品 · 全目录逐一核对 SCH-0901 至 0912 的组内相邻项及编号搜索',()=>{
+  const state=defaults();
+  state.settings.showLegacy=state.settings.showUnavailable=state.settings.showGone=true;
+  const entries=indexItems(data.items);
+  const all=search(entries,'',state).items;
+  const cases=[
+    [901,'赏金猎人',41,43], [902,'喘息空间',null,750], [903,'强化弹药箱',851,852],
+    [904,'贪婪无罪',744,768], [905,'重型军火',746,759], [906,'高压电',749,752],
+    [907,'战损保障',null,754], [908,'发射控制',745,912], [909,'仁心包',842,843],
+    [910,'卸盾散热',751,756], [911,'处理站上层钥匙',874,875], [912,'安全漏洞',908,758]
+  ];
+  for(const [no,zh,prev,next] of cases) {
+    const item=all.find(i=>i.no===no);
+    assert.equal(item.zh,zh);
+    assert.equal(item.rar,no===911?'Deluxe':'Enhanced');
+    const group=all.filter(i=>i.cat===item.cat && subcategoryKey(i)===subcategoryKey(item));
+    const at=group.indexOf(item);
+    assert.deepEqual([group[at-1]?.no??null,group[at+1]?.no],[prev,next],zh);
+    assert.deepEqual(search(entries,'SCH-0'+no,state).items,[item]);
+    assert.equal(search(entries,String(no),state).items[0],item);
+  }
+});
+
 test('真实校订数据的可见行、搜索和进度按当前默认旧物品计算', () => {
   const visible = data.items.filter(item=>!item.legacy && (isDefault(item) || item.sch==='schema'));
   const state = defaults();
@@ -76,9 +124,17 @@ test('默认状态无筛选，任一有效条件均可清除，包括未知稀�
     assert.equal(hasFilters(readFilters(active)),true);
   }
 });
-test('完全相等、前缀、词首、子串、同级编号', () => {
+test('完全相等、前缀、词首、子串，同级按英文名', () => {
   const fake = ['xcat','a cat','catfish','cat','bcat'].map((en,no) => ({ en,no,id:en,zh:'',py:'',pyi:'' }));
-  assert.deepEqual(search(indexItems(fake.reverse()),'cat',defaults()).items.map(i=>i.no),[3,2,1,0,4]);
+  assert.deepEqual(search(indexItems(fake.reverse()),'cat',defaults()).items.map(i=>i.no),[3,2,1,4,0]);
+});
+test('同稀有度同名时按 id 再按编号，纯数字搜索保留原编号优先级',()=>{
+  const make=(no,id,en)=>({no,id,en,zh:'',py:'',pyi:'',cat:'equipment',rar:'Enhanced'});
+  const entries=indexItems([make(1,'z','Kit 5'),make(3,'a','Kit 5'),make(2,'a','Kit 5'),make(5,'n','Zed')]);
+  const numbers=q=>search(entries,q,defaults()).items.map(i=>i.no);
+  assert.deepEqual(numbers('kit'),[2,3,1]);
+  assert.deepEqual(numbers('5'),[5,1,2,3]);
+  assert.deepEqual(numbers('sch-5'),[5]);
 });
 test('旧物品临时显示、多维筛选、自定义名和统计', () => {
   const s = defaults();

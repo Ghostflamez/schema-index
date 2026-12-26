@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { subcategories, subcategoryKey, subcategoryLabels } from '../web/src/config.js';
+import { rarities, subcategories, subcategoryKey, subcategoryLabels } from '../web/src/config.js';
 import { defaultFilters, hasFilters, indexItems, readFilters, search, statistics, toggleFilter } from '../web/src/search.js';
 import { defaults } from '../web/src/store.js';
 import { liveData } from './catalog-fixture.mjs';
@@ -16,7 +16,7 @@ const expected = {
     ['Sentinel','哨兵',10],['Thief','盗贼',12],['Triage','救援',14],['Vandal','暴徒',12]]
 };
 
-test('810 条模组、植入物和核心按类型、部位和外壳分组，组内按编号升序', () => {
+test('810 条模组、植入物和核心按类型、部位和外壳分组，组内按稀有度、英文名、id 排序', () => {
   assert.deepEqual(subcategoryLabels,{weapon_mod:'类型',implant:'部位',core:'外壳'});
   const state = defaults();
   state.settings.showLegacy = true;
@@ -29,7 +29,11 @@ test('810 条模组、植入物和核心按类型、部位和外壳分组，组�
     let offset = 0;
     for (const [key,,count] of rows) {
       const slice = list.slice(offset,offset+count);
-      assert.ok(slice.every((item,i)=>subcategoryKey(item)===key && (!i || slice[i-1].no<item.no)),key);
+      const expectedIds=Object.keys(rarities).flatMap(rar=>items
+        .filter(i=>i.cat===cat && subcategoryKey(i)===key && i.rar===rar)
+        .sort((a,b)=>a.en.localeCompare(b.en,'en') || a.id.localeCompare(b.id,'en'))
+        .map(i=>i.id));
+      assert.deepEqual(slice.map(i=>i.id),expectedIds,key);
       offset += count;
     }
   }

@@ -21,6 +21,7 @@ const drive=items.find(i=>i.en==='Overdrive' && i.rar==='Deluxe');
 const find=(text,range)=>searchGroups(index,members,defaults(),text,range);
 
 test('待确认搜索按区块或全库检索，中文、英文、全拼、首字母、别名、本地名和最多八组',()=>{
+  assert.deepEqual(find('暴徒','core/Vandal').slice(0,4).map(group=>group[0].no),[739,751,910,756]);
   for (const word of [duck.zh,duck.en,duck.py,duck.pyi]) {
     const result=find(word,scope);
     assert.ok(word && result[0].includes(duck));
