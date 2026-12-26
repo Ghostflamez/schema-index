@@ -1,0 +1,34 @@
+{
+  "note": "schema-status.json 的 reason 与 review.json 的 basis 的英文版。键为中文原文，或 basis 模板中冒号或括号之前的部分；routes 为途径名。",
+  "reason": {
+    "当前方案清单中没有该物品的方案；当前游戏数据中也未找到该物品": "No schema for this item in the current schema list; the item was also not found in current game data.",
+    "当前方案清单中没有该物品的方案；无法确认游戏中对应的物品": "No schema for this item in the current schema list; the matching in-game item could not be confirmed.",
+    "当前方案清单中没有该物品的方案": "No schema for this item in the current schema list.",
+    "方案仅在旧版本中提供，版本窗口已结束": "This schema was only offered in an earlier version; that window has ended.",
+    "方案已被游戏屏蔽": "This schema is blocked by the game."
+  },
+  "basis": {
+    "物品有固定产出": "Item has a fixed source: {routes}",
+    "方案本身的发放途径在游戏文件中无法确认": "How the schema itself is granted cannot be confirmed from game files",
+    "解包：物品总表与中英文本中均未找到该物品": "Game data: item not found in the item table or in English/Chinese text",
+    "解包：物品有固定产出": "Game data: item has a fixed source ({routes})",
+    "解包：无法确认游戏中对应的物品": "Game data: the matching in-game item could not be confirmed",
+    "社区：有证据表明不存在或已移出掉落": "Community: evidence that it does not exist or was removed from drops",
+    "社区：有实际获取或装备记录": "Community: records of it being obtained or equipped",
+    "社区：未找到信息": "Community: no information found"
+  },
+  "routes": {
+    "军械库": "Armory",
+    "配装包": "Loadout pack",
+    "以物易物": "Barter",
+    "奖励": "Reward",
+    "局内掉落": "In-run drop",
+    "其他固定产出": "Other fixed source"
+  },
+  "evidence_verdict": {
+    "confirmed": "Exists",
+    "absent": "Does not exist / removed",
+    "unknown": "No information",
+    "info": "Background"
+  }
+}
