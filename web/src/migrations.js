@@ -1,3 +1,4 @@
+import {t} from './i18n.js';
 import {recognitionName,recognitionVersion,upgradeRecognition} from './recognize/templates.js';
 import {defaults,key,validate} from './store.js';
 
@@ -35,7 +36,7 @@ function transaction(db,names,mode,fn) {
     const tx=db.transaction(names,mode);
     let result;
     tx.oncomplete=()=>resolve(result?.());
-    tx.onabort=()=>reject(tx.error||Error('存储事务中止'));
+    tx.onabort=()=>reject(tx.error||Error(t('migration.abort')));
     try {result=fn(tx);} catch(error) {tx.abort();reject(error);}
   }).finally(()=>db.close());
 }
@@ -106,7 +107,7 @@ export async function migrate({storage=localStorage,steps=registry,target=storag
       version=step.to;
       if(equal(version,target)) break;
     }
-    if(!equal(version,target)) throw Error('不支持的存储版本');
+    if(!equal(version,target)) throw Error(t('migration.version'));
     next.local[stamp]=JSON.stringify(version);
     writing=true;
     // The IDB write is a single atomic transaction. Commit the marker last.
@@ -119,7 +120,7 @@ export async function migrate({storage=localStorage,steps=registry,target=storag
       try {
         setLocal(storage,original.local);
         await write(original.recognition,true);
-      } catch(restore) {error.message+='。恢复失败，备份仍保留。'+restore.message;}
+      } catch(restore) {error.message+=t('migration.restore')+restore.message;}
     }
     throw Object.assign(error,{snapshot:original});
   }
@@ -127,12 +128,12 @@ export async function migrate({storage=localStorage,steps=registry,target=storag
 
 export function migrationError(error,root) {
   const message=document.createElement('p');
-  message.textContent='数据迁移失败，已暂停启动。'+error.message;
+  message.textContent=t('migration.failed')+error.message;
   const retry=document.createElement('button');
-  retry.textContent='重试';
+  retry.textContent=t('common.retry');
   retry.onclick=()=>location.reload();
   const download=document.createElement('button');
-  download.textContent='导出备份';
+  download.textContent=t('migration.export');
   download.onclick=()=>{
     const data=JSON.stringify(error.snapshot??localSnapshot(),(_,v)=>ArrayBuffer.isView(v)?Array.from(v):v);
     const a=document.createElement('a');

@@ -33,3 +33,25 @@ export function applySchemaStatus(schemas, report, warn = console.warn) {
   for (const id of extra) warn('方案状态包含未知 id：' + id);
   return counts;
 }
+
+export function translateReview(schemas,review,translations) {
+  const {reason,basis,routes,evidence_verdict:verdicts} = translations;
+  function lookup(map,key) {
+    if (!Object.hasOwn(map,key) || !map[key]?.trim()) throw Error('缺少英文对照：'+key);
+    return map[key];
+  }
+  const lines = {};
+  for (const item of schemas) {
+    if (item.sch_reason) item.sch_reason_en = lookup(reason,item.sch_reason);
+    const entry = review.items[item.id];
+    for (const {verdict} of entry.evidence ?? []) lookup(verdicts,verdict);
+    for (const line of entry.basis) {
+      if (Object.hasOwn(lines,line)) continue;
+      const parts = line.match(/^(物品有固定产出)：(.+)$/) || line.match(/^(解包：物品有固定产出)（(.+)）$/);
+      const template = lookup(basis,parts ? parts[1] : line);
+      if (!!parts !== template.includes('{routes}')) throw Error('无效英文模板：'+line);
+      lines[line] = parts ? template.replace('{routes}',parts[2].split('、').map(r=>lookup(routes,r)).join(', ')) : template;
+    }
+  }
+  return {lines,verdicts};
+}

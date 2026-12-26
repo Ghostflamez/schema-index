@@ -1,3 +1,4 @@
+import {t} from './i18n.js';
 import {key,defaults,validate,collectionFields as fields} from './store.js';
 import {localSnapshot,readRecognition,appendRecognition,baseline,exclusive} from './migrations.js';
 
@@ -38,14 +39,14 @@ export async function transition({from,to,origins},{
         const body=JSON.stringify(await collect(storage));
         const res=await request(target+'/api/v1/migration',{method:'POST',headers:{'Content-Type':'application/json'},
           body,credentials:'omit',redirect:'error',signal:AbortSignal.timeout(60000)});
-        if(res.status===413) throw Error('迁移包超过 64 MB，请先精简旧站样本。');
-        if(res.status===409) throw Error('本地版还有待导入的记录，请先打开本地版，再刷新本页。');
-        if(!res.ok || !(await res.json()).ok) throw Error('本地版未接收迁移包。');
+        if(res.status===413) throw Error(t('migration.limit'));
+        if(res.status===409) throw Error(t('migration.pending'));
+        if(!res.ok || !(await res.json()).ok) throw Error(t('migration.rejected'));
         storage.setItem(marker,target);
       }
       go(target+'/');
     } catch(error) {
-      show('请先启动本地版，再刷新本页。原记录仍保存在这里。'+error.message);
+      show(t('migration.offline')+error.message);
     }
   });
 }
@@ -81,7 +82,7 @@ export function mergeLocal(current,incoming,remote={}) {
   }
   const edits={};
   for(const {path,key:id,value,at} of rows.values()) {
-    if(Object.hasOwn(Object.prototype,id)||!Number.isSafeInteger(at)||at<0) throw Error('清单记录无效');
+    if(Object.hasOwn(Object.prototype,id)||!Number.isSafeInteger(at)||at<0) throw Error(t('migration.invalid'));
     if(value===null) delete data[path][id];
     else data[path][id]=value;
     (edits[path]??={})[id]=at;
@@ -100,7 +101,7 @@ export async function mergeImages(current,packet) {
     const rows=packet[name].map(row=>({...row,[field]:decode(row[field])}));
     const hashes=await Promise.all(rows.map(row=>digest(row,field)));
     rows.forEach((row,i)=>{
-      if(!row.id || !row[field].length || (field==='gray' && row.gray.length!==4096)) throw Error('迁移图片格式无效');
+      if(!row.id || !row[field].length || (field==='gray' && row.gray.length!==4096)) throw Error(t('migration.image'));
       if(seen.has(hashes[i])) return;
       seen.add(hashes[i]);
       additions[name].push({row});
@@ -124,5 +125,5 @@ export async function receive(api,{storage=localStorage,read=readRecognition,app
   storage.setItem(key,JSON.stringify(data));
   storage.setItem('schema-index:edits',JSON.stringify(edits));
   await api.call('/migration','DELETE',{id:packet.id});
-  return '已从 '+packet.from+' 迁入 '+count+' 件清单、'+images.templates.length+' 条模板、'+images.samples.length+' 条样本';
+  return t('migration.result',{from:packet.from,size:count,templates:images.templates.length,samples:images.samples.length});
 }

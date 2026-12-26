@@ -1,10 +1,78 @@
-import { categoryIcons } from '../config.js';
+import {t, msg, english, getLang, localizeStatus} from '../i18n.js';
+import {categoryIcons} from '../config.js';
+
+// Keep form controls, uploaded images and modal instances alive while changing language.
+const bindings = new WeakMap();
+export function live(node,update) {
+  const callbacks = bindings.get(node) ?? [];
+  callbacks.push(update);
+  bindings.set(node,callbacks);
+  update();
+  return node;
+}
+export function translateTree(node) {
+  for (const update of bindings.get(node) ?? []) update();
+  for (const child of node.children) translateTree(child);
+}
+let changeLanguage, captureLanguageView;
+export function languageControls(root,change,capture) {
+  if (change) {
+    changeLanguage=change;
+    captureLanguageView=capture;
+  }
+  root.classList.add('language');
+  root.setAttribute('role','group');
+  root.setAttribute('aria-label',t('lang.label'));
+  function languageButton(label,style,choice) {
+    let pressed;
+    const control=button(label,style,event=>{
+      // Keyboard and programmatic activation always take a fresh snapshot.
+      const snapshot=event.detail ? pressed : undefined;
+      pressed=undefined;
+      changeLanguage(choice(),snapshot);
+    });
+    // Capture before browser focus/active styling or click handlers can move the page.
+    control.onpointerdown=()=>{ pressed=captureLanguageView?.(); };
+    control.onpointercancel=()=>{ pressed=undefined; };
+    control.onmousedown=e=>e.preventDefault();
+    return control;
+  }
+  const choices = ['zh','en'].map(lang=>{
+    const b=languageButton(lang==='zh'?t('lang.short'):'EN','lang-choice',()=>lang);
+    b.lang=lang==='zh'?'zh-CN':'en';
+    return b;
+  });
+  const flip=languageButton('','lang-flip',()=>english()?'zh':'en');
+  root.replaceChildren(...choices,flip);
+  live(root,()=>{
+    choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(getLang()===(i?'en':'zh'))));
+    flip.lang=english()?'zh-CN':'en';
+    flip.textContent=english()?t('lang.short'):'EN';
+    flip.setAttribute('aria-label',t('lang.switch'));
+  });
+  return root;
+}
+export function originalLabel() {
+  const tag=span('badge original',t('lang.original'));
+  return live(tag,()=>tag.hidden=!english());
+}
+export function chineseEffect(text) {
+  const section=el('details','chinese-effect');
+  const body=el('p','effect',text);
+  body.lang='zh-CN';
+  section.append(el('summary','',t('lang.chinese')),body);
+  return section;
+}
 
 export const $ = selector => document.querySelector(selector);
 export function el(tag, cls, text) {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
-  if (text !== undefined) node.textContent = text;
+  if (typeof text === 'function') {
+    const label = document.createTextNode?.('');
+    if (label) node.append(label);
+    live(node,()=>{ (label ?? node).textContent=text(); });
+  } else if (text !== undefined) node.textContent = text;
   return node;
 }
 export const span = (cls, text) => el('span', cls, text);
@@ -34,7 +102,7 @@ export function button(label, cls, click, icon) {
 }
 export function closeButton(click) {
   const b = button('', 'icon-btn',click,'close');
-  b.setAttribute('aria-label','关闭');
+  live(b,()=>b.setAttribute('aria-label',t('common.close')));
   return b;
 }
 
@@ -74,13 +142,15 @@ function placeToast() {
   else document.body.append(toastBox);
 }
 
-export function toast(message, action, label = '撤销', error = false) {
+export function toast(message, action, label = msg('common.undo'), error = false) {
   dismiss();
   isError=error;
   toastBox.className = 'toast' + (error ? ' error' : '');
   toastBox.setAttribute('role',error ? 'alert' : 'status');
-  toastBox.replaceChildren(span('truncate',message));
-  toastBox.title = message;
+  toastBox.replaceChildren(span('truncate',()=>{
+    toastBox.title=typeof message==='function'?message():localizeStatus(message);
+    return toastBox.title;
+  }));
   if (action) toastBox.append(button(label,'ghost',() => { dismiss(); action(); }));
   placeToast();
   if(error) {
@@ -96,6 +166,7 @@ export function toast(message, action, label = '撤销', error = false) {
 // 列表重绘后优先找回原 id。筛选移除该行时，聚焦同一位置的相邻行。
 export function rememberFocus(opener) {
   const row = opener?.closest('li');
+  const quick = opener?.closest('.quick');
   const index = row ? [...document.querySelectorAll('#results li')].indexOf(row) : -1;
   const action = opener?.dataset.action;
   const parent = topDialog();
@@ -105,7 +176,9 @@ export function rememberFocus(opener) {
       const rows = document.querySelectorAll('#results li');
       const replacement = $('#results [data-id="' + CSS.escape(row.dataset.id) + '"]')
         || rows[Math.min(index,rows.length - 1)];
-      target = replacement?.querySelector('.open');
+      target = replacement?.querySelector(opener?.matches('.owned-toggle')?'.owned-toggle':'.open');
+    } else if (!target && quick) {
+      target=$('#results .quick')?.querySelector(opener.matches('.primary')?'.primary':'.open');
     } else if (!target && action) {
       target = (parent || $('#preview')).querySelector('[data-action="' + action + '"]');
     }
@@ -117,7 +190,6 @@ let serial = 0;
 export function modal(title, number, danger = false, opener = document.activeElement) {
   const restoreFocus = rememberFocus(opener);
   const page = document.scrollingElement;
-  const scrollTop = page.scrollTop;
   const dialog = el('dialog');
   const sheet = el('div','sheet' + (danger ? ' hazardous' : ''));
   const header = el('div','sheet-head');
@@ -128,6 +200,8 @@ export function modal(title, number, danger = false, opener = document.activeEle
   dialog.setAttribute('aria-modal','true');
   const content = el('div','sheet-body');
   function close() {
+    // A language switch can reposition the background list while this is open.
+    const scrollTop = page.scrollTop;
     dialog.close();
     if (dialog.contains(toastBox)) {
       if(isError) dismiss();
@@ -137,7 +211,9 @@ export function modal(title, number, danger = false, opener = document.activeEle
     restoreFocus();
     page.scrollTop = scrollTop;
   }
-  header.append(span('mono',number),heading,closeButton(close));
+  header.append(span('mono',number),heading);
+  if (changeLanguage) header.append(languageControls(span('')));
+  header.append(closeButton(close));
   sheet.append(header,content);
   dialog.append(sheet);
   document.body.append(dialog);

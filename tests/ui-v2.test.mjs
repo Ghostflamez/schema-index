@@ -43,8 +43,10 @@ test('UI v2 · 六款 WOFF2 可解码、缺字回退、中文标题覆盖及字�
   assert.deepEqual(preloads,['assets/fonts/maratype/Maratype.woff2','assets/fonts/departure-mono/DepartureMono.woff2']);
   assert.doesNotMatch(html,/fonts\.googleapis/);
   assert.match(tokens,/--font-display:\s*Maratype, Archivo/);
-  assert.equal((tokens.match(/font-display:swap/g)||[]).length,6);
-  const files=[...tokens.matchAll(/url\('\.\.\/\.\.\/(assets\/fonts\/[^']+\.woff2)'\)/g)].map(m=>m[1]);
+  assert.equal((tokens.match(/font-display:swap/g)||[]).length,7);
+  const faces=[...tokens.matchAll(/url\('\.\.\/\.\.\/(assets\/fonts\/[^']+\.woff2)'\)/g)].map(m=>m[1]);
+  assert.equal(faces.filter(f=>f.endsWith('archivo/archivo.woff2')).length,2);
+  const files=[...new Set(faces)];
   assert.equal(files.length,6);
   const size=paths=>paths.reduce((n,p)=>n+readFileSync(new URL('../web/'+p,import.meta.url)).length,0);
   assert.ok(size(preloads)<=80000 && size(files)<=500000);

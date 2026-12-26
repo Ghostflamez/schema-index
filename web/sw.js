@@ -1,10 +1,10 @@
 // <release>
-const version = "2.6.2";
-const build = "2026-12-26T00:36:36.497Z-a61e081a";
+const version = "2.7.2";
+const build = "2026-12-26T02:03:28.065Z-6aec057a";
 const runtime = {
   "icons": "ee2a57373ffa8a81",
   "vendor": "8ccecec63f3f13d0",
-  "fonts": "9a5284406e036906",
+  "fonts": "7c82ade51d70002d",
   "fontFiles": [
     "assets/fonts/archivo/archivo.woff2",
     "assets/fonts/departure-mono/DepartureMono.woff2",
@@ -56,6 +56,10 @@ const files = [
   "src/api/sync.js",
   "src/config.js",
   "src/data.js",
+  "src/i18n/en.js",
+  "src/i18n/review.js",
+  "src/i18n/zh.js",
+  "src/i18n.js",
   "src/main.js",
   "src/migrations.js",
   "src/offline.js",
@@ -80,6 +84,7 @@ const files = [
   "src/ui/pending.js",
   "src/ui/recognition.js",
   "src/ui/review.js",
+  "src/ui/scroll-anchor.js",
   "src/ui/settings.js",
   "src/updates.js"
 ];

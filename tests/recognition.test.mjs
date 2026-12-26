@@ -119,6 +119,7 @@ test('中英文标题和 OCR 误差匹配，离线与未知标题回退',async()
   assert.ok(terminated);
   assert.deepEqual(mock.map(b=>b.scope),['optic','generator','magazine','muzzle','grip','special'].map(k=>'weapon_mod/'+k).concat('implant/Leg'));
   for (const [title,scope] of Object.entries({'Weapon Optlc Mods':'weapon_mod/optic','Weapon-Specific Mods':'weapon_mod/special',
+    'Specialized Weapon Mods':'weapon_mod/special','Weapon Buttstock Mods':'weapon_mod/special','武器枪托模组':'weapon_mod/special',
     'BARREL MODS':'weapon_mod/muzzle','Muzzle':'weapon_mod/muzzle','leg implants':'implant/Leg','头部植入勿':'implant/Head',
     'Bishop Cores':'core/Bishop','Weapons':'weapon','Keys':'key','xyz':'','':''})) assert.equal(titleScope(title),scope,title);
   const offline=[{title:'??',scope:''}];

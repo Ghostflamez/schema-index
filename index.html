@@ -8,5 +8,14 @@
 <a hidden href="/web/">暂时继续使用这里</a>
 <script type="module">
 import {transition} from '/web/src/transfer.js';
+import {getLang,setLang,t} from '/web/src/i18n.js';
+import {key} from '/web/src/store.js';
+let lang;
+try {lang=JSON.parse(localStorage.getItem(key))?.settings?.lang;} catch {}
+setLang(lang);
+document.documentElement.lang=getLang()==='zh'?'zh-CN':'en';
+document.title=t('migration.title');
+document.querySelector('#status').textContent=t('migration.check');
+document.querySelector('a').textContent=t('migration.stay');
 await transition({"from":"/","to":"/web/","origins":[{"from":"http://localhost:8000","to":"http://127.0.0.1:8730"},{"from":"http://127.0.0.1:8000","to":"http://127.0.0.1:8730"}]});
 </script></html>

@@ -1,9 +1,10 @@
-import { implantStats, maxImplantStats, rarities, subcategories, subcategoryKey } from '../config.js';
+import { t, msg, english, localizeStatus } from '../i18n.js';
+import { groupTitle, implantStats, maxImplantStats, rarities, subcategories, subcategoryKey } from '../config.js';
+import { live, chineseEffect, originalLabel, button, categoryIcon, el, modal, span } from './common.js';
 import { validateImplant } from '../store.js';
-import { button, categoryIcon, el, modal, span } from './common.js';
 
-const labels = Object.entries(implantStats);
-const keywords = new RegExp('(' + Object.values(implantStats).join('|') + ')','g');
+const statKeys = Object.keys(implantStats);
+const keywords = new RegExp('(' + statKeys.map(key=>t('implantStats.'+key,undefined,'zh')).join('|') + ')','g');
 
 function values(item,state) {
   const local = state.implants[item.id];
@@ -35,11 +36,12 @@ export function appendImplant(info,item,state,name,actions) {
   const icon = span('implant-symbol');
   icon.append(categoryIcon('implant'));
   const part = subcategories.implant[subcategoryKey(item)] ?? '';
-  band.append(icon,span('',rarities[item.rar] + part + '植入物'));
-  if (custom) band.append(span('implant-custom','自定义'));
+  band.append(icon,span('',t('implant.title',{rar:rarities[item.rar],part:english()?groupTitle('implant',subcategoryKey(item)):part})));
+  if (custom) band.append(span('implant-custom',t('common.custom')));
   const body = el('div','implant-body');
   body.append(el('h3','implant-title',name));
-  if (effect) {
+  if (english() && item.eff_en) body.append(el('p','implant-effect',item.eff_en));
+  if (effect && !english()) {
     const text = el('p','implant-effect');
     effect.split(keywords).forEach((part,i)=>{
       if (part) text.append(span(i%2 ? 'implant-keyword' : '',part));
@@ -47,16 +49,17 @@ export function appendImplant(info,item,state,name,actions) {
     body.append(text);
   }
   if (stats.length) body.append(...stats.map(statRow));
-  else body.append(el('p','implant-empty','暂无属性数据'));
+  else body.append(el('p','implant-empty',t('implant.empty')));
   if (item.stats_verify && !custom) {
-    body.append(el('p','implant-verify','数值来自第 2 赛季旧数据（MarathonDB，2026-08），待核对'));
+    body.append(el('p','implant-verify',t('implant.verify')));
   }
   card.append(band,body);
-  const edit = button(stats.length ? '编辑属性' : '添加属性','secondary implant-edit',
+  const edit = button(stats.length ? msg('implant.edit') : msg('implant.add'),'secondary implant-edit',
     e=>actions.editImplant(item,e.currentTarget),'edit');
   edit.dataset.action = 'implant';
   info.append(card,edit);
-  if (item.eff_en) {
+  if (english() && effect) info.append(chineseEffect(effect));
+  if (!english() && item.eff_en) {
     const english = el('p','muted effect',item.eff_en);
     english.lang = 'en';
     info.append(english);
@@ -65,15 +68,16 @@ export function appendImplant(info,item,state,name,actions) {
 
 export function editImplant(item,state,trigger,commit) {
   const {custom,stats,effect} = values(item,state);
-  const {content,close} = modal(stats.length ? '编辑属性' : '添加属性','SYS-06',false,trigger);
+  const {content,close} = modal(stats.length ? msg('implant.edit') : msg('implant.add'),'SYS-06',false,trigger);
   const list = el('div','implant-fields');
   const rows = [];
   const error = el('p','caution');
+  live(error,()=>error.textContent=localizeStatus(error.textContent));
   error.setAttribute('role','alert');
   error.hidden = true;
-  const add = button('添加一行','secondary',()=>{
+  const add = button(msg('implant.row'),'secondary',()=>{
     if (rows.length >= maxImplantStats) return;
-    const key = labels.find(([k])=>!rows.some(r=>r.select.value===k))[0];
+    const key = statKeys.find(k=>!rows.some(r=>r.select.value===k));
     appendRow(key,'');
     sync();
     rows.at(-1).select.focus();
@@ -89,9 +93,9 @@ export function editImplant(item,state,trigger,commit) {
   function appendRow(key,amount) {
     const line = el('div','implant-field');
     const select = el('select');
-    select.setAttribute('aria-label','属性');
-    for (const [value,label] of labels) {
-      const option = el('option','',label);
+    live(select,()=>select.setAttribute('aria-label',t('implant.stats')));
+    for (const value of statKeys) {
+      const option = el('option','',()=>implantStats[value]);
       option.value = value;
       select.append(option);
     }
@@ -103,11 +107,11 @@ export function editImplant(item,state,trigger,commit) {
     input.max = '100';
     input.step = '1';
     input.required = true;
-    input.placeholder = '增量';
+    live(input,()=>input.placeholder = t('implant.change'));
     input.value = String(amount);
-    input.setAttribute('aria-label','属性增量');
+    live(input,()=>input.setAttribute('aria-label',t('implant.delta')));
     const row = {select,input};
-    const remove = button('删除','ghost',()=>{
+    const remove = button(msg('implant.delete'),'ghost',()=>{
       const index = rows.indexOf(row);
       rows.splice(index,1);
       line.remove();
@@ -120,12 +124,12 @@ export function editImplant(item,state,trigger,commit) {
   }
   for (const [key,amount] of stats) appendRow(key,amount);
   sync();
-  const label = el('label','form-label','中文效果');
+  const label = el('label','form-label',msg('implant.effect'));
   const textarea = el('textarea','field');
   textarea.rows = 4;
   textarea.value = effect;
-  label.append(textarea);
-  const save = button('保存','primary',()=>{
+  label.append(originalLabel(),textarea);
+  const save = button(msg('common.save'),'primary',()=>{
     const patch = {
       stats:rows.map(({select,input})=>[select.value,input.value.trim() ? Number(input.value) : NaN]),
       eff_zh:textarea.value
@@ -139,9 +143,9 @@ export function editImplant(item,state,trigger,commit) {
     if (commit(patch)) close();
   });
   const controls = el('div','pair');
-  controls.append(button('取消','secondary',close),save);
-  content.append(el('p','muted','仅修改当前稀有度，最多 6 行。增量为 -100 到 100 的整数。'),list,add,label);
-  if (custom) content.append(button('恢复默认','secondary',()=>{ if (commit(undefined)) close(); }));
+  controls.append(button(msg('common.cancel'),'secondary',close),save);
+  content.append(el('p','muted',msg('implant.help')),list,add,label);
+  if (custom) content.append(button(msg('common.default'),'secondary',()=>{ if (commit(undefined)) close(); }));
   content.append(error,controls);
   (rows[0]?.select ?? add).focus();
 }

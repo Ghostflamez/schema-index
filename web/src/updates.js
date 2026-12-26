@@ -1,3 +1,4 @@
+import {t} from './i18n.js';
 const viewKey='schema-index:update-view';
 const lastBuild='schema-index:build';
 const modified=new WeakSet();
@@ -79,7 +80,7 @@ export async function updates({busy,view,announce,notify,offline}) {
   const sw=navigator.serviceWorker;
   if(!sw) return;
   const reg=await sw.register('./sw.js',{updateViaCache:'none'}).catch(()=>sw.getRegistration());
-  if(!reg) throw Error('无法注册离线缓存');
+  if(!reg) throw Error(t('updates.cache'));
   document.addEventListener('input',e=>modified.add(e.target),true);
   let controlled=!!sw.controller, pending=false, timer;
   const ready=()=>idle({...busy(),dialog:document.querySelector('dialog[open]'),
@@ -106,9 +107,9 @@ export async function updates({busy,view,announce,notify,offline}) {
   }
   sw.addEventListener('message',e=>{
     if(e.data?.type==='UPDATE_READY') {
-      notify('新版本已就绪，空闲时自动更新');
+      notify(t('updates.ready'));
       setTimeout(tick,0);
-    } else if(e.data==='updated') notify('物品数据已更新，刷新后生效');
+    } else if(e.data==='updated') notify(t('updates.data'));
   });
   reg.addEventListener('updatefound',watch);
   watch();

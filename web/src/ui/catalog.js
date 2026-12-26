@@ -1,12 +1,14 @@
-import {resources} from '../api/index.js';
-import { categories, subcategories, subcategoryKey, subcategoryLabels, code, descriptions, isDefault, rarities, rarityColor, tiers } from '../config.js';
+import { t, english } from '../i18n.js';
+import { groupTitle, categories, subcategories, subcategoryKey, subcategoryLabels, code, descriptions,
+  isDefault, rarities, rarityColor, tiers } from '../config.js';
+import { originalLabel, chineseEffect, el, span, symbol, categoryIcon, button, closeButton } from './common.js';
+import { resources } from '../api/index.js';
 import { hasFilters, highlights, normalize, schemaGroup, schemaLabels, unavailable } from '../search.js';
 import { isLegacy, isGone, manualReview, manualSchema } from '../store.js';
 import { reviewSection } from './review.js';
-import { el, span, symbol, categoryIcon, button, closeButton } from './common.js';
 import { appendImplant } from './implants.js';
 
-export const nameOf = (item,state) => state.names[item.id] || item.zh || item.en;
+export const nameOf = (item,state) => english() ? item.en : state.names[item.id] || item.zh || item.en;
 const failed=new WeakMap();
 export function retryIcons(urls) {
   for(const box of document.querySelectorAll('.fallback')) {
@@ -18,7 +20,7 @@ export function art(item) {
   const box = span('art');
   const fallback = () => {
     box.classList.add('fallback');
-    box.title='图标暂不可用，联网后自动恢复';
+    box.title=t('catalog.icon');
     box.replaceChildren(categoryIcon(item.cat));
     if(item.icon) failed.set(box,{path:item.icon,retry:load});
   };
@@ -55,13 +57,13 @@ function mark(parent, text, query, english = false) {
 }
 function labels(item,state) {
   const tags = [];
-  if (state.names[item.id]) tags.push(span('badge','自定义'));
-  else if (!item.zh) tags.push(span('badge','无译名'));
-  if (isLegacy(state,item)) tags.push(span('badge','旧'));
-  if (manualSchema(state,item)) tags.push(span('badge availability','有方案'));
+  if (!english() && state.names[item.id]) tags.push(span('badge',t('common.custom')));
+  else if (!english() && !item.zh) tags.push(span('badge',t('catalog.untranslated')));
+  if (isLegacy(state,item)) tags.push(span('badge',t('catalog.legacy')));
+  if (manualSchema(state,item)) tags.push(span('badge availability',t('common.schema')));
   if (unavailable(item,state)) tags.push(span('badge availability',schemaLabels[schemaGroup(item,state)]));
-  if (isGone(state,item)) tags.push(span('badge gone','不存在'));
-  if (manualReview(state,item)) tags.push(span('badge manual','手动'));
+  if (isGone(state,item)) tags.push(span('badge gone',t('catalog.gone')));
+  if (manualReview(state,item)) tags.push(span('badge manual',t('common.manual')));
   return tags;
 }
 function tier(item) {
@@ -82,9 +84,10 @@ function identity(item,state,query) {
   const no = mark(span('number mono'),number,normalize(query) === normalize(number) ? query : numberText);
   title.append(mark(span('name truncate'),name,query,name === item.en),...labels(item,state),no);
   const meta = span('meta');
-  meta.append(mark(span('english truncate'),item.en,query,true),
+  if (!english()) meta.append(mark(span('english truncate'),item.en,query,true));
+  meta.append(
     span('rarity',rarities[item.rar]),span('category',categories[item.cat]));
-  if (!isDefault(item)) meta.append(tier(item));
+  if (!english() && !isDefault(item)) meta.append(tier(item));
   copy.append(title,meta);
   return copy;
 }
@@ -95,8 +98,8 @@ function updateOwned(row,item,state) {
   const name = nameOf(item,state);
   row.classList.toggle('owned',owned);
   toggle.setAttribute('aria-pressed',String(owned));
-  toggle.setAttribute('aria-label',owned ? '取消标记 ' + name : '标记 ' + name + ' 为已拥有');
-  toggle.lastChild.textContent = owned ? '已拥有' : '未拥有';
+  toggle.setAttribute('aria-label',owned ? t('catalog.unmark') + name : t('catalog.mark',name));
+  toggle.lastChild.textContent = owned ? t('common.owned') : t('common.missing');
 }
 function variants(row,group,state) {
   if(group.length<2) return;
@@ -106,7 +109,7 @@ function variants(row,group,state) {
     const owned=Object.hasOwn(state.owned,item.id);
     const cell=span(owned?'lit':'');
     cell.style.setProperty('--cell',rarityColor(item.rar));
-    cell.title=rarities[item.rar]+' · '+(owned?'已拥有':'未拥有');
+    cell.title=rarities[item.rar]+' · '+(owned?t('common.owned'):t('common.missing'));
     track.append(cell);
   }
   row.querySelector('.identity').append(track);
@@ -117,7 +120,7 @@ function rowOf(item,state,query,group) {
   decorate(row,item,state);
   const open = button('','open');
   open.append(art(item),identity(item,state,query));
-  open.title = nameOf(item,state) + ' · ' + item.en;
+  open.title = english() ? item.en : nameOf(item,state) + ' · ' + item.en;
   if (isDefault(item)) {
     row.classList.add('default-item');
     row.append(open,span('default-label',tiers.default));
@@ -140,29 +143,31 @@ function quick(item,state,query,actions,previous) {
   if(owned && previous?.dataset.quick===item.id && !previous.matches('.owned')) panel.classList.add('revealed');
   decorate(panel,item,state);
   const title = el('div','quick-status');
-  if (unlocked) title.append(span('t-display','DEFAULT'),span('','默认解锁 · 无需方案'));
-  else title.append(span('t-display',owned ? 'OWNED' : 'MISSING'),span('',owned ? '已拥有' : '未拥有'));
+  if (unlocked) title.append(span('t-display','DEFAULT'),span('',t('catalog.unlocked')));
+  else title.append(span('t-display',owned ? 'OWNED' : 'MISSING'),span('',owned ? t('common.owned') : t('common.missing')));
   const open = button('','open',e => actions.open(item,e.currentTarget));
   open.append(art(item),identity(item,state,query));
   panel.append(title,open);
-  if (!unlocked && !owned) panel.append(button('标记为已拥有','primary',()=>actions.toggle(item),'plus'));
+  if (!unlocked && !owned) panel.append(button(t('common.mark'),'primary',()=>actions.toggle(item),'plus'));
   return panel;
 }
 
 function bandCount(cat,stats) {
-  const {owned,total} = stats.cat[cat];
-  return '已拥有 ' + owned + '/' + total;
+  return t('filters.ratio',stats.cat[cat]);
 }
 
 function band(h,cat,stats) {
   const number=String(Object.keys(categories).indexOf(cat)+1).padStart(2,'0');
+  h.title=categories[cat];
   h.replaceChildren(span('band-no',number),categoryIcon(cat),span('band-name',categories[cat]),
     span('band-stripes'),span('band-count',bandCount(cat,stats)));
 }
 
-function subgroupTitle(cat,sub,stats) {
+function subgroupTitle(heading,cat,sub,stats) {
   const {owned,total} = stats.sub[cat][sub];
-  return subcategories[cat][sub] + ' · 已拥有 ' + owned + '/' + total;
+  heading.title=groupTitle(cat,sub);
+  heading.replaceChildren(span('subgroup-name',heading.title),
+    span('subgroup-count',' · '+t('filters.ratio',{owned,total})));
 }
 
 // 保留原有行和按钮，避免改名、切换状态时丢失焦点与滚动锚点。
@@ -175,7 +180,7 @@ export function updateRows(root,changed,state,query,stats,members) {
     decorate(row,item,state);
     const open = row.querySelector('.open');
     open.querySelector('.identity').replaceWith(identity(item,state,query));
-    open.title = nameOf(item,state) + ' · ' + item.en;
+    open.title = english() ? item.en : nameOf(item,state) + ' · ' + item.en;
     updateOwned(row,item,state);
   }
   for(const item of affected) {
@@ -187,7 +192,7 @@ export function updateRows(root,changed,state,query,stats,members) {
   for (const h of root.querySelectorAll('.group-title')) h.querySelector('.band-count').textContent =
     bandCount(h.dataset.cat,stats);
   for (const h of root.querySelectorAll('.subgroup-title')) {
-    h.textContent = subgroupTitle(h.dataset.cat,h.dataset.sub,stats);
+    subgroupTitle(h,h.dataset.cat,h.dataset.sub,stats);
   }
 }
 
@@ -212,13 +217,13 @@ export function renderResults(root,result,state,query,stats,actions,filters,keep
   if (!items.length) {
     const empty = el('div','empty');
     if (filters.status === 'owned' && !stats.all.owned && !query && !hidden) {
-      empty.append(el('strong','t-display','0/' + stats.all.total),el('p','','捡到方案并成功撤离后，在这里点亮它'),
-        button('开始标记','primary',actions.reset));
+      empty.append(el('strong','t-display','0/' + stats.all.total),el('p','',t('catalog.start')),
+        button(t('catalog.begin'),'primary',actions.reset));
     } else {
-      empty.append(el('strong','mono','NO MATCH // 0'),el('p','',query ? '没有找到「' + query + '」' : '没有符合筛选条件的方案'),
-        el('p','muted','试试拼音首字母或英文名'));
-      if (hasFilters(filters)) empty.append(button('清除筛选','secondary',actions.resetFilters));
-      else if (query) empty.append(button('清空搜索','secondary',actions.clearSearch));
+      empty.append(el('strong','mono','NO MATCH // 0'),el('p','',query ? t('catalog.noResult',query) : t('catalog.empty')),
+        el('p','muted',t('catalog.try')));
+      if (hasFilters(filters)) empty.append(button(t('app.filters'),'secondary',actions.resetFilters));
+      else if (query) empty.append(button(t('app.clear'),'secondary',actions.clearSearch));
     }
     root.append(empty);
   }
@@ -245,7 +250,8 @@ export function renderResults(root,result,state,query,stats,actions,filters,keep
         list = el('ul');
         if (sub) {
           const section = el('section','subgroup');
-          const heading = el('h4','subgroup-title',subgroupTitle(last,sub,actions.stats()));
+          const heading = el('h4','subgroup-title');
+          subgroupTitle(heading,last,sub,actions.stats());
           heading.dataset.cat = last;
           heading.dataset.sub = sub;
           section.append(heading,list);
@@ -258,10 +264,10 @@ export function renderResults(root,result,state,query,stats,actions,filters,keep
     }
     if (i < items.length) frame = requestAnimationFrame(batch);
     else {
-      if (hidden) root.append(button('另有 ' + hidden + ' 个旧物品匹配 · 显示','secondary reveal',actions.reveal));
-      if (hiddenUnavailable) root.append(button('另有 ' + hiddenUnavailable + ' 个无方案 / 暂不可获取物品匹配 · 显示',
+      if (hidden) root.append(button(t('catalog.hiddenOld',hidden),'secondary reveal',actions.reveal));
+      if (hiddenUnavailable) root.append(button(t('catalog.hidden',hiddenUnavailable),
         'secondary reveal reveal-unavailable',actions.revealUnavailable));
-      if (result.hiddenGone) root.append(button('另有 ' + result.hiddenGone + ' 个游戏中不存在的物品匹配 · 显示',
+      if (result.hiddenGone) root.append(button(t('catalog.hiddenGone',result.hiddenGone),
         'secondary reveal reveal-gone',actions.revealGone));
       onComplete?.();
     }
@@ -274,7 +280,11 @@ export function detail(root,item,state,actions,close) {
   decorate(panel,item,state);
   const head = el('div','detail-head');
   head.append(span('mono',code(item.no,item.tier)),tier(item));
-  if (close) head.append(closeButton(close));
+  if (close) {
+    const dismiss=closeButton(close);
+    dismiss.dataset.action='close';
+    head.append(dismiss);
+  }
   const visual = el('div','visual');
   visual.dataset.visual=item.id;
   if(!isDefault(item) && !Object.hasOwn(state.owned,item.id)) visual.classList.add('unowned');
@@ -284,36 +294,38 @@ export function detail(root,item,state,actions,close) {
   const title = el('h2','detail-title',nameOf(item,state));
   if (title.textContent === item.en) title.lang = 'en';
   title.append(...labels(item,state));
-  const en = span('english',item.en);
-  en.lang = 'en';
+  const subtitle = span('english',english() ? state.names[item.id] || item.zh : item.en);
+  subtitle.lang = english() ? 'zh-CN' : 'en';
+  if (english() && state.names[item.id]) subtitle.append(originalLabel());
   const type = el('div','type');
   const key = subcategoryKey(item);
-  const sub = key ? subcategories[item.cat][key] + (item.cat === 'core' ? subcategoryLabels.core : '')
-    : item.type_zh || item.sub;
+  const sub = key ? subcategories[item.cat][key] + (!english() && item.cat === 'core' ? subcategoryLabels.core : '')
+    : item.id==='weapon-v17-flamethrower' ? t('weapon.flamethrower')
+    : english() ? item.sub : item.type_zh || item.sub;
   const category = span('type-category',categories[item.cat] + (sub ? ' · ' + sub : ''));
   category.prepend(categoryIcon(item.cat));
   type.append(span('rarity',rarities[item.rar]),category);
-  info.append(title,en,type);
+  info.append(title,subtitle,type);
   if (isDefault(item)) {
     info.append(el('p','default-note',descriptions.default));
   } else {
     const owned = Object.hasOwn(state.owned,item.id);
-    if (isGone(state,item)) info.append(el('p','default-note','游戏中不存在，不计入进度'));
+    if (isGone(state,item)) info.append(el('p','default-note',t('catalog.notCounted')));
     if (item.sch_reason) {
-      info.append(el('p','schema-reason',item.sch_reason),el('p','muted','依据：游戏数据 build ' + actions.schemaBuild));
-      if (manualSchema(state,item)) info.append(el('p','default-note','已手动改为有方案'));
-      else if (owned) info.append(el('p','default-note','该物品当前无方案，拥有记录已保留，不计入进度'));
+      info.append(el('p','schema-reason',english()?item.sch_reason_en:item.sch_reason),el('p','muted',t('catalog.build') + actions.schemaBuild));
+      if (manualSchema(state,item)) info.append(el('p','default-note',t('common.added')));
+      else if (owned) info.append(el('p','default-note',t('catalog.retained')));
     }
-    const changeOwned = button(owned ? '取消已拥有' : '标记为已拥有',owned ? 'secondary' : 'primary',
+    const changeOwned = button(owned ? t('catalog.remove') : t('common.mark'),owned ? 'secondary' : 'primary',
       () => actions.toggle(item),owned ? 'check' : 'plus');
     changeOwned.dataset.action = 'own';
     info.append(changeOwned);
   }
   const tools = el('div','pair');
   const old = isLegacy(state,item);
-  const legacy = button(old ? '取消旧物品标记' : '标记为旧物品','secondary',()=>actions.legacy(item),'archive');
+  const legacy = button(old ? t('catalog.removeLegacy') : t('catalog.setLegacy'),'secondary',()=>actions.legacy(item),'archive');
   legacy.dataset.action = 'old';
-  const edit = button('编辑中文名','secondary',e=>actions.edit(item,e.currentTarget),'edit');
+  const edit = button(t('common.edit'),'secondary',e=>actions.edit(item,e.currentTarget),'edit');
   edit.dataset.action = 'edit';
   tools.append(legacy,edit);
   info.append(tools);
@@ -324,31 +336,33 @@ export function detail(root,item,state,actions,close) {
       const current = member.id === item.id;
       const owned = Object.hasOwn(state.owned,member.id);
       const link = button('','variant',current ? null : e=>actions.switchDetail(member,e.currentTarget));
+      link.dataset.action='variant-'+member.no;
       // 鼠标按下（含触摸合成的鼠标事件）会先于 click 聚焦旧按钮，可能带动详情滚动。
       link.onmousedown = e => { if (e.button === 0) e.preventDefault(); };
       if (current) link.setAttribute('aria-current','true');
       const swatch = span('swatch');
       swatch.style.backgroundColor = rarityColor(member.rar);
-      link.append(swatch,span('',rarities[member.rar]),span(owned ? 'signal' : 'muted',owned ? '✓ 已拥有' : '未拥有'));
+      link.append(swatch,span('',rarities[member.rar]),span(owned ? 'signal' : 'muted',owned ? t('catalog.check') : t('common.missing')));
       links.append(link);
     }
-    info.append(el('h3','subhead','同名各稀有度'),links);
+    info.append(el('h3','subhead',t('catalog.variants')),links);
   }
   if (item.cat === 'implant') {
     appendImplant(info,item,state,nameOf(item,state),actions);
   } else if (item.eff_zh || item.eff_en) {
-    info.append(el('h3','subhead','物品效果'));
-    if (item.eff_zh) info.append(el('p','effect',item.eff_zh));
+    info.append(el('h3','subhead',t('catalog.effect')));
+    if (!english() && item.eff_zh) info.append(el('p','effect',item.eff_zh));
     if (item.eff_en) {
-      const english = el('p','muted effect',item.eff_en);
-      english.lang = 'en';
-      info.append(english);
+      const effect = el('p',english()?'effect':'muted effect',item.eff_en);
+      effect.lang = 'en';
+      info.append(effect);
     }
   }
-  if (!isDefault(item)) info.append(el('h3','subhead','数据分级'),el('p','muted',descriptions[item.tier]));
-  if (item.conf === 'medium' || item.conf === 'low') info.append(el('p','caution','中英对齐存疑'));
-  const sources = el('details');
-  sources.append(el('summary','','数据来源（' + item.src.length + '）'));
+  if (english() && item.cat!=='implant' && item.eff_zh) info.append(chineseEffect(item.eff_zh));
+  if (!isDefault(item)) info.append(el('h3','subhead',t('catalog.tier')),el('p','muted',descriptions[item.tier]));
+  if (item.conf === 'medium' || item.conf === 'low') info.append(el('p','caution',t('catalog.uncertain')));
+  const sources = el('details','sources');
+  sources.append(el('summary','',t('catalog.sources',item.src.length)));
   for (const url of item.src) {
     if (!/^https?:\/\//i.test(url)) continue;
     const a = el('a','',new URL(url).hostname);
@@ -366,8 +380,10 @@ export function detail(root,item,state,actions,close) {
   }
   panel.append(head,visual,info);
   const active = root.contains(document.activeElement) && document.activeElement.dataset.action;
-  const expanded = root.querySelector('details')?.open;
+  const expanded = root.querySelector('.sources')?.open;
+  const chinese = root.querySelector('.chinese-effect')?.open && root.querySelector('.visual')?.dataset.visual===item.id;
   root.replaceChildren(panel);
   if (active) panel.querySelector('[data-action="' + active + '"]')?.focus({preventScroll:true});
   if (expanded) sources.open = true;
+  if (chinese && panel.querySelector('.chinese-effect')) panel.querySelector('.chinese-effect').open=true;
 }

@@ -1,3 +1,4 @@
+import {t} from '../i18n.js';
 import {isDefault} from '../config.js';
 import {inScope,match} from './match.js';
 import {search} from '../search.js';
@@ -9,10 +10,10 @@ export function candidateFor(variants,rar) {
 }
 export function ownershipLabel(variants,exact,owned) {
   const has=item=>owned[item.id]!==undefined;
-  if (exact ? isDefault(exact) : variants.every(isDefault)) return '默认解锁';
-  if (exact) return has(exact)?'已拥有':'';
-  if (variants.every(has)) return '已拥有';
-  return variants.some(has)?'部分稀有度已拥有':'';
+  if (exact ? isDefault(exact) : variants.every(isDefault)) return t('common.defaultUnlock');
+  if (exact) return has(exact)?t('common.owned'):'';
+  if (variants.every(has)) return t('common.owned');
+  return variants.some(has)?t('scan.partial'):'';
 }
 export function reviewCell(cell,library,scope,templates) {
   const result=match(cell,library,scope,templates);
@@ -102,7 +103,7 @@ export function summarize(blocks,owned,showOwned=false) {
     if (!row.high) lowCount++;
     if (showOwned) {
       visible.add(row);
-      notes.set(row,isDefault(row.item)?'默认解锁':'已拥有');
+      notes.set(row,isDefault(row.item)?t('common.defaultUnlock'):t('common.owned'));
     }
   }
   const list=rows.filter(row=>visible.delete(row));
@@ -110,13 +111,13 @@ export function summarize(blocks,owned,showOwned=false) {
     const {item}=row;
     const otherRow=unique.get(item.id);
     if (isDefault(item)) {
-      notes.set(row,'默认解锁 · 已校正');
+      notes.set(row,t('scan.correctDefault'));
       unlocked.add(item.id);
     } else if (!available(item,owned)) {
-      notes.set(row,'已拥有 · 已校正');
+      notes.set(row,t('scan.correctOwned'));
       existing.add(item.id);
     } else if (!otherRow) unique.set(item.id,row);
-    else if (otherRow!==row) notes.set(row,'与第 '+(list.indexOf(otherRow)+1)+' 行重复');
+    else if (otherRow!==row) notes.set(row,t('scan.duplicate',list.indexOf(otherRow)+1));
   }
   // Mark an id at most once, but keep each confirmed crop as its own sample.
   const checked=new Map(), samples=[];

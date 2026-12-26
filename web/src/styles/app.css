@@ -603,6 +603,68 @@ select { appearance:auto }
 @media (prefers-contrast:more) {
   [data-theme=light] { --text-2:#252525; --text-3:#252525; --line:var(--line-strong) }
 }
+/* Language controls are also available inside a modal, where the app bar is inert. */
+.language { display:flex; flex:none; align-items:center }
+.lang-choice,.lang-flip { width:44px; height:44px; font-size:.8125rem; font-weight:600 }
+.lang-choice { border:1px solid var(--line-strong) }
+.lang-choice[aria-pressed=true] { background:var(--signal); color:var(--on-signal); border-color:var(--signal) }
+.lang-flip { display:none }
+.sheet-head .language { margin-left:auto }
+.sheet-head .icon-btn { margin-left:0 }
+.sheet-head h2,.setting,.stat-label,.pair>*,.review-list button,.type-category { min-width:0; overflow-wrap:anywhere; white-space:normal }
+.setting { text-align:left; gap:8px }
+.setting select { max-width:60% }
+.setting:has(.language-select) { flex-wrap:wrap; padding-block:6px }
+.setting .language-select { max-width:100% }
+.original { display:inline-block; width:fit-content; margin:4px; white-space:normal }
+.chinese-effect { margin-block:8px }
+#stats,.band-count,.band-no { flex:none }
+.band-name,.subgroup-name { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.subgroup-title { display:flex; align-items:center }
+.subgroup-count { flex:none; white-space:pre }
+.name,.review-open strong,.scan-main strong,.implant-title { font-family:var(--font-title); font-weight:900 }
+:root:lang(en) { --fs-h1:1.32rem; --fs-h2:.99rem; --fs-item:.935rem }
+:lang(en):is(.name,.detail-title,.implant-title,.band-name,.paper-label,.review-open strong,.scan-main strong,.toolbar h2,.sheet-head h2) {
+  letter-spacing:-.01em; text-transform:none
+}
+:lang(en):is(.band-name,.grid .name) { font-size:.88rem }
+.implant-title:lang(en) { font-size:1.32rem }
+:lang(en):is(.review-open strong,.scan-main strong) { font-size:.88em }
+.paper-label:lang(en) { font-size:12px }
+.meta:lang(en) { white-space:normal; flex-wrap:wrap; row-gap:0 }
+.meta:lang(en) .rarity::before { content:none }
+.meta:lang(en) .category { display:inline }
+.title:lang(en):has(.badge) { flex-wrap:wrap }
+.title:lang(en):has(.badge) .name { width:100% }
+.variant:lang(en),.quick-status:lang(en) { flex-wrap:wrap; row-gap:2px }
+.default-label:lang(en) { overflow-wrap:anywhere; white-space:normal; text-align:center }
+.item:not(.grid .item) .default-label:lang(en) { max-width:80px }
+.implant-band:lang(en) { min-height:44px; height:auto; overflow-wrap:anywhere }
+.detail-title,.review-abstract,.info>.english,.quick-status,.scan-section-head { overflow-wrap:anywhere }
+.stat:lang(en) { grid-template-columns:min(49%,146px) minmax(0,1fr) 58px }
+.sub-stat:lang(en) .stat-label { padding-left:12px }
+.scan-level:lang(en) { max-width:100%; white-space:normal; overflow-wrap:anywhere }
+.pending-option:lang(en) { flex-wrap:wrap }
+.sheet-body:lang(en) :is(.scan-level,.scan-main,.pending-option,.review-open,.field) { min-width:0 }
+.toolbar:lang(en) { flex-wrap:wrap; row-gap:0 }
+@media (max-width:940px) { #recognize span { display:none } }
+@media (max-width:639px) {
+  .bar { gap:4px }
+  .bar h1 img,.sheet-head .mono { display:none }
+  .sheet-head { gap:6px; padding-left:12px }
+  .toolbar h2:lang(en) { font-size:.88rem }
+}
+@media (max-width:539.98px) {
+  .lang-choice { display:none }
+  .lang-flip { display:flex }
+  .bar h1.t-display { font-size:clamp(18px,calc(14vw - 29px),32px) }
+  .group-title { gap:4px }
+  .subgroup-title { padding-inline:12px }
+  .meta:lang(en) { font-size:.6875rem }
+  .title:lang(en) { flex-wrap:wrap }
+  .title:lang(en) .name { width:100% }
+  .title:lang(en) .number { margin-left:0 }
+}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important }
 }

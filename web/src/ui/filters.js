@@ -1,20 +1,21 @@
-import { groups, groupLabels, rarityColor, subcategories, subcategoryLabels } from '../config.js';
+import { t, percentText, labels, msg } from '../i18n.js';
+import { shortCategory, groups, groupLabels, rarityColor, subcategories, subcategoryLabels } from '../config.js';
+import { live, translateTree, el, span, categoryIcon, button, $ } from './common.js';
 import { hasFilters, schemaLabels } from '../search.js';
 import { isLegacy } from '../store.js';
-import { el, span, categoryIcon, button, $ } from './common.js';
 
 export function filtersPanel(change, defaultItems) {
   const root = $('#filters');
   const strip = el('div','filter-strip');
   root.append(strip);
-  const choices = { status:{ all:'全部',owned:'已拥有',missing:'未拥有' }, ...groups };
+  const choices = { status:labels('common',['all','owned','missing']), ...groups };
   function options(field,labels,cat) {
     const section = el('div','options ' + field);
-    const title = cat ? subcategoryLabels[cat] : field === 'sch' ? '方案状态' : groupLabels[field];
+    const title = () => cat ? subcategoryLabels[cat] : field === 'sch' ? t('filters.schema') : groupLabels[field];
     section.setAttribute('role','group');
-    section.setAttribute('aria-label',title || '拥有状态');
-    if (title) section.append(el(cat ? 'h4' : 'h3','filter-title',title));
-    for (const [value,text] of Object.entries(labels)) {
+    live(section,()=>section.setAttribute('aria-label',title() || t('filters.owned')));
+    if (title()) section.append(el(cat ? 'h4' : 'h3','filter-title',title));
+    for (const value of Object.keys(labels)) {
       const b = button('','chip',()=>change(field,value,cat));
       b.dataset.field = field;
       b.dataset.value = value;
@@ -26,7 +27,7 @@ export function filtersPanel(change, defaultItems) {
         swatch.style.backgroundColor = rarityColor(value);
         inner.append(swatch);
       }
-      inner.append(span('',text));
+      inner.append(span('',()=>field==='cat'?shortCategory(value):labels[value]));
       if (field === 'cat' || field === 'sub') inner.append(span('qty mono'));
       b.append(inner);
       section.append(b);
@@ -62,7 +63,15 @@ export function filtersPanel(change, defaultItems) {
   };
   strip.onscroll = sync;
   new ResizeObserver(sync).observe(strip);
+  let language=document.documentElement.lang;
   return (filters,stats,state) => {
+    if (language!==document.documentElement.lang) {
+      language=document.documentElement.lang;
+      translateTree(strip);
+      translateTree(schemaOptions);
+      for(const {panel} of panels) translateTree(panel);
+      sync();
+    }
     if (!state.settings.showUnavailable) schemaOptions.remove();
     else if (!schemaOptions.isConnected) strip.append(schemaOptions);
     let changed = false;
@@ -122,7 +131,7 @@ const codes={weapon:'WPN',weapon_mod:'MOD',implant:'IMP',core:'CORE',backpack:'P
 export function paper(mode,change,reduced) {
   const card=$('#summary'),machine=$('#machine');
   const status=span('record-state',mode==='static'?'LOCAL':'ON FILE');
-  const title=span('paper-label','已拥有方案');
+  const title=span('paper-label',msg('filters.label'));
   const header=span('paper-head');
   header.append(title,status);
   const number=span('t-display paper-number'),total=span('paper-total'),rate=span('paper-rate');
@@ -145,9 +154,9 @@ export function paper(mode,change,reduced) {
     render(stats,filtered,ownedIds,filters) {
       const pair=filtered.all;
       total.textContent='/ '+pair.total;
-      rate.textContent=Math.round(percent(pair))+'%';
-      card.setAttribute('aria-label','打开统计，当前已拥有 '+pair.owned+' / '+pair.total);
-      card.replaceChildren(header,values,meter(pair,'当前拥有进度'));
+      rate.textContent=percentText(percent(pair)/100);
+      card.setAttribute('aria-label',t('filters.open')+pair.owned+' / '+pair.total);
+      card.replaceChildren(header,values,meter(pair,t('filters.progress')));
       if(pair.owned!==last) {
         cancelAnimationFrame(frame);
         const previous=last??0;
@@ -167,7 +176,7 @@ export function paper(mode,change,reduced) {
       for(const [key,label] of Object.entries(groups.rar)) {
         const ratio=filtered.rar[key],box=span('rar-square');
         box.style.setProperty('--share',percent(ratio)+'%');
-        box.title=label+' · 已拥有 '+ratio.owned+'/'+ratio.total;
+        box.title=label+' · '+t('filters.ratio',ratio);
         box.setAttribute('role','img');
         box.setAttribute('aria-label',box.title);
         squares.append(box);
@@ -175,8 +184,8 @@ export function paper(mode,change,reduced) {
       for(const {b,cat,count} of buttons) {
         const {owned,total}=stats.cat[cat];
         count.textContent=String(owned);
-        b.title=groups.cat[cat]+' · 已拥有 '+owned+'/'+total;
-        b.setAttribute('aria-label','筛选'+b.title);
+        b.title=shortCategory(cat)+' · '+t('filters.ratio',{owned,total});
+        b.setAttribute('aria-label',t('filters.filter')+b.title);
         b.setAttribute('aria-pressed',String(filters.cat.includes(cat)));
       }
     }
@@ -199,12 +208,15 @@ export function summary(pair) {
   const card = span('summary');
   const values = span('values');
   values.append(span('t-display',pair.owned),span('denominator t-display','/' + pair.total),
-    span('percent mono',Math.round(percent(pair)) + '%'));
-  card.append(span('t-label','SYMBIOSIS // SCHEMAS'),values,meter(pair,'总进度'));
+    span('percent mono',percentText(percent(pair)/100)));
+  card.append(span('t-label','SYMBIOSIS // SCHEMAS'),values,meter(pair,t('filters.total')));
   return card;
 }
 export function statsPanel(root,stats) {
-  root.append(summary(stats.all));
+  live(root,()=>drawStats(root,stats));
+}
+function drawStats(root,stats) {
+  root.replaceChildren(summary(stats.all));
   for (const [field, labels] of Object.entries(groups)) {
     root.append(el('h3','subhead',groupLabels[field]));
     for (const [value,label] of Object.entries(labels)) {

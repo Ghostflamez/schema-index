@@ -1,3 +1,4 @@
+import {t} from '../i18n.js';
 import {resources} from '../api/index.js';
 import {titleScope} from './titles.js';
 
@@ -12,7 +13,7 @@ async function createReader(progress,signal) {
     const response=await fetch(base+path,{signal,credentials:'omit'});
     if (!response.ok) throw Error('OCR download failed');
     const bytes=await response.arrayBuffer();
-    if (!signal.aborted) progress('加载中英文 OCR · '+(++loaded)+' / '+files.length);
+    if (!signal.aborted) progress(t('scan.ocr')+(++loaded)+' / '+files.length);
     return bytes;
   }));
   const urls=buffers.map((data,i)=>URL.createObjectURL(new Blob([data],{type:i<3?'text/javascript':'application/octet-stream'})));
@@ -25,7 +26,7 @@ async function createReader(progress,signal) {
       document.head.append(script);
     });
     signal.throwIfAborted();
-    progress('正在初始化中英文 OCR');
+    progress(t('scan.init'));
     // Tesseract expects a directory, while blob URLs are individual files.
     // Resolve the two language requests inside this worker only.
     const models={[base+fast+'chi_sim.traineddata']:urls[3],[base+fast+'eng.traineddata']:urls[4]};
@@ -46,12 +47,12 @@ export async function readTitles(blocks,progress,signal,open=createReader) {
   const stop=()=>worker?.terminate();
   signal.addEventListener('abort',stop,{once:true});
   try {
-    progress('加载中英文 OCR · 0 / 5');
+    progress(t('scan.ocr')+'0 / 5');
     worker=await open(progress,signal);
     await worker.setParameters({tessedit_pageseg_mode:'7'});
     for (const [i,b] of blocks.entries()) {
       if (signal.aborted) break;
-      progress('识别区块标题 · '+(i+1)+' / '+blocks.length);
+      progress(t('scan.read')+(i+1)+' / '+blocks.length);
       if (!b.title) continue;
       try {
         const {data}=await worker.recognize(b.title);

@@ -1,12 +1,18 @@
+import { t, english } from '../i18n.js';
+import en from '../i18n/en.js';
 export function adapter(mode='static',request=globalThis.fetch) {
   const api={mode,token:null,async call(path,method='GET',body) {
-    if(mode==='static') throw Error('静态模式');
+    if(mode==='static') throw Error(t('common.static'));
     const headers={'Content-Type':'application/json'};
     if(mode==='cloud' && api.token) headers.Authorization='Bearer '+api.token;
     const res=await request('/api/v1'+path,{method,headers,body:JSON.stringify(body),
       cache:'no-store',signal:AbortSignal.timeout(15000)});
     const data=await res.json();
-    if(!res.ok) throw Object.assign(Error(data.error.message),data.error);
+    if(!res.ok) {
+      const {code,message,...details}=data.error;
+      const localized=english() && Object.hasOwn(en,'error.'+code) ? t('error.'+code) : message;
+      throw Object.assign(Error(localized),{code,...details});
+    }
     return data;
   }};
   return api;

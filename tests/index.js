@@ -13,3 +13,4 @@ import './implants.test.mjs';
 import './recognition.test.mjs';
 import './pending.test.mjs';
 import './ui-v2.test.mjs';
+import './i18n.test.mjs';

@@ -1,10 +1,11 @@
+import {t} from '../i18n.js';
 import {record} from '../api/cache.js';
 import {tfURL} from './vendor.js';
 import {inScope,itemScope} from './match.js';
 
 function requireTF() {
   if(typeof globalThis.tf?.loadLayersModel!=='function')
-    throw Error('TF.js 初始化失败，缺少 tf.loadLayersModel');
+    throw Error(t('model.init'));
   return globalThis.tf;
 }
 export async function loadTF(mode) {
@@ -14,9 +15,9 @@ export async function loadTF(mode) {
     // A CORS response lets the service worker cache a successful CDN load.
     if(mode==='cloud') script.crossOrigin='anonymous';
     script.src=mode==='local'?'./vendor/tf.es2017.min.js':tfURL;
-    const timer=setTimeout(()=>{ script.remove();reject(Error('TF.js 加载超时')); },30000);
+    const timer=setTimeout(()=>{ script.remove();reject(Error(t('model.timeout'))); },30000);
     script.onload=()=>{clearTimeout(timer);resolve();};
-    script.onerror=()=>{clearTimeout(timer);reject(Error('无法加载 TF.js · '+script.src));};
+    script.onerror=()=>{clearTimeout(timer);reject(Error(t('model.load')+script.src));};
     document.head.append(script);
   });
   return requireTF();
@@ -31,7 +32,7 @@ async function download(m) {
     const url=m.files[k];
     if(!url.startsWith('/api/v1/model/files/'+m.version+'/')) throw Error('Invalid file path');
     const r=await fetch(url,{signal:AbortSignal.timeout(30000)});
-    if(!r.ok) throw Error('模型文件下载失败 · '+k+' HTTP '+r.status);
+    if(!r.ok) throw Error(t('model.download')+k+' HTTP '+r.status);
     return k==='model'||k==='galleryIndex'?r.json():r.arrayBuffer();
   }));
   return {m,model,weights,galleryIndex,gallery};
@@ -98,7 +99,7 @@ export function provider({store=record,fetchBundle=download,runtime=loadTF,build
   });
   const notify=()=>listeners.forEach(fn=>fn(status()));
   function failure(error) {
-    reason=error?.message || '模型加载或推理失败';
+    reason=error?.message || t('model.fail');
     console.warn('[SCHEMA//INDEX] '+reason,error);
   }
   async function refresh(api) {
@@ -108,7 +109,7 @@ export function provider({store=record,fetchBundle=download,runtime=loadTF,build
     reason='';
     try {
       m=await api.call('/model/current');
-      if(!m?.version) throw Error('模型清单缺少版本');
+      if(!m?.version) throw Error(t('model.missing'));
     } catch(error) { failure(error); }
     const fallback=await read('version');
     for(const version of new Set([m?.version,fallback])) {
@@ -168,12 +169,12 @@ export function provider({store=record,fetchBundle=download,runtime=loadTF,build
     setCatalog,gallery,
     async prepare(cells,scope) {
       for(const cell of cells) delete cell.model;
-      if(!active) return reason || (updating?'模型加载中':source?.mode==='static'?'静态模式':'尚未加载模型');
+      if(!active) return reason || (updating?t('common.loading'):source?.mode==='static'?t('common.static'):t('model.notLoaded'));
       try {
         const snapshot=active;
         const vectors=await this.embed(cells.map(c=>c.gray));
         const gallery=await this.gallery(scope);
-        if(active!==snapshot) return '模型版本切换中';
+        if(active!==snapshot) return t('model.switch');
         cells.forEach((cell,i)=>{
           if(vectors[i]?.some(Boolean)) cell.model={vec:vectors[i],gallery,fusion:snapshot.fusion,version:snapshot.version};
         });

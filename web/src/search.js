@@ -1,7 +1,8 @@
-import { categories, categoryAliases, groups, isDefault, rarities, subcategories, subcategoryAliases, subcategoryKey } from './config.js';
+import {labels,t} from './i18n.js';
+import { groupTitle, shortCategory, categories, categoryAliases, groups, isDefault, rarities, subcategories, subcategoryAliases, subcategoryKey } from './config.js';
 import { isLegacy, isGone, isUnobtainable, manualReview, hasSchema } from './store.js';
 
-export const schemaLabels = {schema:'有方案', none:'无方案', blocked:'暂不可获取'};
+export const schemaLabels = labels('schema',['schema','none','blocked']);
 const filterGroups = {...groups, sch:schemaLabels};
 export function schemaGroup(item,state) {
   if (hasSchema(state,item)) return isUnobtainable(state,item) ? 'blocked' : 'schema';
@@ -12,10 +13,12 @@ export const countsForProgress = (state,item) => !isDefault(item) && !unavailabl
 
 export const normalize = text => text.toLowerCase().replace(/[\s·'’\-]/gu, '');
 const categoryTerms = new Map();
-for (const [cat,label] of Object.entries(categories)) {
-  for (const term of [label,...(categoryAliases[cat] ?? [])]) categoryTerms.set(normalize(term),{cat});
-  for (const [sub,zh] of Object.entries(subcategories[cat] ?? {})) {
-    const terms = [sub,zh,...(subcategoryAliases[cat]?.[sub] ?? [])];
+for (const cat of Object.keys(categories)) {
+  const label=t('categories.'+cat,undefined,'zh');
+  for (const term of [label,t('categories.'+cat,undefined,'en'),shortCategory(cat,'en'),...(categoryAliases[cat] ?? [])]) categoryTerms.set(normalize(term),{cat});
+  for (const sub of Object.keys(subcategories[cat] ?? {})) {
+    const zh=groupTitle(cat,sub,'zh');
+    const terms = [sub,zh,groupTitle(cat,sub,'en'),t('sub.'+cat+'.'+sub,undefined,'en'),...(subcategoryAliases[cat]?.[sub] ?? [])];
     if (cat === 'core') terms.push(zh + '外壳');
     for (const term of terms) categoryTerms.set(normalize(term),{cat,sub});
   }
@@ -69,6 +72,7 @@ export function indexItems(items) {
     const sub = subcategoryKey(item);
     return {
       item, categoryOrder: order.indexOf(item.cat), sub, subOrder: sub ? subOrder[item.cat].indexOf(sub) : 0,
+      subtype: (item.cat==='weapon'||item.cat==='key') && item.sub ? normalize(item.sub) : '',
       rarityOrder: ranks.indexOf(item.rar),
       fields: [item.zh, item.en, item.py, item.pyi].map(normalize),
       starts: item.en.split(/[\s·'’\-]+/u).map(normalize)
@@ -112,6 +116,7 @@ export function search(index, text, state, filters = defaultFilters(), reveal = 
     const selected = filters.sub?.[item.cat];
     if (selected?.length && !selected.includes(entry.sub)) continue;
     let rank = query ? score(entry, state.names[id], query, words, number, prefix) : 0;
+    if (rank < 0 && query===entry.subtype) rank=4;
     if (rank < 0 && alias && item.cat === alias.cat && (!alias.sub || alias.sub === entry.sub)) rank = 4;
     if (rank < 0) continue;
     const hideOld = isLegacy(state,item) && !state.settings.showLegacy && !(query && reveal);

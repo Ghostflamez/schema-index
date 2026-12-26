@@ -31,6 +31,15 @@ export function transitionPage({from,to},origins) {
 <a hidden href="${to}">暂时继续使用这里</a>
 <script type="module">
 import {transition} from '${to}src/transfer.js';
+import {getLang,setLang,t} from '${to}src/i18n.js';
+import {key} from '${to}src/store.js';
+let lang;
+try {lang=JSON.parse(localStorage.getItem(key))?.settings?.lang;} catch {}
+setLang(lang);
+document.documentElement.lang=getLang()==='zh'?'zh-CN':'en';
+document.title=t('migration.title');
+document.querySelector('#status').textContent=t('migration.check');
+document.querySelector('a').textContent=t('migration.stay');
 await transition(${JSON.stringify({from,to,origins}).replaceAll('<','\\u003c')});
 </script></html>
 `;

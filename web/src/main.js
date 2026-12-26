@@ -1,17 +1,21 @@
-import {detect,useResources} from './api/index.js';
-import {connect} from './api/account.js';
-import {model} from './recognize/model.js';
-import {migrate,migrationError,exclusive} from './migrations.js';
-import {receive} from './transfer.js';
-import {restoreView,scrollRestorer,updates} from './updates.js';
+import { t, msg, getLang, setLang, resolveLang, localizeStatus } from './i18n.js';
+import { languageControls, translateTree, originalLabel, live, $, el, span, button, toast, modal,
+  rememberFocus, topDialog } from './ui/common.js';
+import { detect, useResources } from './api/index.js';
+import { connect } from './api/account.js';
+import { model } from './recognize/model.js';
+import { migrate, migrationError, exclusive } from './migrations.js';
+import { receive } from './transfer.js';
+import { restoreView, scrollRestorer, updates } from './updates.js';
 import { buildNameGroups, loadData } from './data.js';
 import { isDefault } from './config.js';
-import { countsForProgress, defaultFilters, indexItems, readFilters, search, statistics, toggleFilter, unavailable } from './search.js';
+import { countsForProgress, defaultFilters, indexItems, readFilters, search, statistics, toggleFilter,
+  unavailable } from './search.js';
 import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setImplant, setLegacy, setOwned,
-  collectionFields, setReview, restoreReview, normalizeState } from './store.js';
-import { $, el, span, button, toast, modal, rememberFocus, topDialog } from './ui/common.js';
+  collectionFields, setReview, restoreReview, normalizeState, key as storageKey } from './store.js';
 import { detail, nameOf, renderResults, updateRows, retryIcons } from './ui/catalog.js';
-import {offlineIcons} from './offline.js';
+import { offlineIcons } from './offline.js';
+import { languageScroll, languageSnapshot } from './ui/scroll-anchor.js';
 import { barcode, filtersPanel, meter, statsPanel, paper } from './ui/filters.js';
 import { settingsPanel, editName } from './ui/settings.js';
 import { editImplant } from './ui/implants.js';
@@ -36,6 +40,15 @@ function warn(message) {
   $('#warning').hidden = false;
   $('#warning').textContent = message;
 }
+function translateShell() {
+  document.documentElement.lang = getLang()==='zh'?'zh-CN':'en';
+  document.title = t('app.title');
+  for (const node of document.querySelectorAll('[data-i18n]')) node.textContent=t(node.dataset.i18n);
+  for (const node of document.querySelectorAll('[data-aria]')) {
+    if (node.id!=='recognize' || !node.title) node.setAttribute('aria-label',t(node.dataset.aria));
+  }
+  query.placeholder=t('app.placeholder');
+}
 function applySettings() {
   const {theme,searchAtBottom,view} = state.settings;
   document.documentElement.dataset.theme = theme === 'system' ? systemLight.matches ? 'light' : 'dark' : theme;
@@ -43,6 +56,9 @@ function applySettings() {
   results.classList.toggle('grid',view === 'grid');
   for (const button of $('#views').children) button.setAttribute('aria-pressed',String(button.dataset.view === view));
 }
+try { state.settings.lang=JSON.parse(localStorage.getItem(storageKey))?.settings?.lang ?? 'auto'; } catch {}
+setLang(state.settings.lang);
+translateShell();
 const api=await detect();
 let imported;
 async function boot() {
@@ -51,6 +67,7 @@ async function boot() {
     if(api.mode==='local') imported=await receive(api);
   });
   applySettings();
+  translateShell();
   systemLight.addEventListener('change',applySettings);
   useResources(api.mode);
   model.start(api);
@@ -70,8 +87,10 @@ function start(data) {
   const defaultIds = new Set(defaultItems.map(item => item.id));
   const storage = load(undefined, defaultIds, lookup);
   state = storage.state;
+  setLang(state.settings.lang);
   applySettings();
-  if (storage.warning) warn(storage.warning);
+  translateShell();
+  if (storage.warning || imported) warn([imported,localizeStatus(storage.warning)].filter(Boolean).join(' · '));
   let reveal = false, revealUnavailable = false, selected, restoreRowFocus, mobileDetail, result, stats, progressOwned;
   if(savedView) {
     query.value=savedView.query;
@@ -93,7 +112,7 @@ function start(data) {
 
   function saveFilters() {
     try { sessionStorage.setItem(filterKey,JSON.stringify(filters)); }
-    catch { warn('无法保存本次筛选条件'); }
+    catch { warn(t('app.filtersFailed')); }
   }
   function filterChanged() {
     saveFilters();
@@ -123,16 +142,19 @@ function start(data) {
     const {owned,total} = stats.all;
     const num = span('signal mono',owned);
     $('#count').replaceChildren(num,span('mono','/' + total));
-    $('#stats').setAttribute('aria-label','拥有统计，已拥有 ' + owned + '，共 ' + total);
+    $('#stats').setAttribute('aria-label',t('app.statsLabel',{owned,total}));
     progressOwned = Object.fromEntries(Object.entries(state.owned).filter(([id]) =>
       lookup.has(id) && countsForProgress(state,lookup.get(id))));
     $('.barcode').replaceChildren(barcode(progressOwned),span('',data.version));
-    $('#mini').replaceChildren(meter(stats.all,'拥有进度'));
+    $('#mini').replaceChildren(meter(stats.all,t('app.ratio')));
   }
 
+  const preservePosition=languageScroll(results,preview);
+  const language=languageControls($('#language'),(value,snapshot)=>changeLanguage(value,true,snapshot),
+    ()=>languageSnapshot(results,preview));
   const account=connect(api,()=>state,next=>{
     next=normalizeState(next,lookup);
-    if(storage.blocked || !save(next)) throw Error('无法保存清单');
+    if(storage.blocked || !save(next)) throw Error(t('app.saveFailed'));
     const visibilityChanged = next.settings.showUnavailable !== state.settings.showUnavailable ||
       next.settings.showGone !== state.settings.showGone;
     state=next;
@@ -142,12 +164,12 @@ function start(data) {
   },warn,dashboard.pending);
   function persist(next,backup) {
     if(account.readOnly?.() && collectionFields.some(p=>next[p]!==state[p])) {
-      toast('清单只读，请到设置中登录或签署许可',null,'',true);
+      toast(t('app.readOnly'),null,'',true);
       return false;
     }
     if (storage.blocked || !save(next,backup)) {
-      warn('无法保存，请检查浏览器的存储权限或剩余空间。');
-      toast('无法保存，本次修改未生效',null,'',true);
+      warn(t('app.noStorage'));
+      toast(t('app.notSaved'),null,'',true);
       return false;
     }
     state = next;
@@ -155,6 +177,7 @@ function start(data) {
     return true;
   }
   function changeSetting(key,value) {
+    if (key==='lang') return changeLanguage(value,true);
     if (!persist(change(state,'settings',key,value))) return false;
     applySettings();
     if (['showLegacy','showUnavailable','showGone'].includes(key)) searchChanged();
@@ -187,7 +210,7 @@ function start(data) {
       showPreview();
       preview.querySelector('button').focus({preventScroll:true});
     } else {
-      const sheet = modal(isDefault(item) ? '武器详情' : '方案详情','SYS-01',false,trigger);
+      const sheet = modal(isDefault(item) ? msg('app.weapon') : msg('app.detail'),'SYS-01',false,trigger);
       mobileDetail = {content:sheet.content,item};
       detail(sheet.content,item,state,actions);
     }
@@ -223,7 +246,7 @@ function start(data) {
     if (state.settings.vibrate) {
       try { navigator.vibrate?.(10); } catch { /* Vibration can be blocked by the browser. */ }
     }
-    toast('OK // 已' + (add ? '标记' : '取消') + '「' + nameOf(item,state) + '」',
+    toast(()=>t('app.toggle',{add,name:nameOf(item,state)}),
       () => updateFlag(item,'owned',before));
     return true;
   }
@@ -248,7 +271,7 @@ function start(data) {
         return true;
       };
       if (apply(setReview(state,item,value,field))) {
-        toast('已更新校对记录 · ' + nameOf(item,state),()=>apply(restoreReview(state,item,before)));
+        toast(()=>t('app.reviewed') + nameOf(item,state),()=>apply(restoreReview(state,item,before)));
       }
     },
     editImplant(item,trigger) {
@@ -273,7 +296,7 @@ function start(data) {
     legacy(item) {
       const before = isLegacy(state,item);
       if (updateFlag(item,'legacy',!before)) {
-        toast(before ? 'OK // 已取消旧物品标记' : 'OK // 已标记为旧物品',()=>updateFlag(item,'legacy',before));
+        toast(before ? t('app.unlegacy') : t('app.legacy'),()=>updateFlag(item,'legacy',before));
       }
     }
   };
@@ -295,7 +318,7 @@ function start(data) {
       ? rememberFocus(document.activeElement) : null;
     $('#erase').hidden = !query.value;
     $('kbd').hidden = !!query.value;
-    $('#found').textContent = '找到 ' + result.items.length + (result.items.some(i=>isDefault(i)||unavailable(i,state)) ? ' 个物品' : ' 个方案');
+    $('#found').textContent = t('app.found',{size:result.items.length,items:result.items.some(i=>isDefault(i)||unavailable(i,state))});
     if (!reduced.matches) $('#found').animate([{opacity:.55},{opacity:1}],{duration:150,easing:'steps(4)'});
     refreshFilters(filters,stats,state);
     dashboard.render(stats,statistics(result.items,state),progressOwned,filters);
@@ -317,22 +340,21 @@ function start(data) {
     if (additions.length && !persist(batchOwned(state,additions,stamp))) return false;
     // An immediate undo may run before IndexedDB has allocated the batch keys.
     const saved=trackWrite(saveSamples(rows,stamp)).catch(()=>{
-      if (additions.length) warn('训练样本保存失败，拥有记录已单独保存。');
-      else toast('校正样本保存失败，请检查浏览器的存储权限或剩余空间。',null,'',true);
+      if (additions.length) warn(t('app.sampleFailure'));
+      else toast(t('app.correctionFailure'),null,'',true);
       return [];
     });
     const uploaded=account.upload && !account.readOnly() && trackWrite(saved.then(keys=>
       keys.length && !account.readOnly?.()?account.upload(rows,stamp):[])).catch(()=>{
-      warn('样本上传排队失败，本机记录已保留。');
+      warn(t('app.uploadFailure'));
       return [];
     });
-    trackWrite(learn(rows)).catch(()=>warn('无法保存识别模板。'));
+    trackWrite(learn(rows)).catch(()=>warn(t('app.templateFailure')));
     if (additions.length) {
       refreshStats();
       render(additions);
     }
-    const message=additions.length?'OK // 已标记 '+additions.length+' 件方案'
-      :'已提交 '+rows.length+' 条校正样本，未新增方案';
+    const message=additions.length?msg('app.added',additions.length):msg('app.corrected',rows.length);
     toast(message,()=>{
       const undo=additions.filter(item=>state.owned[item.id]===stamp);
       if (undo.length) {
@@ -340,15 +362,16 @@ function start(data) {
         refreshStats();
         render(undo);
       }
-      if(uploaded) trackWrite(uploaded.then(ids=>ids.length && account.undo(ids))).catch(()=>warn('上传撤销排队失败。'));
-      trackWrite(saved.then(keys=>keys.length && deleteSamples(keys))).catch(()=>warn('本次训练样本删除失败。'));
+      if(uploaded) trackWrite(uploaded.then(ids=>ids.length && account.undo(ids))).catch(()=>warn(t('app.undoFailure')));
+      trackWrite(saved.then(keys=>keys.length && deleteSamples(keys))).catch(()=>warn(t('app.deleteFailure')));
     });
     return true;
   },(text,scope)=>searchGroups(index,members,state,text,scope),account.watchPrivacy,
   value=>changeSetting('showOwnedCells',value));
-  $('#stats').onclick = $('#summary').onclick = () => statsPanel(modal('拥有统计','SYS-00').content,stats);
+  $('#stats').onclick = $('#summary').onclick = () => statsPanel(modal(msg('app.progress'),'SYS-00').content,stats);
   $('#settings').onclick = () => settingsPanel(data,lookup,defaultIds,()=>state,changeSetting,(next,backup,reset)=>{
     if (!persist(next,backup)) return false;
+    changeLanguage(next.settings.lang);
     applySettings();
     refreshStats();
     if (reset) actions.reset();
@@ -388,10 +411,47 @@ function start(data) {
     }
   });
   wide.addEventListener('change',showPreview);
+  function changeLanguage(value,saveChoice=false,snapshot) {
+    const savePreference=()=>!saveChoice || persist(change(state,'settings','lang',value));
+    // Auto and an explicit choice can resolve to the same language.
+    if (resolveLang(value)===getLang()) {
+      if (!savePreference()) return false;
+      const select=$('.language-select');
+      if (select) select.value=value;
+      return true;
+    }
+    // Snapshot before saving or notifying any translation listeners. Both may
+    // move the list or an open pane before the main redraw even starts.
+    let saved;
+    preservePosition(()=>{
+      const focus=document.activeElement;
+      const restore=results.contains(focus)?rememberFocus(focus):null;
+      saved=savePreference();
+      if (!saved) return;
+      setLang(value);
+      redrawLanguage();
+      restore?.();
+    },snapshot);
+    return saved;
+  }
+  function redrawLanguage() {
+    translateShell();
+    account.refreshPrivacy();
+    translateTree(language);
+    const warning=$('#warning');
+    if(!warning.hidden) warning.textContent=warning.textContent.split(' · ').map(localizeStatus).join(' · ');
+    const toastBox=$('.toast');
+    if (toastBox && !toastBox.closest('dialog')) translateTree(toastBox);
+    for(const sheet of document.querySelectorAll('dialog[open]')) translateTree(sheet);
+    for(const node of document.querySelectorAll('.update-notes')) translateTree(node);
+    translateTree($('#summary'));
+    refreshStats();
+    render(undefined,true);
+  }
+  window.addEventListener?.('languagechange',()=>changeLanguage(state.settings.lang));
   refreshStats();
   render();
   if (state.settings.autofocus) query.focus({preventScroll:true});
-  if(imported) warn(imported);
   updates({
     offline,
     busy:()=>({recognition:recognizing(),sync:account.busy?.(),upload:writing,model:model.status().checking}),
@@ -399,15 +459,15 @@ function start(data) {
     notify:text=>toast(text),
     announce(version,notes) {
       const panel=el('details','update-notes');
-      const title='已更新到 v'+version;
-      if(notes) panel.append(el('summary','',title),el('p','',notes));
-      else panel.textContent=title;
+      const title=()=>t('app.updated')+version;
+      if(notes) panel.append(el('summary','',title),originalLabel(),el('p','',notes));
+      else live(panel,()=>panel.textContent=title());
       panel.setAttribute('role','status');
       const y=window.scrollY;
       $('#warning').after(panel);
       if(savedView) window.scrollTo(0,y);
     }
-  }).catch(()=>warn('离线缓存不可用'));
+  }).catch(()=>warn(t('app.offline')));
 }
 
 let ready=false;
@@ -415,5 +475,5 @@ try {await boot();ready=true;}
 catch(error) {migrationError(error,document.querySelector('main'));}
 if(ready) loadData().then(start).catch(error=>{
   console.error(error);
-  results.replaceChildren(el('div','hazardous failure','数据加载失败'),button('重试','secondary',()=>location.reload()));
+  results.replaceChildren(el('div','hazardous failure',t('common.fail')),button(t('common.retry'),'secondary',()=>location.reload()));
 });

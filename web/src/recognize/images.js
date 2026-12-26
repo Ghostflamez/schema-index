@@ -1,3 +1,4 @@
+import {t} from '../i18n.js';
 import {crop,rarity,sections} from './grid.js';
 import {feature,inScope,trainingCrop} from './match.js';
 
@@ -60,7 +61,7 @@ export async function libraryFor(items,scope,progress,signal) {
       try { icons.set(item.id,await descriptor(item)); }
       catch { /* Missing or not cached yet. Retry next time. */ }
     }));
-    progress('读取本地图标 · '+Math.min(i+12,pending.length)+' / '+pending.length);
+    progress(t('scan.icons')+Math.min(i+12,pending.length)+' / '+pending.length);
   }
   return targets.map(item=>icons.get(item.id) || {item,wide:['weapon','implant','core','equipment'].includes(item.cat)});
 }

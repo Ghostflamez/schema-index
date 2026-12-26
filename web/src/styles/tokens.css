@@ -5,6 +5,8 @@
 @font-face { font-family:Inter; src:url('../../assets/fonts/inter/inter.woff2') format('woff2'); font-weight:400 700; font-display:swap }
 @font-face { font-family:"JetBrains Mono"; src:url('../../assets/fonts/jetbrains-mono/jetbrains-mono.woff2') format('woff2'); font-weight:400 500; font-display:swap }
 @font-face { font-family:"Display fallback"; src:local(Arial),local(Roboto),local("Helvetica Neue"); size-adjust:62%; font-weight:900; ascent-override:94%; descent-override:6%; line-gap-override:0% }
+@font-face { font-family:"Archivo Title"; src:url('../../assets/fonts/archivo/archivo.woff2') format('woff2'); font-weight:900; font-display:swap }
+:root:lang(en) { --font-title:"Archivo Title", system-ui, sans-serif }
 :root {
   color-scheme: dark;
 
@@ -60,7 +62,7 @@
 
   /* ---- 字体 ---- */
   --font-display: Maratype, Archivo, "Display fallback", sans-serif;
-  --font-title: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-title: "Noto Sans SC", "Archivo Title", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
   --font-machine: "Departure Mono", "JetBrains Mono", Consolas, monospace;
   --font-body: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;

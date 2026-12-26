@@ -1,24 +1,25 @@
-import {model} from '../recognize/model.js';
+import { msg, t, dateText, percentText, localizeStatus } from '../i18n.js';
+import { model } from '../recognize/model.js';
 import { defaults, makeExport, parseState, applyImport, unknownCount } from '../store.js';
-import { button, el, modal, span, toast } from './common.js';
-import { nameOf } from './catalog.js';
+import { button, el, modal, span, toast, live, originalLabel } from './common.js';
 import { rarities } from '../config.js';
 import { clearTemplates, clearSamples, countTemplates, countSamples } from '../recognize/templates.js';
 
 export function editName(item,members,state,trigger,commit) {
-  const {content,close} = modal('编辑中文名','SYS-03',false,trigger);
+  const {content,close} = modal(msg('common.edit'),'SYS-03',false,trigger);
   if (members.length > 1) {
-    const levels = members.map(member => rarities[member.rar]).join(' / ');
-    content.append(el('p','muted','将同步修改 ' + members.length + ' 个同名物品（' + levels + '）'));
+    const levels = () => members.map(member => rarities[member.rar]).join(' / ');
+    content.append(el('p','muted',()=>t('settings.rename',{size:members.length,levels:levels()})));
   }
-  const label = el('label','form-label','中文名');
+  const label = el('label','form-label',msg('settings.name'));
   const input = el('input','field');
-  input.value = nameOf(item,state);
+  input.value = state.names[item.id] || item.zh || item.en;
+  if (state.names[item.id]) label.append(originalLabel());
   label.append(input);
   function submit(value) {
     if (commit(value)) close();
   }
-  const save = button('保存','primary',()=>submit(input.value.trim()));
+  const save = button(msg('common.save'),'primary',()=>submit(input.value.trim()));
   input.oninput = () => save.disabled = !input.value.trim();
   input.onkeydown = e => {
     if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
@@ -28,7 +29,7 @@ export function editName(item,members,state,trigger,commit) {
     if (!e.repeat) save.click();
   };
   const pair = el('div','pair');
-  pair.append(button('恢复默认','secondary',()=>submit(undefined)),save);
+  pair.append(button(msg('common.default'),'secondary',()=>submit(undefined)),save);
   content.append(label,pair);
   input.focus();
   input.select();
@@ -47,67 +48,77 @@ function download(state,version) {
 }
 
 function confirmClear(reset,exportFile,commit) {
-  const title = reset ? '重置全部数据' : '清空拥有记录';
+  const title = reset ? msg('settings.reset') : msg('settings.clear');
   const {content,close} = modal(title,'SYS-05',true);
-  const confirm = button('确认' + title,'danger',() => {
-    if (input.value === '清空' && commit()) {
+  const confirm = button(()=>t('settings.confirm') + title(),'danger',() => {
+    if (input.value === t('settings.word') && commit()) {
       close();
-      toast('OK // ' + (reset ? '已重置全部数据' : '已清空拥有记录'));
+      toast('OK // ' + (reset ? t('settings.resetDone') : t('settings.clearDone')));
     }
   });
   confirm.disabled = true;
   const input = el('input','field');
   input.autocomplete = 'off';
-  input.oninput = () => confirm.disabled = input.value !== '清空';
-  const label = el('label','form-label','输入“清空”二字以确认');
+  input.oninput = () => confirm.disabled = input.value !== t('settings.word');
+  live(input,input.oninput);
+  const label = el('label','form-label',msg('settings.prompt'));
   label.append(input);
-  content.append(el('p','caution','此操作无法撤销，建议先导出备份。'),
-    el('p','',reset ? '拥有记录、旧物品标记、自定义名、植入物修改和设置都会被清空。' : '仅清空拥有记录。旧物品标记、自定义名、植入物修改和设置将保留。'),
-    button('先导出','secondary',exportFile),label,confirm);
+  content.append(el('p','caution',msg('settings.danger')),
+    el('p','',reset ? msg('settings.resetWarning') : msg('settings.clearWarning')),
+    button(msg('settings.backup'),'secondary',exportFile),label,confirm);
   input.focus();
 }
 
-const percent=value=>Number.isFinite(value)?(value*100).toFixed(1)+'%':'—';
-const date=value=>value?new Date(value).toLocaleString('zh-CN'):'—';
+const percent=value=>Number.isFinite(value)?percentText(value,1):'—';
+const date=value=>value?dateText(value,true):'—';
 
 export function modelPanel(root,provider=model) {
-  const title=el('h3','subhead','识别模型');
+  const title=el('h3','subhead',msg('settings.scanModel'));
   const version=el('p','signal'),metrics=el('p','mono'),updated=el('p','muted');
   const info=el('p','muted');
   info.setAttribute('role','status');
-  const check=button('检查更新','secondary',()=>provider.check());
+  const check=button(t('settings.check'),'secondary',()=>provider.check());
   root.append(title,version,updated,metrics,info,check);
-  const unsubscribe=provider.subscribe(state=>{
+  let snapshot;
+  const render=state=>{
+    snapshot=state;
     const offline=state.mode==='static';
-    version.textContent=state.version?'模型 '+state.version:offline?'静态模式 · 图标比对':state.checking?'模型加载中':'模型不可用';
+    version.textContent=state.version?t('settings.model')+state.version:offline?t('settings.static'):state.checking?t('common.loading'):t('settings.unavailable');
     metrics.textContent='Top 1 '+percent(state.metrics?.top1)+' · Top 3 '+percent(state.metrics?.top3);
-    updated.textContent='模型更新时间 · '+date(state.createdAt);
+    updated.textContent=t('settings.updated')+date(state.createdAt);
     metrics.hidden=updated.hidden=!state.version;
-    info.textContent=state.reason || (state.checkedAt?'上次检查 · '+date(state.checkedAt):'');
+    info.textContent=localizeStatus(state.reason) || (state.checkedAt?t('settings.last')+date(state.checkedAt):'');
     info.className=state.reason?'caution':'muted';
     check.disabled=state.checking || offline;
-    check.textContent=state.checking?'正在检查…':'检查更新';
+    check.textContent=state.checking?t('settings.checking'):t('settings.check');
     check.hidden=offline;
-  });
+  };
+  const unsubscribe=provider.subscribe(render);
+  live(title,()=>{ if(snapshot) render(provider.status?.() ?? snapshot); });
   root.closest('dialog')?.addEventListener('close',unsubscribe,{once:true});
   return unsubscribe;
 }
 
 export function iconPanel(root,offline) {
   const status=el('p','signal');
-  const fill=button('立即补全','secondary',()=>offline.complete());
-  root.append(el('h3','subhead','离线图标'),status,fill);
-  const stop=offline.subscribe(({available,count,total,manual,saveData})=>{
-    status.textContent=available?'已缓存 '+count+' / '+total+(saveData?' · 省流量模式':''):'离线缓存暂不可用';
-    fill.textContent=manual?'正在补全…':'立即补全';
+  const fill=button(t('settings.complete'),'secondary',()=>offline.complete());
+  root.append(el('h3','subhead',msg('settings.offline')),status,fill);
+  let snapshot;
+  const render=data=>{
+    snapshot=data;
+    const {available,count,total,manual,saveData}=data;
+    status.textContent=available?t('settings.cacheCount',{size:count,total})+(saveData?t('settings.data'):''):t('settings.noCache');
+    fill.textContent=manual?t('settings.caching'):t('settings.complete');
     fill.disabled=!available || saveData || manual || count===total;
-  });
+  };
+  const stop=offline.subscribe(render);
+  live(status,()=>{ if(snapshot) render(snapshot); });
   root.closest('dialog')?.addEventListener('close',stop,{once:true});
   return stop;
 }
 
 export function settingsPanel(data,lookup,defaultIds,getState,update,commit,account,offline,openReview) {
-  const sheet = modal('设置','SYS-02');
+  const sheet = modal(msg('app.settings'),'SYS-02');
   const root = sheet.content;
   account?.settings?.(root);
   modelPanel(root);
@@ -116,38 +127,53 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit,acco
   const stop=account?.watchPrivacy?.(text=>{privacy.textContent=text;});
   if (stop) root.closest('dialog').addEventListener('close',stop,{once:true});
   const exportFile = () => download(getState(),data.version);
+  root.append(el('h3','subhead',msg('settings.appearance')));
+  const language = el('select','language-select');
+  const languageRow=el('label','setting',t('lang.label'));
+  for(const value of ['auto','zh','en']) {
+    const option=el('option','',msg('lang.'+value));
+    option.value=value;
+    if(value!=='auto') option.lang=value==='en'?'en':'zh-CN';
+    language.append(option);
+  }
+  language.onchange=()=>{ update('lang',language.value); sync(); };
+  languageRow.append(language);
+  root.append(languageRow);
   const theme = el('select');
-  for (const [value,label] of Object.entries({system:'跟随系统',dark:'深色',light:'浅色'})) {
-    theme.append(new Option(label,value));
+  for (const [value,label] of Object.entries({system:msg('settings.system'),dark:msg('settings.dark'),light:msg('settings.light')})) {
+    const option=el('option','',label);
+    option.value=value;
+    theme.append(option);
   }
   theme.onchange = () => { update('theme',theme.value); sync(); };
-  const row = el('label','setting','主题');
+  const row = el('label','setting',msg('settings.theme'));
   row.append(theme);
   root.append(row);
   const switches = {};
-  for (const [key,label] of Object.entries({ autofocus:'打开时自动聚焦搜索框',vibrate:'振动反馈',
-    showLegacy:'显示旧物品',showUnavailable:'显示无方案和暂不可获取的物品',
-    showGone:'显示游戏中不存在的物品',searchAtBottom:'搜索框置底' })) {
+  for (const [key,label] of Object.entries({ autofocus:msg('settings.auto'),vibrate:msg('settings.vibrate'),
+    showLegacy:msg('settings.legacy'),showUnavailable:msg('settings.unavailableItems'),
+    showGone:msg('settings.gone'),searchAtBottom:msg('settings.bottom') })) {
     const control = button(label,'setting',() => { update(key,!getState().settings[key]); sync(); });
     control.setAttribute('role','switch');
     control.append(span('switch'));
     switches[key] = control;
     root.append(control);
   }
-  if (openReview) root.append(button('校对清单','secondary',openReview));
+  if (openReview) root.append(button(msg('app.review'),'secondary',openReview));
   const unknown = el('p','caution');
   function sync() {
     const state = getState();
+    language.value = state.settings.lang;
     theme.value = state.settings.theme;
     for (const [key,b] of Object.entries(switches)) b.setAttribute('aria-checked',String(state.settings[key]));
     const count = unknownCount(state,lookup);
     unknown.hidden = !count;
-    unknown.textContent = '有 ' + count + ' 条记录对应的物品已不在数据中';
+    unknown.textContent = t('settings.unknown',count);
   }
-  sync();
+  live(language,sync);
   const writable=()=>{
     if(!account?.readOnly?.()) return true;
-    toast('当前为只读模式',null,'',true);
+    toast(t('settings.readonly'),null,'',true);
     return false;
   };
   function replace(next,backup,reset) {
@@ -167,47 +193,51 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit,acco
     try {
       const incoming = parseState(await selected.text(),defaultIds,{keepRemovals:true});
       if (!root.isConnected) return;
-      const {content,close} = modal('导入记录','SYS-04');
+      const {content,close} = modal(msg('settings.import'),'SYS-04');
       function apply(mode) {
         const current = getState();
         const {next,added,overwritten} = applyImport(current,incoming,mode,lookup);
         if (replace(next,current)) {
           close();
-          toast('OK // 新增 ' + added + ' 条，覆盖 ' + overwritten + ' 条');
+          toast(t('settings.result',{added,overwritten}));
         }
       }
       const choices = el('div','pair');
-      choices.append(button('合并','primary',()=>apply('merge')),button('替换','secondary',()=>apply('replace')));
-      content.append(el('p','',selected.name + ' · 已拥有 ' + Object.keys(incoming.owned).length + ' 条'),
-        el('p','','合并会保留本机设置。同一物品的名称、校对标记、拥有时间和植入物修改如有冲突，以导入字段为准。'),
-        el('p','','替换会覆盖当前清单和设置。导入前自动备份，保留最近 3 份。'),choices);
-    } catch (error) { toast('导入失败 · ' + error.message,null,'',true); }
+      choices.append(button(msg('settings.merge'),'primary',()=>apply('merge')),button(msg('settings.replace'),'secondary',()=>apply('replace')));
+      content.append(el('p','',()=>selected.name+t('settings.owned',Object.keys(incoming.owned).length)),
+        el('p','',msg('settings.mergeHelp')),
+        el('p','',msg('settings.replaceHelp')),choices);
+    } catch (error) { toast(t('settings.error') + error.message,null,'',true); }
   };
   const pair = el('div','pair');
-  pair.append(button('导出 JSON','secondary',exportFile),button('导入 JSON','secondary',()=>file.click()));
+  pair.append(button(msg('settings.exportJson'),'secondary',exportFile),button(msg('settings.importJson'),'secondary',()=>file.click()));
   function storageButton(label,count,clear) {
     const total=span('mono muted','…');
+    let size;
+    const render=()=>{ if(size!==undefined) total.textContent=size===null?t('settings.notAvailable'):t('settings.records',size); };
+    live(total,render);
     const refresh=async()=>{
-      try { total.textContent=(await count())+' 条'; }
-      catch { total.textContent='不可用'; }
+      try { size=await count(); }
+      catch { size=null; }
+      render();
     };
-    const control=button('清除'+label,'secondary',async()=>{
+    const control=button(()=>t('settings.erase')+label(),'secondary',async()=>{
       if(!writable()) return;
-      try { await clear(); await refresh();toast('已清除本机'+label); }
-      catch { toast('无法访问本机'+label,null,'',true); }
+      try { await clear(); await refresh();toast(t('settings.erased')+label()); }
+      catch { toast(t('settings.access')+label(),null,'',true); }
     });
     control.append(total);
     refresh();
     return control;
   }
-  root.append(el('h3','subhead','本地数据'),privacy,unknown,pair,file,
-    storageButton('识别模板',countTemplates,clearTemplates),
-    storageButton('训练样本',countSamples,clearSamples),
-    button('清空拥有记录','danger',()=>confirmClear(false,exportFile,()=>replace({...getState(),owned:{}}))),
-    button('重置全部数据','danger',()=>confirmClear(true,exportFile,()=>replace(defaults(),null,true))),
-    el('h3','subhead','关于 SCHEMA//INDEX'),
-    el('p','mono',data.version + ' · ' + data.count + ' 条'),
-    el('p','muted','数据来源包括 Fandom Marathon Wiki、marathon.uesc.top、MarathonDB、Bungie 官方公告。'),
-    el('p','muted','物品图标来自 Marathon Fandom Wiki 社区'),
-    el('p','muted','非官方粉丝工具，与 Bungie 无关联。Marathon 是 Bungie, Inc. 的商标。'));
+  root.append(el('h3','subhead',msg('settings.local')),privacy,unknown,pair,file,
+    storageButton(msg('settings.templates'),countTemplates,clearTemplates),
+    storageButton(msg('settings.samples'),countSamples,clearSamples),
+    button(msg('settings.clear'),'danger',()=>confirmClear(false,exportFile,()=>replace({...getState(),owned:{}}))),
+    button(msg('settings.reset'),'danger',()=>confirmClear(true,exportFile,()=>replace(defaults(),null,true))),
+    el('h3','subhead',msg('settings.about')),
+    el('p','mono',()=>data.version + ' · ' + t('settings.records',data.count)),
+    el('p','muted',msg('settings.source')),
+    el('p','muted',msg('app.icons')),
+    el('p','muted',msg('app.disclaimer')));
 }

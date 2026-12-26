@@ -48,6 +48,9 @@ export class Element {
   setAttribute(key,value) { this[key] = value; }
   addEventListener(name,fn) { this['on'+name] = fn; }
   matches(s) {
+    if (s.includes(',')) return s.split(',').some(part=>this.matches(part.trim()));
+    const data = s.match(/^\[data-(\w+)\]$/);
+    if (data) return Object.hasOwn(this.dataset,data[1]);
     if (s==='dialog[open]') return this.tag==='dialog' && this.open;
     if (s==='[aria-current="true"]') return this['aria-current']==='true';
     const attr = s.match(/^\[data-(\w+)="([^"]+)"\]$/);

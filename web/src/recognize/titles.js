@@ -1,18 +1,24 @@
-import {categories,subcategories} from '../config.js';
+import {categories,subcategories,groupTitle} from '../config.js';
+import {t,english} from '../i18n.js';
 
-const english={weapon:'Weapons',weapon_mod:'Weapon Mods',implant:'Implants',core:'Cores',
-  backpack:'Backpacks',consumable:'Consumables',equipment:'Equipment',key:'Keys'};
 export const titles=[];
-for (const [key,label] of Object.entries(categories)) {
-  titles.push({key,label,aliases:[label,english[key],english[key].replace(/s$/,'')]});
-  for (const [sub,name] of Object.entries(subcategories[key] || {})) {
-    const aliases=[name,sub];
+for (const key of Object.keys(categories)) {
+  const label=t('categories.'+key,undefined,'zh');
+  const full=t('categories.'+key,undefined,'en');
+  titles.push({key,get label(){return categories[key];},aliases:[label,full,full.replace(/s$/,'')]});
+  for (const sub of Object.keys(subcategories[key] || {})) {
+    const name=groupTitle(key,sub,'zh');
+    const full=groupTitle(key,sub,'en');
+    const aliases=[name,sub,full];
     let title=name;
     if (key==='weapon_mod') {
       if (!name.endsWith('模组')) title+='模组';
       const words=[sub];
       if (sub==='muzzle') words.push('barrel');
-      if (sub==='special') words.push('weapon-specific');
+      if (sub==='special') {
+        words.push('weapon-specific','buttstock','stock');
+        aliases.push('武器枪托模组','枪托模组');
+      }
       for (const word of words) aliases.push(word,word+' Mods','Weapon '+word+' Mods','Weapon '+word);
     } else if (key==='implant') {
       title+='植入物';
@@ -21,7 +27,7 @@ for (const [key,label] of Object.entries(categories)) {
       title+='外壳';
       aliases.push(name+'核心',name+'外壳核心',sub+' Cores',sub+' Shell');
     }
-    titles.push({key:key+'/'+sub,label:title,aliases:[title,...aliases]});
+    titles.push({key:key+'/'+sub,get label(){return english()?full:title;},aliases:[title,...aliases]});
   }
 }
 

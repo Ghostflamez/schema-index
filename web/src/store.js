@@ -1,9 +1,10 @@
+import {t} from './i18n.js';
 import { isDefault, implantStats, maxImplantStats } from './config.js';
 
 export const key = 'schema-index:v1';
 export const defaults = () => ({
   schemaVersion: 1, owned: {}, legacy: {}, gone: {}, hasSchema: {}, unobtainable: {}, names: {}, implants: {},
-  settings: { theme: 'system', autofocus: true, vibrate: true, showLegacy: false, searchAtBottom: false,
+  settings: { lang: 'auto', theme: 'system', autofocus: true, vibrate: true, showLegacy: false, searchAtBottom: false,
     showOwnedCells: false, showUnavailable: false, showGone: false, view: 'list' }
 });
 const reviewFields = ['gone','hasSchema','unobtainable'];
@@ -13,16 +14,16 @@ const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const statKeys = Object.keys(implantStats);
 
 export function validateImplant(value) {
-  if (!record(value) || Object.keys(value).some(k=>k!=='stats' && k!=='eff_zh')) throw Error('植入物记录格式错误');
-  if (Object.hasOwn(value,'eff_zh') && typeof value.eff_zh !== 'string') throw Error('中文效果应为文本');
+  if (!record(value) || Object.keys(value).some(k=>k!=='stats' && k!=='eff_zh')) throw Error(t('store.implant'));
+  if (Object.hasOwn(value,'eff_zh') && typeof value.eff_zh !== 'string') throw Error(t('store.effect'));
   if (!Object.hasOwn(value,'stats')) return;
-  if (!Array.isArray(value.stats) || value.stats.length > maxImplantStats) throw Error('属性应为最多 6 行的列表');
+  if (!Array.isArray(value.stats) || value.stats.length > maxImplantStats) throw Error(t('store.rows'));
   const seen = new Set();
   for (const pair of value.stats) {
-    if (!Array.isArray(pair) || pair.length !== 2 || !statKeys.includes(pair[0])) throw Error('请选择有效的属性');
+    if (!Array.isArray(pair) || pair.length !== 2 || !statKeys.includes(pair[0])) throw Error(t('store.stat'));
     const [key,amount] = pair;
-    if (seen.has(key)) throw Error('不能重复选择属性');
-    if (!Number.isInteger(amount) || Math.abs(amount)>100) throw Error('属性增量必须是 -100 到 100 的整数');
+    if (seen.has(key)) throw Error(t('store.duplicate'));
+    if (!Number.isInteger(amount) || Math.abs(amount)>100) throw Error(t('store.amount'));
     seen.add(key);
   }
 }
@@ -49,7 +50,7 @@ export function setImplant(state,item,value) {
 }
 
 export function migrate(data) {
-  if (data?.schemaVersion !== 1) throw Error('不支持的 schemaVersion，需为 1');
+  if (data?.schemaVersion !== 1) throw Error(t('store.version'));
   return data;
 }
 
@@ -58,38 +59,38 @@ export function validate(input, defaultIds, {keepRemovals=false}={}) {
   const result = defaults();
   for (const field of maps) {
     if ((field==='implants' || reviewFields.includes(field)) && !Object.hasOwn(data,field)) continue;
-    if (!record(data[field])) throw Error(field + ' 应为对象');
+    if (!record(data[field])) throw Error(field + t('store.object'));
     const map = { ...data[field] };
     if ((field === 'owned' || field === 'hasSchema') && defaultIds) {
       for (const id of defaultIds) delete map[id];
     }
     for (const [id, value] of Object.entries(map)) {
-      if (!id.trim() || Object.hasOwn(Object.prototype, id)) throw Error(field + ' 含无效 id');
-      if (field === 'owned' && !(Number.isSafeInteger(value) && value >= 0)) throw Error('owned 应为毫秒时间戳');
-      if ((field==='legacy' || reviewFields.includes(field)) && typeof value !== 'boolean') throw Error(field+' 标记应为布尔值');
+      if (!id.trim() || Object.hasOwn(Object.prototype, id)) throw Error(field + t('store.id'));
+      if (field === 'owned' && !(Number.isSafeInteger(value) && value >= 0)) throw Error(t('store.timestamp'));
+      if ((field==='legacy' || reviewFields.includes(field)) && typeof value !== 'boolean') throw Error(field+t('store.boolean'));
       if (field==='hasSchema' && !value && !keepRemovals) delete map[id];
-      if (field === 'names' && (typeof value !== 'string' || !value.trim())) throw Error('names 应为非空文本');
+      if (field === 'names' && (typeof value !== 'string' || !value.trim())) throw Error(t('store.names'));
       if (field === 'implants') validateImplant(value);
     }
     result[field] = map;
   }
-  if (!record(data.settings)) throw Error('缺少 settings 对象');
+  if (!record(data.settings)) throw Error(t('store.settings'));
   for (const field of Object.keys(result.settings)) {
     const value = data.settings[field];
-    if (['view','showOwnedCells','showUnavailable','showGone'].includes(field) && value === undefined) continue;
-    const allowed = { theme: ['system','dark','light'], view: ['list','grid'] }[field];
-    if (allowed ? !allowed.includes(value) : typeof value !== 'boolean') throw Error('设置值无效：' + field);
+    if (['lang','view','showOwnedCells','showUnavailable','showGone'].includes(field) && value === undefined) continue;
+    const allowed = { lang: ['auto','zh','en'], theme: ['system','dark','light'], view: ['list','grid'] }[field];
+    if (allowed ? !allowed.includes(value) : typeof value !== 'boolean') throw Error(t('store.value') + field);
     result.settings[field] = value;
   }
   for (const field of ['exportedAt','dataVersion']) {
-    if (Object.hasOwn(data, field) && typeof data[field] !== 'string') throw Error(field + ' 应为文本');
+    if (Object.hasOwn(data, field) && typeof data[field] !== 'string') throw Error(field + t('store.text'));
   }
   return result;
 }
 
 export function parseState(raw, defaultIds, options) {
   let data;
-  try { data = JSON.parse(raw); } catch { throw Error('JSON 格式错误'); }
+  try { data = JSON.parse(raw); } catch { throw Error(t('store.json')); }
   return validate(data, defaultIds, options);
 }
 
@@ -245,6 +246,43 @@ export function recover(raw, now = Date.now(), defaultIds) {
   catch { return { state: defaults(), backup: key + ':corrupt-' + now }; }
 }
 
+const hasRecords = state => maps.some(field => Object.keys(state[field]).length > 0);
+const checkedKey = key + ':checked-corrupt';
+
+function restoreMisclassified(storage, current, raw, defaultIds, lookup) {
+  const prefix = key + ':corrupt-';
+  const checked = Number(storage.getItem(checkedKey)) || 0;
+  const copies = [];
+  for (let i = 0; i < storage.length; i++) {
+    const name = storage.key(i);
+    if (!name?.startsWith(prefix)) continue;
+    const suffix = name.slice(prefix.length);
+    if (/^\d+$/.test(suffix) && Number.isSafeInteger(+suffix) && +suffix > checked)
+      copies.push({name, time:+suffix});
+  }
+  if (!copies.length) return;
+  copies.sort((a,b) => b.time - a.time);
+  // Never replay old backups after an intentional clear, replacement or logout.
+  // Keep the original bytes available for manual recovery.
+  function markChecked() {
+    try { storage.setItem(checkedKey,String(copies[0].time)); }
+    catch { /* A full store must not hide a successfully saved collection. */ }
+  }
+  if (hasRecords(current)) return markChecked();
+  for (const {name} of copies) {
+    const candidate = storage.getItem(name);
+    let parsed;
+    try { parsed = parseState(candidate,defaultIds,{keepRemovals:true}); }
+    catch { continue; }
+    const state = normalizeState(parsed,lookup);
+    if (!hasRecords(state)) continue;
+    if (!save(state,raw ?? JSON.stringify(current),()=>storage))
+      return {state,blocked:true,warning:t('store.restoreFailed')};
+    markChecked();
+    return {state,warning:t('store.restored')};
+  }
+}
+
 export function load(getStorage = () => localStorage, defaultIds, lookup) {
   let state = defaults();
   try {
@@ -255,14 +293,16 @@ export function load(getStorage = () => localStorage, defaultIds, lookup) {
     if (result.backup) {
       storage.setItem(result.backup, raw);
       storage.setItem(key, JSON.stringify(state));
-      return { state, warning: '记录损坏，已备份原文并用空记录启动' };
+      return { state, warning: t('store.corrupt') };
     }
+    const restored = restoreMisclassified(storage,result.state,raw,defaultIds,lookup);
+    if (restored) return restored;
     if (state !== result.state && !save(state,null,getStorage)) {
-      return { state, warning: '已清理冗余记录，但无法保存到本地' };
+      return { state, warning: t('store.save') };
     }
     return { state };
   } catch {
-    return { state, blocked: true, warning: '无法读取或备份本地记录，无法保存' };
+    return { state, blocked: true, warning: t('store.read') };
   }
 }
 
@@ -278,7 +318,8 @@ export function save(next, beforeImport, getStorage = () => localStorage) {
       }
       copies.sort();
       const latest = Number(copies.at(-1)?.slice(prefix.length)) || 0;
-      storage.setItem(prefix + Math.max(Date.now(), latest + 1), JSON.stringify(beforeImport));
+      const snapshot = typeof beforeImport === 'string' ? beforeImport : JSON.stringify(beforeImport);
+      storage.setItem(prefix + Math.max(Date.now(), latest + 1), snapshot);
       for (const name of copies.slice(0,-2)) storage.removeItem(name);
     }
     const previous=storage.getItem(key);

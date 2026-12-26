@@ -13,13 +13,17 @@ import {scrollRestorer} from '../web/src/updates.js';
 import {feature,quantize} from '../web/src/recognize/match.js';
 import {crop,sections} from '../web/src/recognize/grid.js';
 import {model} from '../web/src/recognize/model.js';
+import {setLang,onLangChange} from '../web/src/i18n.js';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const group = buildNameGroups(baseItems).get('implant-leg-adrenal-converter-standard');
 const corrected = baseItems.find(i=>!i.zh && i.sch==='schema');
 
-async function start(t,wide,live = false,localServer) {
+async function start(t,wide,live = false,localServer,browser) {
   const flush = installDOM(t);
+  if(browser) window.addEventListener=browser.addEventListener.bind(browser);
+  t.mock.getter(navigator,'languages',()=>browser?.languages ?? ['zh-CN']);
+  t.after(()=>setLang('zh'));
   const $ = selector => document.querySelector(selector);
   const html = readFileSync(new URL('../web/index.html',import.meta.url),'utf8');
   for (const [,tag,id] of html.matchAll(/<(\w+) [^>]*?id="([^"]+)"/g)) {
@@ -36,7 +40,8 @@ async function start(t,wide,live = false,localServer) {
   barcode.className = 'barcode';
   document.body.append(barcode,new Element('kbd'));
   const local = new Map(), session = new Map();
-  const storage = map => ({getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)});
+  const storage = map => ({get length(){return map.size;},key:i=>[...map.keys()][i],
+    getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)});
   Object.assign(globalThis,{
     matchMedia:query=>({matches:query.includes('reduce') || (wide && query.includes('min-width')),addEventListener(){}}),
     ResizeObserver:class { observe(){} },
@@ -84,7 +89,207 @@ async function start(t,wide,live = false,localServer) {
   return { $, row, click, dialog, search, details, close, flush, reload, saved:()=>JSON.parse(local.get(key) ?? 'null') };
 }
 
+test('启动时恢复 v2.6.2 误判备份，恢复提示随中英文切换',async t=>{
+  const {$,reload,saved}=await start(t,false,true);
+  const old=defaults();
+  delete old.settings.lang;
+  old.owned[corrected.id]=123;
+  localStorage.setItem(key,JSON.stringify(defaults()));
+  localStorage.setItem(key+':corrupt-123',JSON.stringify(old));
+  await reload();
+  assert.equal(saved().settings.lang,'auto');
+  assert.deepEqual(saved().owned,old.owned);
+  assert.equal($('#warning').hidden,false);
+  assert.match($('#warning').text,/自动恢复/);
+  $('#language').querySelector('.lang-flip').click();
+  assert.match($('#warning').text,/automatically restored from backup/);
+  assert.deepEqual(saved().owned,old.owned);
+});
+
 const availabilitySetting = '显示无方案和暂不可获取的物品';
+
+test('模拟 DOM · 识别结果和待确认搜索随语言变化，保留改选和查询',async t=>{
+  const {$,dialog,click}=await start(t,false,true);
+  const {showResults}=await import('../web/src/ui/recognition.js');
+  const {defaults}=await import('../web/src/store.js');
+  const item=data.items.find(i=>i.zh==='独行侠');
+  const state=defaults();
+  state.names[item.id]='自定义名称';
+  const row={cell:{thumb:new Element('canvas'),rar:item.rar},item,rar:item.rar,
+    scope:'weapon',high:true,learned:true,source:'auto',checked:true,choice:0,choices:[{variants:[item]}]};
+  $('#recognize').click();
+  const scan=dialog().querySelector('.scan');
+  scan.replaceChildren();
+  showResults(scan,[{rows:[row],cells:[row.cell],scope:'weapon'}],state,()=>{},()=>{},()=>[[item]]);
+  assert.match(scan.text,/自定义名称/);
+  dialog().querySelector('.lang-flip').click();
+  assert.match(scan.querySelector('.scan-result').text,/MaverickStandard · Weapons/);
+  assert.match(scan.text,/Local templates for 1 cell/);
+  assert.doesNotMatch(scan.text,/\p{Script=Han}/u);
+  click(scan,'Report Error');
+  const input=scan.querySelector('.pending-search input');
+  input.value='duxingxia';
+  input.oninput();
+  assert.match(scan.querySelector('.pending-option').text,/MaverickStandard · Weapons/);
+  dialog().querySelector('.lang-flip').click();
+  assert.equal(scan.querySelector('.pending-search input').value,'duxingxia');
+  assert.match(scan.text,/自定义名称/);
+  assert.equal(row.pending,true);
+});
+
+test('模拟 DOM · 自定义中文名仅在详情显示，校对依据、已拥有与撤销提示使用英文',async t=>{
+  const {$,dialog,click,details,search,flush,saved}=await start(t,true,true);
+  search('Maverick');
+  click(details(),'编辑中文名');
+  const field=dialog().querySelector('input');
+  field.value='自定义名称';
+  dialog().querySelector('.lang-flip').click();
+  assert.equal(field.value,'自定义名称');
+  click(dialog(),'Save');
+  search('自定义名称');
+  assert.doesNotMatch($('#results').text,/\p{Script=Han}/u);
+  assert.match(details().querySelector('.english').text,/自定义名称中文原文 \/ Chinese only/);
+  click(details(),'Mark as Owned');
+  assert.match($('.toast').title,/Maverick · Owned/);
+  $('#language').querySelector('.lang-flip').click();
+  assert.match($('.toast').title,/已标记「自定义名称」/);
+  $('#language').querySelector('.lang-flip').click();
+  click($('.toast'),'Undo');
+  search('V17 Flamethrower');
+  assert.equal(details().querySelector('.type-category').text,'Weapons · Flamethrower');
+  search('V75 SCAR');
+  $('.reveal-unavailable').click();
+  flush();
+  await settle();
+  assert.equal(details().querySelector('.schema-reason').text,'This schema is blocked by the game.');
+  assert.doesNotMatch(details().querySelector('.review-basis ul').text,/\p{Script=Han}/u);
+  click(details().querySelector('.review-section'),'Has Schema');
+  assert.match($('.toast').title,/Review updated · /);
+  assert.doesNotMatch($('.toast').text,/\p{Script=Han}/u);
+  click($('.toast'),'Undo');
+  assert.deepEqual(saved().hasSchema,{});
+});
+
+for (const width of [320,390,1440]) for(const theme of ['dark','light']) {
+  test('模拟 DOM · '+width+' '+theme+' · 中英切换保留筛选、焦点、详情与滚动',async t=>{
+    const wide=width>=1200;
+    const {$,row,details,dialog,search,flush,close,saved,click}=await start(t,wide,true);
+    document.documentElement.clientWidth=width;
+    $('#settings').click();
+    const themeSelect=dialog().querySelectorAll('select').find(s=>s!==dialog().querySelector('.language-select'));
+    themeSelect.value=theme;
+    themeSelect.onchange();
+    close();
+    assert.equal(document.documentElement.dataset.theme,theme);
+    const filter=$('#filters').querySelector('[data-value="weapon"]');
+    filter.click();
+    const item=data.items.find(i=>i.zh==='独行侠');
+    search(item.zh);
+    assert.equal(row(item).querySelector('.name').text,item.zh);
+    const control=root=>root.querySelector(wide?'.lang-choice':'.lang-flip');
+    assert.equal($('#language')['role'],'group');
+    assert.equal($('#language')['aria-label'],'界面语言 / Language');
+    assert.equal($('#language').querySelector('.lang-flip')['aria-label'],'Switch to English');
+    const choices=$('#language').querySelectorAll('.lang-choice');
+    assert.deepEqual(choices.map(b=>b.lang),['zh-CN','en']);
+    assert.equal(choices[0]['aria-pressed'],'true');
+    row(item).querySelector('.open').click();
+    const pane=wide?details():dialog().querySelector('.sheet-body');
+    const active=pane.querySelector('[data-action="own"]');
+    active.focus();
+    pane.scrollTop=107;
+    document.scrollingElement.scrollTop=700;
+    (wide?choices[1]:control(dialog())).click();
+    flush();
+    assert.equal(document.documentElement.lang,'en');
+    assert.equal(document.title,'SCHEMA//INDEX');
+    assert.equal(document.documentElement.dataset.theme,theme);
+    assert.equal(saved().settings.lang,'en');
+    assert.equal(choices[1]['aria-pressed'],'true');
+    assert.equal($('#language').querySelector('.lang-flip')['aria-label'],'切换到中文');
+    assert.equal($('#query').placeholder,'Search schemas · name / pinyin / SCH-0004');
+    assert.equal($('#query').value,item.zh);
+    assert.equal(filter['aria-pressed'],'true');
+    assert.match(filter.text,/Weapons/);
+    assert.equal(document.scrollingElement.scrollTop,700);
+    assert.equal(pane.scrollTop,107);
+    assert.ok(document.activeElement===pane.querySelector('[data-action="own"]'));
+    for(const view of [row(item),$('.quick')]) {
+      assert.equal(view.querySelector('.name').text,item.en);
+      assert.equal(view.querySelector('.name').querySelector('mark'),null);
+      assert.equal(view.querySelector('.meta').querySelector('.rarity').text,item.rar);
+      assert.equal(view.querySelector('.meta').querySelector('.category').text,'Weapons');
+      assert.equal(view.querySelector('.meta').querySelector('.english'),null);
+      assert.doesNotMatch(view.text,/\p{Script=Han}/u);
+    }
+    assert.ok(pane.querySelector('.detail-title').text.startsWith(item.en));
+    assert.equal(pane.querySelector('.english').lang,'zh-CN');
+    assert.equal(pane.querySelector('.english').text,item.zh);
+    assert.equal(pane.querySelector('.effect').text,item.eff_en);
+    const fold=pane.querySelector('.chinese-effect');
+    assert.ok(!fold.open);
+    assert.equal(fold.querySelector('.effect').text,item.eff_zh);
+    click(pane,'Mark as Owned');
+    assert.match($('.toast').text,/Owned.*Undo/);
+    $('.toast button').click();
+    assert.deepEqual(saved().owned,{});
+    if(!wide) close();
+    search('mave');
+    assert.equal(row(item).querySelector('mark').text,'Mave');
+    $('#query').focus();
+    control($('#language')).click();
+    assert.ok(document.activeElement===$('#query'));
+    assert.equal($('#query').value,'mave');
+    assert.equal(document.documentElement.lang,'zh-CN');
+    assert.equal(row(item).querySelector('.name').text,item.zh);
+  });
+}
+
+test('模拟 DOM · 设置、校对、统计与扫描弹窗就地切换，刷新记住语言',async t=>{
+  const {$,dialog,search,click,close,reload,saved,flush}=await start(t,true,true);
+  $('#settings').click();
+  const language=dialog().querySelector('.language-select');
+  assert.equal(language.value,'auto');
+  language.value='en';
+  language.onchange();
+  assert.equal(dialog().querySelector('h2').text,'Settings');
+  assert.equal($('#language').querySelectorAll('.lang-choice')[1]['aria-pressed'],'true');
+  assert.match(dialog().text,/Screenshots are processed on this device/);
+  click(dialog(),'Review List');
+  await settle();
+  const list=dialog().querySelector('.review-list');
+  const query=list.querySelector('input');
+  query.value='a';
+  query.oninput();
+  assert.doesNotMatch(list.querySelector('.review-row').text,/\p{Script=Han}/u);
+  dialog().querySelector('.lang-flip').click();
+  assert.equal(query.value,'a');
+  assert.equal(dialog().querySelector('h2').text,'校对清单');
+  assert.equal(language.value,'zh');
+  close();
+  dialog().querySelector('.lang-flip').click();
+  assert.equal(saved().settings.lang,'en');
+  close();
+  await reload();
+  assert.equal(document.documentElement.lang,'en');
+  $('#stats').click();
+  assert.match(dialog().text,/Weapon Mods/);
+  dialog().querySelector('.lang-flip').click();
+  assert.match(dialog().text,/模组/);
+  close();
+  $('#recognize').click();
+  const input=dialog().querySelector('input');
+  dialog().querySelector('.lang-flip').click();
+  assert.ok(dialog().querySelector('input')===input);
+  assert.match(dialog().text,/Choose Armory Screenshots/);
+  close();
+  $('#views').querySelector('[data-view="grid"]').click();
+  search('foregrip');
+  flush();
+  assert.ok($('#results').matches('.grid'));
+  assert.doesNotMatch($('#results').text,/\p{Script=Han}/u);
+  assert.equal($('#results').querySelector('.subgroup-title').title,'Weapon Foregrip Mods');
+});
 function switchAvailability({$,click,dialog,close,flush}) {
   $('#settings').click();
   click(dialog(),availabilitySetting);
@@ -397,6 +602,181 @@ test('绿纸统计 · 分类计数筛选、条码、稀有度占比、同名全�
   assert.equal(track(items[0]).querySelectorAll('.lit').length,items.length-1);
   $('#summary').click();
   assert.match(dialog().text,/拥有统计/);
+});
+
+test('语言锚点 · 先注册的翻译监听器改变滚动位置，顶栏、设置和系统语言各往返四次仍对齐',async t=>{
+  const browser=new EventTarget();
+  let shifts=0;
+  // Register before main.js. Reproduce the observed 6118 -> 5634 jump
+  // and disturb both the desktop preview and any open settings sheet.
+  t.after(onLangChange(()=>{
+    shifts++;
+    document.scrollingElement.scrollTop-=484;
+    document.querySelector('#preview').scrollTop=0;
+    for(const pane of document.querySelectorAll('.sheet-body')) pane.scrollTop=0;
+  }));
+  const {$,flush,dialog,close,saved}=await start(t,true,true,null,browser);
+  const page=document.scrollingElement;
+  window.innerHeight=900;
+  const rows=()=>$('#results').querySelectorAll('.item');
+  const order=new Map(rows().map((node,i)=>[node.dataset.id,i]));
+  const id='weapon_mod-mega-belt-deluxe';
+  assert.ok(order.has(id));
+  t.mock.method(Element.prototype,'getBoundingClientRect',function(){
+    const pane=this.closest('.sheet-body') || this.closest('#preview');
+    if (pane && this!==pane) return {top:180-pane.scrollTop};
+    if (!this.matches('.item')) return {top:0};
+    const en=page.lang==='en', height=en?93:67;
+    const top=6295+(order.get(this.dataset.id)-order.get(id))*height+(en?470:0)-page.scrollTop;
+    return {top,bottom:top+height,height};
+  });
+  page.scrollTop=6118;
+  $('#preview').scrollTop=123;
+  function check() {
+    flush();
+    const first=rows().find(row=>row.getBoundingClientRect().top>=120);
+    assert.equal(first.dataset.id,id);
+    assert.ok(Math.abs(first.getBoundingClientRect().top-177)<=1);
+    assert.equal($('#preview').scrollTop,123);
+    if(dialog()) assert.equal(dialog().querySelector('.sheet-body').scrollTop,91);
+  }
+  check();
+  for(let i=0;i<8;i++) {
+    const control=$('#language').querySelectorAll('.lang-choice')[1-i%2];
+    if (i%2===0) control.click();
+    else {
+      control.onpointerdown();
+      page.scrollTop-=200;
+      control.onclick({detail:1});
+    }
+    check();
+  }
+  $('#settings').click();
+  dialog().querySelector('.sheet-body').scrollTop=91;
+  const select=dialog().querySelector('.language-select');
+  for(let i=0;i<8;i++) {
+    select.value=i%2?'auto':'en';
+    select.onchange();
+    check();
+  }
+  close();
+  for(let i=0;i<8;i++) {
+    browser.languages=[i%2?'zh-CN':'en-US'];
+    browser.dispatchEvent(new Event('languagechange'));
+    check();
+  }
+  assert.equal(shifts,24);
+  assert.equal(saved().settings.lang,'auto');
+  assert.equal(page.scrollTop,6118);
+});
+
+for (const [width,height,columns] of [[1440,900,1],[390,780,1],[1440,900,3]]) {
+  test('语言锚点 · '+width+'×'+height+' '+columns+' 列 · 行高、色带和延迟布局变化后往返不漂移',async t=>{
+    const wide=width>1200;
+    const {$,flush,dialog,details,close}=await start(t,wide,true);
+    const page=document.scrollingElement;
+    window.innerHeight=height;
+    page.clientWidth=width;
+    if (columns>1) $('#views').querySelector('[data-view="grid"]').click();
+    flush();
+    const items=()=>$('#results').querySelectorAll('.item');
+    const order=new Map(items().map((node,i)=>[node.dataset.id,i]));
+    let lateShift=0;
+    t.mock.method(Element.prototype,'getBoundingClientRect',function(){
+      const pane=this.closest('.sheet-body') || this.closest('#preview');
+      if (pane && this.matches('.detail-title')) return {top:50-pane.scrollTop};
+      if (pane && this.dataset.action==='own') return {top:(page.lang==='en'?224:180)-pane.scrollTop};
+      if (pane && this.dataset.action==='close') return {top:-pane.scrollTop};
+      if (!this.matches('.item')) return {top:0};
+      const line=Math.floor(order.get(this.dataset.id)/columns);
+      const en=page.lang==='en';
+      const h=columns===3?(en?198:236):(en?93:67);
+      const top=(en?246:228)+line*h+lateShift-window.scrollY;
+      return {top,bottom:top+h,height:h};
+    });
+    const first=()=>items().find(node=>!node.matches('.default-item') && node.getBoundingClientRect().top>=120);
+    const toggle=()=>{
+      const bar=dialog() || $('#language');
+      if(wide) bar.querySelectorAll('.lang-choice').find(b=>b['aria-pressed']==='false').click();
+      else bar.querySelector('.lang-flip').click();
+    };
+    for(const y of [1500,6000]) {
+      page.scrollTop=y;
+      const original=first();
+      const id=original.dataset.id;
+      const {top}=original.getBoundingClientRect();
+      const number=original.querySelector('.number').text;
+      const check=()=>{
+        const current=first();
+        assert.equal(current.dataset.id,id,number+' at scrollY='+y);
+        assert.ok(Math.abs(current.getBoundingClientRect().top-top)<=1);
+      };
+      for(let pass=0;pass<4;pass++) {
+        toggle();
+        // The first frame still sees estimated sizes, then real rows replace them.
+        lateShift=pass%2?240:-310;
+        requestAnimationFrame(()=>{lateShift=0;});
+        flush();
+        check();
+        if (pass%2) assert.equal(page.scrollTop,y);
+        else assert.notEqual(page.scrollTop,y);
+      }
+      first().querySelector('.open').click();
+      const pane=wide?details():dialog().querySelector('.sheet-body');
+      pane.scrollTop=123;
+      const ownTop=()=>pane.querySelector('[data-action="own"]').getBoundingClientRect().top;
+      assert.equal(ownTop(),57);
+      toggle();
+      flush();
+      check();
+      assert.equal(ownTop(),57);
+      assert.equal(pane.scrollTop,167);
+      assert.equal(pane.querySelector('.visual').dataset.visual,id);
+      close();
+      check();
+      assert.ok(document.activeElement===first().querySelector('.open'));
+      toggle();
+      flush();
+      check();
+    }
+  });
+}
+
+test('语言锚点 · 前一行变短仍保留首件，用户滚动后停止自动补偿',async t=>{
+  const {flush}=await start(t,true,true);
+  const {languageScroll}=await import('../web/src/ui/scroll-anchor.js');
+  const events=new EventTarget();
+  window.addEventListener=events.addEventListener.bind(events);
+  const root=new Element('ul'),page=document.scrollingElement;
+  document.body.append(root);
+  page.scrollTop=1000;
+  page.style.overflowAnchor='auto';
+  const preserve=languageScroll(root,new Element('aside'));
+  function draw(start,height) {
+    root.replaceChildren(...['a','b','c'].map((id,index)=>{
+      const row=new Element('li');
+      row.className='item';
+      row.dataset.id=id;
+      row.getBoundingClientRect=()=>{
+        const top=start+height*index-page.scrollTop;
+        return {top,bottom:top+height,height};
+      };
+      return row;
+    }));
+  }
+  draw(1112,100);
+  preserve(()=>draw(1300,60));
+  flush();
+  assert.ok(root.children[0].getBoundingClientRect().top<120);
+  assert.ok(root.children[1].getBoundingClientRect().top>=120);
+  preserve(()=>draw(1112,100));
+  assert.equal(page.scrollTop,1000);
+  assert.equal(page.style.overflowAnchor,'none');
+  events.dispatchEvent(new Event('wheel'));
+  page.scrollTop=500;
+  flush();
+  assert.equal(page.scrollTop,500);
+  assert.equal(page.style.overflowAnchor,'auto');
 });
 
 test('更新后搜索枪管，等列表分批渲染及布局稳定后恢复 700px，桌面默认预览和主动关闭均保留',async t=>{
