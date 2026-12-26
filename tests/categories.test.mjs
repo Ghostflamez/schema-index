@@ -38,6 +38,7 @@ test('原 5 条护盾保留子类别和编号，按 v1.4 部位顺序排在植�
   }
   const state = defaults();
   state.settings.showUnavailable = true;
+  state.settings.showGone = true;
   state.settings.showLegacy = true;
   const filters = readFilters({cat:['shield','implant']});
   assert.deepEqual(filters.cat,['implant']);
@@ -58,6 +59,7 @@ test('模组及中英文别名覆盖整类，仍遵循旧物品与类别筛选',
   const mods = items.filter(i=>i.cat === 'weapon_mod');
   const state = defaults();
   state.settings.showUnavailable = true;
+  state.settings.showGone = true;
   for (const show of [false,true]) {
     state.settings.showLegacy = show;
     for (const q of ['武器配件','配件','模组','mod','MOD']) {

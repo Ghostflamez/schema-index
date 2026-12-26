@@ -1,7 +1,8 @@
 import {resources} from '../api/index.js';
 import { categories, subcategories, subcategoryKey, subcategoryLabels, code, descriptions, isDefault, rarities, rarityColor, tiers } from '../config.js';
 import { hasFilters, highlights, normalize, schemaGroup, schemaLabels, unavailable } from '../search.js';
-import { isLegacy } from '../store.js';
+import { isLegacy, isGone, manualReview } from '../store.js';
+import { reviewSection } from './review.js';
 import { el, span, symbol, categoryIcon, button, closeButton } from './common.js';
 import { appendImplant } from './implants.js';
 
@@ -57,7 +58,9 @@ function labels(item,state) {
   if (state.names[item.id]) tags.push(span('badge','自定义'));
   else if (!item.zh) tags.push(span('badge','无译名'));
   if (isLegacy(state,item)) tags.push(span('badge','旧'));
-  if (unavailable(item)) tags.push(span('badge availability',schemaLabels[schemaGroup(item)]));
+  if (unavailable(item,state)) tags.push(span('badge availability',schemaLabels[schemaGroup(item,state)]));
+  if (isGone(state,item)) tags.push(span('badge gone','不存在'));
+  if (manualReview(state,item)) tags.push(span('badge manual','手动'));
   return tags;
 }
 function tier(item) {
@@ -66,7 +69,7 @@ function tier(item) {
 function decorate(node,item,state) {
   node.style.setProperty('--rarity',rarityColor(item.rar));
   node.classList.toggle('legacy',isLegacy(state,item));
-  node.classList.toggle('unavailable',unavailable(item));
+  node.classList.toggle('unavailable',unavailable(item,state) || isGone(state,item));
 }
 function identity(item,state,query) {
   const name = nameOf(item,state);
@@ -257,6 +260,8 @@ export function renderResults(root,result,state,query,stats,actions,filters,keep
       if (hidden) root.append(button('另有 ' + hidden + ' 个旧物品匹配 · 显示','secondary reveal',actions.reveal));
       if (hiddenUnavailable) root.append(button('另有 ' + hiddenUnavailable + ' 个无方案 / 暂不可获取物品匹配 · 显示',
         'secondary reveal reveal-unavailable',actions.revealUnavailable));
+      if (result.hiddenGone) root.append(button('另有 ' + result.hiddenGone + ' 个游戏中不存在的物品匹配 · 显示',
+        'secondary reveal reveal-gone',actions.revealGone));
       onComplete?.();
     }
   }
@@ -292,7 +297,8 @@ export function detail(root,item,state,actions,close) {
     info.append(el('p','default-note',descriptions.default));
   } else {
     const owned = Object.hasOwn(state.owned,item.id);
-    if (unavailable(item)) {
+    if (isGone(state,item)) info.append(el('p','default-note','游戏中不存在，不计入进度'));
+    if (item.sch_reason) {
       info.append(el('p','schema-reason',item.sch_reason),el('p','muted','依据：游戏数据 build ' + actions.schemaBuild));
       if (owned) info.append(el('p','default-note','该物品当前无方案，拥有记录已保留，不计入进度'));
     }
@@ -352,6 +358,10 @@ export function detail(root,item,state,actions,close) {
     sources.append(a);
   }
   info.append(sources);
+  if (item.sch && actions.review) {
+    const prior = root.querySelector('.review-section');
+    info.append(reviewSection(item,state,actions,prior?.dataset.id===item.id && prior.querySelector('details')?.open));
+  }
   panel.append(head,visual,info);
   const active = root.contains(document.activeElement) && document.activeElement.dataset.action;
   const expanded = root.querySelector('details')?.open;

@@ -406,6 +406,33 @@ dialog::backdrop { background:var(--scrim) }
 .sheet-body { padding:16px; overflow:auto; overscroll-behavior:contain; overflow-wrap:anywhere }
 .sheet-body:has(>.detail) { padding:0 }
 .sheet-body .detail-head { padding-right:12px }
+.review-section,.review-basis { display:grid; gap:10px; min-width:0; font-size:.875rem }
+.review-section .subhead { margin-bottom:0 }
+.review-section .manual { margin-left:8px }
+.review-basis ul { padding-left:1.25em; list-style:disc; color:var(--text-2) }
+.review-source { display:grid; gap:4px; border-top:1px solid var(--line); padding-block:10px }
+.review-source a { justify-content:start; overflow-wrap:anywhere; color:var(--signal-text) }
+.review-status { font-weight:600 }
+dialog[open]:has(.review-list) { align-items:end }
+.sheet:has(.review-list) { width:min(100%,860px); height:100dvh; max-height:100dvh; clip-path:none }
+.sheet:has(.review-list)::before,.sheet:has(.review-list) .sheet-head .mono { display:none }
+.review-list { padding:0 var(--page-x,16px) 16px; overflow-anchor:none }
+.review-tools { position:sticky; top:0; z-index:1; display:grid; gap:8px; padding-block:10px; background:var(--bg-3); border-bottom:1px solid var(--line-strong) }
+.review-scopes,.review-groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px }
+.review-groups { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.review-list .secondary { padding:4px; font-size:.8125rem; min-height:44px }
+.review-list [aria-pressed=true] { background:var(--signal); color:var(--on-signal); border-color:var(--signal) }
+.review-query { width:100%; border:1px solid var(--line-strong); background:var(--bg-1); padding:10px }
+.review-row { display:grid; grid-template-columns:minmax(0,1fr) 100px; align-items:center; gap:10px; border-bottom:1px solid var(--line) }
+.review-open,.review-control { display:grid; gap:4px; grid-template-columns:minmax(0,1fr); padding-block:12px; text-align:left; overflow-wrap:anywhere }
+.review-open .mono { color:var(--signal-text) }
+.review-control { text-align:center }
+.review-abstract { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.8125rem }
+@media (min-width:640px) {
+  .review-groups { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .review-row { grid-template-columns:minmax(0,1fr) 148px }
+  .review-list { padding-inline:24px }
+}
 .sheet-body>p + p,.sheet-body>button,.sheet-body>.pair { margin-top:12px }
 .form-label { display:grid; gap:8px; margin:12px 0 }
 .field,select { border:1px solid var(--line-strong); background:var(--bg-2); font-size:1rem; min-height:44px; padding:8px 12px }

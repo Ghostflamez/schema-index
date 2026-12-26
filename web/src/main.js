@@ -7,13 +7,15 @@ import {restoreView,scrollRestorer,updates} from './updates.js';
 import { buildNameGroups, loadData } from './data.js';
 import { isDefault } from './config.js';
 import { countsForProgress, defaultFilters, indexItems, readFilters, search, statistics, toggleFilter, unavailable } from './search.js';
-import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setImplant, setLegacy, setOwned } from './store.js';
+import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setImplant, setLegacy, setOwned,
+  collectionFields, setReview, reviewMarked, normalizeState } from './store.js';
 import { $, el, span, button, toast, modal, rememberFocus, topDialog } from './ui/common.js';
 import { detail, nameOf, renderResults, updateRows, retryIcons } from './ui/catalog.js';
 import {offlineIcons} from './offline.js';
 import { barcode, filtersPanel, meter, statsPanel, paper } from './ui/filters.js';
 import { settingsPanel, editName } from './ui/settings.js';
 import { editImplant } from './ui/implants.js';
+import { reviewList, reviewSource } from './ui/review.js';
 import { setupRecognition } from './ui/recognition.js';
 import { batchOwned, searchGroups } from './recognize/review.js';
 import { learn, saveSamples, deleteSamples } from './recognize/templates.js';
@@ -59,6 +61,8 @@ function start(data) {
   window.addEventListener?.('online',()=>retryIcons());
   model.setCatalog(data.items);
   const index = indexItems(data.items);
+  const review = reviewSource();
+  let checklist, revealGone = !!savedView?.revealGone;
   const nameGroups = buildNameGroups(data.items);
   const members = item => nameGroups.get(item.id) ?? [item];
   const lookup = new Map(data.items.map(i => [i.id,i]));
@@ -102,6 +106,7 @@ function start(data) {
   function searchChanged() {
     reveal = false;
     revealUnavailable = false;
+    revealGone = false;
     selected = undefined;
     restoreRowFocus = null;
     window.scrollTo(0,0);
@@ -126,15 +131,17 @@ function start(data) {
   }
 
   const account=connect(api,()=>state,next=>{
+    next=normalizeState(next,lookup);
     if(storage.blocked || !save(next)) throw Error('无法保存清单');
-    const visibilityChanged = next.settings.showUnavailable !== state.settings.showUnavailable;
+    const visibilityChanged = next.settings.showUnavailable !== state.settings.showUnavailable ||
+      next.settings.showGone !== state.settings.showGone;
     state=next;
     refreshStats();
     if (visibilityChanged) searchChanged();
     else render(undefined,true);
   },warn,dashboard.pending);
   function persist(next,backup) {
-    if(account.readOnly?.() && ['owned','legacy','names','implants'].some(p=>next[p]!==state[p])) {
+    if(account.readOnly?.() && collectionFields.some(p=>next[p]!==state[p])) {
       toast('清单只读，请到设置中登录或签署许可',null,'',true);
       return false;
     }
@@ -150,7 +157,7 @@ function start(data) {
   function changeSetting(key,value) {
     if (!persist(change(state,'settings',key,value))) return false;
     applySettings();
-    if (key === 'showLegacy' || key === 'showUnavailable') searchChanged();
+    if (['showLegacy','showUnavailable','showGone'].includes(key)) searchChanged();
     return true;
   }
   function showPreview() {
@@ -173,7 +180,7 @@ function start(data) {
     restoreRowFocus = null;
   }
   function open(item,trigger) {
-    if (wide.matches) {
+    if (wide.matches && !trigger?.closest('.review-list')) {
       selected = item.id;
       restoreRowFocus = rememberFocus(trigger);
       preview.scrollTop = 0;
@@ -226,6 +233,22 @@ function start(data) {
     reset() { query.value = ''; resetFilters(); query.focus(); },
     reveal() { reveal = true; render(); },
     revealUnavailable() { revealUnavailable = true; render(); },
+    revealGone() { revealGone = true; render(); },
+    review,
+    markReview(item,value) {
+      const before = reviewMarked(state,item);
+      const apply = flag => {
+        if (!persist(setReview(state,item,flag))) return false;
+        const root = mobileDetail?.content.isConnected ? mobileDetail.content : preview;
+        const top = root.scrollTop;
+        if (selected === item.id && !restoreRowFocus) restoreRowFocus = rememberFocus(results.querySelector('.selected .open'));
+        refreshStats();
+        render([item]);
+        root.scrollTop = top;
+        return true;
+      };
+      if (apply(value)) toast('已更新校对记录 · ' + nameOf(item,state),()=>apply(before));
+    },
     editImplant(item,trigger) {
       const root = trigger.closest('.sheet-body') || preview;
       const top = root.scrollTop;
@@ -260,15 +283,17 @@ function start(data) {
       filters.sch = [];
       saveFilters();
     }
-    result = search(index,query.value,state,filters,reveal,revealUnavailable);
+    result = search(index,query.value,state,filters,reveal,revealUnavailable,revealGone);
+    if (checklist?.root.isConnected) checklist.refresh();
     const sameRows = changed && result.items.length > 1 && previous.hidden === result.hidden &&
       previous.hiddenUnavailable === result.hiddenUnavailable &&
+      previous.hiddenGone === result.hiddenGone &&
       previous.items.length === result.items.length && result.items.every((item,i) => previous.items[i] === item);
     const restoreFocus = changed && !sameRows && results.contains(document.activeElement)
       ? rememberFocus(document.activeElement) : null;
     $('#erase').hidden = !query.value;
     $('kbd').hidden = !!query.value;
-    $('#found').textContent = '找到 ' + result.items.length + (result.items.some(i=>isDefault(i)||unavailable(i)) ? ' 个物品' : ' 个方案');
+    $('#found').textContent = '找到 ' + result.items.length + (result.items.some(i=>isDefault(i)||unavailable(i,state)) ? ' 个物品' : ' 个方案');
     if (!reduced.matches) $('#found').animate([{opacity:.55},{opacity:1}],{duration:150,easing:'steps(4)'});
     refreshFilters(filters,stats,state);
     dashboard.render(stats,statistics(result.items,state),progressOwned,filters);
@@ -327,7 +352,13 @@ function start(data) {
     if (reset) actions.reset();
     else searchChanged();
     return true;
-  },account,offline);
+  },account,offline,()=>{
+    const list=reviewList(index,actions);
+    checklist=list;
+    list.root.closest('dialog').addEventListener('close',()=>{
+      if (checklist===list) checklist=undefined;
+    },{once:true});
+  });
   for (const b of $('#views').children) b.onclick = () => changeSetting('view',b.dataset.view);
   results.addEventListener('click',e=>{
     const row = e.target.closest('li');
@@ -362,7 +393,7 @@ function start(data) {
   updates({
     offline,
     busy:()=>({recognition:recognizing(),sync:account.busy?.(),upload:writing,model:model.status().checking}),
-    view:()=>({query:query.value,reveal,revealUnavailable,selected,scroll:window.scrollY,preview:preview.scrollTop}),
+    view:()=>({query:query.value,reveal,revealUnavailable,revealGone,selected,scroll:window.scrollY,preview:preview.scrollTop}),
     notify:text=>toast(text),
     announce(version,notes) {
       const panel=el('details','update-notes');

@@ -131,7 +131,22 @@ test('云端 · 跨设备同步显示无方案设置，关闭也能同步，其�
   await b.queue.flush();
   await a.queue.flush();
   assert.deepEqual(a.state.settings,{...defaults().settings,theme:'dark'});
-  for(const [key,value] of [['theme','dark'],['showUnavailable',1],['showUnavailable',null]]) {
+  a.state.settings.showGone=true;
+  a.state.gone={'implant-head-checkmate-enhanced':false,unknown:true};
+  a.state.unobtainable={'weapon-m77-assault-rifle':true};
+  a.queue.track(a.state);await a.queue.flush();await b.queue.flush();
+  assert.deepEqual(b.state.gone,a.state.gone);
+  assert.deepEqual(b.state.unobtainable,a.state.unobtainable);
+  assert.equal(b.state.settings.showGone,true);
+  b.state.gone={};b.state.unobtainable={};b.state.settings.showGone=false;
+  b.queue.track(b.state);await b.queue.flush();await a.queue.flush();
+  assert.deepEqual(a.state.gone,{});
+  assert.deepEqual(a.state.unobtainable,{});
+  assert.equal(a.state.settings.showGone,false);
+  for(const path of ['gone','unobtainable']) {
+    await call('/collection/ops',{baseRev:0,ops:[{path,key:'item',value:1,at:1}]},token,400);
+  }
+  for(const [key,value] of [['theme','dark'],['showUnavailable',1],['showUnavailable',null],['showGone',1]]) {
     await call('/collection/ops',{baseRev:0,ops:[{path:'settings',key,value,at:1}]},token,400);
   }
 });

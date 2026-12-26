@@ -82,7 +82,7 @@ test('默认旧物品隐藏、提示、进度排除及本地取消后刷新',()=
   const [item] = applyOverrides([group[1]],{legacy:[group[1].id]}).items;
   const index = indexItems([item]);
   const state = setOwned(defaults(),item,7);
-  assert.deepEqual(search(index,item.en,state),{items:[],hidden:1,hiddenUnavailable:0});
+  assert.deepEqual(search(index,item.en,state),{items:[],hidden:1,hiddenUnavailable:0,hiddenGone:0});
   assert.deepEqual(statistics([item],state).all,{owned:0,total:0});
   state.settings.showLegacy = true;
   assert.deepEqual(search(index,item.en,state).items,[item]);

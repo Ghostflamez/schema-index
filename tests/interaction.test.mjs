@@ -50,6 +50,7 @@ async function start(t,wide,live = false,localServer) {
   }
   const request=globalThis.fetch;
   t.mock.method(globalThis,'fetch',async(url,opts)=>{
+    if (String(url).endsWith('/data/review.json')) return {ok:true,json:async()=>JSON.parse(readFileSync(url))};
     if(localServer && String(url).startsWith('/api/v1/')) {
       localServer.requests.push({url,...opts});
       return request(localServer.base+url,opts);
@@ -132,7 +133,7 @@ for(const wide of [true,false]) test('方案状态 · '+(wide?'桌面预览':'�
   assert.equal($('#results').querySelectorAll('li').length,2);
   assert.equal($('#results').querySelectorAll('.availability').length,2);
   chip('none').click();flush();
-  assert.equal($('#results').querySelectorAll('li').length,444);
+  assert.equal($('#results').querySelectorAll('li').length,442);
   await reload();
   assert.equal(chip('blocked')['aria-pressed'],'true');
   assert.equal(chip('none')['aria-pressed'],'true');
@@ -141,6 +142,94 @@ for(const wide of [true,false]) test('方案状态 · '+(wide?'桌面预览':'�
   assert.equal($('#results').querySelectorAll('li').length,456);
   assert.deepEqual(JSON.parse(sessionStorage.getItem('schema-index:filters')).sch,[]);
   assert.ok(saved().owned['weapon-v75-scar']);
+});
+
+for (const wide of [false,true]) test('手动校对 · '+(wide?'桌面':'手机')+'详情、依据、恢复建议、进度和撤销',async t=>{
+  const ui=await start(t,wide,true);
+  const {$,search,click,dialog,details,saved,flush,close}=ui;
+  search('sch-440');
+  assert.equal($('.reveal-gone').text,'另有 1 个游戏中不存在的物品匹配 · 显示');
+  $('.reveal-unavailable').click();
+  assert.ok(!$('.quick'));
+  $('.reveal-gone').click();flush();
+  assert.equal($('.quick .gone').text,'不存在');
+  if(!wide) $('.quick .open').click();
+  await settle();
+  const section=()=>details().querySelector('.review-section');
+  assert.match(section().text,/有证据不存在/);
+  assert.match(section().text,/游戏中不存在/);
+  assert.match(section().text,/用户实机确认.*文中链接/);
+  const link=section().querySelector('a');
+  assert.equal(link.target,'_blank');
+  assert.equal(link.rel,'noopener noreferrer');
+  assert.match(link.href,/^https:\/\//);
+  section().querySelector('details').open=true;
+  const panel=wide?details():details().querySelector('.sheet-body');
+  panel.scrollTop=160;
+  click(section(),'取消标记');
+  assert.equal(saved().gone['implant-head-checkmate-enhanced'],false);
+  assert.equal(section().querySelector('details').open,true);
+  assert.equal(panel.scrollTop,160);
+  assert.match(section().text,/手动/);
+  click(section(),'恢复建议');
+  assert.deepEqual(saved().gone,{});
+  if(!wide) close();
+  search('m77');
+  if(!wide) $('.quick .open').click();
+  click(section(),'标记为方案目前拿不到');flush();
+  assert.equal($('#count').text,'0/448');
+  assert.equal(details().querySelector('.availability').text,'暂不可获取');
+  assert.match(section().text,/手动/);
+  $('.toast button').click();flush();
+  assert.equal($('#count').text,'0/449');
+  assert.deepEqual(saved().unobtainable,{});
+  if(!wide) close();
+  search('sch-440');
+  switchAvailability(ui);
+  assert.ok(!$('.quick'));
+  $('#settings').click();click(dialog(),'显示游戏中不存在的物品');close();flush();
+  assert.equal(saved().settings.showGone,true);
+  assert.equal($('.quick .gone').text,'不存在');
+  search('sch-22');
+  if(!wide) $('.quick .open').click();
+  const source=section().querySelector('a');
+  assert.match(source.text,/查看来源/);
+  assert.equal(source.target,'_blank');
+  assert.equal(source.rel,'noopener noreferrer');
+});
+
+test('校对清单 · 入口、范围、检索、快捷标记、嵌套详情与滚动保持',async t=>{
+  const {$,click,dialog,close,saved}=await start(t,true,true);
+  $('#settings').click();
+  click(dialog(),'校对清单');
+  await settle();
+  const list=dialog().querySelector('.review-list');
+  const rows=()=>list.querySelectorAll('.review-row');
+  assert.equal(rows().length,463);
+  assert.equal(list.querySelector('[data-group="unknown"]').text,'待确认 217');
+  click(list,'建议不存在 20');
+  assert.equal(rows().length,20);
+  list.scrollTop=240;
+  rows()[0].querySelector('.review-toggle').click();
+  assert.equal(list.scrollTop,240);
+  assert.equal(rows().length,19);
+  assert.equal(list.querySelector('[data-group="manual"]').text,'已手动标记 1');
+  $('.toast button').click();
+  assert.equal(rows().length,20);
+  click(list,'有方案');
+  assert.equal(rows().length,449);
+  const input=list.querySelector('input');
+  input.value='m77';input.oninput();
+  assert.equal(rows().length,1);
+  rows()[0].querySelector('.review-open').click();
+  assert.ok(dialog().querySelector('.review-section'));
+  click(dialog(),'标记为方案目前拿不到');
+  assert.equal(saved().unobtainable['weapon-m77-assault-rifle'],true);
+  close();
+  assert.equal(list.querySelector('[data-group="manual"]').text,'已手动标记 1');
+  assert.equal(rows()[0].querySelector('.review-toggle').text,'取消标记');
+  rows()[0].querySelector('.review-toggle').click();
+  assert.equal($('#count').text,'0/449');
 });
 
 test('绿纸统计 · 分类计数筛选、条码、稀有度占比、同名全亮及撤销保持一致',async t=>{

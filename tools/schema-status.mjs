@@ -1,3 +1,20 @@
+export function applyReview(schemas, review) {
+  let gone = 0;
+  for (const item of schemas) {
+    const row = review.items[item.id];
+    if (!row) throw Error('缺少校对条目：' + item.id);
+    if (row.scope !== (item.sch === 'schema' ? 'schema' : 'item') ||
+        !['unknown','absent','present'].includes(row.suggest) || !Array.isArray(row.basis)) {
+      throw Error('校对条目无效：' + item.id);
+    }
+    if (row.suggest === 'absent') {
+      item.gone = true;
+      gone++;
+    }
+  }
+  return gone;
+}
+
 export function applySchemaStatus(schemas, report, warn = console.warn) {
   const counts = {schema:0, none:0, blocked:0, legacy:0};
   const extra = new Set(Object.keys(report.items));

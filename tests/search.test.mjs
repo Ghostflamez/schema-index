@@ -49,6 +49,7 @@ test('真实校订数据的可见行、搜索和进度按当前默认旧物品�
   assert.deepEqual(statistics(data.items,state).all,{owned:0,total:visible.filter(i=>!isDefault(i)).length});
   state.settings.showLegacy = true;
   state.settings.showUnavailable = true;
+  state.settings.showGone = true;
   for (const item of data.items.filter(i=>i.zh_src === 'override')) {
     assert.ok(search(liveIndex,item.zh,state).items.includes(item),item.id);
   }
@@ -88,7 +89,7 @@ test('旧物品临时显示、多维筛选、自定义名和统计', () => {
   assert.equal(find('新名字',s,f).items.length,1);
   assert.equal(find('m77',s,{...f, rar:['Deluxe']}).items.length,0);
   s.legacy[id] = true;
-  assert.deepEqual(find('m77',s,f),{items:[],hidden:1,hiddenUnavailable:0});
+  assert.deepEqual(find('m77',s,f),{items:[],hidden:1,hiddenUnavailable:0,hiddenGone:0});
   assert.equal(find('m77',s,defaultFilters(),true).items.length,1);
   assert.equal(find('',s).items.length,455);
   s.settings.showLegacy = true;

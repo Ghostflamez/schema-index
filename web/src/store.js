@@ -2,11 +2,12 @@ import { isDefault, implantStats, maxImplantStats } from './config.js';
 
 export const key = 'schema-index:v1';
 export const defaults = () => ({
-  schemaVersion: 1, owned: {}, legacy: {}, names: {}, implants: {},
+  schemaVersion: 1, owned: {}, legacy: {}, gone: {}, unobtainable: {}, names: {}, implants: {},
   settings: { theme: 'system', autofocus: true, vibrate: true, showLegacy: false, searchAtBottom: false,
-    showOwnedCells: false, showUnavailable: false, view: 'list' }
+    showOwnedCells: false, showUnavailable: false, showGone: false, view: 'list' }
 });
-const maps = ['owned', 'legacy', 'names', 'implants'];
+export const collectionFields = ['owned', 'legacy', 'names', 'implants', 'gone', 'unobtainable'];
+const maps = collectionFields;
 const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const statKeys = Object.keys(implantStats);
 
@@ -55,7 +56,7 @@ export function validate(input, defaultIds) {
   const data = migrate(input);
   const result = defaults();
   for (const field of maps) {
-    if (field === 'implants' && !Object.hasOwn(data,field)) continue;
+    if (['implants','gone','unobtainable'].includes(field) && !Object.hasOwn(data,field)) continue;
     if (!record(data[field])) throw Error(field + ' 应为对象');
     const map = { ...data[field] };
     if (field === 'owned' && defaultIds) {
@@ -64,7 +65,7 @@ export function validate(input, defaultIds) {
     for (const [id, value] of Object.entries(map)) {
       if (!id.trim() || Object.hasOwn(Object.prototype, id)) throw Error(field + ' 含无效 id');
       if (field === 'owned' && !(Number.isSafeInteger(value) && value >= 0)) throw Error('owned 应为毫秒时间戳');
-      if (field === 'legacy' && typeof value !== 'boolean') throw Error('legacy 标记应为布尔值');
+      if (['legacy','gone','unobtainable'].includes(field) && typeof value !== 'boolean') throw Error(field+' 标记应为布尔值');
       if (field === 'names' && (typeof value !== 'string' || !value.trim())) throw Error('names 应为非空文本');
       if (field === 'implants') validateImplant(value);
     }
@@ -73,7 +74,7 @@ export function validate(input, defaultIds) {
   if (!record(data.settings)) throw Error('缺少 settings 对象');
   for (const field of Object.keys(result.settings)) {
     const value = data.settings[field];
-    if (['view','showOwnedCells','showUnavailable'].includes(field) && value === undefined) continue;
+    if (['view','showOwnedCells','showUnavailable','showGone'].includes(field) && value === undefined) continue;
     const allowed = { theme: ['system','dark','light'], view: ['list','grid'] }[field];
     if (allowed ? !allowed.includes(value) : typeof value !== 'boolean') throw Error('设置值无效：' + field);
     result.settings[field] = value;
@@ -101,6 +102,16 @@ export function setOwned(state, item, timestamp) {
 }
 
 export const isLegacy = (state,item) => state.legacy[item.id] ?? item.legacy ?? false;
+export const isGone = (state,item) => state.gone?.[item.id] ?? item.gone ?? false;
+export const isUnobtainable = (state,item) => item.sch === 'schema' && !!state?.unobtainable?.[item.id];
+export const reviewField = item => item.sch === 'schema' ? 'unobtainable' : 'gone';
+export const reviewMarked = (state,item) => item.sch === 'schema' ? isUnobtainable(state,item) : isGone(state,item);
+export const manualReview = (state,item) => reviewMarked(state,item) !== !!item[reviewField(item)];
+export function setReview(state,item,value) {
+  if (!item.sch) return state;
+  const field = reviewField(item);
+  return change(state,field,item.id,value === !!item[field] ? undefined : value);
+}
 
 export function setLegacy(state,item,value) {
   const local = value === (item.legacy ?? false) ? undefined : value;
@@ -131,11 +142,11 @@ export function unknownCount(state, ids) {
 export function normalizeState(state, lookup) {
   if (!lookup) return state;
   let next = state;
-  for (const field of ['names','legacy']) {
+  for (const field of ['names','legacy','gone','unobtainable']) {
     for (const [id,value] of Object.entries(state[field])) {
       const item = lookup.get(id);
       if (!item) continue;
-      const base = field === 'names' ? item.zh : (item.legacy ?? false);
+      const base = field === 'names' ? item.zh : (item[field] ?? false);
       if (value !== base) continue;
       if (next[field] === state[field]) next = { ...next, [field]: { ...state[field] } };
       delete next[field][id];

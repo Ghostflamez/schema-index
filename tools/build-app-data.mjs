@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { categories, rarities, subcategories, tiers } from '../web/src/config.js';
 import { applyOverrides } from './overrides.mjs';
-import { applySchemaStatus } from './schema-status.mjs';
+import { applySchemaStatus, applyReview } from './schema-status.mjs';
 
 const path = file => new URL('../web/' + file, import.meta.url);
 const read = file => JSON.parse(readFileSync(path('data/' + file), 'utf8'));
@@ -60,6 +60,8 @@ const added = addedRows.map(convert).sort((a,b) => {
 schemas.push(...added);
 const report = JSON.parse(readFileSync(new URL('./data-pipeline/unpack/schema-status.json',import.meta.url),'utf8'));
 const counts = applySchemaStatus(schemas, report);
+const review = readFileSync(new URL('./data-pipeline/unpack/review.json',import.meta.url));
+const gone = applyReview(schemas, JSON.parse(review));
 for (const series of [schemas, weapons]) {
   series.forEach((item, index) => {
     item.no = index + 1;
@@ -74,7 +76,9 @@ const data = {
   version: '1.3.0.1-2026-12-25', generated_at: new Date().toISOString(),
   schemaBuild: report.build, count: items.length, items
 };
+writeFileSync(path('data/review.json'), review);
 writeFileSync(path('data/app-data.json'), JSON.stringify(data));
+console.log('建议不存在',gone);
 console.log('总数', items.length);
 for (const [status,count] of Object.entries(counts)) console.log(status,count);
 for (const [field, labels] of [['tier', tiers], ['cat', categories]]) {

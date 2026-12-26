@@ -21,6 +21,7 @@ test('810 条模组、植入物和核心按类型、部位和外壳分组，组�
   const state = defaults();
   state.settings.showLegacy = true;
   state.settings.showUnavailable = true;
+  state.settings.showGone = true;
   for (const [cat,rows] of Object.entries(expected)) {
     assert.deepEqual(Object.entries(subcategories[cat]),rows.map(([key,name])=>[key,name]));
     const list = search(index,'',state,readFilters({cat:[cat]})).items;
@@ -64,6 +65,7 @@ test('中英文模组简称检索覆盖各自整组，名称匹配先于类型�
   const state = defaults();
   state.settings.showLegacy = true;
   state.settings.showUnavailable = true;
+  state.settings.showGone = true;
   for (const [sub,,count] of expected.weapon_mod) {
     for (const q of terms[sub]) {
       const matches = search(index,q,state).items.filter(i=>i.cat==='weapon_mod' && i.sub===sub);
@@ -82,6 +84,7 @@ test('搜索“专用”覆盖 14 条护盾、10 条库存模组及 10 条狙击
   const state = defaults();
   state.settings.showLegacy = true;
   state.settings.showUnavailable = true;
+  state.settings.showGone = true;
   const special = search(index,'专用',state).items.filter(i=>i.cat==='weapon_mod' && i.sub==='special');
   assert.equal(special.length,34);
   for (const [key,count] of [['Shield Mods',14],['Stock Mods',10],['Barrel Mods',10]]) {
@@ -103,6 +106,7 @@ test('子类进度排除旧物品和默认物品，兼容 Shields 与本地取�
   state.owned = {[shield.id]:1,free:2};
   state.settings.showLegacy = true;
   state.settings.showUnavailable = true;
+  state.settings.showGone = true;
   assert.deepEqual(statistics(sample,state).sub.implant.Shield,{owned:0,total:0});
   state.legacy[shield.id] = false;
   assert.deepEqual(statistics(sample,state).sub.implant.Shield,{owned:1,total:1});
@@ -115,6 +119,7 @@ test('部位与外壳分别多选，不影响武器，取消父类别只清理�
   const state = defaults();
   state.settings.showLegacy = true;
   state.settings.showUnavailable = true;
+  state.settings.showGone = true;
   let filters = readFilters({cat:['weapon','implant','core']});
   const count = () => search(index,'',state,filters).items.length;
   assert.equal(count(),32+338+96);
@@ -148,6 +153,7 @@ test('全部中英文子类别名可检索，名称子串匹配优先于子类�
   const state = defaults();
   state.settings.showLegacy = true;
   state.settings.showUnavailable = true;
+  state.settings.showGone = true;
   for (const [cat,rows] of Object.entries(expected)) {
     for (const [sub,label,count] of rows) {
       for (const term of [sub.toLowerCase(),label]) {

@@ -42,7 +42,7 @@ test('方案检索 · 两类隐藏条件独立，单次显示不改变设置，�
   assert.equal(search(index,'明目张胆',s).hiddenUnavailable,3);
   s.legacy[scar.id]=true;
   const find=(old=false,show=false)=>search(index,'V75 SCAR',s,undefined,old,show);
-  assert.deepEqual(find(),{items:[],hidden:1,hiddenUnavailable:1});
+  assert.deepEqual(find(),{items:[],hidden:1,hiddenUnavailable:1,hiddenGone:0});
   assert.deepEqual(find(true).items,[]);
   assert.deepEqual(find(false,true).items,[]);
   assert.deepEqual(find(true,true).items,[scar]);
@@ -55,6 +55,8 @@ test('方案检索 · 两类隐藏条件独立，单次显示不改变设置，�
   assert.deepEqual(find().items,[]);
   s.settings.showLegacy=true;
   const byStatus=(...sch)=>search(index,'',s,readFilters({sch})).items;
+  assert.equal(byStatus('none').length,441);
+  s.settings.showGone=true;
   assert.equal(byStatus('schema').length,449);
   assert.equal(byStatus('none').length,461);
   assert.deepEqual(byStatus('blocked').map(i=>i.sch),['blocked','legacy']);

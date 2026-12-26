@@ -1,14 +1,15 @@
 import {subcategoryKey} from '../config.js';
 import {record} from './cache.js';
 
-const collectionFields=['owned','legacy','names','implants'];
+import {collectionFields} from '../store.js';
+const preferences=['showUnavailable','showGone'];
 const fields=[...collectionFields,'settings'];
 // 默认关闭不产生初始写入，避免新设备第一次拉取时覆盖服务器的选择。
 const maps=state=>({
   ...Object.fromEntries(collectionFields.map(path=>[path,state[path]||{}])),
-  settings:state.settings?.showUnavailable ? {showUnavailable:true} : {}
+  settings:Object.fromEntries(preferences.filter(k=>state.settings?.[k]).map(k=>[k,true]))
 });
-export const hasData=state=>collectionFields.some(p=>Object.keys(state[p]||{}).length) || !!state.settings?.showUnavailable;
+export const hasData=state=>collectionFields.some(p=>Object.keys(state[p]||{}).length) || preferences.some(k=>state.settings?.[k]);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function batches(ops) {
   const result=[];
@@ -72,7 +73,7 @@ export function collectionQueue(api,key,getState,apply,storage=localStorage) {
     }
     const synced=maps(next), local=getState();
     if(!same(maps(local),synced)) apply({...local,...synced,
-      settings:{...local.settings,showUnavailable:!!synced.settings.showUnavailable}});
+      settings:{...local.settings,...Object.fromEntries(preferences.map(k=>[k,!!synced.settings[k]]))}});
     shadow=synced;
     persist();
   }

@@ -71,6 +71,7 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
     assert.ok(request.url.startsWith(base));
     const path = request.url.slice(base.length) || 'index.html';
     if(path==='version.json') return new Response(read(path));
+    if(path==='data/review.json') return new Response(read(path));
     assert.ok(existsSync(new URL('../web/' + path,import.meta.url)),path);
     return new Response(path === 'data/app-data.json'
       ? JSON.stringify({version,count:1,items:[{}]}) : path);
@@ -99,6 +100,7 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
   await send('fetch',tf);
   await send('fetch',model);
   online = false;
+  assert.deepEqual(await (await send('fetch','data/review.json')).json(),JSON.parse(read('data/review.json')));
   assert.equal(await (await send('fetch',tf)).text(),'ocr');
   assert.equal(await (await send('fetch',model)).text(),'ocr');
   for(const font of Object.keys(JSON.parse(read('version.json')).fonts||{})) {

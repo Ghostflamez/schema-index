@@ -40,7 +40,7 @@ function scan(web) {
       } else if(/^(vendor|data\/icons)\//.test(file)) {
         const group=file.startsWith('vendor/')?vendor:icons;
         group[file]=hash(readFileSync(join(web,file))).slice(0,16);
-      } else if(!file.startsWith('data/') || file==='data/app-data.json') {
+      } else if(!file.startsWith('data/') || ['data/app-data.json','data/review.json'].includes(file)) {
         shell[file]=hash(readFileSync(join(web,file))).slice(0,16);
       }
     }

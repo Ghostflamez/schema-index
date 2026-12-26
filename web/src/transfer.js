@@ -1,7 +1,6 @@
-import {key,defaults,validate} from './store.js';
+import {key,defaults,validate,collectionFields as fields} from './store.js';
 import {localSnapshot,readRecognition,appendRecognition,baseline,exclusive} from './migrations.js';
 
-const fields=['owned','legacy','names','implants'];
 const syncKey='schema-index:sync:local:local';
 const marker='schema-index:migrated';
 const encode=bytes=>btoa(String.fromCharCode(...bytes));

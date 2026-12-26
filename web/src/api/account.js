@@ -191,10 +191,10 @@ export function connect(api,getState,apply,warn,onPending=()=>{}) {
     await api.call(path,pin!==undefined?'DELETE':'POST',pin!==undefined?{pin}:undefined);
     stopped=true;
     const ownData=queue || localStorage.getItem('schema-index:owner')===user.id;
-    const {owned,legacy,names,implants,settings}=getState();
+    const {owned,legacy,names,implants,gone,unobtainable,settings}=getState();
     if(pin===undefined && queue?.pending()) {
-      localStorage.setItem(prefix()+':resume',JSON.stringify({owned,legacy,names,implants,
-        settings:{showUnavailable:settings.showUnavailable}}));
+      localStorage.setItem(prefix()+':resume',JSON.stringify({owned,legacy,names,implants,gone,unobtainable,
+        settings:{showUnavailable:settings.showUnavailable,showGone:settings.showGone}}));
     } else {
       localStorage.removeItem(prefix());
       localStorage.removeItem(prefix()+':resume');

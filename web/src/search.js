@@ -1,11 +1,11 @@
 import { categories, categoryAliases, groups, isDefault, subcategories, subcategoryAliases, subcategoryKey } from './config.js';
-import { isLegacy } from './store.js';
+import { isLegacy, isGone, isUnobtainable, manualReview } from './store.js';
 
 export const schemaLabels = {schema:'有方案', none:'无方案', blocked:'暂不可获取'};
 const filterGroups = {...groups, sch:schemaLabels};
-export const schemaGroup = item => item.sch === 'legacy' ? 'blocked' : item.sch;
-export const unavailable = item => item.sch != null && item.sch !== 'schema';
-export const countsForProgress = (state,item) => !isDefault(item) && !unavailable(item) && !isLegacy(state,item);
+export const schemaGroup = (item,state) => item.sch === 'legacy' || isUnobtainable(state,item) ? 'blocked' : item.sch;
+export const unavailable = (item,state) => item.sch != null && schemaGroup(item,state) !== 'schema';
+export const countsForProgress = (state,item) => !isDefault(item) && !unavailable(item,state) && !isLegacy(state,item) && !isGone(state,item);
 
 export const normalize = text => text.toLowerCase().replace(/[\s·'’\-]/gu, '');
 const categoryTerms = new Map();
@@ -82,7 +82,7 @@ function score({item, fields, starts}, name, query, words, number, prefix) {
 }
 
 // 识别的手动搜索传入 true，继续检索完整目录。列表分别控制两种临时显示。
-export function search(index, text, state, filters = defaultFilters(), reveal = false, revealUnavailable = reveal) {
+export function search(index, text, state, filters = defaultFilters(), reveal = false, revealUnavailable = reveal, revealGone = reveal) {
   const query = normalize(text);
   const alias = categoryTerms.get(query);
   const words = text.split(/\s+/u).map(normalize).filter(Boolean);
@@ -90,28 +90,30 @@ export function search(index, text, state, filters = defaultFilters(), reveal = 
   const number = Number(digits);
   const active = Object.keys(groups).filter(key => filters[key].length);
   const matches = [];
-  let hidden = 0, hiddenUnavailable = 0;
+  let hidden = 0, hiddenUnavailable = 0, hiddenGone = 0;
   for (const entry of index) {
     const { item } = entry;
     const { id } = item;
     if (filters.status !== 'all' && (isDefault(item) || Object.hasOwn(state.owned, id) !== (filters.status === 'owned'))) continue;
     if (active.some(key => !filters[key].includes(item[key]))) continue;
-    if (state.settings.showUnavailable && filters.sch?.length && !filters.sch.includes(schemaGroup(item))) continue;
+    if (state.settings.showUnavailable && filters.sch?.length && !filters.sch.includes(schemaGroup(item,state))) continue;
     const selected = filters.sub?.[item.cat];
     if (selected?.length && !selected.includes(entry.sub)) continue;
     let rank = query ? score(entry, state.names[id], query, words, number, prefix) : 0;
     if (rank < 0 && alias && item.cat === alias.cat && (!alias.sub || alias.sub === entry.sub)) rank = 4;
     if (rank < 0) continue;
     const hideOld = isLegacy(state,item) && !state.settings.showLegacy && !(query && reveal);
-    const hideUnavailable = unavailable(item) && !state.settings.showUnavailable && !(query && revealUnavailable);
+    const hideUnavailable = unavailable(item,state) && !state.settings.showUnavailable && !(query && revealUnavailable);
+    const hideGone = isGone(state,item) && !state.settings.showGone && !(query && revealGone);
     if (query && hideOld) hidden++;
     if (query && hideUnavailable) hiddenUnavailable++;
-    if (!hideOld && !hideUnavailable) matches.push({ item, rank, categoryOrder: entry.categoryOrder, subOrder:entry.subOrder });
+    if (query && hideGone) hiddenGone++;
+    if (!hideOld && !hideUnavailable && !hideGone) matches.push({ item, rank, categoryOrder: entry.categoryOrder, subOrder:entry.subOrder });
   }
   // 搜索先保证名称优先。同一匹配级别内和无搜索词时按类别、子类和原编号排列。
   matches.sort((a,b) => a.rank - b.rank || a.categoryOrder - b.categoryOrder || a.subOrder - b.subOrder
     || isDefault(a.item) - isDefault(b.item) || a.item.no - b.item.no);
-  return { items: matches.map(m => m.item), hidden, hiddenUnavailable };
+  return { items: matches.map(m => m.item), hidden, hiddenUnavailable, hiddenGone };
 }
 
 // Map normalized matches back to offsets in the original label, keeping punctuation intact.
@@ -130,6 +132,17 @@ export function highlights(label, text, english = false) {
     }
   }
   return ranges.sort((a,b) => a[0] - b[0]);
+}
+
+export function reviewGroups(index,entries,state,scope,text) {
+  const result={unknown:[],absent:[],present:[],manual:[]};
+  const all={...state,settings:{...state.settings,showLegacy:true,showUnavailable:true,showGone:true}};
+  for(const item of search(index,text,all).items) {
+    const entry=entries[item.id];
+    if (!item.sch || !entry || (scope!=='all' && entry.scope!==scope)) continue;
+    result[manualReview(state,item)?'manual':entry.suggest].push(item);
+  }
+  return result;
 }
 
 export function statistics(items, state) {

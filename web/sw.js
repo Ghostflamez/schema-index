@@ -1,10 +1,10 @@
 // <release>
-const version = "2.5.1";
-const build = "2026-12-25T23:33:48.202Z-eb4918e7";
+const version = "2.6.0";
+const build = "2026-12-25T23:55:02.287Z-ff7a029c";
 const runtime = {
   "icons": "ee2a57373ffa8a81",
   "vendor": "8ccecec63f3f13d0",
-  "fonts": "ad3b4d039af177da",
+  "fonts": "bbe2263738b88431",
   "fontFiles": [
     "assets/fonts/archivo/archivo.woff2",
     "assets/fonts/departure-mono/DepartureMono.woff2",
@@ -47,6 +47,7 @@ const files = [
   "assets/maskable-512.png",
   "assets/symbols.svg",
   "data/app-data.json",
+  "data/review.json",
   "index.html",
   "manifest.webmanifest",
   "src/api/account.js",
@@ -78,6 +79,7 @@ const files = [
   "src/ui/implants.js",
   "src/ui/pending.js",
   "src/ui/recognition.js",
+  "src/ui/review.js",
   "src/ui/settings.js",
   "src/updates.js"
 ];

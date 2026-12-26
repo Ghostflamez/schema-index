@@ -41,10 +41,10 @@ export function collection(db,id,body,now) {
     for(const op of ops) {
       check(object(op));
       const {key,path,value,at}=op;
-      check(['owned','legacy','names','implants','settings'].includes(path) && string(key,256) &&
+      check(['owned','legacy','names','implants','gone','unobtainable','settings'].includes(path) && string(key,256) &&
         !Object.hasOwn(Object.prototype,key) && Number.isSafeInteger(at) && at>=0 &&
         (typeof value!=='string'||value.length<=1024) && (value?.eff_zh?.length??0)<=8192);
-      if(path==='settings') check(key==='showUnavailable' && typeof value==='boolean');
+      if(path==='settings') check(['showUnavailable','showGone'].includes(key) && typeof value==='boolean');
       else if(value!==null) {
         try { validate({...defaults(),[path]:{[key]:value}}); } catch { check(false); }
       }
