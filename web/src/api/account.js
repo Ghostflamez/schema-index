@@ -4,7 +4,6 @@ import { collectionQueue, uploadQueue, hasData } from './sync.js';
 import { record } from './cache.js';
 import { key as stateKey, defaults } from '../store.js';
 
-const loginKey='schema-index:session';
 export function licenseGate(area,box,submit) {
   box.checked=false;
   box.disabled=submit.disabled=true;
@@ -45,7 +44,7 @@ async function terms(api,root,text,fn) {
   box.type='checkbox';
   agree.append(box,el('span','',msg('account.agree')));
   const submit=action(text,()=>{ if(box.checked&&!box.disabled) return fn(license.version); },'primary');
-  root.append(el('p','signal',msg('account.privacy')),
+  root.append(el('p','signal',msg(api.features?.upload===false?'account.private':'account.privacy')),
     el('h3','subhead',()=>(english()?t('account.license'):license.title)+' · '+license.version),originalLabel(),area,agree,submit);
   licenseGate(area,box,submit);
 }
@@ -53,11 +52,15 @@ async function terms(api,root,text,fn) {
 const noUpload=()=>t('account.private');
 export function connect(api,getState,apply,warn,onPending=()=>{}) {
   const cloud=api.mode==='cloud';
+  const {sync:canSync=true,upload:canUpload=true,account=true,train=true}=api.features??{};
+  const scope=api.apiBase?':'+api.apiBase:'';
+  const loginKey='schema-index:session'+scope;
+  const ownerKey='schema-index:owner'+scope;
   let user,queue,uploads,statusNode,working,changed,ready=false,stopped=false;
   const listeners=new Set();
   const readOnly=()=>!ready || !current();
   function privacy() {
-    if(api.mode==='static') return noUpload();
+    if(api.mode==='static' || !canUpload) return noUpload();
     if(!cloud) return t('account.localPrivacy');
     return readOnly()?noUpload():t('account.cloudPrivacy');
   }
@@ -69,7 +72,8 @@ export function connect(api,getState,apply,warn,onPending=()=>{}) {
   function refreshPrivacy() {
     for(const notify of listeners) notify(privacy());
   }
-  if(api.mode==='static') return {watchPrivacy,refreshPrivacy};
+  if(api.mode==='static' || (cloud && !account) || (!canSync && !canUpload && !train))
+    return {watchPrivacy,refreshPrivacy};
   let status=cloud?'account.login':'account.sync';
   const showPending=()=>onPending(!!(queue?.pending() || uploads?.pending()));
   const setStatus=text=>{
@@ -80,7 +84,7 @@ export function connect(api,getState,apply,warn,onPending=()=>{}) {
   };
   const session=()=>JSON.parse(localStorage.getItem(loginKey)||'null');
   const current=()=>!stopped && (!cloud || session()?.token===api.token);
-  const prefix=()=> 'schema-index:sync:'+api.mode+':'+user.id;
+  const prefix=()=> 'schema-index:sync:'+api.mode+scope+':'+user.id;
   const updateStatus=error=>{
     if(error.code==='license_required') {
       ready=false;
@@ -100,33 +104,36 @@ export function connect(api,getState,apply,warn,onPending=()=>{}) {
       do {
         changed=false;
         setStatus('account.sync');
-        await queue.flush();
-        await uploads.flush();
+        await queue?.flush();
+        await uploads?.flush();
       } while(changed && ready);
-      setStatus('account.done');
+      setStatus(canSync?'account.done':'account.unsynced');
     } catch(e) { updateStatus(e); }
     finally { working=false; }
   }
   async function activate() {
     const name=prefix();
-    queue=collectionQueue(api,name,getState,next=>{
+    if(canSync) queue=collectionQueue(api,name,getState,next=>{
       if(current()) apply(next);
     });
-    uploads=uploadQueue(api,name+':samples');
-    await uploads.load().catch(()=>warn(t('account.upload')));
+    if(canUpload) {
+      uploads=uploadQueue(api,name+':samples');
+      await uploads.load().catch(()=>warn(t('account.upload')));
+    }
     function begin(merge) {
-      queue.initialize(merge);
-      if(cloud) localStorage.setItem('schema-index:owner',user.id);
+      queue?.initialize(merge);
+      if(cloud && canSync) localStorage.setItem(ownerKey,user.id);
       ready=true;
       sync();
     }
+    if(!canSync) return begin(false);
     const resume=localStorage.getItem(name+':resume');
     if(resume && !hasData(getState())) {
       const saved=JSON.parse(resume);
       apply({...getState(),...saved,settings:{...getState().settings,...saved.settings}});
       localStorage.removeItem(name+':resume');
     }
-    if(cloud && hasData(getState()) && (queue.initial || localStorage.getItem('schema-index:owner')!==user.id)) {
+    if(cloud && hasData(getState()) && (queue.initial || localStorage.getItem(ownerKey)!==user.id)) {
       const {content,close}=modal(msg('account.collection'),'SYNC');
       setStatus('account.choose');
       content.append(el('p','',msg('account.mergeHelp')),
@@ -196,12 +203,12 @@ export function connect(api,getState,apply,warn,onPending=()=>{}) {
     if(!current()) return;
     await api.call(path,pin!==undefined?'DELETE':'POST',pin!==undefined?{pin}:undefined);
     stopped=true;
-    const ownData=queue || localStorage.getItem('schema-index:owner')===user.id;
+    const ownData=canSync && (queue || localStorage.getItem(ownerKey)===user.id);
     const {owned,legacy,names,implants,gone,hasSchema,unobtainable,settings}=getState();
     if(pin===undefined && queue?.pending()) {
       localStorage.setItem(prefix()+':resume',JSON.stringify({owned,legacy,names,implants,gone,hasSchema,unobtainable,
         settings:{showUnavailable:settings.showUnavailable,showGone:settings.showGone}}));
-    } else {
+    } else if(canSync || pin!==undefined) {
       localStorage.removeItem(prefix());
       localStorage.removeItem(prefix()+':resume');
     }
@@ -215,7 +222,7 @@ export function connect(api,getState,apply,warn,onPending=()=>{}) {
         localStorage.setItem(stateKey,JSON.stringify(empty));
       }
     }
-    localStorage.removeItem('schema-index:owner');
+    localStorage.removeItem(ownerKey);
     if(pin!==undefined) {
       await record(prefix()+':samples',null).catch(()=>{});
     }
@@ -226,7 +233,7 @@ export function connect(api,getState,apply,warn,onPending=()=>{}) {
     live(statusNode,()=>statusNode.textContent=t(status));
     root.append(el('h3','subhead',()=>cloud?t('account.cloud')+(user?' · '+user.id:''):t('account.localSync')),statusNode);
     if(!cloud) {
-      root.append(action(msg('account.train'),async()=>{await api.call('/train','POST');toast(t('account.training'));}));
+      if(train) root.append(action(msg('account.train'),async()=>{await api.call('/train','POST');toast(t('account.training'));}));
       return;
     }
     if(!user || status==='account.relogin') return root.append(button(msg('account.signIn'),'primary',login));
@@ -260,7 +267,7 @@ export function connect(api,getState,apply,warn,onPending=()=>{}) {
   starting=true;
   start().catch(updateStatus).finally(()=>{starting=false;});
   return {settings,watchPrivacy,refreshPrivacy,busy:()=>!!(starting||working),readOnly,track(next){
-    try {queue.track(next);showPending();sync();} catch {warn(t('account.queue'));}
-  },async upload(rows,stamp){const ids=await uploads.enqueue(rows,stamp);showPending();sync();return ids;},
+    if(canSync) try {queue.track(next);showPending();sync();} catch {warn(t('account.queue'));}
+  },upload:canUpload?async(rows,stamp)=>{const ids=await uploads.enqueue(rows,stamp);showPending();sync();return ids;}:undefined,
   async undo(ids){await uploads.undo(ids);showPending();sync();}};
 }

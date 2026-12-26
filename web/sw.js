@@ -1,6 +1,6 @@
 // <release>
-const version = "2.8.0";
-const build = "2026-12-26T02:17:03.155Z-329f8e9b";
+const version = "2.9.0";
+const build = "2026-12-26T10:00:23.999Z-99fa59f1";
 const runtime = {
   "icons": "ee2a57373ffa8a81",
   "vendor": "8ccecec63f3f13d0",
@@ -48,6 +48,7 @@ const files = [
   "assets/symbols.svg",
   "data/app-data.json",
   "data/review.json",
+  "deploy.json",
   "index.html",
   "manifest.webmanifest",
   "src/api/account.js",
@@ -210,6 +211,23 @@ self.addEventListener('fetch',event => {
     return;
   }
   if (url.origin !== base.origin) return;
+  if (url.pathname===base.pathname+'deploy.json') {
+    event.respondWith((async()=>{
+      const cache=await caches.open(shell);
+      try {
+        const response=await fetch(request,{cache:'no-cache'});
+        if(response.ok) {
+          const config=await response.clone().json();
+          if(typeof config.api==='string') {
+            await cache.put(request,response.clone()).catch(()=>{});
+            return response;
+          }
+        }
+      } catch { /* Offline or interrupted deployment. */ }
+      return await cache.match(request,{ignoreSearch:true}) || Response.error();
+    })());
+    return;
+  }
   if (url.pathname===base.pathname+'version.json' && request.cache==='no-cache') return;
   if (url.pathname.startsWith(base.pathname + 'vendor/')) {
     event.respondWith(cachedResource(request,vendor));

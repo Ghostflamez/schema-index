@@ -122,6 +122,24 @@ test('子路径部署、外壳预缓存、图标复用、离线刷新与数据�
 });
 
 const prefix='schema-index:/project/:';
+test('部署 · 子路径 SW 预缓存 deploy.json，联网重新验证，离线恢复最近一次配置',async()=>{
+  let api='',policy,offline=false;
+  const {send}=worker(async(req,options)=>{
+    if(offline) throw Error('offline');
+    if(req.url===base+'deploy.json') {
+      policy=options?.cache??req.cache;
+      return Response.json({api,vendor:'local'});
+    }
+    return new Response(req.url===base+'version.json'?read('version.json'):'shell');
+  });
+  await send('install');
+  assert.equal(policy,'reload');
+  api='https://api.example.com';
+  assert.equal((await (await send('fetch','deploy.json')).json()).api,api);
+  assert.equal(policy,'no-cache');
+  offline=true;
+  assert.equal((await (await send('fetch','deploy.json')).json()).api,api);
+});
 const hash=data=>createHash('sha256').update(data).digest('hex').slice(0,16);
 test('缓存 · 从 v2.3.0 的 icons、ocr 及 shell 逐项核验迁移，等待期间写入的图标也保留',async()=>{
   const {send,caches,cachesByName}=worker(async req=>new Response(req.url===base+'version.json'?read('version.json'):'shell'));

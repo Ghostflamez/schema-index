@@ -24,6 +24,7 @@ export default {
   'account.delete': "Delete Account",
   'account.done': "Synced",
   'account.id': "Full ID · Name#1234",
+  'account.unsynced': "This server does not support collection sync",
   'account.licenseError': "Could not load license. Try again in Settings.",
   'account.limit': "Upload limit reached",
   'account.local': "Local Mode",

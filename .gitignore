@@ -5,6 +5,7 @@ JSON/
 # 本机 Claude Code 设置
 .claude/settings.local.json
 node_modules/
+dist/
 
 userdata/
 web/vendor/*

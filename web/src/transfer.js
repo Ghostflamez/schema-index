@@ -11,7 +11,7 @@ const types={templates:'bytes',samples:'gray'};
 export async function pack(storage=localStorage,read=readRecognition) {
   const local=localSnapshot(storage);
   // A cloud login is a bearer credential, never send it to another origin.
-  delete local['schema-index:session'];
+  for(const name of Object.keys(local)) if(/^schema-index:session(:|$)/.test(name)) delete local[name];
   const result={local};
   const db=await read();
   for(const [name,field] of Object.entries(types))

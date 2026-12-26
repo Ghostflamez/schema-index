@@ -27,11 +27,11 @@ function unit(vec) {
   if(!Number.isFinite(norm)) throw Error('Invalid embedding');
   return Float32Array.from(vec,v=>v/(norm||1));
 }
-async function download(m) {
+export async function download(m,api) {
   const [model,weights,galleryIndex,gallery]=await Promise.all(['model','weights','galleryIndex','gallery'].map(async k=>{
     const url=m.files[k];
     if(!url.startsWith('/api/v1/model/files/'+m.version+'/')) throw Error('Invalid file path');
-    const r=await fetch(url,{signal:AbortSignal.timeout(30000)});
+    const r=await fetch((api.apiBase||'')+url,{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(30000)});
     if(!r.ok) throw Error(t('model.download')+k+' HTTP '+r.status);
     return k==='model'||k==='galleryIndex'?r.json():r.arrayBuffer();
   }));
@@ -103,7 +103,7 @@ export function provider({store=record,fetchBundle=download,runtime=loadTF,build
     console.warn('[SCHEMA//INDEX] '+reason,error);
   }
   async function refresh(api) {
-    const current='model:'+api.mode+':';
+    const current='model:'+api.mode+':'+(api.apiBase?api.apiBase+':':'');
     const read=key=>store(current+key).catch(()=>null);
     let m;
     reason='';
@@ -117,9 +117,9 @@ export function provider({store=record,fetchBundle=download,runtime=loadTF,build
       if(active?.version===version) return;
       try {
         let bundle=await read(version);
-        if(!bundle && version===m?.version) bundle=await fetchBundle(m);
+        if(!bundle && version===m?.version) bundle=await fetchBundle(m,api);
         if(!bundle) continue;
-        const next=await build(await runtime(api.mode),bundle);
+        const next=await build(await runtime(api.vendor==='local'?'local':api.mode),bundle);
         const old=active;
         active=next;
         manifest=bundle.m;
@@ -138,7 +138,7 @@ export function provider({store=record,fetchBundle=download,runtime=loadTF,build
     }
   }
   function check(api=source) {
-    if(!api || api.mode==='static') return Promise.resolve();
+    if(!api || api.mode==='static' || api.features?.model===false) return Promise.resolve();
     if(updating) return updating;
     source=api;
     updating=refresh(api).catch(failure).finally(()=>{
@@ -151,9 +151,9 @@ export function provider({store=record,fetchBundle=download,runtime=loadTF,build
   }
   return {
     start(api) {
-      source=api;
+      source=api.features?.model===false?undefined:api;
       clearInterval(timer);
-      if(api.mode==='static') return;
+      if(!source || api.mode==='static') return;
       timer=setInterval(()=>check(),30*60*1000);
       return check();
     },

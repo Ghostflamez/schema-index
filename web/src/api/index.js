@@ -1,11 +1,43 @@
 import { t, english } from '../i18n.js';
 import en from '../i18n/en.js';
-export function adapter(mode='static',request=globalThis.fetch) {
-  const api={mode,token:null,async call(path,method='GET',body) {
+export async function deployment(request=globalThis.fetch) {
+  try {
+    const r=await request('./deploy.json',{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(3500)});
+    if(r.ok) {
+      const {api:raw='',vendor}=await r.json();
+      if(typeof raw!=='string') throw Error('Invalid API origin');
+      const api=raw.replace(/\/$/,'');
+      if(api) {
+        const url=new URL(api);
+        if(!['https:','http:'].includes(url.protocol) || url.origin!==api) throw Error('Invalid API origin');
+      }
+      return {api,vendor:vendor==='local'?'local':'cdn'};
+    }
+  } catch { /* Older static deployments have no deployment file. */ }
+  return {api:'',vendor:'cdn'};
+}
+
+export function capabilities({mode,version,features}) {
+  const match=/^2\.(\d+)\.\d+(?:[-+].*)?$/.exec(version);
+  const supported=mode!=='static' && (version===undefined || !!match);
+  const flag=(key,fallback)=>supported && (features?.[key]??fallback)===true;
+  // 2.0–2.8 advertise only sync, upload and model.
+  const legacy=!!match && +match[1]<9;
+  const cloud=mode==='cloud',account=cloud && flag('account',legacy);
+  const sync=(!cloud||account) && flag('sync',false);
+  const model=flag('model',false);
+  return {account,sync,upload:(!cloud||account) && flag('upload',false),
+    model,train:!cloud && flag('train',legacy && model),
+    migration:!cloud && sync && flag('migration',legacy && +match[1]>=1)};
+}
+
+export function adapter(mode='static',request=globalThis.fetch,deploy={},config={mode}) {
+  const apiBase=deploy.api||'';
+  const api={mode,apiBase,vendor:deploy.vendor,config,features:capabilities(config),token:null,async call(path,method='GET',body) {
     if(mode==='static') throw Error(t('common.static'));
-    const headers={'Content-Type':'application/json'};
+    const headers=body===undefined?{}:{'Content-Type':'application/json'};
     if(mode==='cloud' && api.token) headers.Authorization='Bearer '+api.token;
-    const res=await request('/api/v1'+path,{method,headers,body:JSON.stringify(body),
+    const res=await request(apiBase+'/api/v1'+path,{method,headers,body:JSON.stringify(body),credentials:'omit',redirect:'error',
       cache:'no-store',signal:AbortSignal.timeout(15000)});
     const data=await res.json();
     if(!res.ok) {
@@ -19,19 +51,22 @@ export function adapter(mode='static',request=globalThis.fetch) {
 }
 
 export async function detect(request=globalThis.fetch) {
+  const deploy=await deployment(request);
   try {
-    const r=await request('/api/v1/config',{cache:'no-store',signal:AbortSignal.timeout(3500)});
+    const r=await request(deploy.api+'/api/v1/config',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(3500)});
     if(r.ok) {
       const config=await r.json();
-      if(['local','cloud'].includes(config?.mode)) return Object.assign(adapter(config.mode,request),{config});
+      if(config?.mode==='cloud'||(config?.mode==='local' && !deploy.api))
+        return adapter(config.mode,request,deploy,config);
     }
   } catch { /* Ordinary static hosts need no API. */ }
-  return adapter();
+  return adapter('static',request,deploy);
 }
 
 export const resources={mode:'static'};
-export function useResources(mode,fonts) {
+export function useResources(mode,fonts,vendor='cdn') {
   resources.mode=mode;
+  resources.vendor=vendor;
   if(mode==='local') {
     try { localStorage.setItem('schema-index:local-host','1'); } catch {}
   } else if(mode==='static') {
@@ -42,7 +77,7 @@ export function useResources(mode,fonts) {
       if((await detect()).mode!=='static') location.reload();
     });
   }
-  if(!fonts) return;
+  if(!fonts || vendor==='local') return;
   if(resources.mode==='local') fonts.href='./vendor/fonts.css';
   else if(navigator.onLine) fonts.href=fonts.dataset?.href;
   fonts.media='all';

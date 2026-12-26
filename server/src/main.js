@@ -4,7 +4,7 @@ import {mkdirSync,readFileSync} from 'node:fs';
 import {mailbox,maxMigration,migrationAccess} from './migration.js';
 import {transitionWorker} from './transition.js';
 import {timingSafeEqual} from 'node:crypto';
-import {http,asset,binary,mime,missing,check,fail} from './http.js';
+import {http,asset,binary,mime,missing,check,fail,origin} from './http.js';
 import {database,collection} from './store.js';
 import {accounts,loadLicense,sha} from './auth.js';
 import {relay,stats} from './samples.js';
@@ -24,6 +24,9 @@ export function config(env=process.env,args=process.argv.slice(2)) {
   if(local && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(mlUrl)) throw Error('Local ML must use loopback');
   return {mode,port:Number(options.PORT??8730),host:local?'127.0.0.1':options.HOST||'0.0.0.0',
     file:options.DB_PATH||resolve('userdata/server.db'),mlUrl,
+    corsOrigins:local?[]:(options.CORS_ORIGINS||'').split(',').map(v=>v.trim()).filter(Boolean).map(origin),
+    publicApiOrigin:!local && options.PUBLIC_API_ORIGIN ? origin(options.PUBLIC_API_ORIGIN) : undefined,
+    apiOnly:!local && options.API_ONLY==='1',
     mlKey:options.ML_KEY||(local?'local-development':null),
     secret:options.USER_HASH_SECRET||(local?'local':null),adminToken:options.ADMIN_TOKEN,
     licenseVersion:options.LICENSE_VERSION||'2026-12-25-draft',trustProxy:options.TRUST_PROXY==='1'};
@@ -55,6 +58,7 @@ export function createApp(options=config()) {
       if(!['GET','HEAD'].includes(method)) missing();
       if(!local && ['/admin','/admin/','/admin/index.html','/admin/admin.js'].includes(path))
         return asset(admin,path.endsWith('.js')?'/admin.js':'/index.html');
+      if(options.apiOnly) missing();
       for(const entry of paths) {
         if(path===entry.from+'sw.js') return binary(Buffer.from(transitionWorker(entry)),mime(path));
         if(path===entry.from || path===entry.from+'index.html' || path===entry.to.slice(0,-1))
@@ -67,7 +71,9 @@ export function createApp(options=config()) {
     const token=/^Bearer (\S+)$/.exec(req.headers.authorization)?.[1]||'';
     const now=new Date(clock()).toISOString();
     if(route==='/migration') return local?inbox.route({req,method,body}):missing();
-    if(op==='GET /config') return {mode,version:JSON.parse(readFileSync(resolve(web,'version.json'))).version,license:license?{version:license.version}:null,features:{sync:true,upload:true,model:true}};
+    if(op==='GET /config') return {mode,version:JSON.parse(readFileSync(resolve(web,'version.json'))).version,
+      license:license?{version:license.version}:null,
+      features:{sync:true,upload:true,model:true,account:!local,train:local,migration:local}};
     if(op==='GET /model/current') return manifest();
     const fileMatch=/^GET \/model\/files\/([^/]+)\/([^/]+)$/.exec(op);
     if(fileMatch) {
@@ -128,7 +134,8 @@ export function createApp(options=config()) {
       return result;
     }
     missing();
-  },{local,migration:{max:maxMigration,access:(req,res)=>migrationAccess(req,res,origins)}});
+  },{local,corsOrigins:options.corsOrigins,publicApiOrigin:options.publicApiOrigin,apiOnly:options.apiOnly,
+    migration:{max:maxMigration,access:(req,res)=>migrationAccess(req,res,origins)}});
   server.on('close',()=>{inbox?.close();clearInterval(timer);queue.idle().finally(db.close);});
   return server;
 }

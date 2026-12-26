@@ -1,0 +1,88 @@
+name: schema-api
+services:
+  server:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.server
+    command: ["node", "--max-old-space-size=384", "server/src/main.js"]
+    mem_limit: 512m
+    environment:
+      MODE: cloud
+      API_ONLY: "1"
+      PORT: "9751"
+      ML_URL: http://ml:9752
+      ML_KEY: ${ML_KEY:?set ML_KEY}
+      USER_HASH_SECRET: ${USER_HASH_SECRET:?set USER_HASH_SECRET}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN}
+      LICENSE_VERSION: ${LICENSE_VERSION:-2026-12-25-draft}
+      CORS_ORIGINS: ${CORS_ORIGINS:?set CORS_ORIGINS}
+      PUBLIC_API_ORIGIN: ${PUBLIC_API_ORIGIN:?set PUBLIC_API_ORIGIN}
+      TRUST_PROXY: "1"
+    ports: ["127.0.0.1:${API_PORT:-9751}:9751"]
+    volumes: ["server-data:/data"]
+    networks: [internal, edge]
+    depends_on:
+      ml: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9751/api/v1/config').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+  ml:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.ml
+    mem_limit: 900m
+    environment:
+      ML_MODE: cloud
+      PORT: "9752"
+      ML_KEY: ${ML_KEY:?set ML_KEY}
+      TRAIN_INTERVAL_MIN: ${TRAIN_INTERVAL_MIN:-30}
+      TRAIN_BATCH_SIZE: ${TRAIN_BATCH_SIZE:-16}
+      OPENBLAS_NUM_THREADS: "1"
+    volumes: ["ml-data:/data"]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9752/v1/health',timeout=4).close()"]
+      start_period: 90s
+      interval: 20s
+      timeout: 5s
+      retries: 4
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    profiles: [https]
+    mem_limit: 128m
+    environment:
+      PUBLIC_API_ORIGIN: ${PUBLIC_API_ORIGIN:?set PUBLIC_API_ORIGIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile.api:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [edge]
+    depends_on:
+      server: {condition: service_healthy}
+    restart: unless-stopped
+  backup:
+    image: python:3.11-slim
+    profiles: [maintenance]
+    network_mode: none
+    mem_limit: 96m
+    command: ["python", "-B", "/backup.py"]
+    volumes:
+      - ./backup.py:/backup.py:ro
+      - server-data:/server
+      - ml-data:/ml
+      - backups:/backups
+volumes:
+  server-data:
+  ml-data:
+  caddy-data:
+  caddy-config:
+  backups:
+networks:
+  edge: {}
+  internal:
+    internal: true

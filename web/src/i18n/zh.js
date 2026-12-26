@@ -22,6 +22,7 @@ export default {
   'account.decline': "暂不同意，保持只读",
   'account.delete': "删除账号",
   'account.done': "已同步",
+  'account.unsynced': "此服务器不支持清单同步",
   'account.id': "完整 ID · 名字#1234",
   'account.licenseError': "读取许可失败，请在设置中重试",
   'account.limit': "已达到上传限额",

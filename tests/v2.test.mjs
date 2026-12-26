@@ -23,8 +23,9 @@ test('前端 · config 检测三种适配器、静态回退与本地资源',asyn
     });
     api.token='secret';
     await api.call('/collection');
-    assert.equal(calls[0][0],'/api/v1/config');
-    assert.equal(calls[1][1].headers.Authorization,mode==='cloud'?'Bearer secret':undefined);
+    assert.equal(calls[0][0],'./deploy.json');
+    assert.equal(calls[1][0],'/api/v1/config');
+    assert.equal(calls[2][1].headers.Authorization,mode==='cloud'?'Bearer secret':undefined);
   }
   for(const request of [async()=>{throw Error();},async()=>new Response('html'),async()=>Response.json({})])
     assert.equal((await detect(request)).mode,'static');

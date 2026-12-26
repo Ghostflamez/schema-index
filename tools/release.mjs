@@ -27,14 +27,14 @@ function block({version,build,shell,iconsHash,vendorHash,vendor,fonts,fontsHash}
     ';\nconst runtime = '+JSON.stringify(runtime,null,2)+
     ';\nconst files = '+JSON.stringify(Object.keys(shell),null,2)+';\n// </release>';
 }
-function scan(web) {
-  const shell={},icons={},fonts={},vendor={...cdnHashes};
+function scan(web,pages) {
+  const shell={},icons={},fonts={},vendor=pages?{}:{...cdnHashes};
   function visit(dir) {
     for(const entry of readdirSync(join(web,dir),{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:1)) {
       if(entry.name.startsWith('.')||entry.isSymbolicLink()) continue;
       const file=dir+entry.name;
       if(entry.isDirectory()) {visit(file+'/');continue;}
-      if(file==='sw.js'||file==='version.json') continue;
+      if(file==='sw.js'||file==='version.json'||file==='_headers') continue;
       if(file.startsWith('assets/fonts/') && file.endsWith('.woff2')) {
         fonts[file]=hash(readFileSync(join(web,file))).slice(0,16);
       } else if(/^(vendor|data\/icons)\//.test(file)) {
@@ -48,17 +48,25 @@ function scan(web) {
   visit('');
   return {shell,iconsHash:hash(json(icons)),vendorHash:hash(json(vendor)),fontsHash:hash(json(fonts)),icons,vendor,fonts};
 }
-function manifest(web,version,time) {
+function manifest(web,version,time,pages=false) {
   const data=JSON.parse(read(join(web,'data/app-data.json')));
-  const meta={version,dataVersion:data.dataVersion??data.version,storage:storageVersion,...scan(web)};
+  const meta={version,dataVersion:data.dataVersion??data.version,storage:storageVersion,...scan(web,pages)};
   const body=read(join(web,'sw.js')).replace(marker,'');
   return {...meta,build:time+'-'+hash(json(meta)+body).slice(0,8)};
 }
 export function verify(dir=root) {
-  const web=join(dir,'web');
+  return verifyWeb(join(dir,'web'),JSON.parse(read(join(dir,'package.json'))).version);
+}
+export function pagesManifest(web,version,time) {
+  const meta=manifest(web,version,time,true);
+  write(join(web,'version.json'),json(meta));
+  write(join(web,'sw.js'),read(join(web,'sw.js')).replace(marker,()=>block(meta)));
+  verifyWeb(web,version,true);
+  return meta;
+}
+function verifyWeb(web,version,pages=false) {
   const meta=JSON.parse(read(join(web,'version.json')));
-  const version=JSON.parse(read(join(dir,'package.json'))).version;
-  const expected=manifest(web,version,meta.build.slice(0,-9));
+  const expected=manifest(web,version,meta.build.slice(0,-9),pages);
   if(json(expected)!==json(meta)||read(join(web,'sw.js')).match(marker)?.[0]!==block(meta))
     throw Error('发布清单、文件哈希或 SW 标记块不一致');
   function check(file,url) {

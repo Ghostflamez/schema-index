@@ -72,13 +72,13 @@ let imported;
 async function boot() {
   if(window.indexedDB) await exclusive(async()=>{
     await migrate();
-    if(api.mode==='local') imported=await receive(api);
+    if(api.features.migration) imported=await receive(api);
   });
   applySettings();
   translateShell();
   systemLight.addEventListener('change',applySettings);
   matchMedia(motionQuery).addEventListener('change',applySettings);
-  useResources(api.mode);
+  useResources(api.mode,undefined,api.vendor);
   model.start(api);
 }
 

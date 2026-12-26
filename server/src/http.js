@@ -40,12 +40,25 @@ async function parse(req,max) {
   return body;
 }
 
-export function http(route,{local=false,mock=false,migration}={}) {
-  const cdn=local?'':' https://cdn.jsdelivr.net';
-  const csp="default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; "+
-    "script-src 'self' blob: 'wasm-unsafe-eval'"+cdn+"; worker-src 'self' blob:; connect-src 'self' blob:"+cdn+
-    "; style-src 'self' 'unsafe-inline'"+(local?'':' https://fonts.googleapis.com')+
-    "; font-src 'self'"+(local?'':' https://fonts.gstatic.com')+"; img-src 'self' blob: data:";
+export function origin(value) {
+  const url=new URL(value);
+  if(!['https:','http:'].includes(url.protocol) || ![url.origin,url.origin+'/'].includes(value) ||
+     !/^(?:[a-z0-9.-]+|\[[0-9a-f:]+\])$/i.test(url.hostname)) throw Error('Invalid deployment origin: '+value);
+  return url.origin;
+}
+
+export function contentPolicy({local=false,apiOrigin}={}) {
+  const hosted=local || !!apiOrigin;
+  const cdn=hosted?'':' https://cdn.jsdelivr.net';
+  return "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; "+
+    "script-src 'self' blob: 'wasm-unsafe-eval'"+cdn+"; worker-src 'self' blob:; connect-src 'self' "+
+    (apiOrigin?origin(apiOrigin):'blob:'+cdn)+
+    "; style-src 'self' 'unsafe-inline'"+(hosted?'':' https://fonts.googleapis.com')+
+    "; font-src 'self'"+(hosted?'':' https://fonts.gstatic.com')+"; img-src 'self' blob: data:";
+}
+
+export function http(route,{local=false,mock=false,migration,corsOrigins=[],publicApiOrigin,apiOnly}={}) {
+  const csp=contentPolicy({local:local||apiOnly});
   return createServer({requestTimeout:30000},async (req,res)=>{
     res.setHeader('Content-Security-Policy',csp);
     res.setHeader('X-Content-Type-Options','nosniff');
@@ -60,9 +73,25 @@ export function http(route,{local=false,mock=false,migration}={}) {
         path=decodeURIComponent(url.pathname);
       } catch { fail(); }
       const transfer=local && migration && path==='/api/v1/migration';
+      const source=req.headers.origin;
+      const publicRoute=!local && !mock && path.startsWith('/api/v1/') &&
+        !/^\/api\/v1\/(admin|migration)(\/|$)/.test(path);
+      const allowed=publicRoute && source && corsOrigins.includes(source);
+      if(allowed) {
+        res.setHeader('Access-Control-Allow-Origin',source);
+        res.setHeader('Vary','Origin');
+        res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type');
+        res.setHeader('Access-Control-Allow-Methods','GET, POST, PUT, DELETE, OPTIONS');
+        res.setHeader('Access-Control-Max-Age','600');
+      }
+      if(publicRoute && req.method==='OPTIONS') {
+        res.writeHead(204);
+        return res.end();
+      }
       if(transfer) migration.access(req,res);
-      else if(req.headers.origin && req.method!=='GET') {
-        check(/^https?:\/\//.test(req.headers.origin) && new URL(req.headers.origin).host===req.headers.host);
+      else if(source && !allowed && req.method!=='GET') {
+        check(publicApiOrigin ? source===publicApiOrigin :
+          ['http://'+req.headers.host,'https://'+req.headers.host].includes(source));
       }
       const body=await parse(req,transfer?migration.max:mock?4*1024*1024:1024*1024);
       const out=await route({req,path,query:url.searchParams,method:req.method,body});

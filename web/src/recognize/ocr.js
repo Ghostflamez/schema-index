@@ -7,9 +7,10 @@ import {cdn,fast,ocrFiles as files} from './vendor.js';
 // Fetch in the controlled page so even blob workers can start offline.
 // Only these fixed URLs are requested. No crop is included in the requests.
 async function createReader(progress,signal) {
-  const base=resources.mode==='local'?new URL('./vendor/',document.baseURI).href:cdn;
+  const direct=resources.vendor==='local';
+  const base=resources.mode==='local'||direct?new URL('./vendor/',document.baseURI).href:cdn;
   let loaded=0;
-  const buffers=await Promise.all(files.map(async path=>{
+  const buffers=direct?[]:await Promise.all(files.map(async path=>{
     const response=await fetch(base+path,{signal,credentials:'omit'});
     if (!response.ok) throw Error('OCR download failed');
     const bytes=await response.arrayBuffer();
@@ -20,13 +21,22 @@ async function createReader(progress,signal) {
   try {
     if (!globalThis.Tesseract) await new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src=urls[0];
+      script.src=direct?base+files[0]:urls[0];
       script.onload=()=>{script.remove();resolve();};
       script.onerror=()=>{script.remove();reject(Error('OCR unavailable'));};
       document.head.append(script);
     });
     signal.throwIfAborted();
     progress(t('scan.init'));
+    // Pages CSP allows only same-origin connections and the configured API.
+    if(direct) {
+      const worker=await globalThis.Tesseract.createWorker('chi_sim+eng',1,{
+        workerPath:base+files[1],workerBlobURL:false,corePath:base+files[2],langPath:base+fast.slice(0,-1),
+        cacheMethod:'none',gzip:false,errorHandler:()=>{}
+      });
+      if(signal.aborted) { await worker.terminate(); signal.throwIfAborted(); }
+      return worker;
+    }
     // Tesseract expects a directory, while blob URLs are individual files.
     // Resolve the two language requests inside this worker only.
     const models={[base+fast+'chi_sim.traineddata']:urls[3],[base+fast+'eng.traineddata']:urls[4]};

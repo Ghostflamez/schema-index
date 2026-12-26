@@ -46,6 +46,69 @@ npm run dev:local
 
 部署时在 deploy/docker 下复制 .env.example 为 .env，替换域名和三个密钥。使用 `docker compose --profile https up -d --build` 启动 Caddy、主程序和真实 ML。构建需要 ML 轨道的 requirements.txt、代码和初始模型。已有 HTTPS 代理时可省略 profile，转发到仅绑定回环的 SERVER_PORT。启用 TRUST_PROXY=1 时代理必须覆盖 X-Real-IP。管理页位于 /admin/，输入 ADMIN_TOKEN 只读查看当日统计和训练趋势。数据库与模型由独立命名卷保存。
 
+### v2.9 跨域部署（Cloudflare Pages + 腾讯云香港轻量服务器）
+
+前端绑定自定义域名，例如 `schema.example.com`，API 使用 `api.schema.example.com`。以下按 2 核 2 GB、Ubuntu LTS、Node 22 构建机配置。原同源部署继续使用 compose.yml 和仓库默认的 web/deploy.json。
+
+**1. 初始化服务器**
+
+先确认可通过控制台或内网管理服务器，再将安全组及主机防火墙的公网入站限制到 TCP 80、443。不要公开 SSH、Node、ML 或数据库端口。API 域名的 DNS 指向这台主机，由 Caddy 直接接收 HTTPS 流量。
+
+```sh
+sudo apt update
+sudo apt install -y docker.io docker-compose-v2 unattended-upgrades cron
+sudo systemctl enable --now docker cron
+sudo dpkg-reconfigure -plow unattended-upgrades
+sudo docker compose version
+```
+
+启用自动安全更新。代码放在 /srv/schema-index。以下命令需要 Docker 管理权限。进入 deploy/docker，首次部署执行 `umask 077 && cp -n .env.example .env`。分别运行三次 `openssl rand -hex 32`，替换 ML_KEY、USER_HASH_SECRET、ADMIN_TOKEN 的示例值。备份密钥并保持 USER_HASH_SECRET 稳定。审阅服务许可并设置 LICENSE_VERSION。其余上线配置示例如下。
+
+```dotenv
+CORS_ORIGINS=https://schema.example.com
+PUBLIC_API_ORIGIN=https://api.schema.example.com
+API_PORT=9751
+TRAIN_BATCH_SIZE=16
+TRAIN_INTERVAL_MIN=30
+```
+
+CORS_ORIGINS 是前端源白名单，用逗号分隔，包含协议和非默认端口，不带路径或通配符。命令行支持 `--cors-origins`、`--public-api-origin`、`--api-only 1`。跨域只使用 Bearer，管理页和管理 API 同源访问。API_ONLY 禁用静态前端。Caddy 覆盖 X-Real-IP，只有可信代理才应启用 TRUST_PROXY。
+
+**2. 先启动后端**
+
+```sh
+cd /srv/schema-index/deploy/docker
+docker compose -f compose.api.yml --profile https config --quiet
+docker compose -f compose.api.yml --profile https up -d --build --wait
+docker compose -f compose.api.yml ps
+curl -fsS https://api.schema.example.com/api/v1/config
+docker stats --no-stream
+```
+
+管理页在 API 域名的 /admin/。server 映射到主机 127.0.0.1:9751，内存上限 512 MiB、Node 老生代上限 384 MiB。ML 仅接入内部网络，上限 900 MiB，训练批大小允许 1～32，容器默认 16。Caddy 上限 128 MiB。用训练期间的 `docker stats` 和管理页记录检查峰值，必要时减小批量。不启用 https profile 时可在本机用 HTTP 联调。
+
+**3. 每日在线备份**
+
+先执行 `docker compose -f compose.api.yml run --rm --no-deps backup`，确认 server 和 ml 两项均为 OK。在 root 的 `crontab -e` 加入以下一行，每天按主机时区 03:15 执行。
+
+```cron
+15 3 * * * cd /srv/schema-index/deploy/docker && /usr/bin/docker compose -f compose.api.yml run --rm --no-deps -T backup >> /var/log/schema-backup.log 2>&1
+```
+
+备份服务以读写方式挂载两个数据卷（WAL 模式下 SQLite 需要创建或更新 -shm 文件，只读挂载会导致“unable to open database file”），但以只读连接打开数据库，使用 Python sqlite3 的在线 backup 接口（与 sqlite3 的 .backup 使用同一机制），通过 quick_check 后才替换当日快照。独立 backups 卷按 UTC 日期各保留 7 份。定期检查日志并另存加密异机副本。数据库快照不含 ML 模型文件，另行备份 ml-data 中的 models 目录。恢复前停写并保存现场，恢复数据库及对应的模型版本，检查权限、移走旧 WAL/SHM 后再启动。不要执行 `down -v`。
+
+**4. 后端健康后再发布前端**
+
+在仓库根目录运行，切勿将后端 .env 复制到前端。
+
+```sh
+node tools/build-pages.mjs --api https://api.schema.example.com --origin https://schema.example.com
+```
+
+Pages 构建命令用上述命令，输出目录设为 `dist/pages`，添加自定义域名并按控制台提示完成 DNS 验证。也可直接上传此目录。构建优先使用 web/vendor 中的已校验文件，缺少时只从 jsDelivr 下载清单里的文件。运行时无需第三方 CDN。Pages 中物品来源和证据引用显示为可复制的站点与路径文本，同源版保留原链接。构建重算 Pages 独立的 SW 和版本清单，请勿直接编辑产物。固定路径要求 HTTP 重新验证，离线缓存由 SW 维护。
+
+升级时先备份，再升级后端，检查 /api/v1/config、登录和同步，最后构建并发布前端。保留旧接口直到旧客户端完成更新。前端按版本及 features 判断可用功能。跨域令牌和队列按 API 源分开保存，变更 API 域名后需重新登录。
+
 ### 数据与同步
 
 首次注册需读完许可并勾选同意。保存完整 ID 和四位 PIN，换设备时在恢复账号页输入。首次登录有本机记录时可合并或以服务器为准。每次编辑先写浏览器，再发送更改。联网恢复或每 15 秒重试并检查其他设备的更改。设置中显示同步状态。同步 owned、legacy、names、implants、gone、hasSchema、unobtainable 和 settings 中的 showUnavailable、showGone，其余界面偏好按设备保存。
@@ -58,7 +121,7 @@ npm run dev:local
 
 ## 截图识别
 
-点击顶栏的“截图识别”，选择一张或多张军械库截图，也可直接拖入图片或按 Ctrl+V 粘贴。请保留区块标题与完整格子。静态与云端模式首次使用通过 jsDelivr 加载 Tesseract.js 及简体中文、英文模型，Service Worker 会缓存这些资源。可跳过 OCR，按截图标题手选类别。离线时只有已缓存的图标能参与首次比对。
+点击顶栏的“截图识别”，选择一张或多张军械库截图，也可直接拖入图片或按 Ctrl+V 粘贴。请保留区块标题与完整格子。Pages 构建版及本地版从同源加载识别运行库，默认静态与同源云端模式首次使用通过 jsDelivr 加载。Service Worker 会缓存这些资源。可跳过 OCR，按截图标题手选类别。离线时只有已缓存的图标能参与首次比对。
 
 原始截图只在本机处理。云端登录并签署当前许可后，提交时会上传已确认格子的 64×64 灰度小图和物品标签，用于公共模型训练。本地版只把这些样本发往本机服务，用于本机模型训练。静态模式、云端未登录或未签署当前许可时，识别样本不会上传。
 

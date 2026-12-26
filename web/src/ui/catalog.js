@@ -366,7 +366,10 @@ export function detail(root,item,state,actions,close) {
   const sources = el('details','sources');
   sources.append(el('summary','',t('catalog.sources',item.src.length)));
   for (const url of item.src) {
-    if (!/^https?:\/\//i.test(url)) continue;
+    if (!/^https?:\/\//i.test(url)) {
+      sources.append(el('p','muted',url));
+      continue;
+    }
     const a = el('a','',new URL(url).hostname);
     if(resources.mode!=='local') a.href = url;
     a.title = url;

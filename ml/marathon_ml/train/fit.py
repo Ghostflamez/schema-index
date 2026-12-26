@@ -1,3 +1,4 @@
+import os
 import numpy as np
 from ..data import WEIGHTS, golden, synthetic, held_out
 from ..nn import Adam, ProxyLoss, L2Normalize
@@ -18,6 +19,9 @@ def split(cat, rows):
 
 
 def fit(net, cat, users, pretrain=False, seed=42, epochs=None):
+    batch_size = int(os.getenv("TRAIN_BATCH_SIZE", "32"))
+    if not 1 <= batch_size <= 32:
+        raise ValueError("TRAIN_BATCH_SIZE must be between 1 and 32")
     rng = np.random.default_rng(seed)
     refs = cat.references
     keys = list(refs)
@@ -46,8 +50,8 @@ def fit(net, cat, users, pretrain=False, seed=42, epochs=None):
                 rows.append((refs[key], cat.labels[key]["en"], 1.))
         order = rng.permutation(len(rows))
         total = 0.
-        for start in range(0, len(rows), 32):
-            batch = [rows[i] for i in order[start:start+32]]
+        for start in range(0, len(rows), batch_size):
+            batch = [rows[i] for i in order[start:start+batch_size]]
             grays, names, weights = zip(*batch)
             x = net.forward(grays)
             total += float(loss.forward(x, [cat.indices[n] for n in names],
