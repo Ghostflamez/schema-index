@@ -165,7 +165,7 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit,acco
     if (!selected) return;
     file.value = '';
     try {
-      const incoming = parseState(await selected.text(),defaultIds);
+      const incoming = parseState(await selected.text(),defaultIds,{keepRemovals:true});
       if (!root.isConnected) return;
       const {content,close} = modal('导入记录','SYS-04');
       function apply(mode) {
@@ -179,7 +179,7 @@ export function settingsPanel(data,lookup,defaultIds,getState,update,commit,acco
       const choices = el('div','pair');
       choices.append(button('合并','primary',()=>apply('merge')),button('替换','secondary',()=>apply('replace')));
       content.append(el('p','',selected.name + ' · 已拥有 ' + Object.keys(incoming.owned).length + ' 条'),
-        el('p','','合并会保留本机设置。同一物品的名称、标记时间和植入物修改如有冲突，以导入字段为准。'),
+        el('p','','合并会保留本机设置。同一物品的名称、校对标记、拥有时间和植入物修改如有冲突，以导入字段为准。'),
         el('p','','替换会覆盖当前清单和设置。导入前自动备份，保留最近 3 份。'),choices);
     } catch (error) { toast('导入失败 · ' + error.message,null,'',true); }
   };

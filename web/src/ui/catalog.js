@@ -1,7 +1,7 @@
 import {resources} from '../api/index.js';
 import { categories, subcategories, subcategoryKey, subcategoryLabels, code, descriptions, isDefault, rarities, rarityColor, tiers } from '../config.js';
 import { hasFilters, highlights, normalize, schemaGroup, schemaLabels, unavailable } from '../search.js';
-import { isLegacy, isGone, manualReview } from '../store.js';
+import { isLegacy, isGone, manualReview, manualSchema } from '../store.js';
 import { reviewSection } from './review.js';
 import { el, span, symbol, categoryIcon, button, closeButton } from './common.js';
 import { appendImplant } from './implants.js';
@@ -58,6 +58,7 @@ function labels(item,state) {
   if (state.names[item.id]) tags.push(span('badge','自定义'));
   else if (!item.zh) tags.push(span('badge','无译名'));
   if (isLegacy(state,item)) tags.push(span('badge','旧'));
+  if (manualSchema(state,item)) tags.push(span('badge availability','有方案'));
   if (unavailable(item,state)) tags.push(span('badge availability',schemaLabels[schemaGroup(item,state)]));
   if (isGone(state,item)) tags.push(span('badge gone','不存在'));
   if (manualReview(state,item)) tags.push(span('badge manual','手动'));
@@ -300,7 +301,8 @@ export function detail(root,item,state,actions,close) {
     if (isGone(state,item)) info.append(el('p','default-note','游戏中不存在，不计入进度'));
     if (item.sch_reason) {
       info.append(el('p','schema-reason',item.sch_reason),el('p','muted','依据：游戏数据 build ' + actions.schemaBuild));
-      if (owned) info.append(el('p','default-note','该物品当前无方案，拥有记录已保留，不计入进度'));
+      if (manualSchema(state,item)) info.append(el('p','default-note','已手动改为有方案'));
+      else if (owned) info.append(el('p','default-note','该物品当前无方案，拥有记录已保留，不计入进度'));
     }
     const changeOwned = button(owned ? '取消已拥有' : '标记为已拥有',owned ? 'secondary' : 'primary',
       () => actions.toggle(item),owned ? 'check' : 'plus');

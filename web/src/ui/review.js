@@ -1,6 +1,6 @@
 import {categories, code, rarities} from '../config.js';
 import {reviewGroups} from '../search.js';
-import {manualReview, reviewMarked, reviewField} from '../store.js';
+import {canAddSchema, hasSchema, manualSchema, manualReview, isGone, isUnobtainable} from '../store.js';
 import {button, el, modal, span} from './common.js';
 
 const suggestions = {unknown:'待确认', absent:'有证据不存在', present:'有证据存在'};
@@ -29,14 +29,28 @@ export function reviewSource() {
   };
 }
 
-function toggle(item,state,actions,quick=false) {
-  const marked=reviewMarked(state,item);
-  const label=item.sch==='schema'?'方案目前拿不到':'游戏中不存在';
-  const b=button(marked?'取消标记':(quick?'':'标记为')+label,'secondary review-toggle',
-    ()=>actions.markReview(item,!marked));
-  b.dataset.action='review';
-  b.setAttribute('aria-pressed',String(marked));
-  return b;
+function controls(root,item,state,actions,quick=false) {
+  const added=manualSchema(state,item), gone=isGone(state,item), blocked=isUnobtainable(state,item);
+  const status=gone?'游戏中不存在':blocked?'方案目前拿不到':added && quick?'已手动改为有方案':'';
+  if (status || quick) root.append(span(quick?'muted':'review-status',status || '未标记'));
+  function toggle(field,label,marked,cancel='取消标记') {
+    const b=button(marked?cancel:label,'secondary review-toggle',()=>actions.markReview(item,field,!marked));
+    b.dataset.action=field;
+    b.setAttribute('aria-pressed',String(marked));
+    root.append(b);
+  }
+  if (canAddSchema(item)) {
+    toggle('gone','游戏中不存在',gone);
+    toggle('hasSchema','有方案',added,'取消有方案');
+  }
+  if (hasSchema(state,item)) {
+    toggle('unobtainable',quick?'方案目前拿不到':'标记为方案目前拿不到',blocked);
+  }
+  if (manualReview(state,item)) {
+    const reset=button('恢复建议','secondary',()=>actions.markReview(item,'reset'));
+    reset.dataset.action='reset';
+    root.append(reset);
+  }
 }
 
 function evidenceList(evidence,open) {
@@ -78,9 +92,7 @@ export function reviewSection(item,state,actions,expanded) {
     if (entry.evidence?.length) basis.append(evidenceList(entry.evidence,expanded));
   });
   root.append(heading,basis);
-  if (reviewMarked(state,item)) root.append(el('p','review-status',item.sch==='schema'?'方案目前拿不到':'游戏中不存在'));
-  root.append(toggle(item,state,actions));
-  if (manual) root.append(button('恢复建议','secondary',()=>actions.markReview(item,!!item[reviewField(item)])));
+  controls(root,item,state,actions);
   return root;
 }
 
@@ -93,8 +105,7 @@ function reviewRow(item,entry,state,actions) {
     span('muted',[rarities[item.rar],categories[item.cat],suggestions[entry.suggest]].filter(Boolean).join(' · ')),
     span('review-abstract',entry.basis.join('；')));
   const control=el('div','review-control');
-  const status=reviewMarked(state,item) ? (item.sch==='schema'?'方案目前拿不到':'游戏中不存在') : '未标记';
-  control.append(span('muted',status),toggle(item,state,actions,true));
+  controls(control,item,state,actions,true);
   row.append(open,control);
   return row;
 }
@@ -129,7 +140,8 @@ export function reviewList(index,actions) {
     rows.replaceChildren(...(sections.length?sections:[el('p','empty','没有符合条件的物品')]));
     if(prior) {
       const row=rows.querySelector('[data-id="'+CSS.escape(prior.dataset.id)+'"]');
-      (row?.querySelector('.review-toggle') || query).focus({preventScroll:true});
+      (row?.querySelector('[data-action="'+active.dataset.action+'"]') || row?.querySelector('.review-toggle') || query)
+        .focus({preventScroll:true});
     }
     root.scrollTop=top;
   }

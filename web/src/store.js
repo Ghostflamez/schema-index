@@ -2,11 +2,12 @@ import { isDefault, implantStats, maxImplantStats } from './config.js';
 
 export const key = 'schema-index:v1';
 export const defaults = () => ({
-  schemaVersion: 1, owned: {}, legacy: {}, gone: {}, unobtainable: {}, names: {}, implants: {},
+  schemaVersion: 1, owned: {}, legacy: {}, gone: {}, hasSchema: {}, unobtainable: {}, names: {}, implants: {},
   settings: { theme: 'system', autofocus: true, vibrate: true, showLegacy: false, searchAtBottom: false,
     showOwnedCells: false, showUnavailable: false, showGone: false, view: 'list' }
 });
-export const collectionFields = ['owned', 'legacy', 'names', 'implants', 'gone', 'unobtainable'];
+const reviewFields = ['gone','hasSchema','unobtainable'];
+export const collectionFields = ['owned', 'legacy', 'names', 'implants', ...reviewFields];
 const maps = collectionFields;
 const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const statKeys = Object.keys(implantStats);
@@ -52,20 +53,21 @@ export function migrate(data) {
   return data;
 }
 
-export function validate(input, defaultIds) {
+export function validate(input, defaultIds, {keepRemovals=false}={}) {
   const data = migrate(input);
   const result = defaults();
   for (const field of maps) {
-    if (['implants','gone','unobtainable'].includes(field) && !Object.hasOwn(data,field)) continue;
+    if ((field==='implants' || reviewFields.includes(field)) && !Object.hasOwn(data,field)) continue;
     if (!record(data[field])) throw Error(field + ' 应为对象');
     const map = { ...data[field] };
-    if (field === 'owned' && defaultIds) {
+    if ((field === 'owned' || field === 'hasSchema') && defaultIds) {
       for (const id of defaultIds) delete map[id];
     }
     for (const [id, value] of Object.entries(map)) {
       if (!id.trim() || Object.hasOwn(Object.prototype, id)) throw Error(field + ' 含无效 id');
       if (field === 'owned' && !(Number.isSafeInteger(value) && value >= 0)) throw Error('owned 应为毫秒时间戳');
-      if (['legacy','gone','unobtainable'].includes(field) && typeof value !== 'boolean') throw Error(field+' 标记应为布尔值');
+      if ((field==='legacy' || reviewFields.includes(field)) && typeof value !== 'boolean') throw Error(field+' 标记应为布尔值');
+      if (field==='hasSchema' && !value && !keepRemovals) delete map[id];
       if (field === 'names' && (typeof value !== 'string' || !value.trim())) throw Error('names 应为非空文本');
       if (field === 'implants') validateImplant(value);
     }
@@ -85,10 +87,10 @@ export function validate(input, defaultIds) {
   return result;
 }
 
-export function parseState(raw, defaultIds) {
+export function parseState(raw, defaultIds, options) {
   let data;
   try { data = JSON.parse(raw); } catch { throw Error('JSON 格式错误'); }
-  return validate(data, defaultIds);
+  return validate(data, defaultIds, options);
 }
 
 export function change(state, field, id, value) {
@@ -102,15 +104,40 @@ export function setOwned(state, item, timestamp) {
 }
 
 export const isLegacy = (state,item) => state.legacy[item.id] ?? item.legacy ?? false;
-export const isGone = (state,item) => state.gone?.[item.id] ?? item.gone ?? false;
-export const isUnobtainable = (state,item) => item.sch === 'schema' && !!state?.unobtainable?.[item.id];
-export const reviewField = item => item.sch === 'schema' ? 'unobtainable' : 'gone';
-export const reviewMarked = (state,item) => item.sch === 'schema' ? isUnobtainable(state,item) : isGone(state,item);
-export const manualReview = (state,item) => reviewMarked(state,item) !== !!item[reviewField(item)];
-export function setReview(state,item,value) {
-  if (!item.sch) return state;
-  const field = reviewField(item);
-  return change(state,field,item.id,value === !!item[field] ? undefined : value);
+export const canAddSchema = item => !!item.sch && item.sch !== 'schema' && !isDefault(item);
+export const manualSchema = (state,item) => canAddSchema(item) && state?.hasSchema?.[item.id] === true;
+export const hasSchema = (state,item) => item.sch === 'schema' || manualSchema(state,item);
+export const isGone = (state,item) => !manualSchema(state,item) && (state.gone?.[item.id] ?? item.gone ?? false);
+export const isUnobtainable = (state,item) => hasSchema(state,item) && !!state?.unobtainable?.[item.id];
+export const manualReview = (state,item) => manualSchema(state,item) || isUnobtainable(state,item) ||
+  (canAddSchema(item) && isGone(state,item) !== !!item.gone);
+
+// 只替换这件物品的校对字段。一次保存、撤销和同步都看到完整的变更。
+export function restoreReview(state,item,source) {
+  for (const field of reviewFields) {
+    const value=source?.[field]?.[item.id];
+    if (state[field][item.id] !== value) state=change(state,field,item.id,value);
+  }
+  return state;
+}
+
+export function setReview(state,item,value,field=hasSchema(state,item)?'unobtainable':'gone') {
+  if (!item.sch || isDefault(item)) return state;
+  const {id}=item;
+  if (field==='reset') return restoreReview(state,item);
+  if (field==='unobtainable') {
+    return hasSchema(state,item) ? change(state,field,id,value || undefined) : state;
+  }
+  if (!canAddSchema(item)) return state;
+  if (field==='hasSchema') {
+    if (value===manualSchema(state,item)) return state;
+    state=change(state,'hasSchema',id,value || undefined);
+    state=change(state,'unobtainable',id,undefined);
+    return value ? change(state,'gone',id,item.gone ? false : undefined) : state;
+  }
+  if (field!=='gone') return state;
+  if (value) state=restoreReview(state,item);
+  return change(state,'gone',id,value===!!item.gone ? undefined : value);
 }
 
 export function setLegacy(state,item,value) {
@@ -140,10 +167,21 @@ export function unknownCount(state, ids) {
 
 // 没有变更时保留原引用，避免每次启动都写入存储。
 export function normalizeState(state, lookup) {
-  if (!lookup) return state;
   let next = state;
+  for (const [id,value] of Object.entries(state.hasSchema)) {
+    const item=lookup?.get(id);
+    if (!value || (item && !canAddSchema(item))) {
+      if (next.hasSchema===state.hasSchema) next={...next,hasSchema:{...state.hasSchema}};
+      delete next.hasSchema[id];
+    } else if (item && (item.gone ? state.gone[id]!==false : state.gone[id]===true)) {
+      if (next.gone===state.gone) next={...next,gone:{...state.gone}};
+      if (item.gone) next.gone[id]=false;
+      else delete next.gone[id];
+    }
+  }
+  if (!lookup) return next;
   for (const field of ['names','legacy','gone','unobtainable']) {
-    for (const [id,value] of Object.entries(state[field])) {
+    for (const [id,value] of Object.entries(next[field])) {
       const item = lookup.get(id);
       if (!item) continue;
       const base = field === 'names' ? item.zh : (item[field] ?? false);
@@ -163,10 +201,17 @@ export function normalizeState(state, lookup) {
 }
 
 export function applyImport(current, input, mode, lookup) {
-  const incoming = validate(input);
+  const incoming = validate(input,undefined,{keepRemovals:true});
   const combined = mode === 'replace' ? incoming : { ...current };
   if (mode === 'merge') {
     for (const field of maps) combined[field] = { ...current[field], ...incoming[field] };
+    // 合并时先处理导入的取消操作，再清理与目录相同的默认值。
+    for (const id of Object.keys(current.hasSchema)) {
+      if (incoming.hasSchema[id]===false || (incoming.gone[id] && !incoming.hasSchema[id])) {
+        delete combined.hasSchema[id];
+        delete combined.unobtainable[id];
+      }
+    }
     // 同一 ID 的属性与效果独立合并，冲突字段以导入为准。
     for (const [id,patch] of Object.entries(incoming.implants)) {
       combined.implants[id] = { ...current.implants[id], ...patch };
@@ -196,7 +241,7 @@ export function makeExport(state, dataVersion, now = new Date()) {
 
 export function recover(raw, now = Date.now(), defaultIds) {
   if (raw === null) return { state: defaults() };
-  try { return { state: parseState(raw, defaultIds) }; }
+  try { return { state: parseState(raw, defaultIds,{keepRemovals:true}) }; }
   catch { return { state: defaults(), backup: key + ':corrupt-' + now }; }
 }
 

@@ -8,7 +8,7 @@ import { buildNameGroups, loadData } from './data.js';
 import { isDefault } from './config.js';
 import { countsForProgress, defaultFilters, indexItems, readFilters, search, statistics, toggleFilter, unavailable } from './search.js';
 import { change, defaults, enterTarget, isLegacy, load, save, setGroupName, setImplant, setLegacy, setOwned,
-  collectionFields, setReview, reviewMarked, normalizeState } from './store.js';
+  collectionFields, setReview, restoreReview, normalizeState } from './store.js';
 import { $, el, span, button, toast, modal, rememberFocus, topDialog } from './ui/common.js';
 import { detail, nameOf, renderResults, updateRows, retryIcons } from './ui/catalog.js';
 import {offlineIcons} from './offline.js';
@@ -235,10 +235,10 @@ function start(data) {
     revealUnavailable() { revealUnavailable = true; render(); },
     revealGone() { revealGone = true; render(); },
     review,
-    markReview(item,value) {
-      const before = reviewMarked(state,item);
-      const apply = flag => {
-        if (!persist(setReview(state,item,flag))) return false;
+    markReview(item,field,value) {
+      const before = state;
+      const apply = next => {
+        if (next===state || !persist(next)) return false;
         const root = mobileDetail?.content.isConnected ? mobileDetail.content : preview;
         const top = root.scrollTop;
         if (selected === item.id && !restoreRowFocus) restoreRowFocus = rememberFocus(results.querySelector('.selected .open'));
@@ -247,7 +247,9 @@ function start(data) {
         root.scrollTop = top;
         return true;
       };
-      if (apply(value)) toast('已更新校对记录 · ' + nameOf(item,state),()=>apply(before));
+      if (apply(setReview(state,item,value,field))) {
+        toast('已更新校对记录 · ' + nameOf(item,state),()=>apply(restoreReview(state,item,before)));
+      }
     },
     editImplant(item,trigger) {
       const root = trigger.closest('.sheet-body') || preview;

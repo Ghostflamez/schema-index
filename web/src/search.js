@@ -1,9 +1,12 @@
 import { categories, categoryAliases, groups, isDefault, subcategories, subcategoryAliases, subcategoryKey } from './config.js';
-import { isLegacy, isGone, isUnobtainable, manualReview } from './store.js';
+import { isLegacy, isGone, isUnobtainable, manualReview, hasSchema } from './store.js';
 
 export const schemaLabels = {schema:'有方案', none:'无方案', blocked:'暂不可获取'};
 const filterGroups = {...groups, sch:schemaLabels};
-export const schemaGroup = (item,state) => item.sch === 'legacy' || isUnobtainable(state,item) ? 'blocked' : item.sch;
+export function schemaGroup(item,state) {
+  if (hasSchema(state,item)) return isUnobtainable(state,item) ? 'blocked' : 'schema';
+  return item.sch === 'legacy' ? 'blocked' : item.sch;
+}
 export const unavailable = (item,state) => item.sch != null && schemaGroup(item,state) !== 'schema';
 export const countsForProgress = (state,item) => !isDefault(item) && !unavailable(item,state) && !isLegacy(state,item) && !isGone(state,item);
 
@@ -139,7 +142,8 @@ export function reviewGroups(index,entries,state,scope,text) {
   const all={...state,settings:{...state.settings,showLegacy:true,showUnavailable:true,showGone:true}};
   for(const item of search(index,text,all).items) {
     const entry=entries[item.id];
-    if (!item.sch || !entry || (scope!=='all' && entry.scope!==scope)) continue;
+    const effectiveScope=hasSchema(state,item)?'schema':'item';
+    if (!item.sch || !entry || (scope!=='all' && scope!==effectiveScope)) continue;
     result[manualReview(state,item)?'manual':entry.suggest].push(item);
   }
   return result;

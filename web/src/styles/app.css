@@ -204,7 +204,7 @@ ul { list-style:none; padding:0 }
 .art.fallback { border:0; box-shadow:inset 0 3px var(--rarity) }
 .art .category-icon { width:36px; height:36px }
 :is(.legacy,.unavailable) .art,:is(.legacy,.unavailable).item::before { opacity:.6 }
-.unavailable .title { flex-wrap:wrap }
+.unavailable .title,.title:has(.manual) { flex-wrap:wrap }
 .schema-reason { margin-top:12px }
 .identity { min-width:0; flex:1; display:grid; gap:3px }
 .title,.meta { display:flex; align-items:center; gap:6px; min-width:0 }
@@ -427,6 +427,12 @@ dialog[open]:has(.review-list) { align-items:end }
 .review-open,.review-control { display:grid; gap:4px; grid-template-columns:minmax(0,1fr); padding-block:12px; text-align:left; overflow-wrap:anywhere }
 .review-open .mono { color:var(--signal-text) }
 .review-control { text-align:center }
+.review-section [aria-pressed=true] { border-color:var(--signal-text); color:var(--signal-text) }
+@media (max-width:479.98px) {
+  .review-row:has([data-action="hasSchema"]) { grid-template-columns:minmax(0,1fr); gap:0 }
+  .review-control:has([data-action="hasSchema"]) { grid-template-columns:repeat(2,minmax(0,1fr)); padding-top:0 }
+  .review-control:has([data-action="hasSchema"]) .muted { grid-column:1/-1; text-align:left }
+}
 .review-abstract { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.8125rem }
 @media (min-width:640px) {
   .review-groups { grid-template-columns:repeat(4,minmax(0,1fr)) }

@@ -1,5 +1,5 @@
 import {DatabaseSync} from 'node:sqlite';
-import {defaults,validate} from '../../web/src/store.js';
+import {collectionFields,defaults,validate} from '../../web/src/store.js';
 import {check,string,object} from './http.js';
 
 export function database(file) {
@@ -41,7 +41,7 @@ export function collection(db,id,body,now) {
     for(const op of ops) {
       check(object(op));
       const {key,path,value,at}=op;
-      check(['owned','legacy','names','implants','gone','unobtainable','settings'].includes(path) && string(key,256) &&
+      check((collectionFields.includes(path) || path==='settings') && string(key,256) &&
         !Object.hasOwn(Object.prototype,key) && Number.isSafeInteger(at) && at>=0 &&
         (typeof value!=='string'||value.length<=1024) && (value?.eff_zh?.length??0)<=8192);
       if(path==='settings') check(['showUnavailable','showGone'].includes(key) && typeof value==='boolean');
@@ -52,9 +52,21 @@ export function collection(db,id,body,now) {
     db.transaction(()=>{
       let changed=0;
       for(const {path,key,value,at} of ops) {
-        changed+=db.run(`INSERT INTO entries VALUES(?,?,?,?,?)
+        const stored=path==='hasSchema' && value===false ? null : value;
+        const write=db.run(`INSERT INTO entries VALUES(?,?,?,?,?)
           ON CONFLICT(id,path,key) DO UPDATE SET value=excluded.value,at=excluded.at
-          WHERE excluded.at>entries.at`,id,path,key,JSON.stringify(value),at).changes;
+          WHERE excluded.at>entries.at`,id,path,key,JSON.stringify(stored),at);
+        changed+=write.changes;
+        // 两台设备离线时可能各自新增一个相反的标记。按编辑时间保留较新的选择。
+        if (write.changes && stored===true && (path==='gone' || path==='hasSchema')) {
+          const other=path==='gone'?'hasSchema':'gone';
+          const conflict=db.get("SELECT at FROM entries WHERE id=? AND key=? AND path=? AND value='true'",id,key,other);
+          if (conflict) {
+            const loser=at>conflict.at || (at===conflict.at && path==='hasSchema') ? other : path;
+            db.run("UPDATE entries SET value='null',at=? WHERE id=? AND key=? AND path=?",
+              Math.max(at,conflict.at),id,key,loser);
+          }
+        }
       }
       if(changed) db.run('UPDATE users SET rev=rev+1,updatedAt=? WHERE id=?',now,id);
     });

@@ -133,22 +133,44 @@ test('云端 · 跨设备同步显示无方案设置，关闭也能同步，其�
   assert.deepEqual(a.state.settings,{...defaults().settings,theme:'dark'});
   a.state.settings.showGone=true;
   a.state.gone={'implant-head-checkmate-enhanced':false,unknown:true};
+  a.state.hasSchema={'implant-head-checkmate-enhanced':true,'unknown-schema':true};
   a.state.unobtainable={'weapon-m77-assault-rifle':true};
   a.queue.track(a.state);await a.queue.flush();await b.queue.flush();
   assert.deepEqual(b.state.gone,a.state.gone);
+  assert.deepEqual(b.state.hasSchema,a.state.hasSchema);
   assert.deepEqual(b.state.unobtainable,a.state.unobtainable);
   assert.equal(b.state.settings.showGone,true);
-  b.state.gone={};b.state.unobtainable={};b.state.settings.showGone=false;
+  b.state.gone={};b.state.hasSchema={};b.state.unobtainable={};b.state.settings.showGone=false;
   b.queue.track(b.state);await b.queue.flush();await a.queue.flush();
   assert.deepEqual(a.state.gone,{});
+  assert.deepEqual(a.state.hasSchema,{});
   assert.deepEqual(a.state.unobtainable,{});
   assert.equal(a.state.settings.showGone,false);
-  for(const path of ['gone','unobtainable']) {
+  for(const path of ['gone','unobtainable','hasSchema']) {
     await call('/collection/ops',{baseRev:0,ops:[{path,key:'item',value:1,at:1}]},token,400);
   }
   for(const [key,value] of [['theme','dark'],['showUnavailable',1],['showUnavailable',null],['showGone',1]]) {
     await call('/collection/ops',{baseRev:0,ops:[{path:'settings',key,value,at:1}]},token,400);
   }
+});
+test('云端 · 有方案和不存在跨设备冲突按编辑时间处理，撤销不会复活冲突标记',async t=>{
+  const {call,register}=await fixture(t);
+  const {token,id}=await register();
+  const second=await call('/recover',{id,pin:signup.pin});
+  const key='implant-head-in-plain-sight-deluxe';
+  const write=async(auth,path,at,value=true)=>(await call('/collection/ops',{baseRev:0,ops:[{path,key,value,at}]},auth)).state;
+  await write(token,'hasSchema',30);
+  let state=await write(second.token,'gone',20);
+  assert.equal(state.hasSchema[key].value,true);
+  assert.equal(state.gone[key].value,null);
+  state=await write(second.token,'gone',40);
+  assert.equal(state.gone[key].value,true);
+  assert.equal(state.hasSchema[key].value,null);
+  state=await write(token,'hasSchema',50);
+  assert.equal(state.gone[key].value,null);
+  state=await write(token,'hasSchema',60,false);
+  assert.equal(state.hasSchema[key].value,null);
+  assert.equal(state.gone[key].value,null);
 });
 test('样本 · 格式、空白过滤、HMAC、幂等、撤销及账号删除',async t=>{
   const {call,ml,register}=await fixture(t);
